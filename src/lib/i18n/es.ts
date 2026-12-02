@@ -42,6 +42,11 @@ export const ui = {
     timeRange: (from: string, to: string) => `${from} a ${to}`,
   },
 
+  whatWeDo: {
+    eyebrow: 'Qué hacemos',
+    title: 'Así aprendemos la nube: haciendo',
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',
