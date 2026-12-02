@@ -1,18 +1,20 @@
 ---
 import About from '@/components/sections/About.astro';
+import Gallery from '@/components/sections/Gallery.astro';
 import Hero from '@/components/sections/Hero.astro';
 import Journey from '@/components/sections/Journey.astro';
 import RecentEvents from '@/components/sections/RecentEvents.astro';
 import UpcomingEvent from '@/components/sections/UpcomingEvent.astro';
 import WhatWeDo from '@/components/sections/WhatWeDo.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getBitacora, getMilestones, getPastEvents, getSiteSettings, getUpcomingEvent } from '@/lib/content';
+import { getBitacora, getHomeGallery, getMilestones, getPastEvents, getSiteSettings, getUpcomingEvent } from '@/lib/content';
 
 const settings = await getSiteSettings();
 const bitacora = await getBitacora();
 const upcoming = await getUpcomingEvent();
 const milestones = await getMilestones();
 const recent = await getPastEvents(3);
+const photos = await getHomeGallery();
 ---
 <BaseLayout>
   <main id="contenido">
@@ -22,5 +24,6 @@ const recent = await getPastEvents(3);
     <About about={settings.about} />
     <Journey milestones={milestones} />
     <RecentEvents events={recent} />
+    <Gallery photos={photos} />
   </main>
 </BaseLayout>

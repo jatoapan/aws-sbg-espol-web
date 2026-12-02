@@ -61,6 +61,12 @@ export const ui = {
     attendees: (n: number) => `${n} asistentes`,
   },
 
+  gallery: {
+    eyebrow: 'Galería',
+    title: 'Así se ven nuestros talleres',
+    from: (event: string) => `De «${event}»`,
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',
