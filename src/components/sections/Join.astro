@@ -1,0 +1,42 @@
+---
+/**
+ * Únete: cierre de la portada sobre la banda pizarra. Sin formularios (D-06): solo
+ * enlaces a Meetup, WhatsApp e Instagram, los que estén cargados en Ajustes del sitio.
+ * Sin título y texto no renderiza nada. Sin enlaces, remite a la página /unete/.
+ */
+import Button from '@/components/ui/Button.astro';
+import type { SiteSettings } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  join: SiteSettings['join'];
+  social: SiteSettings['social'];
+}
+const { join, social } = Astro.props;
+
+const channels = (['meetup', 'whatsapp', 'instagram'] as const)
+  .filter((key) => social[key])
+  .map((key) => ({ label: ui.social[key], url: social[key] as string }));
+---
+{
+  join.title && join.text && (
+    <section class="pizarra" aria-labelledby="unete-titulo">
+      <div class="mx-auto max-w-sitio px-6 py-24">
+        <p class="etiqueta text-tiza-tenue">{ui.join.eyebrow}</p>
+        <h2 id="unete-titulo" class="mt-3 max-w-texto text-2xl">{join.title}</h2>
+        <p class="mt-6 max-w-texto text-lg text-tiza-tenue">{join.text}</p>
+        <div class="mt-12 flex flex-wrap gap-3">
+          {channels.length > 0 ? (
+            channels.map((channel, i) => (
+              <Button href={channel.url} tone="oscuro" variant={i === 0 ? 'primario' : 'secundario'}>
+                {channel.label}
+              </Button>
+            ))
+          ) : (
+            <Button href={ui.joinCta.href} tone="oscuro">{ui.joinCta.label}</Button>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

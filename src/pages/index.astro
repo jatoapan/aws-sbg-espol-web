@@ -6,6 +6,7 @@ import Gallery from '@/components/sections/Gallery.astro';
 import Hero from '@/components/sections/Hero.astro';
 import Journey from '@/components/sections/Journey.astro';
 import Partners from '@/components/sections/Partners.astro';
+import Join from '@/components/sections/Join.astro';
 import RecentEvents from '@/components/sections/RecentEvents.astro';
 import UpcomingEvent from '@/components/sections/UpcomingEvent.astro';
 import WhatWeDo from '@/components/sections/WhatWeDo.astro';
@@ -33,5 +34,6 @@ const sponsors = await getSponsors();
     <CurrentTeam team={team} />
     <Partners sponsors={sponsors} />
     <Faq items={settings.faq} />
+    <Join join={settings.join} social={settings.social} />
   </main>
 </BaseLayout>
