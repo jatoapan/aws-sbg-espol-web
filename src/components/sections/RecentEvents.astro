@@ -1,0 +1,32 @@
+---
+/** Eventos recientes: los últimos terminados. Sin eventos no renderiza nada. */
+import Button from '@/components/ui/Button.astro';
+import EventCard from '@/components/ui/EventCard.astro';
+import type { EventSummary } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  events: EventSummary[];
+}
+const { events } = Astro.props;
+---
+{
+  events.length > 0 && (
+    <section class="border-b border-cuadricula" aria-labelledby="recientes-titulo">
+      <div class="mx-auto max-w-sitio px-6 py-24">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="etiqueta text-tenue">{ui.recentEvents.eyebrow}</p>
+            <h2 id="recientes-titulo" class="mt-3 text-2xl">{ui.recentEvents.title}</h2>
+          </div>
+          <Button href="/eventos/" variant="secundario">{ui.recentEvents.all}</Button>
+        </div>
+        <ul class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3" role="list">
+          {events.map((event) => (
+            <li class="flex"><EventCard event={event} /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

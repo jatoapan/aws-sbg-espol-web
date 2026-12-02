@@ -54,6 +54,13 @@ export const ui = {
     title: 'Lo que hemos construido, hito a hito',
   },
 
+  recentEvents: {
+    eyebrow: 'Eventos recientes',
+    title: 'Lo último que armamos juntos',
+    all: 'Ver todos los eventos',
+    attendees: (n: number) => `${n} asistentes`,
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',
