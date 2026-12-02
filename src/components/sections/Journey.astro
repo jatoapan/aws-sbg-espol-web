@@ -1,0 +1,57 @@
+---
+/**
+ * Trayectoria: los hitos del grupo en orden cronológico, sobre la banda pizarra.
+ * Cada entrada enlaza a su evento. Sin hitos no renderiza nada (ni el título).
+ * La banda oscura aparece una vez en la portada (design-brief §3).
+ */
+import type { EventSummary } from '@/lib/content';
+import { dateShort, yearOf } from '@/lib/format';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  milestones: EventSummary[];
+}
+const { milestones } = Astro.props;
+---
+{
+  milestones.length > 0 && (
+    <section class="pizarra" aria-labelledby="trayectoria-titulo">
+      <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[480px_1fr] lg:gap-24">
+        <div>
+          <p class="etiqueta text-tiza-tenue">{ui.journey.eyebrow}</p>
+          <h2 id="trayectoria-titulo" class="mt-3 text-2xl">{ui.journey.title}</h2>
+        </div>
+
+        <ol class="border-t border-cuadricula-oscura" role="list">
+          {milestones.map((m) => (
+            <li class="border-b border-cuadricula-oscura">
+              <a href={`/eventos/${m.slug}/`} class="hito grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[auto_1fr] sm:items-baseline">
+                <span class="etiqueta text-menta sm:w-24" title={dateShort(m.startsAt)}>{yearOf(m.startsAt)}</span>
+                <span>
+                  <span class="block text-lg font-medium">{m.milestoneLabel ?? m.title}</span>
+                  {m.milestoneLabel && <span class="mt-1 block text-tiza-tenue">{m.title}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .hito {
+    transition: background-color var(--duracion-rapida) var(--ease-salida);
+  }
+  @media (hover: hover) {
+    .hito:hover {
+      background: var(--color-pizarra-2);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hito {
+      transition: none;
+    }
+  }
+</style>

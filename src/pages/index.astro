@@ -1,18 +1,23 @@
 ---
+import About from '@/components/sections/About.astro';
 import Hero from '@/components/sections/Hero.astro';
+import Journey from '@/components/sections/Journey.astro';
 import UpcomingEvent from '@/components/sections/UpcomingEvent.astro';
 import WhatWeDo from '@/components/sections/WhatWeDo.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getBitacora, getSiteSettings, getUpcomingEvent } from '@/lib/content';
+import { getBitacora, getMilestones, getSiteSettings, getUpcomingEvent } from '@/lib/content';
 
 const settings = await getSiteSettings();
 const bitacora = await getBitacora();
 const upcoming = await getUpcomingEvent();
+const milestones = await getMilestones();
 ---
 <BaseLayout>
   <main id="contenido">
     <Hero hero={settings.hero} bitacora={bitacora} />
     <UpcomingEvent event={upcoming} />
     <WhatWeDo pillars={settings.pillars} />
+    <About about={settings.about} />
+    <Journey milestones={milestones} />
   </main>
 </BaseLayout>

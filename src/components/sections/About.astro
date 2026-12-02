@@ -1,0 +1,39 @@
+---
+/**
+ * Nosotros: quiénes somos y cifras del grupo, desde Ajustes del sitio.
+ * Sin título ni texto no renderiza nada. Las cifras son opcionales y nunca se inventan:
+ * las escribe la directiva en Sanity.
+ */
+import type { SiteSettings } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  about: SiteSettings['about'];
+}
+const { about } = Astro.props;
+const visible = Boolean(about.title && about.body);
+---
+{
+  visible && (
+    <section class="border-b border-cuadricula" aria-labelledby="nosotros-titulo">
+      <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[1fr_1fr] lg:gap-24">
+        <div>
+          <p class="etiqueta text-tenue">{ui.about.eyebrow}</p>
+          <h2 id="nosotros-titulo" class="mt-3 text-2xl">{about.title}</h2>
+          <p class="mt-6 max-w-texto text-lg text-tenue">{about.body}</p>
+        </div>
+
+        {about.stats.length > 0 && (
+          <dl class="grid content-start gap-x-6 sm:grid-cols-2">
+            {about.stats.map((stat) => (
+              <div class="border-t border-tinta py-6">
+                <dt class="etiqueta text-tenue">{stat.label}</dt>
+                <dd class="mt-3 text-3xl font-semibold leading-none tracking-display">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </section>
+  )
+}

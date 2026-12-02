@@ -47,6 +47,13 @@ export const ui = {
     title: 'Así aprendemos la nube: haciendo',
   },
 
+  about: { eyebrow: 'Nosotros' },
+
+  journey: {
+    eyebrow: 'Trayectoria',
+    title: 'Lo que hemos construido, hito a hito',
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',
