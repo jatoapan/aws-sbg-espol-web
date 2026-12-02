@@ -5,6 +5,8 @@
  * datos de ejemplo) y hace en un solo lugar todo lo que no es traer datos: ordenar,
  * filtrar, agrupar por directiva. Cambiar de fuente no toca nada fuera de esta carpeta.
  */
+import { buildBitacora, type Bitacora } from './bitacora';
+import { eventEnd, guayaquilWallClock } from './dates';
 import { mockSource } from './mock';
 import { createSanitySource } from './sanity';
 import type { ContentSource } from './source';
@@ -25,6 +27,8 @@ import type {
 } from './types';
 
 export type * from './types';
+export type { Bitacora, Semana, SemanaEstado } from './bitacora';
+export { eventEnd };
 
 /** Idioma por defecto del sitio. Hoy el único (D-10). */
 export const DEFAULT_LANG: Lang = 'es';
@@ -59,11 +63,6 @@ export function getSiteSettings(lang: Lang = DEFAULT_LANG): Promise<SiteSettings
 // Eventos
 // ---------------------------------------------------------------------------
 
-/** Momento en que termina un evento: su fin, o su inicio si no tiene fin. */
-export function eventEnd(event: Pick<EventSummary, 'startsAt' | 'endsAt'>): Date {
-  return new Date(event.endsAt ?? event.startsAt);
-}
-
 const byStartDesc = (a: EventSummary, b: EventSummary) => b.startsAt.localeCompare(a.startsAt);
 
 /** Todos los eventos, del más reciente al más antiguo. */
@@ -85,6 +84,15 @@ export function getEvent(slug: string, lang: Lang = DEFAULT_LANG): Promise<Event
 export async function getUpcomingEvent(now = new Date(), lang: Lang = DEFAULT_LANG): Promise<EventSummary | undefined> {
   const events = await getEvents(lang);
   return events.filter((e) => eventEnd(e) > now).sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0];
+}
+
+/**
+ * La bitácora del año en curso (hora de Guayaquil), o `undefined` si ese año no tiene
+ * eventos. Como todo lo "de hoy", se calcula en el build (D-12).
+ */
+export async function getBitacora(now = new Date(), lang: Lang = DEFAULT_LANG): Promise<Bitacora | undefined> {
+  const year = guayaquilWallClock(now.toISOString()).getUTCFullYear();
+  return buildBitacora(await getEvents(lang), year, now);
 }
 
 /** Eventos ya terminados, del más reciente al más antiguo. */

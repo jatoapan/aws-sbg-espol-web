@@ -1,6 +1,13 @@
 ---
+import Hero from '@/components/sections/Hero.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getBitacora, getSiteSettings } from '@/lib/content';
+
+const settings = await getSiteSettings();
+const bitacora = await getBitacora();
 ---
 <BaseLayout>
-  <main id="contenido"></main>
+  <main id="contenido">
+    <Hero hero={settings.hero} bitacora={bitacora} />
+  </main>
 </BaseLayout>

@@ -1,0 +1,64 @@
+---
+/**
+ * Portada: titular con la última palabra subrayada a mano (D-17), entradilla, dos
+ * botones y la bitácora del año. Dos columnas exactas desde 1280 px: 480 + 48 + 672.
+ * Texto sobre papel liso; la cuadrícula vive solo en la bitácora.
+ */
+import Button from '@/components/ui/Button.astro';
+import type { Bitacora, SiteSettings } from '@/lib/content';
+import BitacoraSection from './Bitacora.astro';
+
+interface Props {
+  hero: SiteSettings['hero'];
+  bitacora?: Bitacora;
+}
+const { hero, bitacora } = Astro.props;
+
+// El subrayado va bajo la última palabra: así funciona con cualquier título de Sanity.
+const palabras = hero.title.trim().split(/\s+/);
+const ultima = palabras.pop() ?? '';
+const resto = palabras.join(' ');
+---
+<section class="border-b border-cuadricula" aria-labelledby="hero-titulo">
+  <div class:list={['mx-auto grid max-w-sitio gap-12 px-6 py-24', bitacora && 'xl:grid-cols-[480px_672px] xl:items-center xl:py-30']}>
+    <div>
+      {hero.eyebrow && <p class="etiqueta text-tenue">{hero.eyebrow}</p>}
+      <h1 id="hero-titulo" class="mt-6 text-3xl font-semibold tracking-display">
+        {resto}{resto && ' '}<span class="anotada">{ultima}<svg class="anotacion" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 3, 90 2, 130 5 S 185 9, 198 4" /></svg></span>
+      </h1>
+      <p class="mt-12 max-w-texto text-lg text-tenue">{hero.lead}</p>
+      {(hero.primaryCta || hero.secondaryCta) && (
+        <div class="mt-12 flex flex-wrap gap-3">
+          {hero.primaryCta && <Button href={hero.primaryCta.url}>{hero.primaryCta.label}</Button>}
+          {hero.secondaryCta && <Button href={hero.secondaryCta.url} variant="secundario">{hero.secondaryCta.label}</Button>}
+        </div>
+      )}
+    </div>
+    <BitacoraSection bitacora={bitacora} />
+  </div>
+</section>
+
+<style>
+  /* Anotación a mano: subrayado bajo la última palabra, por debajo del descendente
+     para que nunca toque letras (5,2 px de aire a 42 px de cuerpo, 8,4 a 64 px). */
+  .anotada {
+    position: relative;
+    display: inline-block;
+  }
+  .anotacion {
+    position: absolute;
+    left: -0.04em;
+    top: calc(100% + 0.16em);
+    width: calc(100% + 0.08em);
+    height: 0.16em;
+    overflow: visible;
+    color: var(--color-azul);
+  }
+  .anotacion path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+</style>
