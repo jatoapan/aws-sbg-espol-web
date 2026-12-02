@@ -1,0 +1,38 @@
+# AWS Student Builder Group at ESPOL — sitio web
+
+Sitio estático del grupo estudiantil. Lo mantiene una directiva que cambia cada año:
+prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
+
+## Stack
+- Astro 7 + TypeScript (estricto) + Tailwind 4 (`@tailwindcss/vite`), salida estática.
+- React solo en islands de `src/components/islands/`, y solo para animación.
+- Sanity (hospedado) como CMS. Studio en `studio/` (paquete aparte).
+- Despliegue: AWS Amplify Hosting (`amplify.yml`). Docker solo para desarrollo.
+- Node 24 (`.nvmrc`), npm.
+
+## Comandos
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo en http://localhost:4321 |
+| `npm run build` | Genera `dist/` (la verdad: si no compila aquí, no compila en Amplify) |
+| `npm run preview` | Sirve `dist/` |
+| `npm run typecheck` | `astro check`: tipos en `.ts` y `.astro` |
+| `docker compose up` | Lo mismo que `npm run dev`, dentro de un contenedor |
+
+## Convenciones
+- **Datos:** páginas y componentes importan solo de `@/lib/content` (D-03). Nunca
+  importes `sanity.ts` ni `mock/` desde fuera de esa carpeta.
+- **Un modelo, tres lugares:** al cambiar un campo, actualiza a la vez
+  `studio/schemaTypes/`, `src/lib/content/types.ts`, la consulta en `sanity.ts` y `mock/`.
+- **Secciones vacías:** toda sección recibe sus datos por props y no renderiza nada
+  (ni el título) si no tiene contenido.
+- **Textos de interfaz** en español, fuera de los componentes cuando se repitan (D-10).
+- **Estilos:** solo tokens de `src/styles/tokens.css`; nada de colores sueltos.
+- **Enlaces internos** con barra final (`/eventos/`), por `trailingSlash: 'always'` (D-07).
+- **Imágenes:** nada de fotos de personas sin autorización ni rostros generados. Toda
+  foto de relleno va en `public/images/placeholder/` y se registra en `docs/credits.md`.
+- **Marca AWS:** solo logos oficiales, sin modificar, según las guías del programa. Hoy
+  la marca va solo como texto.
+- **`imagenes/`** son capturas de referencia con personas: está en `.gitignore`, no la
+  versiones ni la copies a `public/`.
+- Commits en español, con prefijo convencional (`feat:`, `fix:`, `docs:`, `chore:`).

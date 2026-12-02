@@ -159,3 +159,4 @@ vite.config.ts.timestamp-*
 
 # Capturas de referencia de identidad visual: salen personas, no se versionan.
 imagenes/
+!.env.example

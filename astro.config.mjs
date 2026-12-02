@@ -1,0 +1,19 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
+
+// URL pública: SITE_URL (definida en Amplify cuando haya dominio) o localhost en desarrollo.
+// Se usa para canonical, Open Graph y sitemap. Ver D-07 en docs/decisiones.md.
+const site = process.env.SITE_URL || 'http://localhost:4321';
+
+export default defineConfig({
+  site,
+  output: 'static',
+  // Cada página sale como carpeta/index.html; Amplify sirve la URL con barra final.
+  trailingSlash: 'always',
+  integrations: [sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});
