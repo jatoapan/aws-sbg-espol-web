@@ -1,0 +1,39 @@
+/**
+ * Textos fijos de la interfaz, en español (D-10).
+ *
+ * Los textos que editan las personas del grupo viven en Sanity. Aquí van solo los
+ * que fijan el diseño: navegación, títulos de sección, etiquetas. Para agregar
+ * inglés: copiar este archivo a `en.ts`, traducirlo y elegir uno según `Lang`.
+ */
+export const ui = {
+  skipToContent: 'Saltar al contenido',
+  mockNotice:
+    'Datos de ejemplo: la web aún no está conectada a Sanity. Los nombres, fechas y enlaces no son reales.',
+  menu: 'Menú',
+  newTab: '(se abre en otra pestaña)',
+
+  nav: [
+    { label: 'Eventos', href: '/eventos/' },
+    { label: 'Charlas', href: '/charlas/' },
+    { label: 'Equipo', href: '/equipo/' },
+    { label: 'Noticias', href: '/noticias/' },
+    { label: 'Aliados', href: '/aliados/' },
+  ],
+  joinCta: { label: 'Únete', href: '/unete/' },
+
+  footer: {
+    explore: 'Explora',
+    follow: 'Síguenos',
+    contact: 'Contacto',
+    notOfficial:
+      'Este sitio lo mantiene el grupo estudiantil y no es un sitio oficial de AWS. «AWS» y «Amazon Web Services» son marcas de Amazon.com, Inc. o sus filiales.',
+  },
+
+  social: {
+    meetup: 'Meetup',
+    whatsapp: 'WhatsApp',
+    instagram: 'Instagram',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+  },
+} as const;

@@ -1,0 +1,31 @@
+---
+/** Ícono pixel propio de 12 × 12. Decorativo: el texto vecino ya dice lo que significa. */
+import { pixelRects, PIXEL_ICONS, type PixelIconName } from './pixel-icons';
+
+interface Props {
+  name: string;
+  /** Lado en px. Los dos usos del diseño: 48 (pilares) y 24 (en línea). */
+  size?: 24 | 48;
+  class?: string;
+}
+const { name, size = 48, class: className } = Astro.props;
+// El campo "Ícono" de Sanity es una lista cerrada, pero un valor viejo no debe romper el build.
+const known = name in PIXEL_ICONS;
+---
+{
+  known && (
+    <svg
+      viewBox="0 0 12 12"
+      width={size}
+      height={size}
+      class={className}
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {pixelRects(name as PixelIconName).map((r) => (
+        <rect x={r.x} y={r.y} width={r.w} height="1" fill="currentColor" />
+      ))}
+    </svg>
+  )
+}

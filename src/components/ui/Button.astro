@@ -1,0 +1,25 @@
+---
+/**
+ * Botón-enlace. Dos variantes: primario (azul) y secundario (contorno).
+ * `tone="oscuro"` para usarlo sobre la banda pizarra.
+ * Un enlace externo se abre en otra pestaña y lo avisa a quien usa lector de pantalla.
+ */
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  href: string;
+  variant?: 'primario' | 'secundario';
+  tone?: 'claro' | 'oscuro';
+  class?: string;
+}
+const { href, variant = 'primario', tone = 'claro', class: className } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+<a
+  href={href}
+  class:list={['boton', `boton--${variant}`, tone === 'oscuro' && 'boton--oscuro', className]}
+  {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+>
+  <slot />
+  {external && <span class="sr-only"> {ui.newTab}</span>}
+</a>

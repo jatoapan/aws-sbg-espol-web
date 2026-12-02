@@ -1,0 +1,87 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { getSiteSettings } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+const settings = await getSiteSettings();
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path.startsWith(href);
+---
+<header class="relative border-b border-cuadricula bg-papel">
+  <div class="mx-auto flex h-18 max-w-sitio items-center justify-between gap-6 px-6">
+    <a href="/" class="flex items-baseline gap-3" aria-label={`${settings.name}: inicio`}>
+      <span class="text-xl font-semibold tracking-titulo">{settings.shortName}</span>
+      <span class="etiqueta hidden text-tenue xl:inline">AWS Student Builder Group</span>
+    </a>
+
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Principal">
+      {ui.nav.map((item) => (
+        <a href={item.href} class="enlace-nav" aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+      <Button href={ui.joinCta.href} class="min-h-11! py-1.5!">{ui.joinCta.label}</Button>
+    </nav>
+
+    <!-- En pantallas chicas el menú es un <details>: funciona sin JavaScript. -->
+    <details class="menu md:hidden" data-menu>
+      <summary class="boton boton--secundario">{ui.menu}</summary>
+      <nav class="absolute inset-x-0 top-full z-20 border-b border-cuadricula bg-papel px-6 pb-6 pt-3" aria-label="Principal">
+        <ul class="divide-y divide-cuadricula">
+          {ui.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="flex min-h-12 items-center font-medium"
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <Button href={ui.joinCta.href} class="mt-6 w-full">{ui.joinCta.label}</Button>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .enlace-nav {
+    font-weight: 500;
+    padding-block: 0.5rem;
+    background: linear-gradient(var(--color-azul), var(--color-azul)) 0 100% / 0 2px no-repeat;
+    transition: background-size var(--duracion-media) var(--ease-salida);
+  }
+  .enlace-nav[aria-current='page'] {
+    background-size: 100% 2px;
+  }
+  @media (hover: hover) {
+    .enlace-nav:hover {
+      background-size: 100% 2px;
+    }
+  }
+  .menu > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .menu > summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .enlace-nav {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Escape cierra el menú móvil y devuelve el foco al botón.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

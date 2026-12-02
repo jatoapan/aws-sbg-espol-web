@@ -1,0 +1,73 @@
+---
+/**
+ * Estructura común de todas las páginas: <head> (título, descripción, canonical,
+ * Open Graph, favicon, fuentes), enlace para saltar al contenido, aviso de datos
+ * de ejemplo, cabecera y pie. El contenido de cada página va en el <slot />,
+ * dentro de un <main id="contenido"> que pone la propia página.
+ */
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import { getSiteSettings, isMockContent } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  /** Título de la página. Sin él, se usa el nombre del grupo (portada). */
+  title?: string;
+  description?: string;
+  /** URL absoluta de la imagen para compartir; si falta, la de Ajustes del sitio. */
+  image?: string;
+  /** Páginas internas, como la guía de estilo. */
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+const { title, description, image, noindex = false, type = 'website' } = Astro.props;
+
+const settings = await getSiteSettings();
+const fullTitle = title ? `${title} · ${settings.shortName}` : settings.name;
+const metaDescription = description ?? settings.description;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = image ?? settings.defaultOgImage?.url;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#f6f7f4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:site_name" content={settings.name} />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-3 focus:z-50 focus:rounded-md focus:bg-tinta focus:px-6 focus:py-3 focus:text-tiza"
+    >
+      {ui.skipToContent}
+    </a>
+    {
+      isMockContent && (
+        <p role="note" class="border-b border-cuadricula bg-superficie px-6 py-2 text-center text-sm text-tenue">
+          {ui.mockNotice}
+        </p>
+      )
+    }
+    <Header />
+    <slot />
+    <Footer />
+  </body>
+</html>

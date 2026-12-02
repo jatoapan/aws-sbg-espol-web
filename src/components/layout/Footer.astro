@@ -1,0 +1,62 @@
+---
+import { getSiteSettings } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+const settings = await getSiteSettings();
+const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social, string | undefined]>)
+  .filter(([, url]) => Boolean(url))
+  .map(([key, url]) => ({ label: ui.social[key], url: url as string }));
+---
+<footer class="border-t border-cuadricula bg-papel">
+  <div class="mx-auto grid max-w-sitio gap-12 px-6 py-12 md:grid-cols-[2fr_1fr_1fr]">
+    <div>
+      <p class="text-xl font-semibold tracking-titulo">{settings.name}</p>
+      <p class="etiqueta mt-3 text-tenue">{settings.university} · {settings.city}</p>
+      <p class="mt-6 max-w-texto text-sm text-tenue">{ui.footer.notOfficial}</p>
+    </div>
+
+    <nav aria-label={ui.footer.explore}>
+      <p class="etiqueta text-tenue">{ui.footer.explore}</p>
+      <ul class="mt-3">
+        {[...ui.nav, ui.joinCta].map((item) => (
+          <li><a href={item.href} class="enlace-pie">{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {(social.length > 0 || settings.contactEmail) && (
+      <div>
+        <p class="etiqueta text-tenue">{ui.footer.follow}</p>
+        <ul class="mt-3">
+          {social.map((item) => (
+            <li>
+              <a href={item.url} class="enlace-pie" target="_blank" rel="noopener noreferrer">
+                {item.label}<span class="sr-only"> {ui.newTab}</span>
+              </a>
+            </li>
+          ))}
+          {settings.contactEmail && (
+            <li><a href={`mailto:${settings.contactEmail}`} class="enlace-pie">{settings.contactEmail}</a></li>
+          )}
+        </ul>
+      </div>
+    )}
+  </div>
+</footer>
+
+<style>
+  .enlace-pie {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-decoration: underline;
+    text-decoration-color: var(--color-cuadricula);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color var(--duracion-rapida) var(--ease-salida);
+  }
+  @media (hover: hover) {
+    .enlace-pie:hover {
+      text-decoration-color: var(--color-azul);
+    }
+  }
+</style>

@@ -104,3 +104,70 @@
     text-transform: uppercase;
   }
 }
+
+/* --- Botones ----------------------------------------------------------------
+   Dos variantes. Alto mínimo de 48 px (el objetivo táctil mínimo es 44 px).
+   El hover solo existe donde hay puntero; la respuesta al toque es el press. */
+@layer components {
+  .boton {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    transition:
+      background-color var(--duracion-rapida) var(--ease-salida),
+      border-color var(--duracion-rapida) var(--ease-salida),
+      color var(--duracion-rapida) var(--ease-salida),
+      transform 120ms var(--ease-salida);
+  }
+  .boton:active {
+    transform: scale(0.97);
+  }
+  .boton--primario {
+    background: var(--color-azul);
+    color: var(--color-blanco);
+  }
+  .boton--secundario {
+    border-color: var(--color-tinta);
+    color: var(--color-tinta);
+  }
+  /* Sobre pizarra: el azul no contrasta lo suficiente con el fondo oscuro. */
+  .boton--oscuro.boton--primario {
+    background: var(--color-tiza);
+    color: var(--color-tinta);
+  }
+  .boton--oscuro.boton--secundario {
+    border-color: var(--color-tiza);
+    color: var(--color-tiza);
+  }
+  @media (hover: hover) {
+    .boton--primario:hover {
+      background: var(--color-azul-hondo);
+    }
+    .boton--secundario:hover {
+      background: var(--color-tinta);
+      color: var(--color-papel);
+    }
+    .boton--oscuro.boton--primario:hover {
+      background: var(--color-celeste);
+    }
+    .boton--oscuro.boton--secundario:hover {
+      background: var(--color-tiza);
+      color: var(--color-tinta);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .boton {
+      transition: none;
+    }
+    .boton:active {
+      transform: none;
+    }
+  }
+}

@@ -7,6 +7,14 @@ import sitemap from '@astrojs/sitemap';
 // Se usa para canonical, Open Graph y sitemap. Ver D-07 en docs/decisiones.md.
 const site = process.env.SITE_URL || 'http://localhost:4321';
 
+// Un build de producción sin SITE_URL publicaría canonical y sitemap apuntando a localhost.
+if (process.env.NODE_ENV === 'production' && !process.env.SITE_URL) {
+  console.warn(
+    '\n[aviso] SITE_URL no está definida: canonical, Open Graph y sitemap usarán http://localhost:4321.\n' +
+      '         Defínela en Amplify → Environment variables (docs/sanity-setup.md, paso 4).\n',
+  );
+}
+
 export default defineConfig({
   site,
   output: 'static',
