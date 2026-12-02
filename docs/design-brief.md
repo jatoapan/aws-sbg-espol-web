@@ -24,18 +24,35 @@ personas). Se usaron **solo como guía de estilo**: nada de esas imágenes entra
 ESPOL es una politécnica: la web se piensa como un **cuaderno cuadriculado** donde el
 grupo anota lo que construye. Tres ideas:
 
-1. **La cuadrícula es estructura, no fondo.** Módulo de 24 px (`--spacing-celda`). Las
-   secciones y los bloques se alinean a ella.
+1. **La cuadrícula es estructura, no fondo.** Módulo de 24 px (`--spacing-celda`).
+   - Márgenes, paddings y gaps de layout son múltiplos del módulo: en Tailwind, `6` = 24 px, `12` = 48, `18` = 72, `24` = 96 y `30` = 120.
+   - El contenedor mide 1200 px de contenido (50 módulos) más 24 px de padding por lado.
+   - El papel cuadriculado se dibuja **solo donde hay datos** (detrás de la bitácora). Nunca va bajo texto: el texto va sobre papel liso.
+   - Un bloque con cuadrícula usa `.lienzo` (o `.modular` si no lleva cuadrícula). Su ancho se redondea a un múltiplo de 24 y se apoya en el borde izquierdo del contenedor, así sus líneas caen sobre el módulo.
+   - Dentro de un bloque de texto, el ritmo entre etiqueta y título puede ser de 12 px (medio módulo).
 2. **Una celda llena es un hecho.** Celeste = un evento; menta = un hito. Nunca se pinta
    una celda "porque queda bonito".
 3. **Bitácora, no folleto.** Fechas, lugares y cargos en mono, como entradas de un registro.
 
 ### Firma del sitio: la bitácora del año (propuesta de hero)
 
-El hero muestra, junto al titular, una cuadrícula de 52 celdas, una por semana del año.
-Las semanas con evento se llenan de celeste, y las de un hito de menta. Los datos salen
-del contenido real (Sanity o los datos de ejemplo), así que la cuadrícula **crece sola**
-con cada evento publicado. Si el año no tiene eventos, la bitácora no se muestra.
+El hero muestra, junto al titular, una cuadrícula de 52 celdas (13 × 4), una por semana
+del año. Los datos salen del contenido real (Sanity o los datos de ejemplo), así que la
+cuadrícula **crece sola** con cada evento publicado. Si el año no tiene eventos, la
+bitácora no se muestra.
+
+| Semana | Se ve | Significa |
+|---|---|---|
+| Vacía | Papel liso con su borde de cuadrícula | Sin evento |
+| Celeste lleno | Celda rellena | Evento realizado |
+| Menta lleno | Celda rellena | Hito realizado |
+| Borde celeste (2 px), sin relleno | Celda vacía con contorno | **Evento próximo**: todavía no es un hecho |
+
+- El contador cuenta solo los realizados: "5 realizados · 1 próximo" (sin "próximo" si no hay).
+- Medidas: cada semana mide 1 módulo (24 px) y 2 módulos (48 px) desde 1280 px, cuando el
+  hero pasa a dos columnas exactas: 480 + 48 + 672 = 1200 px.
+- Por debajo de 360 px de ancho, las 13 semanas no caben a 24 px. Ahí se achican y dejan
+  de coincidir con las líneas, en vez de desbordar la pantalla.
 
 Por qué sirve: dice de entrada que el grupo **hace cosas, seguido**, con datos y no con
 adjetivos. Ninguna web de SBG revisada (Ucuenca, Univalle, UG Ecuador, Community Day Kit)
@@ -46,7 +63,7 @@ tiene algo así: no hay collage, partículas ni marquee.
 | Token | Hex | Uso | Contraste medido (WCAG) |
 |---|---|---|---|
 | `papel` | `#f6f7f4` | Fondo de página | — |
-| `superficie` | `#eceee9` | Tarjetas, bandas suaves, celdas vacías | — |
+| `superficie` | `#eceee9` | Tarjetas y bandas suaves | — |
 | `blanco` | `#ffffff` | Tarjetas sobre papel | — |
 | `cuadricula` | `#dde1e6` | Líneas de la cuadrícula. Decorativo, nunca texto | — |
 | `tinta` | `#121722` | Texto principal | 16,7:1 sobre papel |
@@ -76,7 +93,8 @@ Ambas tienen licencia SIL Open Font License 1.1 y se alojan en `public/fonts/` (
 subconjunto latino, que incluye á, é, í, ó, ú, ñ, ü, ¿ y ¡). No se cargan de Google Fonts:
 el sitio no hace peticiones a terceros para mostrar texto.
 
-Escala fluida (375 → 1440 px): cuerpo 17 px · entradilla 19–22 · h3 22–28 · h2 30–46 · h1 42–80.
+Escala fluida (375 → 1440 px): cuerpo 17 px · entradilla 19–22 · h3 22–28 · h2 30–46 · h1 42–68.
+El h1 se limita a 68 px para que "construyendo", la palabra más larga del titular de ejemplo, quepa en la columna de 480 px.
 
 Por qué estas fuentes: Schibsted Grotesk salió primera en la selección de taste-skill para
 la página (sólida y editorial). La mono se eligió distinta de las de otros sitios de
@@ -84,15 +102,27 @@ referencia: Univalle usa Space Mono y UG Ecuador, Geist Mono.
 
 ## 5. Íconos e ilustración
 
-- **Íconos pixel propios** (12 × 12, `shape-rendering: crispEdges`), en color tinta:
-  construir, aprender, comunidad, certificar, charlas, red. Son los que puede elegir el
-  campo "Ícono" de los pilares en Sanity.
+- **Íconos pixel propios** (12 × 12, `shape-rendering: crispEdges`), en color tinta. Son
+  los que puede elegir el campo "Ícono" de los pilares en Sanity:
+  - construir: bloques apilados;
+  - aprender: libro abierto;
+  - comunidad: dos personas con cabeza y hombros;
+  - certificar: sello circular con un visto y dos cintas;
+  - charlas: globo de diálogo;
+  - red: un nodo central unido a cuatro.
+
+  Se usan a **48 px** (pilares) y **24 px** (en línea). Revisados a ambos tamaños en
+  `/guia-de-estilo/`. Un ícono nuevo se dibuja en la misma cuadrícula y se revisa a los dos.
 - **Sin íconos oficiales de AWS** ni del kit de marca del programa.
 - **Logos:** la marca va **solo como texto** ("AWS Student Builder Group at ESPOL" o
   "SBG ESPOL") hasta tener los archivos oficiales. No se dibuja, modifica ni imita ningún
   logo, tampoco el chip del programa.
-- **Anotación a mano:** un único trazo SVG por página (un círculo alrededor de una palabra
-  o una flecha), en azul. Es lo único "a mano" del sitio.
+- **Anotación a mano:** un único trazo SVG por página, en azul: un **subrayado bajo la
+  última palabra del titular**, por debajo del descendente, para que nunca toque letras.
+  Medido con Playwright, deja 5,2 px de aire a 42 px de cuerpo y 8,4 px a 64 px. Por eso el
+  titular debe terminar en su palabra clave ("Aprendemos la nube construyendo"). Así
+  funciona con cualquier título que se escriba en Sanity, sin un campo extra. Es lo
+  único "a mano" del sitio.
 - **Fotos:** de personas, solo reales y con autorización. Mientras no las haya, fotos de
   relleno de lugares y objetos sin rostros (Unsplash/Pexels), registradas en
   `docs/credits.md` y marcadas como temporales. Nada de rostros generados.

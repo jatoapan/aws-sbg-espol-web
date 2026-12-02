@@ -23,7 +23,7 @@ export const siteSettings: SiteSettings = {
   currentTermYear: 2026,
   hero: {
     eyebrow: 'Guayaquil · ESPOL',
-    title: 'Aprendemos la nube construyendo en ella',
+    title: 'Aprendemos la nube construyendo',
     lead: 'Somos estudiantes de ESPOL que se juntan a desplegar proyectos reales en AWS, compartir lo que aprenden y llegar más lejos en equipo.',
     primaryCta: { label: 'Únete al grupo', url: '/unete/' },
     secondaryCta: { label: 'Ver eventos', url: '/eventos/' },

@@ -68,6 +68,23 @@
     background-size: var(--spacing-celda) var(--spacing-celda);
   }
 
+  /* Modular: un bloque cuyo ancho es un múltiplo exacto del módulo. Se coloca
+     contra el borde izquierdo del contenedor, así sus bordes caen en las líneas.
+     Lienzo: lo mismo, para un bloque con papel cuadriculado (cierra la cuadrícula). */
+  .modular {
+    width: 100%;
+    width: round(down, 100%, var(--spacing-celda));
+  }
+  .lienzo {
+    width: 100%;
+    width: round(down, 100%, var(--spacing-celda));
+    /* Cierra la cuadrícula a la derecha y abajo (el patrón solo pinta líneas
+       arriba y a la izquierda de cada celda). */
+    box-shadow:
+      inset -1px 0 0 var(--color-cuadricula),
+      inset 0 -1px 0 var(--color-cuadricula);
+  }
+
   /* Pizarra: la misma cuadrícula en banda oscura. */
   .pizarra {
     background-color: var(--color-pizarra);

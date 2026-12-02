@@ -173,7 +173,7 @@ dependencias transitivas de `sanity` 6.27 (`tar`, `ws`, `js-yaml`, `smol-toml`,
 La web pública (`dist/`) no incluye nada del Studio.
 
 ## D-15 · Identidad visual: "cuaderno de ingeniería"
-_Fecha: 2026-12-02 · Estado: propuesta, pendiente de aprobación_
+_Fecha: 2026-12-02 · Estado: aprobada (con los cambios de D-17)_
 
 **Contexto.** El sitio debe distinguirse de las webs de otros SBG, que comparten el kit de
 marca de AWS (morado, íconos oficiales), partículas, marquees y la misma plantilla.
@@ -199,3 +199,23 @@ tokens reales. Lleva `noindex` y está excluida del sitemap.
 
 **Consecuencias.** Quien herede el sitio ve el sistema funcionando sin leer el CSS. Si
 algún día no se quiere pública, basta borrar `src/pages/guia-de-estilo.astro`.
+
+## D-17 · Correcciones de la identidad tras revisar capturas
+_Fecha: 2026-12-02 · Estado: vigente (D-15 queda aprobada con estos cambios)_
+
+**Contexto.** Las capturas de Playwright de `/guia-de-estilo/` a 375 y 1280 px mostraron
+cinco puntos que contradecían el design-brief.
+
+**Decisión.**
+1. La cuadrícula solo va detrás de la bitácora; el texto va sobre papel liso.
+2. Contenedor de 1200 px y layout en múltiplos de 24 px. El hero pasa a dos columnas
+   desde 1280 px (480 + 48 + 672) y los bloques con cuadrícula usan `.lienzo` o `.modular`.
+3. Los eventos futuros se muestran con borde celeste y sin relleno, y el contador separa
+   realizados y próximos.
+4. La anotación a mano es un subrayado bajo la última palabra del titular. Por eso el
+   titular de ejemplo pasa a "Aprendemos la nube construyendo".
+5. Se redibujaron los íconos de comunidad, red y certificar, revisados a 48 y 24 px.
+
+**Consecuencias.** El h1 baja de 80 a 68 px como máximo. Por debajo de 360 px de ancho
+la bitácora se achica y deja de coincidir con el módulo (excepción documentada).
+Quien escriba el titular en Sanity debe terminarlo en la palabra clave.
