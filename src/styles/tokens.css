@@ -1,3 +1,90 @@
-/* Tokens de diseño. Se definen en la Fase 3 (identidad visual). Ver docs/design-brief.md. */
+/*
+ * Tokens de diseño del SBG ESPOL. Fuente de verdad: docs/design-brief.md.
+ *
+ * Reglas:
+ * - Solo existen estos colores: la paleta por defecto de Tailwind se borra
+ *   (`--color-*: initial`) para que no se cuele un color suelto.
+ * - celeste y menta son RELLENOS (celdas, marcadores, fondos de chip). Sobre papel
+ *   no tienen contraste para texto (2,4:1 y 1,7:1). Como texto, solo sobre pizarra.
+ * - Contrastes medidos (WCAG): ver la tabla en docs/design-brief.md.
+ */
+
 @theme {
+  /* --- Color ------------------------------------------------------------- */
+  --color-*: initial;
+
+  /* Fondos claros: papel cuadriculado */
+  --color-papel: #f6f7f4;        /* fondo de página */
+  --color-superficie: #eceee9;   /* tarjetas, bandas suaves */
+  --color-blanco: #ffffff;
+  --color-cuadricula: #dde1e6;   /* líneas de la cuadrícula (decorativo, no texto) */
+
+  /* Tinta */
+  --color-tinta: #121722;        /* texto principal · 16,7:1 sobre papel */
+  --color-tenue: #565d6b;        /* texto secundario · 6,2:1 sobre papel */
+
+  /* Acción: enlaces y botones sobre claro */
+  --color-azul: #1a63c2;         /* 5,4:1 sobre papel; texto blanco encima 5,8:1 */
+  --color-azul-hondo: #134d99;   /* hover/press del azul */
+
+  /* Rellenos de marca (celdas de la cuadrícula) */
+  --color-celeste: #45a8f2;      /* tinta encima: 7,0:1 */
+  --color-menta: #00d98b;        /* tinta encima: 9,7:1 */
+
+  /* Pizarra: bandas oscuras */
+  --color-pizarra: #121722;
+  --color-pizarra-2: #1c2230;    /* superficie sobre pizarra */
+  --color-cuadricula-oscura: #262e3e;
+  --color-tiza: #f6f7f4;         /* texto sobre pizarra · 16,7:1 */
+  --color-tiza-tenue: #a3abb9;   /* secundario sobre pizarra · 7,8:1 */
+
+  /* --- Tipografía -------------------------------------------------------- */
+  --font-*: initial;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Escala: fluida entre 375 px y 1440 px de ancho */
+  --text-xs: 0.8125rem;                                   /* 13 px: etiquetas mono */
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;                                   /* 15 px */
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;                                 /* 17 px: cuerpo */
+  --text-base--line-height: 1.6;
+  --text-lg: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem); /* 19-22 px: entradilla */
+  --text-lg--line-height: 1.5;
+  --text-xl: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem);  /* 22-28 px: h3 */
+  --text-xl--line-height: 1.25;
+  --text-2xl: clamp(1.875rem, 1.55rem + 1.4vw, 2.875rem); /* 30-46 px: h2 */
+  --text-2xl--line-height: 1.08;
+  --text-3xl: clamp(2.625rem, 1.9rem + 3.1vw, 5rem);      /* 42-80 px: h1 de portada */
+  --text-3xl--line-height: 0.98;
+
+  --tracking-display: -0.035em;
+  --tracking-titulo: -0.02em;
+  --tracking-mono: 0.02em;
+
+  /* --- Cuadrícula y espacio ---------------------------------------------- */
+  /* El módulo de la cuadrícula: el "papel milimetrado" de fondo y las celdas
+     de color miden esto. El layout se alinea a múltiplos del módulo. */
+  --spacing-celda: 1.5rem;       /* 24 px */
+  --container-sitio: 76rem;      /* 1216 px de contenido */
+  --container-texto: 40rem;      /* columna de lectura */
+
+  /* --- Forma ------------------------------------------------------------- */
+  /* Celdas y marcadores son cuadrados (sin radio). Tarjetas y botones, suave. */
+  --radius-*: initial;
+  --radius-sm: 0.375rem;         /* 6 px: chips, campos */
+  --radius-md: 0.75rem;          /* 12 px: tarjetas, botones */
+  --radius-full: 9999px;         /* solo avatares de iniciales */
+
+}
+
+/* Movimiento: fuera de @theme porque no generan utilidades de Tailwind y deben
+   existir siempre como variables. Cada animación se decide aparte (emil) y
+   respeta prefers-reduced-motion. */
+:root {
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-entrada-salida: cubic-bezier(0.77, 0, 0.175, 1);
+  --duracion-rapida: 150ms;
+  --duracion-media: 240ms;
 }

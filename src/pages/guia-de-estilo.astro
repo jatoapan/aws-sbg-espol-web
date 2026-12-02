@@ -1,0 +1,180 @@
+---
+/**
+ * Guía de estilo viva: paleta, tipografía, íconos y patrones del sitio.
+ * Página interna para quien mantenga el sitio: noindex y fuera del sitemap.
+ * Fuente de verdad escrita: docs/design-brief.md.
+ */
+import '@/styles/global.css';
+import { PIXEL_ICONS, pixelRects, type PixelIconName } from '@/components/ui/pixel-icons';
+import { getEvents, getSiteSettings } from '@/lib/content';
+
+const settings = await getSiteSettings();
+const events = await getEvents();
+
+const colores = [
+  { nombre: 'papel', hex: '#f6f7f4', uso: 'Fondo de página', clase: 'bg-papel', texto: 'text-tinta' },
+  { nombre: 'superficie', hex: '#eceee9', uso: 'Tarjetas y bandas suaves', clase: 'bg-superficie', texto: 'text-tinta' },
+  { nombre: 'tinta', hex: '#121722', uso: 'Texto · 16,7:1', clase: 'bg-tinta', texto: 'text-tiza' },
+  { nombre: 'tenue', hex: '#565d6b', uso: 'Texto secundario · 6,2:1', clase: 'bg-tenue', texto: 'text-tiza' },
+  { nombre: 'azul', hex: '#1a63c2', uso: 'Enlaces y botones · 5,4:1', clase: 'bg-azul', texto: 'text-blanco' },
+  { nombre: 'celeste', hex: '#45a8f2', uso: 'Relleno de celdas, nunca texto sobre papel', clase: 'bg-celeste', texto: 'text-tinta' },
+  { nombre: 'menta', hex: '#00d98b', uso: 'Relleno de hitos, nunca texto sobre papel', clase: 'bg-menta', texto: 'text-tinta' },
+  { nombre: 'pizarra', hex: '#121722', uso: 'Bandas oscuras', clase: 'pizarra', texto: 'text-tiza' },
+];
+
+const iconos = Object.keys(PIXEL_ICONS) as PixelIconName[];
+const nombresIconos: Record<PixelIconName, string> = {
+  build: 'Construir',
+  learn: 'Aprender',
+  community: 'Comunidad',
+  certify: 'Certificar',
+  talk: 'Charlas',
+  network: 'Red',
+};
+
+// Boceto del hero: la bitácora del año. Una celda por semana; las llenas son eventos.
+const year = 2026;
+const semanaDe = (iso: string) => {
+  const d = new Date(iso);
+  const inicio = Date.UTC(d.getUTCFullYear(), 0, 1);
+  return Math.floor((d.getTime() - inicio) / (7 * 24 * 3600 * 1000));
+};
+const delAnio = events.filter((e) => new Date(e.startsAt).getUTCFullYear() === year);
+const porSemana = new Map(delAnio.map((e) => [semanaDe(e.startsAt), e]));
+const semanas = Array.from({ length: 52 }, (_, i) => porSemana.get(i));
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Guía de estilo · {settings.shortName}</title>
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <main>
+      <!-- 1. Boceto del hero ------------------------------------------------>
+      <section class="papel-cuadriculado border-b border-cuadricula" aria-labelledby="boceto">
+        <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-32">
+          <div>
+            <p class="etiqueta text-tenue">Guayaquil · ESPOL</p>
+            <h1 id="boceto" class="mt-6 text-3xl font-semibold tracking-display">
+              Aprendemos la nube <span class="relative inline-block">construyendo
+                <svg class="pointer-events-none absolute -inset-x-3 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+1.5rem)] text-azul" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M8 44 C 10 14, 120 4, 196 8 S 298 26, 290 48 S 180 78, 96 72 S 2 60, 14 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </span> en ella
+            </h1>
+            <p class="mt-6 max-w-texto text-lg text-tenue">{settings.hero.lead}</p>
+            <div class="mt-10 flex flex-wrap gap-3">
+              <a href="#" class="rounded-md bg-azul px-5 py-3 font-medium text-blanco">Únete al grupo</a>
+              <a href="#" class="rounded-md border border-tinta px-5 py-3 font-medium">Ver eventos</a>
+            </div>
+          </div>
+
+          <figure class="rounded-md border border-cuadricula bg-blanco p-6">
+            <figcaption class="etiqueta flex justify-between text-tenue">
+              <span>Bitácora {year}</span><span>{delAnio.length} eventos</span>
+            </figcaption>
+            <ol class="mt-5 grid grid-cols-13 gap-1">
+              {semanas.map((e, i) => (
+                <li
+                  class:list={[
+                    'aspect-square',
+                    e ? (e.isMilestone ? 'bg-menta' : 'bg-celeste') : 'bg-superficie',
+                  ]}
+                  title={e ? e.title : undefined}
+                >
+                  <span class="sr-only">{e ? `Semana ${i + 1}: ${e.title}` : ''}</span>
+                </li>
+              ))}
+            </ol>
+            <div class="etiqueta mt-5 flex gap-5 text-tenue">
+              <span class="flex items-center gap-2"><i class="block size-3 bg-celeste"></i>Evento</span>
+              <span class="flex items-center gap-2"><i class="block size-3 bg-menta"></i>Hito</span>
+              <span class="flex items-center gap-2"><i class="block size-3 bg-superficie"></i>Semana</span>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. Paleta -------------------------------------------------------->
+      <section class="mx-auto max-w-sitio px-6 py-20" aria-labelledby="paleta">
+        <p class="etiqueta text-tenue">01 · Color</p>
+        <h2 id="paleta" class="mt-3 text-2xl">Paleta</h2>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {colores.map((c) => (
+            <li class="overflow-hidden rounded-md border border-cuadricula bg-blanco">
+              <div class:list={['flex h-28 items-end p-4', c.clase, c.texto]}>
+                <span class="etiqueta">{c.hex}</span>
+              </div>
+              <div class="p-4">
+                <p class="font-semibold">{c.nombre}</p>
+                <p class="text-sm text-tenue">{c.uso}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 3. Tipografía ---------------------------------------------------->
+      <section class="border-y border-cuadricula bg-blanco" aria-labelledby="tipo">
+        <div class="mx-auto max-w-sitio px-6 py-20">
+          <p class="etiqueta text-tenue">02 · Tipografía</p>
+          <h2 id="tipo" class="mt-3 text-2xl">Schibsted Grotesk y JetBrains Mono</h2>
+          <div class="mt-10 grid gap-10 lg:grid-cols-2">
+            <div class="space-y-6">
+              <p class="text-3xl font-semibold tracking-display">Taller de contenedores</p>
+              <p class="text-2xl">Eventos recientes</p>
+              <p class="text-xl font-semibold">Serverless de cero a producción</p>
+              <p class="text-lg text-tenue">Desplegamos APIs sin servidores y aprendimos a vigilar los costos desde el primer día.</p>
+              <p class="max-w-texto">Cuerpo a 17 px con interlineado 1,6. Las tildes, la eñe y los signos de apertura se ven así: ¿Cuándo empieza el próximo taller? ¡Mañana en la FIEC!</p>
+            </div>
+            <dl class="space-y-4">
+              <div class="flex justify-between border-b border-cuadricula pb-3"><dt class="etiqueta text-tenue">Fecha</dt><dd class="etiqueta">17 oct 2026 · 18:00</dd></div>
+              <div class="flex justify-between border-b border-cuadricula pb-3"><dt class="etiqueta text-tenue">Lugar</dt><dd class="etiqueta">Campus Gustavo Galindo</dd></div>
+              <div class="flex justify-between border-b border-cuadricula pb-3"><dt class="etiqueta text-tenue">Modalidad</dt><dd class="etiqueta">Híbrido</dd></div>
+              <div class="flex justify-between border-b border-cuadricula pb-3"><dt class="etiqueta text-tenue">Cargo</dt><dd class="etiqueta">Coordinación técnica</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Íconos -------------------------------------------------------->
+      <section class="mx-auto max-w-sitio px-6 py-20" aria-labelledby="iconos">
+        <p class="etiqueta text-tenue">03 · Íconos</p>
+        <h2 id="iconos" class="mt-3 text-2xl">Íconos pixel, dibujados para el grupo</h2>
+        <ul class="mt-10 grid grid-cols-3 gap-4 sm:grid-cols-6">
+          {iconos.map((name) => (
+            <li class="flex flex-col items-center gap-3 rounded-md border border-cuadricula bg-blanco p-5">
+              <svg viewBox="0 0 12 12" class="size-12 text-tinta" shape-rendering="crispEdges" aria-hidden="true">
+                {pixelRects(name).map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill="currentColor" />)}
+              </svg>
+              <span class="etiqueta text-tenue">{nombresIconos[name]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 5. Pizarra ------------------------------------------------------->
+      <section class="pizarra" aria-labelledby="pizarra">
+        <div class="mx-auto grid max-w-sitio gap-10 px-6 py-20 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p class="etiqueta text-tiza-tenue">04 · Pizarra</p>
+            <h2 id="pizarra" class="mt-3 text-2xl">La banda oscura, una vez por página</h2>
+            <p class="mt-4 max-w-texto text-tiza-tenue">Sobre pizarra, celeste y menta sí funcionan como texto de acento. Se usa para la trayectoria o el cierre, nunca para dos secciones seguidas.</p>
+          </div>
+          <ol class="space-y-3">
+            {events.filter((e) => e.isMilestone).reverse().map((e) => (
+              <li class="flex items-baseline gap-4 border-b border-cuadricula-oscura pb-3">
+                <span class="etiqueta text-menta">{new Date(e.startsAt).getUTCFullYear()}</span>
+                <span>{e.milestoneLabel}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

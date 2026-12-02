@@ -164,3 +164,6 @@ imagenes/
 # Sanity Studio
 studio/.sanity/
 studio/dist/
+
+# Estado local de taste-skill (historial de selecciones y gate)
+.taste-skill/

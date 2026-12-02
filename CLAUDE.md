@@ -25,7 +25,7 @@ prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
 ## Convenciones
 - **Datos:** páginas y componentes importan solo de `@/lib/content` (D-03). Nunca
   importes `sanity.ts` ni `mock/` desde fuera de esa carpeta.
-- **Un modelo, tres lugares:** al cambiar un campo, actualiza a la vez
+- **Un modelo, cuatro lugares:** al cambiar un campo, actualiza a la vez
   `studio/schemaTypes/`, `src/lib/content/types.ts`, la consulta en `sanity.ts` y `mock/`.
 - **Secciones vacías:** toda sección recibe sus datos por props y no renderiza nada
   (ni el título) si no tiene contenido.

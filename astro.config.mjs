@@ -12,7 +12,12 @@ export default defineConfig({
   output: 'static',
   // Cada página sale como carpeta/index.html; Amplify sirve la URL con barra final.
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // La guía de estilo es interna (noindex).
+      filter: (page) => !page.includes('/guia-de-estilo/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

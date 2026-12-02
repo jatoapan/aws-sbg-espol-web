@@ -171,3 +171,31 @@ dependencias transitivas de `sanity` 6.27 (`tar`, `ws`, `js-yaml`, `smol-toml`,
 **Decisión.** No usar `npm audit fix --force` (instalaría versiones incompatibles de
 `sanity`). Actualizar `sanity` cuando publique versiones con las dependencias corregidas.
 La web pública (`dist/`) no incluye nada del Studio.
+
+## D-15 · Identidad visual: "cuaderno de ingeniería"
+_Fecha: 2026-12-02 · Estado: propuesta, pendiente de aprobación_
+
+**Contexto.** El sitio debe distinguirse de las webs de otros SBG, que comparten el kit de
+marca de AWS (morado, íconos oficiales), partículas, marquees y la misma plantilla.
+
+**Decisión.** Partir de la identidad que el grupo ya usa en Instagram (cuadrícula, celeste,
+menta, tipografía firme, firma monoespaciada, íconos pixel) y convertirla en un sistema:
+la cuadrícula es estructura y cada celda llena significa un evento o un hito. Sin violeta.
+Fuentes: Schibsted Grotesk y JetBrains Mono, alojadas en el sitio. Detalle completo en
+`docs/design-brief.md`; tokens en `src/styles/tokens.css`.
+
+La paleta que propuso taste-skill para el tipo de página (piedra cálida con acento
+amarillo) se descartó porque choca con los colores que el grupo ya usa. Se usaron los
+colores propios del grupo (`start.mjs brand`), que la skill permite para este caso.
+
+**Consecuencias.** La paleta por defecto de Tailwind está desactivada: cualquier color
+nuevo se agrega como token y se documenta con su contraste medido.
+
+## D-16 · Guía de estilo viva en `/guia-de-estilo/`
+_Fecha: 2026-12-02 · Estado: vigente_
+
+**Decisión.** Una página interna muestra paleta, tipografía, íconos y patrones con los
+tokens reales. Lleva `noindex` y está excluida del sitemap.
+
+**Consecuencias.** Quien herede el sitio ve el sistema funcionando sin leer el CSS. Si
+algún día no se quiere pública, basta borrar `src/pages/guia-de-estilo.astro`.
