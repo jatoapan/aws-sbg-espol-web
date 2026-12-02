@@ -74,6 +74,19 @@ export const ui = {
     all: 'Conoce a todas las directivas',
   },
 
+  sponsorKinds: {
+    sponsor: 'Sponsor',
+    aliado: 'Aliado',
+    comunidad: 'Comunidad',
+    institucional: 'Institucional',
+  },
+
+  partners: {
+    eyebrow: 'Aliados',
+    title: 'Con quién construimos',
+    all: 'Ver todos los aliados',
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

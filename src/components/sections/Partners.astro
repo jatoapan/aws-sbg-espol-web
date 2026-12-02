@@ -1,0 +1,65 @@
+---
+/**
+ * Aliados y sponsors activos. Sin aliados no renderiza nada (ni el título).
+ * Con logo se muestra el logo; sin él, el nombre en texto. Los logos de terceros
+ * solo se usan con su permiso y sin modificarlos.
+ */
+import Button from '@/components/ui/Button.astro';
+import type { Sponsor } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  sponsors: Sponsor[];
+}
+const { sponsors } = Astro.props;
+---
+{
+  sponsors.length > 0 && (
+    <section class="border-b border-cuadricula" aria-labelledby="aliados-titulo">
+      <div class="mx-auto max-w-sitio px-6 py-24">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="etiqueta text-tenue">{ui.partners.eyebrow}</p>
+            <h2 id="aliados-titulo" class="mt-3 text-2xl">{ui.partners.title}</h2>
+          </div>
+          <Button href="/aliados/" variant="secundario">{ui.partners.all}</Button>
+        </div>
+
+        <ul class="mt-12 grid grid-cols-2 gap-6 md:grid-cols-3 xl:grid-cols-4" role="list">
+          {sponsors.map((sponsor) => {
+            const content = (
+              <>
+                <span class="flex h-24 items-center justify-center">
+                  {sponsor.logo ? (
+                    <img
+                      src={sponsor.logo.url}
+                      alt={sponsor.logo.alt || sponsor.name}
+                      loading="lazy"
+                      decoding="async"
+                      class="max-h-full max-w-full object-contain"
+                    />
+                  ) : (
+                    <span class="text-center text-lg font-semibold">{sponsor.name}</span>
+                  )}
+                </span>
+                <span class="etiqueta mt-3 block text-center text-tenue">{ui.sponsorKinds[sponsor.kind]}</span>
+              </>
+            );
+            return (
+              <li class="rounded-md border border-cuadricula bg-blanco p-6">
+                {sponsor.url ? (
+                  <a href={sponsor.url} class="block" target="_blank" rel="noopener noreferrer">
+                    {content}
+                    <span class="sr-only">{sponsor.logo ? sponsor.name : ''} {ui.newTab}</span>
+                  </a>
+                ) : (
+                  <div>{content}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
