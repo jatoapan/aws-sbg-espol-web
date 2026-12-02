@@ -29,6 +29,19 @@ export const ui = {
       'Este sitio lo mantiene el grupo estudiantil y no es un sitio oficial de AWS. «AWS» y «Amazon Web Services» son marcas de Amazon.com, Inc. o sus filiales.',
   },
 
+  formats: { presencial: 'Presencial', virtual: 'Virtual', hibrido: 'Híbrido' },
+
+  upcoming: {
+    eyebrow: 'Próximo evento',
+    date: 'Fecha',
+    time: 'Hora',
+    place: 'Lugar',
+    format: 'Modalidad',
+    register: 'Inscríbete',
+    details: 'Ver detalles',
+    timeRange: (from: string, to: string) => `${from} a ${to}`,
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

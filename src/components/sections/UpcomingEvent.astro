@@ -1,0 +1,86 @@
+---
+/**
+ * Próximo evento. Sin evento no renderiza nada (ni el título).
+ *
+ * Se elige al momento del build; como la web es estática, lleva la fecha de fin en
+ * `data-ends-at` y un script mínimo oculta la sección cuando pasa (D-12).
+ * Ficha tipo bitácora: fecha, hora, lugar y modalidad en mono.
+ */
+import Button from '@/components/ui/Button.astro';
+import type { EventSummary } from '@/lib/content';
+import { eventEnd } from '@/lib/content';
+import { dateLong, dayOf, monthShort, timeOf } from '@/lib/format';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  event?: EventSummary;
+}
+const { event } = Astro.props;
+const t = ui.upcoming;
+const hora = event
+  ? event.endsAt
+    ? t.timeRange(timeOf(event.startsAt), timeOf(event.endsAt))
+    : timeOf(event.startsAt)
+  : '';
+---
+{
+  event && (
+    <section
+      class="border-b border-cuadricula bg-superficie"
+      aria-labelledby="proximo-titulo"
+      data-upcoming
+      data-ends-at={eventEnd(event).toISOString()}
+    >
+      <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[auto_1fr] lg:gap-24">
+        <time
+          datetime={event.startsAt}
+          class="flex h-36 w-36 shrink-0 flex-col justify-between border border-tinta bg-papel p-4"
+          aria-label={dateLong(event.startsAt)}
+        >
+          <span class="etiqueta">{monthShort(event.startsAt)}</span>
+          <span class="text-3xl font-semibold leading-none tracking-display">{dayOf(event.startsAt)}</span>
+        </time>
+
+        <div>
+          <p class="etiqueta text-tenue">{t.eyebrow}</p>
+          <h2 id="proximo-titulo" class="mt-3 text-2xl">{event.title}</h2>
+          <p class="mt-6 max-w-texto text-lg text-tenue">{event.summary}</p>
+
+          <dl class="mt-12 grid max-w-texto grid-cols-[auto_1fr] border-t border-cuadricula">
+            <div class="contents">
+              <dt class="etiqueta border-b border-cuadricula py-3 pr-6 text-tenue">{t.date}</dt>
+              <dd class="etiqueta border-b border-cuadricula py-3 text-right">{dateLong(event.startsAt)}</dd>
+            </div>
+            <div class="contents">
+              <dt class="etiqueta border-b border-cuadricula py-3 pr-6 text-tenue">{t.time}</dt>
+              <dd class="etiqueta border-b border-cuadricula py-3 text-right">{hora}</dd>
+            </div>
+            {event.venue && (
+              <div class="contents">
+                <dt class="etiqueta border-b border-cuadricula py-3 pr-6 text-tenue">{t.place}</dt>
+                <dd class="etiqueta border-b border-cuadricula py-3 text-right">{event.venue.name}</dd>
+              </div>
+            )}
+            <div class="contents">
+              <dt class="etiqueta border-b border-cuadricula py-3 pr-6 text-tenue">{t.format}</dt>
+              <dd class="etiqueta border-b border-cuadricula py-3 text-right">{ui.formats[event.format]}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-12 flex flex-wrap gap-3">
+            {event.registrationUrl && <Button href={event.registrationUrl}>{t.register}</Button>}
+            <Button href={`/eventos/${event.slug}/`} variant="secundario">{t.details}</Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  // D-12: si el evento ya terminó, la sección deja de anunciarse como "próximo".
+  document.querySelectorAll<HTMLElement>('[data-upcoming]').forEach((section) => {
+    const end = Date.parse(section.dataset.endsAt ?? '');
+    if (!Number.isNaN(end) && end <= Date.now()) section.hidden = true;
+  });
+</script>

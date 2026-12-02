@@ -1,13 +1,16 @@
 ---
 import Hero from '@/components/sections/Hero.astro';
+import UpcomingEvent from '@/components/sections/UpcomingEvent.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getBitacora, getSiteSettings } from '@/lib/content';
+import { getBitacora, getSiteSettings, getUpcomingEvent } from '@/lib/content';
 
 const settings = await getSiteSettings();
 const bitacora = await getBitacora();
+const upcoming = await getUpcomingEvent();
 ---
 <BaseLayout>
   <main id="contenido">
     <Hero hero={settings.hero} bitacora={bitacora} />
+    <UpcomingEvent event={upcoming} />
   </main>
 </BaseLayout>
