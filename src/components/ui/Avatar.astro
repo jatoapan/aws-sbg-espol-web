@@ -1,0 +1,31 @@
+---
+/**
+ * Foto de una persona o, sin foto, sus iniciales sobre superficie.
+ * Las fotos solo existen con autorización de la persona (CLAUDE.md).
+ */
+import type { ImageRef } from '@/lib/content';
+import { initials } from '@/lib/initials';
+
+interface Props {
+  name: string;
+  photo?: ImageRef;
+}
+const { name, photo } = Astro.props;
+---
+{
+  photo ? (
+    <img
+      src={photo.url}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      decoding="async"
+      class="aspect-square w-full rounded-md object-cover"
+    />
+  ) : (
+    <div class="etiqueta flex aspect-square w-full items-center justify-center rounded-md border border-cuadricula bg-superficie text-xl text-tenue" aria-hidden="true">
+      {initials(name)}
+    </div>
+  )
+}

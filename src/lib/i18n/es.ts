@@ -67,6 +67,13 @@ export const ui = {
     from: (event: string) => `De «${event}»`,
   },
 
+  team: {
+    eyebrow: 'Equipo actual',
+    title: (year: number) => `Directiva ${year}`,
+    lead: 'Estudiantes de ESPOL que organizan los talleres, las charlas y los grupos de estudio.',
+    all: 'Conoce a todas las directivas',
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

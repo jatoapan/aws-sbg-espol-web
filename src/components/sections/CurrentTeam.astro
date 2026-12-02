@@ -1,0 +1,41 @@
+---
+/** Equipo actual: la directiva del año marcado en Ajustes. Sin personas no renderiza nada. */
+import Avatar from '@/components/ui/Avatar.astro';
+import Button from '@/components/ui/Button.astro';
+import type { TeamGeneration } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  team?: TeamGeneration;
+}
+const { team } = Astro.props;
+---
+{
+  team && team.members.length > 0 && (
+    <section class="border-b border-cuadricula" aria-labelledby="equipo-titulo">
+      <div class="mx-auto max-w-sitio px-6 py-24">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="etiqueta text-tenue">{ui.team.eyebrow}</p>
+            <h2 id="equipo-titulo" class="mt-3 text-2xl">{ui.team.title(team.year)}</h2>
+            <p class="mt-6 max-w-texto text-lg text-tenue">{ui.team.lead}</p>
+          </div>
+          <Button href="/equipo/" variant="secundario">{ui.team.all}</Button>
+        </div>
+
+        <ul class="mt-12 grid gap-x-12 gap-y-6 sm:grid-cols-2 xl:grid-cols-3" role="list">
+          {team.members.map((member) => (
+            <li class="flex items-center gap-6 border-t border-cuadricula pt-6">
+              <div class="w-24 shrink-0"><Avatar name={member.name} photo={member.photo} /></div>
+              <div>
+                <p class="font-semibold">{member.name}</p>
+                <p class="etiqueta mt-1 text-tenue">{member.term.role}</p>
+                {member.term.area && <p class="mt-1 text-sm text-tenue">{member.term.area}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
