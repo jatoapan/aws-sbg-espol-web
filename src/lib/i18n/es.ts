@@ -87,6 +87,10 @@ export const ui = {
     all: 'Ver todos los aliados',
   },
 
+  faq: { eyebrow: 'Preguntas frecuentes', title: 'Antes de venir' },
+
+  join: { eyebrow: 'Únete' },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

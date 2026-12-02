@@ -1,6 +1,7 @@
 ---
 import About from '@/components/sections/About.astro';
 import CurrentTeam from '@/components/sections/CurrentTeam.astro';
+import Faq from '@/components/sections/Faq.astro';
 import Gallery from '@/components/sections/Gallery.astro';
 import Hero from '@/components/sections/Hero.astro';
 import Journey from '@/components/sections/Journey.astro';
@@ -31,5 +32,6 @@ const sponsors = await getSponsors();
     <Gallery photos={photos} />
     <CurrentTeam team={team} />
     <Partners sponsors={sponsors} />
+    <Faq items={settings.faq} />
   </main>
 </BaseLayout>
