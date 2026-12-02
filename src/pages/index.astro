@@ -1,7 +1,16 @@
 ---
+// Página provisional hasta la Fase 4: comprueba que la capa de contenido responde.
 import '@/styles/global.css';
+import { getEvents, getSiteSettings, getUpcomingEvent, getCurrentTeam, isMockContent } from '@/lib/content';
+const settings = await getSiteSettings();
+const events = await getEvents();
+const upcoming = await getUpcomingEvent();
+const team = await getCurrentTeam();
 ---
 <html lang="es">
-  <head><meta charset="utf-8" /><title>AWS Student Builder Group at ESPOL</title></head>
-  <body><h1>AWS Student Builder Group at ESPOL</h1></body>
+  <head><meta charset="utf-8" /><title>{settings.name}</title></head>
+  <body>
+    <h1>{settings.name}</h1>
+    <p data-test="resumen">Fuente: {isMockContent ? 'ejemplo' : 'sanity'} · eventos: {events.length} · próximo: {upcoming?.title ?? 'ninguno'} · equipo {team?.year}: {team?.members.length ?? 0}</p>
+  </body>
 </html>

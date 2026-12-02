@@ -1,0 +1,81 @@
+import type { Event, SponsorSummary, TalkSummary } from '../types';
+import { daysFromNow, paragraphs } from './helpers';
+import { sponsors } from './sponsors';
+import { talks } from './talks';
+
+const talkSummary = (slug: string): TalkSummary => {
+  const { body: _b, slidesUrl: _s, recordingUrl: _r, event: _e, ...summary } = talks.find((t) => t.slug === slug)!;
+  return summary;
+};
+const partner = (slug: string): SponsorSummary => {
+  const { _id, name, kind, logo, url } = sponsors.find((s) => s.slug === slug)!;
+  return { _id, name, slug, kind, logo, url };
+};
+
+/**
+ * Eventos de ejemplo. El primero siempre es futuro (fecha relativa al build) para
+ * que la sección "Próximo evento" tenga algo que mostrar en desarrollo.
+ * Las fotos se agregan cuando haya imágenes de relleno (ver docs/credits.md).
+ */
+export const events: Event[] = [
+  {
+    _id: 'event-upcoming', lang: 'es', title: 'Construye con IA generativa en AWS', slug: 'ia-generativa-en-aws',
+    startsAt: daysFromNow(18, 17), endsAt: daysFromNow(18, 20),
+    summary: 'Taller práctico: armamos un asistente con Amazon Bedrock y lo conectamos a una app web.',
+    format: 'presencial',
+    venue: { name: 'Auditorio de ejemplo, Campus Gustavo Galindo', address: 'Km 30.5 vía Perimetral, Guayaquil' },
+    registrationUrl: 'https://todo-meetup.invalid/evento',
+    isMilestone: false, showOnHome: true, tags: ['Bedrock', 'IA generativa'],
+    body: paragraphs('Trae tu laptop. Te guiamos para crear una cuenta, usar créditos de forma segura y desplegar tu primer asistente.'),
+    gallery: [], talks: [], partners: [partner('nube-litoral')],
+  },
+  {
+    _id: 'event-6', lang: 'es', title: 'Serverless de cero a producción', slug: 'serverless-de-cero',
+    startsAt: '2026-10-17T23:00:00.000Z', endsAt: '2026-10-18T01:00:00.000Z',
+    summary: 'Desplegamos APIs sin servidores y aprendimos a vigilar los costos desde el primer día.',
+    format: 'presencial', venue: { name: 'Laboratorio de ejemplo, FIEC' },
+    isMilestone: false, showOnHome: true, attendees: 64, tags: ['Lambda', 'Serverless'],
+    body: paragraphs('Una tarde de manos al teclado con Lambda, API Gateway y DynamoDB.'),
+    gallery: [], talks: [talkSummary('primera-api-sin-servidores')], partners: [partner('comunidad-dev-gye')],
+  },
+  {
+    _id: 'event-5', lang: 'es', title: 'Taller de contenedores', slug: 'taller-contenedores',
+    startsAt: '2026-08-22T22:00:00.000Z',
+    summary: 'Docker, ECR y ECS Fargate en un solo taller, con una app de ejemplo del grupo.',
+    format: 'hibrido', venue: { name: 'Sala de ejemplo, Biblioteca Central' },
+    isMilestone: true, milestoneLabel: 'Primer evento híbrido del grupo',
+    showOnHome: true, attendees: 85, tags: ['Contenedores', 'ECS'],
+    gallery: [], talks: [talkSummary('docker-a-ecs')], partners: [],
+  },
+  {
+    _id: 'event-4', lang: 'es', title: 'Noche de certificaciones', slug: 'noche-de-certificaciones',
+    startsAt: '2026-06-12T23:00:00.000Z',
+    summary: 'Personas certificadas contaron cómo estudiaron y armamos grupos de estudio por examen.',
+    format: 'presencial', isMilestone: true, milestoneLabel: 'Arrancan los grupos de estudio',
+    showOnHome: true, attendees: 52, tags: ['Certificación'],
+    gallery: [], talks: [talkSummary('cloud-practitioner-seis-semanas')], partners: [],
+  },
+  {
+    _id: 'event-3', lang: 'es', title: 'Datos en tiempo real desde el campus', slug: 'datos-tiempo-real',
+    startsAt: '2026-04-24T22:00:00.000Z',
+    summary: 'Sensores, streaming y un tablero en vivo: un caso armado con datos del propio campus.',
+    format: 'presencial', isMilestone: false, showOnHome: false, attendees: 38, tags: ['IoT', 'Kinesis'],
+    gallery: [], talks: [talkSummary('datos-tiempo-real-kinesis')], partners: [partner('club-robotica')],
+  },
+  {
+    _id: 'event-2', lang: 'es', title: 'Introducción a la nube de AWS', slug: 'introduccion-a-la-nube',
+    startsAt: '2026-01-23T22:00:00.000Z',
+    summary: 'La primera sesión abierta: qué es la nube, cómo crear una cuenta y cómo no gastar de más.',
+    format: 'presencial', isMilestone: true, milestoneLabel: 'Primera sesión abierta a todo el campus',
+    showOnHome: true, attendees: 120, tags: ['Fundamentos'],
+    gallery: [], talks: [], partners: [partner('laboratorio-software')],
+  },
+  {
+    _id: 'event-1', lang: 'es', title: 'Lanzamiento del grupo', slug: 'lanzamiento-del-grupo',
+    startsAt: '2025-11-14T22:00:00.000Z',
+    summary: 'Presentamos el grupo, su directiva y el plan del primer año.',
+    format: 'presencial', isMilestone: true, milestoneLabel: 'Nace el SBG en ESPOL',
+    showOnHome: true, attendees: 70, tags: ['Comunidad'],
+    gallery: [], talks: [], partners: [],
+  },
+];

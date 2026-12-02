@@ -17,6 +17,9 @@ prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
 | `npm run build` | Genera `dist/` (la verdad: si no compila aquí, no compila en Amplify) |
 | `npm run preview` | Sirve `dist/` |
 | `npm run typecheck` | `astro check`: tipos en `.ts` y `.astro` |
+| `npm run test:unit` | Tests unitarios (`node:test` + `tsx`), incluye el contrato Sanity ↔ mock |
+| `npm run check` | typecheck + tests unitarios + build |
+| `cd studio && npm run dev` | Sanity Studio en http://localhost:3333 (requiere `studio/.env`) |
 | `docker compose up` | Lo mismo que `npm run dev`, dentro de un contenedor |
 
 ## Convenciones

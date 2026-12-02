@@ -1,0 +1,29 @@
+{
+  "name": "aws-sbg-espol-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Panel de edición (Sanity Studio) del sitio del AWS Student Builder Group at ESPOL.",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.0",
+    "@sanity/vision": "^6.27.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "typescript": "^6.0.3"
+  }
+}

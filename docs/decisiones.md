@@ -114,3 +114,60 @@ modelo de contenido está pensado para poder agregar un campo de idioma por docu
 
 **Consecuencias.** Agregar inglés después significa traducir el diccionario y los
 documentos, no reescribir componentes.
+
+## D-11 · Un solo modelo de contenido, en cuatro lugares sincronizados
+_Fecha: 2026-12-02 · Estado: vigente_
+
+**Contexto.** Los datos deben poder venir de Sanity o de ejemplos locales sin tocar
+componentes (D-03).
+
+**Decisión.**
+- `src/lib/content/types.ts` define la forma que ven los componentes.
+- `studio/schemaTypes/` define cómo se editan en Sanity.
+- `src/lib/content/sanity.ts` proyecta con GROQ los documentos de Sanity a esa forma
+  (imágenes con URL, referencias resueltas, `null` convertidos en campos ausentes).
+- `src/lib/content/mock/` tiene datos de ejemplo con esa misma forma.
+- `tests/unit/content-contract.test.ts` ejecuta las consultas GROQ reales con
+  `groq-js` sobre documentos con la forma de Sanity y compara el resultado con objetos
+  tipados. Si un cambio rompe la forma, falla el test sin necesitar cuenta de Sanity.
+
+Modelo: **evento** (con hito, "mostrar en portada", portada y galería), **charla**
+(con ponentes y evento), **miembro del equipo** (con un periodo por año en la
+directiva: una persona puede tener varios), **noticia**, **aliado o sponsor** (con
+tipo y "activo") y **ajustes del sitio** (documento único con los textos de portada).
+
+Idioma: cada documento tiene un campo `language` oculto con valor `es`, y las
+consultas filtran por él (los documentos sin el campo cuentan como español). Agregar
+inglés es habilitar ese campo en el Studio y traducir; no hay que migrar el modelo.
+
+**Consecuencias.** Un campo nuevo se toca en los cuatro lugares (y el test). Es más
+trabajo que un CMS acoplado, pero la web nunca depende de que Sanity esté configurado.
+
+## D-12 · "Próximo evento" caduca también en el navegador
+_Fecha: 2026-12-02 · Estado: vigente_
+
+**Contexto.** La web es estática: el próximo evento se elige durante el build. Sin
+otro build, un evento ya terminado seguiría anunciado como "próximo".
+
+**Decisión.** La sección lleva la fecha de fin del evento y un script mínimo la oculta
+cuando pasa. Se recomienda además un rebuild diario (docs/sanity-setup.md, paso 6).
+
+**Consecuencias.** Sin rebuild diario, entre que termina un evento y el siguiente
+build, la sección simplemente no aparece (no muestra el siguiente evento).
+
+## D-13 · Tests unitarios con el runner de Node y `tsx`
+_Fecha: 2026-12-02 · Estado: vigente_
+
+**Decisión.** `node:test` + `tsx` (sin Vitest ni Jest): una dependencia menos y nada
+que configurar. Viven en `tests/unit/`, junto a `tests/e2e/` y `tests/a11y/`.
+
+## D-14 · Avisos de `npm audit` en el Studio
+_Fecha: 2026-12-02 · Estado: vigente, revisar en cada actualización_
+
+**Contexto.** `npm audit` en `studio/` reporta vulnerabilidades (altas y moderadas) en
+dependencias transitivas de `sanity` 6.27 (`tar`, `ws`, `js-yaml`, `smol-toml`,
+`minimatch`). Son herramientas de la CLI y del servidor de desarrollo del Studio.
+
+**Decisión.** No usar `npm audit fix --force` (instalaría versiones incompatibles de
+`sanity`). Actualizar `sanity` cuando publique versiones con las dependencias corregidas.
+La web pública (`dist/`) no incluye nada del Studio.
