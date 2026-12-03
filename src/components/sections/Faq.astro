@@ -1,4 +1,5 @@
 ---
+import Decoracion from '@/components/ui/Decoracion.astro';
 /**
  * Preguntas frecuentes con <details> nativo: se abren con teclado y sin JavaScript.
  * Sin preguntas no renderiza nada (ni el título). Las respuestas son texto plano.
@@ -13,7 +14,8 @@ const { items } = Astro.props;
 ---
 {
   items.length > 0 && (
-    <section class="pizarra" aria-labelledby="faq-titulo">
+    <section class="pizarra resplandor relative overflow-hidden" aria-labelledby="faq-titulo">
+      <Decoracion variante="pixeles" class="pointer-events-none absolute bottom-10 left-6 hidden opacity-90 lg:block" />
       <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[480px_1fr] lg:gap-24">
         <div>
           <p class="etiqueta text-tenue">{ui.faq.eyebrow}</p>

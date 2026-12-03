@@ -56,7 +56,7 @@ export const siteSettings: SiteSettings = {
     stats: [
       { value: '12', label: 'eventos realizados' },
       { value: '400+', label: 'asistentes' },
-      { value: '9', label: 'personas en la directiva' },
+      { value: '9', label: 'personas en el Core Team' },
     ],
   },
   faq: [

@@ -4,6 +4,7 @@
  * Sin fotos no renderiza nada (ni el título). Las fotos de relleno se registran en
  * docs/credits.md; las de personas solo con autorización (CLAUDE.md).
  */
+import Decoracion from '@/components/ui/Decoracion.astro';
 import type { GalleryPhoto } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
@@ -14,14 +15,15 @@ const { photos } = Astro.props;
 ---
 {
   photos.length > 0 && (
-    <section class="pizarra" aria-labelledby="galeria-titulo">
+    <section class="pizarra resplandor relative overflow-hidden" aria-labelledby="galeria-titulo">
+      <Decoracion variante="garabatos" class="pointer-events-none absolute top-6 right-6 hidden lg:block" />
       <div class="mx-auto max-w-sitio px-6 py-24">
         <p class="etiqueta text-tenue">{ui.gallery.eyebrow}</p>
         <h2 id="galeria-titulo" class="mt-3 text-2xl">{ui.gallery.title}</h2>
         <ul class="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4" role="list">
-          {photos.map(({ image, event }) => (
+          {photos.map(({ image, event }, i) => (
             <li>
-              <a href={`/eventos/${event.slug}/`} class="block overflow-hidden rounded-md bg-pizarra-2">
+              <a href={`/eventos/${event.slug}/`} class="foto-esquina relative block overflow-hidden rounded-md bg-pizarra-2" data-c={i % 4}>
                 <img
                   src={image.url}
                   alt={image.alt}
@@ -40,3 +42,30 @@ const { photos } = Astro.props;
     </section>
   )
 }
+
+<style>
+  /* Dos bloques de color en la esquina de cada foto: la huella de la cuadrícula del grupo. */
+  .foto-esquina::before,
+  .foto-esquina::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--c1);
+    pointer-events: none;
+  }
+  .foto-esquina::after {
+    right: 24px;
+    bottom: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--c2);
+    transform: translateY(0);
+  }
+  .foto-esquina[data-c='0'] { --c1: var(--color-magenta); --c2: var(--color-celeste); }
+  .foto-esquina[data-c='1'] { --c1: var(--color-menta); --c2: var(--color-violeta); }
+  .foto-esquina[data-c='2'] { --c1: var(--color-naranja); --c2: var(--color-magenta); }
+  .foto-esquina[data-c='3'] { --c1: var(--color-celeste); --c2: var(--color-rojo); }
+</style>

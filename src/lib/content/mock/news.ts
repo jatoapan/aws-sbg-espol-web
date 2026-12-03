@@ -19,9 +19,9 @@ export const news: NewsPost[] = [
     relatedEvent: { title: 'Taller de contenedores', slug: 'taller-contenedores', startsAt: '2026-08-22T22:00:00.000Z' },
   },
   {
-    _id: 'news-1', lang: 'es', title: 'Nueva directiva 2026', slug: 'nueva-directiva-2026',
+    _id: 'news-1', lang: 'es', title: 'Nuevo Core Team 2026', slug: 'nuevo-core-team-2026',
     publishedAt: '2026-01-10T15:00:00.000Z',
     excerpt: 'Conoce a las siete personas que coordinan el grupo este año y qué planean.',
-    body: paragraphs('La directiva 2026 se enfoca en talleres prácticos y en abrir grupos de estudio para certificaciones.'),
+    body: paragraphs('El Core Team 2026 se enfoca en talleres prácticos y en abrir grupos de estudio para certificaciones.'),
   },
 ];

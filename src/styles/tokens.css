@@ -51,6 +51,7 @@
      a 4,5:1, así que el magenta no lleva texto encima. */
   --color-violeta: #9048fc;
   --color-magenta: #e4306c;
+  --color-rojo: #d82430;           /* relleno decorativo (de los logos del grupo), nunca texto */
   --color-naranja: #ed7100;        /* borde de tarjeta sobre papel · SOLO separación visual, 1,5:1, nunca control */
 
   /* --- Tipografía -------------------------------------------------------- */

@@ -270,3 +270,22 @@
     }
   }
 }
+
+/* --- Decoración de bandas (D-22) ------------------------------------------------
+   Resplandor: dos manchas de color muy suaves detrás del contenido de una banda oscura.
+   Franja: la línea de color que corona una banda. Ambas son decorativas y sin texto encima
+   que dependa de ellas (el contraste se midió sobre el fondo liso). */
+@layer components {
+  .resplandor {
+    background-image:
+      radial-gradient(40rem 20rem at 85% 0%, color-mix(in srgb, var(--color-violeta) 28%, transparent), transparent 70%),
+      radial-gradient(32rem 18rem at 0% 100%, color-mix(in srgb, var(--color-celeste) 16%, transparent), transparent 70%),
+      linear-gradient(to right, var(--color-cuadricula-oscura) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-cuadricula-oscura) 1px, transparent 1px);
+    background-size: auto, auto, var(--spacing-celda) var(--spacing-celda), var(--spacing-celda) var(--spacing-celda);
+  }
+  .franja-color {
+    height: 4px;
+    background: linear-gradient(to right, var(--color-celeste) 0 20%, var(--color-menta) 20% 40%, var(--color-violeta) 40% 60%, var(--color-magenta) 60% 80%, var(--color-naranja) 80% 100%);
+  }
+}

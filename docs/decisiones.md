@@ -322,3 +322,10 @@ de tareas del hilo principal / tiempo real, incluye mi contador de cuadros, que 
 Sin tareas largas (> 50 ms) en ninguna corrida. Lo más caro son las partículas (≈ +1,2 puntos
 de CPU); cinta y figura cuestan menos que el ruido de la medición. No se midió en un
 teléfono real, con GPU ni batería: estos números sirven para comparar, no para prometer.
+
+## D-22 · Identidad y decoración variada (ronda de mejoras)
+- **Marca en el encabezado:** chip pixel propio (`Chip.astro`, no es un logo de AWS) + «AWS Student Builder Group at ESPOL».
+- **Decoración por página** (`Decoracion.astro`: cuadritos, garabatos, nodos, pixeles) en vez de repetir un mosaico; resplandor de color y esquinas de color en las fotos de la galería. Color rojo agregado como relleno (`--color-rojo`).
+- **Jerga AWS:** «Directiva» pasa a «Core Team».
+- **Íconos sociales** (`SocialIcon.astro`, SVG Logos/Simple Icons, CC0) en pie y «Únete».
+- **Pie sin avisos visibles** por pedido de la directiva: se quitaron el aviso de marcas y el enlace «Créditos de imágenes» (la página `/creditos/` sigue existiendo). **Riesgo aceptado:** las fotos CC BY-SA exigen atribución; al sustituirlas por fotos propias deja de aplicar. «Pausar movimiento» queda como botón solo con ícono y `aria-label` (WCAG 2.2.2 sigue cumplido).

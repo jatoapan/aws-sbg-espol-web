@@ -78,7 +78,7 @@ export const events: Event[] = [
   {
     _id: 'event-1', lang: 'es', title: 'Lanzamiento del grupo', slug: 'lanzamiento-del-grupo',
     startsAt: '2025-11-14T22:00:00.000Z',
-    summary: 'Presentamos el grupo, su directiva y el plan del primer año.',
+    summary: 'Presentamos el grupo, su Core Team y el plan del primer año.',
     format: 'presencial', isMilestone: true, milestoneLabel: 'Nace el SBG en ESPOL',
     showOnHome: true, attendees: 70, tags: ['Comunidad'],
     gallery: [], talks: [], partners: [],

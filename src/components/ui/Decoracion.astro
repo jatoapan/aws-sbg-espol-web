@@ -1,0 +1,80 @@
+---
+/**
+ * Decoración propia de las bandas oscuras: cuadritos de color sobre la cuadrícula (como en los
+ * afiches del grupo), garabatos blancos a mano alzada y una red de nodos. Cada variante es distinta
+ * para que las páginas no repitan el mismo adorno. Decorativa (`aria-hidden`), sin pointer-events;
+ * el parpadeo es movimiento ambiental (D-21): se pausa con el botón del pie y no existe con
+ * movimiento reducido. Los colores son rellenos sin texto.
+ */
+interface Props {
+  variante: 'cuadritos' | 'garabatos' | 'nodos' | 'pixeles';
+  class?: string;
+}
+const { variante, class: className } = Astro.props;
+const C = 24;
+// [columna, fila, color, retraso en s]
+const cuadritos: Array<[number, number, string, number]> = [
+  [1, 0, 'celeste', 0], [2, 0, 'menta', 0.6], [2, 1, 'violeta', 1.2], [3, 1, 'magenta', 0.3],
+  [4, 2, 'naranja', 0.9], [3, 3, 'rojo', 1.5], [5, 3, 'celeste', 0.2], [6, 4, 'menta', 1.1],
+  [5, 5, 'violeta', 0.7], [7, 5, 'magenta', 1.7], [7, 1, 'rojo', 0.4], [8, 2, 'celeste', 1.3],
+];
+const nodos: Array<[number, number, string]> = [
+  [20, 30, 'celeste'], [90, 12, 'menta'], [150, 60, 'violeta'], [70, 100, 'magenta'], [200, 20, 'naranja'], [210, 110, 'celeste'], [130, 130, 'rojo'],
+];
+const aristas: Array<[number, number]> = [[0, 1], [1, 2], [1, 3], [2, 4], [2, 5], [3, 6], [5, 6]];
+// Mapa de un pixel-art propio de 12 × 9: nube con rayo (nube de la nube).
+const nube = [
+  '...####.....',
+  '..######.##.',
+  '.##########.',
+  '############',
+  '.##########.',
+  '....#.#.....',
+  '...##.#.....',
+  '....###.....',
+  '.....#......',
+];
+---
+{variante === 'cuadritos' && (
+  <svg class:list={[className, 'ambiente']} viewBox={`0 0 ${10 * C} ${7 * C}`} width={10 * C} height={7 * C} shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+    {cuadritos.map(([c, f, color, d]) => (
+      <rect class="parpadea" x={c * C} y={f * C} width={C} height={C} style={`fill:var(--color-${color});animation-delay:${d}s`} />
+    ))}
+  </svg>
+)}
+{variante === 'garabatos' && (
+  <svg class:list={[className, 'ambiente']} viewBox="0 0 260 150" width="260" height="150" fill="none" stroke="var(--color-tiza)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <g class="parpadea" style="animation-delay:0s"><path d="M40 20 v24 M28 32 h24 M32 24 l16 16 M48 24 l-16 16" /></g>
+    <g class="parpadea" style="animation-delay:0.8s"><path d="M120 70 v14 M113 77 h14" stroke="var(--color-celeste)" /></g>
+    <g class="parpadea" style="animation-delay:1.6s"><path d="M200 24 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" stroke="var(--color-menta)" /></g>
+    <path d="M30 110 c14 -22 42 -22 58 -6 c12 -10 32 -4 32 10 h-98 c-8 -2 -10 -8 8 -4 z" />
+    <path d="M150 112 c30 -30 60 -30 84 -10 m-12 -2 l12 2 -2 12" stroke="var(--color-magenta)" />
+  </svg>
+)}
+{variante === 'nodos' && (
+  <svg class:list={[className, 'ambiente']} viewBox="0 0 240 150" width="240" height="150" aria-hidden="true" focusable="false">
+    {aristas.map(([a, b]) => (
+      <line x1={nodos[a][0]} y1={nodos[a][1]} x2={nodos[b][0]} y2={nodos[b][1]} stroke="var(--color-cuadricula-oscura-2)" stroke-width="1.5" />
+    ))}
+    {nodos.map(([x, y, color], i) => (
+      <circle class="parpadea" cx={x} cy={y} r="7" style={`fill:var(--color-${color});animation-delay:${i * 0.4}s`} />
+    ))}
+  </svg>
+)}
+{variante === 'pixeles' && (
+  <svg class:list={[className, 'ambiente flota']} viewBox="0 0 12 9" width="144" height="108" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+    {nube.flatMap((fila, y) => [...fila].map((ch, x) => ch === '#' ? <rect x={x} y={y} width="1" height="1" style={`fill:var(--color-${y > 4 ? 'naranja' : 'tiza'})`} /> : null))}
+  </svg>
+)}
+
+<style is:global>
+  @keyframes parpadea {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  .parpadea { animation: parpadea 3.6s var(--ease-entrada-salida) infinite; }
+  html[data-pausa] .parpadea { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .parpadea { animation: none !important; }
+  }
+</style>

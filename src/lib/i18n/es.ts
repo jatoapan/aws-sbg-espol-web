@@ -69,9 +69,9 @@ export const ui = {
 
   team: {
     eyebrow: 'Equipo actual',
-    title: (year: number) => `Directiva ${year}`,
+    title: (year: number) => `Core Team ${year}`,
     lead: 'Estudiantes de ESPOL que organizan los talleres, las charlas y los grupos de estudio.',
-    all: 'Conoce a todas las directivas',
+    all: 'Conoce a todos los Core Team',
   },
 
   sponsorKinds: {
@@ -124,9 +124,9 @@ export const ui = {
 
   teamPage: {
     title: 'Las personas detrás del grupo',
-    lead: 'Cada año una directiva distinta organiza el grupo. Aquí están la actual y las anteriores.',
-    current: 'Directiva actual',
-    none: 'Todavía no hay directivas publicadas.',
+    lead: 'Cada año un Core Team distinto organiza el grupo. Aquí están la actual y las anteriores.',
+    current: 'Core Team actual',
+    none: 'Todavía no hay Core Teams publicados.',
     links: 'Enlaces de',
   },
 

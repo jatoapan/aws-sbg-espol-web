@@ -1,0 +1,20 @@
+---
+/**
+ * Marca del grupo: un microchip en pixel art (propio, 12 × 12), blanco sobre pizarra con una esquina
+ * de color. No es ningún logo de AWS. Decorativa: el nombre del grupo va en el texto vecino.
+ */
+interface Props { size?: number; class?: string }
+const { size = 40, class: className } = Astro.props;
+// Cuerpo del chip y patas: [x, y, ancho, alto]
+const cuerpo: Array<[number, number, number, number]> = [[3,3,6,6]];
+const patas: Array<[number, number]> = [[4,1],[7,1],[4,10],[7,10],[1,4],[1,7],[10,4],[10,7]];
+---
+<svg viewBox="0 0 12 12" width={size} height={size} class={className} shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  <rect width="12" height="12" style="fill:var(--color-pizarra)" />
+  {cuerpo.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} style="fill:var(--color-tiza)" />)}
+  {patas.map(([x, y]) => <rect x={x} y={y} width={x === 1 || x === 10 ? 1 : 1} height="1" style="fill:var(--color-tiza)" />)}
+  <rect x="4" y="4" width="2" height="2" style="fill:var(--color-menta)" />
+  <rect x="6" y="6" width="2" height="2" style="fill:var(--color-magenta)" />
+  <rect x="6" y="4" width="2" height="2" style="fill:var(--color-celeste)" />
+  <rect x="4" y="6" width="2" height="2" style="fill:var(--color-violeta)" />
+</svg>

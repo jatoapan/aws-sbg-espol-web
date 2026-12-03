@@ -1,22 +1,26 @@
 ---
 /**
  * Encabezado de una página interna: etiqueta, h1 y entradilla, sobre la banda pizarra con
- * un mosaico de bloques a la derecha desde 1024 px (D-20). El h1 es único por página.
+ * un adorno propio a la derecha desde 1024 px (D-22: varía por página). El h1 es único por página.
  */
+import Decoracion from '@/components/ui/Decoracion.astro';
 
 interface Props {
   eyebrow?: string;
   title: string;
   lead?: string;
   id?: string;
+  /** Adorno de la derecha: cada página usa uno distinto. */
+  adorno?: 'cuadritos' | 'garabatos' | 'nodos' | 'pixeles';
 }
-const { eyebrow, title, lead, id = 'titulo-pagina' } = Astro.props;
+const { eyebrow, title, lead, id = 'titulo-pagina', adorno = 'cuadritos' } = Astro.props;
 ---
-<header class="pizarra relative overflow-hidden">
+<header class="pizarra resplandor relative overflow-hidden">
   <div class="relative mx-auto max-w-sitio px-6 py-24">
     {eyebrow && <p class="etiqueta text-tenue">{eyebrow}</p>}
     <h1 id={id} class="mt-3 max-w-texto text-2xl font-semibold tracking-display">{title}</h1>
     {lead && <p class="mt-6 max-w-texto text-lg text-tenue">{lead}</p>}
     <slot />
+    <Decoracion variante={adorno} class="pointer-events-none absolute right-6 bottom-6 hidden lg:block" />
   </div>
 </header>

@@ -5,6 +5,7 @@
  * Sin título y texto no renderiza nada. Sin enlaces, remite a la página /unete/.
  */
 import Button from '@/components/ui/Button.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
 import Mosaico from '@/components/ui/Mosaico.astro';
 import type { SiteSettings } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
@@ -17,7 +18,7 @@ const { join, social } = Astro.props;
 
 const channels = (['meetup', 'whatsapp', 'instagram'] as const)
   .filter((key) => social[key])
-  .map((key) => ({ label: ui.social[key], url: social[key] as string }));
+  .map((key) => ({ key, label: ui.social[key], url: social[key] as string }));
 ---
 {
   join.title && join.text && (
@@ -30,7 +31,7 @@ const channels = (['meetup', 'whatsapp', 'instagram'] as const)
           {channels.length > 0 ? (
             channels.map((channel, i) => (
               <Button href={channel.url} tone="oscuro" variant={i === 0 ? 'primario' : 'secundario'}>
-                {channel.label}
+                <span class="inline-flex items-center gap-3"><SocialIcon name={channel.key} size={20} />{channel.label}</span>
               </Button>
             ))
           ) : (

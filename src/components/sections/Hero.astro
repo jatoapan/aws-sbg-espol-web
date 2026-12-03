@@ -1,4 +1,5 @@
 ---
+import Decoracion from '@/components/ui/Decoracion.astro';
 /**
  * Portada: titular con la última palabra subrayada a mano (D-17), entradilla, dos
  * botones y la bitácora del año. Dos columnas exactas desde 1280 px: 480 + 48 + 672.
@@ -20,7 +21,8 @@ const palabras = hero.title.trim().split(/\s+/);
 const ultima = palabras.pop() ?? '';
 const resto = palabras.join(' ');
 ---
-<section class="pizarra relative" aria-labelledby="hero-titulo">
+<section class="pizarra resplandor relative overflow-hidden" aria-labelledby="hero-titulo">
+      <Decoracion variante="garabatos" class="pointer-events-none absolute top-6 left-1/2 hidden opacity-80 2xl:block" />
   <Particulas />
   <div class:list={['relative mx-auto grid max-w-sitio gap-12 px-6 py-24', bitacora && 'xl:grid-cols-[480px_672px] xl:items-center xl:py-30']}>
     <div>

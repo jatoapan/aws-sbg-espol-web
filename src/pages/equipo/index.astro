@@ -12,12 +12,12 @@ const current = generations.find((g) => g.year === settings.currentTermYear);
 const previous = generations.filter((g) => g !== current);
 const sections = [
   current && { id: 'actual', heading: `${t.current} ${current.year}`, generation: current, big: true },
-  ...previous.map((g) => ({ id: `d-${g.year}`, heading: `Directiva ${g.year}`, generation: g, big: false })),
+  ...previous.map((g) => ({ id: `d-${g.year}`, heading: `Core Team ${g.year}`, generation: g, big: false })),
 ].filter(Boolean) as Array<{ id: string; heading: string; generation: (typeof generations)[number]; big: boolean }>;
 ---
 <BaseLayout title="Equipo" description={t.lead}>
   <main id="contenido">
-    <PageHeader eyebrow="Equipo" title={t.title} lead={t.lead} />
+    <PageHeader eyebrow="Equipo" title={t.title} lead={t.lead} adorno="pixeles" />
     {
       sections.length === 0 ? (
         <p class="mx-auto max-w-sitio px-6 py-24 text-lg text-tenue">{t.none}</p>
