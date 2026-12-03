@@ -2,7 +2,7 @@
 /**
  * Portada: titular con la última palabra subrayada a mano (D-17), entradilla, dos
  * botones y la bitácora del año. Dos columnas exactas desde 1280 px: 480 + 48 + 672.
- * Texto sobre papel liso; la cuadrícula vive solo en la bitácora.
+ * Sobre la banda pizarra con su cuadrícula (D-19, que actualiza D-17).
  */
 import Button from '@/components/ui/Button.astro';
 import type { Bitacora, SiteSettings } from '@/lib/content';
@@ -19,7 +19,7 @@ const palabras = hero.title.trim().split(/\s+/);
 const ultima = palabras.pop() ?? '';
 const resto = palabras.join(' ');
 ---
-<section class="border-b border-cuadricula" aria-labelledby="hero-titulo">
+<section class="pizarra" aria-labelledby="hero-titulo">
   <div class:list={['mx-auto grid max-w-sitio gap-12 px-6 py-24', bitacora && 'xl:grid-cols-[480px_672px] xl:items-center xl:py-30']}>
     <div>
       {hero.eyebrow && <p class="etiqueta entra text-tenue" style="--n:0">{hero.eyebrow}</p>}
@@ -29,8 +29,8 @@ const resto = palabras.join(' ');
       <p class="entra mt-12 max-w-texto text-lg text-tenue" style="--n:2">{hero.lead}</p>
       {(hero.primaryCta || hero.secondaryCta) && (
         <div class="entra mt-12 flex flex-wrap gap-3" style="--n:3">
-          {hero.primaryCta && <Button href={hero.primaryCta.url}>{hero.primaryCta.label}</Button>}
-          {hero.secondaryCta && <Button href={hero.secondaryCta.url} variant="secundario">{hero.secondaryCta.label}</Button>}
+          {hero.primaryCta && <Button href={hero.primaryCta.url} tone="oscuro">{hero.primaryCta.label}</Button>}
+          {hero.secondaryCta && <Button href={hero.secondaryCta.url} variant="secundario" tone="oscuro">{hero.secondaryCta.label}</Button>}
         </div>
       )}
     </div>
@@ -80,7 +80,7 @@ const resto = palabras.join(' ');
     width: calc(100% + 0.08em);
     height: 0.16em;
     overflow: visible;
-    color: var(--color-azul);
+    color: var(--color-azul-claro);
     /* Se dibuja de izquierda a derecha (emil): clip-path es de compositor y admite el
        trazo con `vector-effect`, que `stroke-dashoffset` rompe. Empieza cuando el titular
        ya entró (60 ms + 240 ms) y dura 420 ms; ocurre una vez por carga. */

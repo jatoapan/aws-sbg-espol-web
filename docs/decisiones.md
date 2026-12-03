@@ -201,7 +201,7 @@ tokens reales. Lleva `noindex` y está excluida del sitemap.
 algún día no se quiere pública, basta borrar `src/pages/guia-de-estilo.astro`.
 
 ## D-17 · Correcciones de la identidad tras revisar capturas
-_Fecha: 2026-12-02 · Estado: vigente (D-15 queda aprobada con estos cambios)_
+_Fecha: 2026-12-02 · Estado: vigente salvo el punto 1, reemplazado por D-19 (etapa 3)_
 
 **Contexto.** Las capturas de Playwright de `/guia-de-estilo/` a 375 y 1280 px mostraron
 cinco puntos que contradecían el design-brief.
@@ -245,7 +245,7 @@ con su atribución en el pie solo mientras la web usa datos de ejemplo.
 foto nueva se registra en `docs/credits.md` y en `src/lib/placeholder-credits.ts`.
 
 ## D-19 · Revisión de movimiento y paleta, por etapas
-_Fecha: 2026-12-03 · Estado: vigente (etapa 1)_
+_Fecha: 2026-12-03 · Estado: vigente (etapas 1 a 3, esta última sin las ideas reabiertas)_
 
 **Contexto.** Tras la Fase 5 se revisó el sitio contra las referencias: las 10 páginas de
 contenido son 100 % papel y se ven planas (tarjeta blanca sobre papel: 1,08:1). El usuario
@@ -261,3 +261,16 @@ aprobó una mejora en tres etapas; D-15 y D-17 **no cambian** hasta que él lo a
 **Consecuencias.** La semana en curso se calcula en el build y un script mínimo la corrige
 en el navegador (hora de Guayaquil), igual que D-12; sin él quedaría vieja entre builds.
 Etapas 2 y 3 (tarjetas con borde, franja por año, hero sobre pizarra) esperan aprobación.
+
+**Etapa 2.** Borde de tarjeta propio (`borde`, 1,5:1 frente a 1,2:1) y una franja de bitácora
+por año en `/eventos/` (`getBitacoras`, variante `anio` de la bitácora).
+
+**Etapa 3 (aprobada por el usuario).** Reemplaza el punto 1 de D-17 ("la cuadrícula solo va
+detrás de la bitácora"): el hero de la portada pasa a la banda pizarra con la cuadrícula
+visible detrás del texto. Las líneas de la cuadrícula miden 1,3:1 frente al fondo y no
+compiten con el texto (16,7:1). El pie pasa a `pizarra-3` en todas las páginas y "Únete" de
+la portada va sobre papel para que no se junten dos bandas oscuras. La bitácora del hero usa
+celdas vacías en `pizarra-2` y líneas `cuadricula-oscura-2`; el cursor de la semana en curso
+va en tiza. Dentro de una banda pizarra, `text-tenue` se lee como `tiza-tenue-2`.
+**Consecuencias.** Portada: hero, Trayectoria y pie oscuros; el resto, papel. Las demás
+páginas siguen con encabezado en papel y solo el pie oscuro.

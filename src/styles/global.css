@@ -51,7 +51,8 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
-  .pizarra :focus-visible {
+  .pizarra :focus-visible,
+  .pie :focus-visible {
     outline-color: var(--color-celeste);
   }
 }
@@ -93,6 +94,19 @@
       linear-gradient(to right, var(--color-cuadricula-oscura) 1px, transparent 1px),
       linear-gradient(to bottom, var(--color-cuadricula-oscura) 1px, transparent 1px);
     background-size: var(--spacing-celda) var(--spacing-celda);
+  }
+
+  /* La bitácora sobre pizarra (D-19): lienzo en pizarra-2 con líneas más claras que el fondo. */
+  .pizarra .papel-cuadriculado {
+    background-color: var(--color-pizarra-2);
+    background-image:
+      linear-gradient(to right, var(--color-cuadricula-oscura-2) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-cuadricula-oscura-2) 1px, transparent 1px);
+  }
+  .pizarra .lienzo {
+    box-shadow:
+      inset -1px 0 0 var(--color-cuadricula-oscura-2),
+      inset 0 -1px 0 var(--color-cuadricula-oscura-2);
   }
 
   /* Etiqueta de bitácora: fechas, lugares, cargos. La "firma" monoespaciada. */
@@ -194,5 +208,12 @@
     .enlace-fila {
       transition: none;
     }
+  }
+}
+
+/* Texto secundario dentro de una banda pizarra: el `tenue` oscuro no se lee ahí (D-19). */
+@layer utilities {
+  .pizarra .text-tenue {
+    color: var(--color-tiza-tenue-2);
   }
 }

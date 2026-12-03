@@ -35,6 +35,8 @@ const PARES: Array<[string, string, number]> = [
   ['tiza', 'pizarra-3', 7],
   ['tiza-tenue-2', 'pizarra', 7],
   ['tiza-tenue-2', 'pizarra-2', 7],
+  ['tiza-tenue-2', 'pizarra-3', 7],
+  ['azul-claro', 'pizarra-3', 7],
   ['azul-claro', 'pizarra', 7],
   ['azul-claro', 'pizarra-2', 7],
 ];

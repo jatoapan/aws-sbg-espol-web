@@ -7,16 +7,16 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
   .filter(([, url]) => Boolean(url))
   .map(([key, url]) => ({ label: ui.social[key], url: url as string }));
 ---
-<footer class="border-t border-cuadricula bg-papel">
+<footer class="pie border-t border-cuadricula-oscura-2 bg-pizarra-3 text-tiza">
   <div class="mx-auto grid max-w-sitio gap-12 px-6 py-12 md:grid-cols-[2fr_1fr_1fr]">
     <div>
       <p class="text-xl font-semibold tracking-titulo">{settings.name}</p>
-      <p class="etiqueta mt-3 text-tenue">{settings.university} · {settings.city}</p>
-      <p class="mt-6 max-w-texto text-sm text-tenue">{ui.footer.notOfficial}</p>
+      <p class="etiqueta mt-3 text-tiza-tenue-2">{settings.university} · {settings.city}</p>
+      <p class="mt-6 max-w-texto text-sm text-tiza-tenue-2">{ui.footer.notOfficial}</p>
     </div>
 
     <nav aria-label={ui.footer.explore}>
-      <p class="etiqueta text-tenue">{ui.footer.explore}</p>
+      <p class="etiqueta text-tiza-tenue-2">{ui.footer.explore}</p>
       <ul class="mt-3">
         {[...ui.nav, ui.joinCta].map((item) => (
           <li><a href={item.href} class="enlace-pie">{item.label}</a></li>
@@ -26,7 +26,7 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
 
     {(social.length > 0 || settings.contactEmail) && (
       <div>
-        <p class="etiqueta text-tenue">{ui.footer.follow}</p>
+        <p class="etiqueta text-tiza-tenue-2">{ui.footer.follow}</p>
         <ul class="mt-3">
           {social.map((item) => (
             <li>
@@ -42,7 +42,7 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
       </div>
     )}
     {isMockContent && (
-      <p class="text-sm text-tenue md:col-span-3">
+      <p class="text-sm text-tiza-tenue-2 md:col-span-3">
         Fotos de relleno de Wikimedia Commons:{' '}
         <a href="/creditos/" class="enlace-pie">autores y licencias</a>.
       </p>
@@ -56,13 +56,13 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
     min-height: 2.75rem;
     align-items: center;
     text-decoration: underline;
-    text-decoration-color: var(--color-cuadricula);
+    text-decoration-color: var(--color-cuadricula-oscura-2);
     text-underline-offset: 0.25em;
     transition: text-decoration-color var(--duracion-rapida) var(--ease-salida);
   }
   @media (hover: hover) {
     .enlace-pie:hover {
-      text-decoration-color: var(--color-azul);
+      text-decoration-color: var(--color-azul-claro);
     }
   }
 </style>

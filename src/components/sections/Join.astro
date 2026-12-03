@@ -1,6 +1,6 @@
 ---
 /**
- * Únete: cierre de la portada sobre la banda pizarra. Sin formularios (D-06): solo
+ * Únete: cierre de la portada sobre papel, antes del pie oscuro (D-19). Sin formularios (D-06): solo
  * enlaces a Meetup, WhatsApp e Instagram, los que estén cargados en Ajustes del sitio.
  * Sin título y texto no renderiza nada. Sin enlaces, remite a la página /unete/.
  */
@@ -20,20 +20,20 @@ const channels = (['meetup', 'whatsapp', 'instagram'] as const)
 ---
 {
   join.title && join.text && (
-    <section class="pizarra" aria-labelledby="unete-titulo">
+    <section class="border-t border-cuadricula" aria-labelledby="unete-titulo">
       <div class="mx-auto max-w-sitio px-6 py-24">
-        <p class="etiqueta text-tiza-tenue">{ui.join.eyebrow}</p>
+        <p class="etiqueta text-tenue">{ui.join.eyebrow}</p>
         <h2 id="unete-titulo" class="mt-3 max-w-texto text-2xl">{join.title}</h2>
-        <p class="mt-6 max-w-texto text-lg text-tiza-tenue">{join.text}</p>
+        <p class="mt-6 max-w-texto text-lg text-tenue">{join.text}</p>
         <div class="mt-12 flex flex-wrap gap-3">
           {channels.length > 0 ? (
             channels.map((channel, i) => (
-              <Button href={channel.url} tone="oscuro" variant={i === 0 ? 'primario' : 'secundario'}>
+              <Button href={channel.url} variant={i === 0 ? 'primario' : 'secundario'}>
                 {channel.label}
               </Button>
             ))
           ) : (
-            <Button href={ui.joinCta.href} tone="oscuro">{ui.joinCta.label}</Button>
+            <Button href={ui.joinCta.href}>{ui.joinCta.label}</Button>
           )}
         </div>
       </div>

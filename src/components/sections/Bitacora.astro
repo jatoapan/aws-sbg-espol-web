@@ -104,6 +104,11 @@ const orden = bitacora?.semanas.map((s) => (s.estado === 'vacia' ? -1 : llenas++
   .bitacora {
     --semana: var(--spacing-celda);
   }
+  /* Sobre una banda pizarra (hero): celdas vacías en pizarra-2 y cursor en tiza. */
+  :global(.pizarra) .bitacora {
+    --b-vacia: var(--color-pizarra-2);
+    --b-cursor: var(--color-tiza);
+  }
   @media (min-width: 80rem) {
     .bitacora:not(.bitacora--anio) {
       --semana: calc(var(--spacing-celda) * 2);
@@ -141,7 +146,7 @@ const orden = bitacora?.semanas.map((s) => (s.estado === 'vacia' ? -1 : llenas++
     content: '';
     position: absolute;
     inset: 1px 0 0 1px;
-    background: var(--color-papel);
+    background: var(--b-vacia, var(--color-papel));
   }
   .semana--evento::before,
   .leyenda.semana--evento {
@@ -153,7 +158,7 @@ const orden = bitacora?.semanas.map((s) => (s.estado === 'vacia' ? -1 : llenas++
   }
   .semana--proximo::before,
   .leyenda.semana--proximo {
-    background: var(--color-papel);
+    background: var(--b-vacia, var(--color-papel));
     box-shadow: inset 0 0 0 2px var(--color-celeste);
   }
   /* Semana en curso (emil): un cursor de bloque al pie de la celda, como el de una
@@ -164,7 +169,7 @@ const orden = bitacora?.semanas.map((s) => (s.estado === 'vacia' ? -1 : llenas++
     position: absolute;
     inset: auto 0 0 1px;
     height: 4px;
-    background: var(--color-tinta);
+    background: var(--b-cursor, var(--color-tinta));
     animation: cursor 1100ms steps(1) 4 both;
   }
   @keyframes cursor {
