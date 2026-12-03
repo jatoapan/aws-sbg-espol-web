@@ -1,0 +1,38 @@
+# AWS Amplify Hosting: compila la web y publica dist/ (D-04).
+# La app de Amplify, las variables de entorno y el dominio los configura la directiva
+# en la consola de AWS (docs/guia-lanzamiento.md). Aquí solo está cómo se construye.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Node 24 (.nvmrc). Si la imagen de build ya lo trae, nvm lo reutiliza.
+        - nvm install
+        - nvm use
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+# Cabeceras HTTP. Los archivos con hash de /_astro y las fuentes no cambian: caché larga.
+customHeaders:
+  - pattern: '/_astro/**'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=31536000, immutable'
+  - pattern: '/fonts/**'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=31536000, immutable'
+  - pattern: '**/*'
+    headers:
+      - key: X-Content-Type-Options
+        value: nosniff
+      - key: Referrer-Policy
+        value: strict-origin-when-cross-origin

@@ -1,7 +1,9 @@
 # Configurar Sanity y el rebuild automático
 
+> Primera vez: sigue mejor la guía paso a paso `docs/guia-lanzamiento.md`. Este archivo es la referencia técnica.
+
 Mientras no se completen estos pasos, la web usa los datos de ejemplo de
-`src/lib/content/mock/` y muestra un aviso en pantalla. Nada de esto requiere tocar
+`src/lib/content/mock/` (sin avisos en pantalla). Nada de esto requiere tocar
 código: solo cuentas, variables de entorno y un webhook.
 
 > **Antes de empezar.** Crea las cuentas con el correo del grupo, no con uno personal
@@ -58,7 +60,7 @@ directiva. ⚠️ Los nombres de los roles pueden variar según el plan.
 En el Studio:
 
 1. **Ajustes del sitio** (arriba de todo): completa nombre, textos de la portada,
-   redes y correo. **Los valores con `TODO` de los datos de ejemplo no se copian solos:**
+   redes y, si lo tienen, el correo de contacto. **Los valores con `TODO` de los datos de ejemplo no se copian solos:**
    escribe los reales aquí. "Año de la directiva actual" decide quién sale como equipo
    actual.
 2. Carga eventos (con su tipo, ponentes y programa), equipo, noticias y aliados.
