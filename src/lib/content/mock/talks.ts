@@ -9,7 +9,6 @@ export const talks: Talk[] = [
     level: 'introductorio', topics: ['Lambda', 'API Gateway', 'Serverless'],
     speakers: [{ name: 'Persona invitada', role: 'Estudiante de Computación', organization: 'ESPOL' }],
     body: paragraphs('Recorrimos el ciclo completo: una función en Lambda, un endpoint en API Gateway y las alertas de costo que conviene activar el primer día.'),
-    slidesUrl: 'https://example.com/diapositivas',
     event: { title: 'Serverless de cero a producción', slug: 'serverless-de-cero', startsAt: '2026-10-17T23:00:00.000Z' },
   },
   {

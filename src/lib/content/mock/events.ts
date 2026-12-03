@@ -25,7 +25,7 @@ export const events: Event[] = [
     summary: 'Taller práctico: armamos un asistente con Amazon Bedrock y lo conectamos a una app web.',
     format: 'presencial',
     venue: { name: 'Auditorio de ejemplo, Campus Gustavo Galindo', address: 'Km 30.5 vía Perimetral, Guayaquil' },
-    registrationUrl: 'https://todo-meetup.invalid/evento',
+    registrationUrl: 'https://www.meetup.com/aws-sbg-at-polytech-college-of-the-coast-campus-prosperina/',
     isMilestone: false, showOnHome: true, tags: ['Bedrock', 'IA generativa'],
     body: paragraphs('Trae tu laptop. Te guiamos para crear una cuenta, usar créditos de forma segura y desplegar tu primer asistente.'),
     gallery: [], talks: [], partners: [partner('espol')],

@@ -1,0 +1,37 @@
+---
+/**
+ * Enlaces de una persona del equipo (LinkedIn, etc.) como botones con ícono. El nombre accesible
+ * dice a quién pertenece. Sin enlaces no renderiza nada.
+ */
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import { SOCIAL_ICONS } from '@/components/ui/social-icons';
+import type { Link } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+interface Props { name: string; links: Link[] }
+const { name, links } = Astro.props;
+---
+{
+  links.length > 0 && (
+    <ul class="mt-3 flex flex-wrap gap-2" role="list" aria-label={`Enlaces de ${name}`}>
+      {links.map((l) => {
+        const key = l.label.toLowerCase();
+        return (
+          <li>
+            <a href={l.url} class="enlace-persona inline-flex min-h-11 items-center gap-2 rounded-md border border-borde px-3" target="_blank" rel="noopener noreferrer">
+              {key in SOCIAL_ICONS && <SocialIcon name={key} size={18} />}
+              <span class="text-sm">{l.label}</span>
+              <span class="sr-only"> de {name} {ui.newTab}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}
+
+<style>
+  @media (hover: hover) {
+    .enlace-persona:hover { background: var(--color-superficie); }
+  }
+</style>

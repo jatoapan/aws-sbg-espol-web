@@ -1,6 +1,7 @@
 ---
 import { getHomeGallery } from '@/lib/content';
 import PageHeader from '@/components/layout/PageHeader.astro';
+import EnlacesPersona from '@/components/ui/EnlacesPersona.astro';
 import Avatar from '@/components/ui/Avatar.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getSiteSettings, getTeamGenerations } from '@/lib/content';
@@ -38,17 +39,7 @@ const sections = [
                       {member.term.area && <p class="mt-1 text-sm text-tenue">{member.term.area}</p>}
                       {s.big && member.career && <p class="mt-3 text-sm text-tenue">{member.career}</p>}
                       {s.big && member.bio && <p class="mt-3 text-tenue">{member.bio}</p>}
-                      {s.big && member.links.length > 0 && (
-                        <ul class="mt-3 flex flex-wrap gap-x-6" role="list" aria-label={`${t.links} ${member.name}`}>
-                          {member.links.map((l) => (
-                            <li>
-                              <a href={l.url} class="enlace-volver" target="_blank" rel="noopener noreferrer">
-                                {l.label}<span class="sr-only"> {ui.newTab}</span>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                      {s.big && <EnlacesPersona name={member.name} links={member.links} />}
                     </div>
                   </li>
                 ))}

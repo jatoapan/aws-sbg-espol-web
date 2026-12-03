@@ -1,6 +1,7 @@
 ---
 import Decoracion from '@/components/ui/Decoracion.astro';
 /** Equipo actual: la directiva del año marcado en Ajustes. Sin personas no renderiza nada. */
+import EnlacesPersona from '@/components/ui/EnlacesPersona.astro';
 import Avatar from '@/components/ui/Avatar.astro';
 import Button from '@/components/ui/Button.astro';
 import type { TeamGeneration } from '@/lib/content';
@@ -33,6 +34,7 @@ const { team } = Astro.props;
                 <p class="font-semibold">{member.name}</p>
                 <p class="etiqueta mt-1 text-tenue">{member.term.role}</p>
                 {member.term.area && <p class="mt-1 text-sm text-tenue">{member.term.area}</p>}
+                <EnlacesPersona name={member.name} links={member.links} />
               </div>
             </li>
           ))}

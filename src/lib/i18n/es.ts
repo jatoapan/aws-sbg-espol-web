@@ -12,11 +12,9 @@ export const ui = {
   menu: 'Menú',
   newTab: '(se abre en otra pestaña)',
   whatsappFlotante: 'Únete por WhatsApp',
-  addToCalendar: 'Añadir a mi calendario',
 
   nav: [
     { label: 'Eventos', href: '/eventos/' },
-    { label: 'Charlas', href: '/charlas/' },
     { label: 'Equipo', href: '/equipo/' },
     { label: 'Noticias', href: '/noticias/' },
     { label: 'Aliados', href: '/aliados/' },
@@ -39,7 +37,7 @@ export const ui = {
     time: 'Hora',
     place: 'Lugar',
     format: 'Modalidad',
-    register: 'Inscríbete',
+    register: 'Inscríbete en Meetup',
     details: 'Ver detalles',
     countdown: { left: 'Faltan', days: 'días', day: 'día', today: 'Es hoy' },
     timeRange: (from: string, to: string) => `${from} a ${to}`,
