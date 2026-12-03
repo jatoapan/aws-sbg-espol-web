@@ -120,6 +120,14 @@ export const ui = {
     levels: { introductorio: 'Introductorio', intermedio: 'Intermedio', avanzado: 'Avanzado' },
   },
 
+  teamPage: {
+    title: 'Las personas detrás del grupo',
+    lead: 'Cada año una directiva distinta organiza el grupo. Aquí están la actual y las anteriores.',
+    current: 'Directiva actual',
+    none: 'Todavía no hay directivas publicadas.',
+    links: 'Enlaces de',
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

@@ -1,0 +1,60 @@
+---
+import PageHeader from '@/components/layout/PageHeader.astro';
+import Avatar from '@/components/ui/Avatar.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSiteSettings, getTeamGenerations } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+const t = ui.teamPage;
+const settings = await getSiteSettings();
+const generations = (await getTeamGenerations()).filter((g) => g.members.length > 0);
+const current = generations.find((g) => g.year === settings.currentTermYear);
+const previous = generations.filter((g) => g !== current);
+const sections = [
+  current && { id: 'actual', heading: `${t.current} ${current.year}`, generation: current, big: true },
+  ...previous.map((g) => ({ id: `d-${g.year}`, heading: `Directiva ${g.year}`, generation: g, big: false })),
+].filter(Boolean) as Array<{ id: string; heading: string; generation: (typeof generations)[number]; big: boolean }>;
+---
+<BaseLayout title="Equipo" description={t.lead}>
+  <main id="contenido">
+    <PageHeader eyebrow="Equipo" title={t.title} lead={t.lead} />
+    {
+      sections.length === 0 ? (
+        <p class="mx-auto max-w-sitio px-6 py-24 text-lg text-tenue">{t.none}</p>
+      ) : (
+        sections.map((s) => (
+          <section class="border-b border-cuadricula" aria-labelledby={`${s.id}-titulo`}>
+            <div class="mx-auto max-w-sitio px-6 py-24">
+              <h2 id={`${s.id}-titulo`} class="text-xl">{s.heading}</h2>
+              <ul class="mt-12 grid gap-x-12 gap-y-6 sm:grid-cols-2 xl:grid-cols-3" role="list">
+                {s.generation.members.map((member) => (
+                  <li class="flex items-start gap-6 border-t border-cuadricula pt-6">
+                    <div class="w-24 shrink-0"><Avatar name={member.name} photo={member.photo} /></div>
+                    <div>
+                      <p class="font-semibold">{member.name}</p>
+                      <p class="etiqueta mt-1 text-tenue">{member.term.role}</p>
+                      {member.term.area && <p class="mt-1 text-sm text-tenue">{member.term.area}</p>}
+                      {s.big && member.career && <p class="mt-3 text-sm text-tenue">{member.career}</p>}
+                      {s.big && member.bio && <p class="mt-3 text-tenue">{member.bio}</p>}
+                      {s.big && member.links.length > 0 && (
+                        <ul class="mt-3 flex flex-wrap gap-x-6" role="list" aria-label={`${t.links} ${member.name}`}>
+                          {member.links.map((l) => (
+                            <li>
+                              <a href={l.url} class="enlace-volver" target="_blank" rel="noopener noreferrer">
+                                {l.label}<span class="sr-only"> {ui.newTab}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))
+      )
+    }
+  </main>
+</BaseLayout>
