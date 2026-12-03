@@ -2,7 +2,6 @@
 import Cinta from '@/components/sections/Cinta.astro';
 import About from '@/components/sections/About.astro';
 import CurrentTeam from '@/components/sections/CurrentTeam.astro';
-import Faq from '@/components/sections/Faq.astro';
 import Gallery from '@/components/sections/Gallery.astro';
 import Hero from '@/components/sections/Hero.astro';
 import Journey from '@/components/sections/Journey.astro';
@@ -10,14 +9,12 @@ import Partners from '@/components/sections/Partners.astro';
 import Join from '@/components/sections/Join.astro';
 import RecentEvents from '@/components/sections/RecentEvents.astro';
 import UpcomingEvent from '@/components/sections/UpcomingEvent.astro';
-import WhatWeDo from '@/components/sections/WhatWeDo.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getBitacora, getCurrentTeam, getHomeGallery, getMilestones, getPastEvents, getSiteSettings, getSponsors, getUpcomingEvent } from '@/lib/content';
+import { getBitacora, getCurrentTeam, getHomeGallery, getPastEvents, getSiteSettings, getSponsors, getUpcomingEvent } from '@/lib/content';
 
 const settings = await getSiteSettings();
 const bitacora = await getBitacora();
 const upcoming = await getUpcomingEvent();
-const milestones = await getMilestones();
 const recent = await getPastEvents(3);
 const photos = await getHomeGallery();
 const team = await getCurrentTeam();
@@ -28,14 +25,12 @@ const sponsors = await getSponsors();
     <Hero hero={settings.hero} photos={photos.slice(0, 3)} />
     <Cinta events={recent} />
     <UpcomingEvent event={upcoming} />
-    <WhatWeDo pillars={settings.pillars} />
-    <About about={settings.about} photos={photos.slice(1, 4)} />
-    <Journey milestones={milestones} bitacora={bitacora} />
-    <RecentEvents events={recent} />
     <CurrentTeam team={team} />
+    <About about={settings.about} pillars={settings.pillars} photos={photos.slice(1, 4)} />
+    <Journey bitacora={bitacora} />
+    <RecentEvents events={recent} />
     <Gallery photos={photos} />
     <Partners sponsors={sponsors} />
-    <Faq items={settings.faq} />
     <Join join={settings.join} social={settings.social} />
   </main>
 </BaseLayout>

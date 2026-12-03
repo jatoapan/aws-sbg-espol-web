@@ -48,11 +48,12 @@ export const ui = {
     title: 'Así aprendemos la nube: haciendo',
   },
 
-  about: { eyebrow: 'Nosotros' },
+  about: { eyebrow: 'Quiénes somos' },
 
   journey: {
-    eyebrow: 'Trayectoria',
-    title: 'Lo que hemos construido, hito a hito',
+    eyebrow: 'Nuestro año',
+    title: 'Semana a semana',
+    lead: 'Cada cuadro es una semana del año. Los de color son las semanas con un evento.',
   },
 
   recentEvents: {
@@ -86,7 +87,7 @@ export const ui = {
     eyebrow: 'Aliados',
     title: 'Con quién construimos',
     all: 'Ver todos los aliados',
-    cta: { title: '¿Tu organización quiere construir con nosotros?', text: 'Escríbenos por nuestros canales y armamos algo juntos.', button: 'Contáctanos' },
+    cta: { title: '¿Tu organización quiere construir con nosotros?', text: 'Escríbenos por nuestras redes y armamos algo juntos.', instagram: 'Escríbenos por Instagram', linkedin: 'Escríbenos por LinkedIn' },
   },
 
   faq: { eyebrow: 'Preguntas frecuentes', title: 'Antes de venir' },
@@ -100,8 +101,8 @@ export const ui = {
     upcoming: 'Próximos',
     past: 'Realizados',
     none: 'Todavía no hay eventos publicados.',
-    timeline: 'Año por año',
-    timelineLead: 'Cada celda es una semana del año.',
+    timeline: 'Nuestro año, semana a semana',
+    timelineLead: 'Cada cuadro es una semana del año. Los de color son las semanas con un evento.',
     back: 'Todos los eventos',
     about: 'Sobre el evento',
     talks: 'Charlas del evento',
@@ -114,7 +115,7 @@ export const ui = {
   talks: {
     eyebrow: 'Charlas',
     title: 'Lo que nos contaron y lo que aprendimos',
-    lead: 'Estudiantes y profesionales cuentan lo que construyeron. Aquí quedan sus diapositivas y grabaciones.',
+    lead: 'Estudiantes y profesionales cuentan lo que construyeron.',
     none: 'Todavía no hay charlas publicadas.',
     back: 'Todas las charlas',
     speakers: 'Ponentes',
@@ -126,7 +127,7 @@ export const ui = {
 
   teamPage: {
     title: 'Las personas detrás del grupo',
-    lead: 'Cada año un Core Team distinto organiza el grupo. Aquí están la actual y las anteriores.',
+    lead: 'Estudiantes politécnicos que organizan el grupo. El Core Team se renueva cada año.',
     current: 'Core Team actual',
     none: 'Todavía no hay Core Teams publicados.',
     links: 'Enlaces de',
@@ -156,14 +157,14 @@ export const ui = {
 
   joinPage: {
     eyebrow: 'Únete',
-    lead: 'No hay formularios ni registro: entras por los mismos canales que usamos nosotros.',
+    lead: 'Entra por los mismos canales que usamos nosotros.',
     channels: 'Canales',
     contact: '¿Dudas? Escríbenos a',
     none: 'Pronto publicaremos los canales de contacto.',
     about: {
-      meetup: 'Inscríbete a cada evento y recibe la convocatoria en tu correo.',
-      whatsapp: 'La comunidad para avisos, dudas y recomendaciones del día a día.',
-      instagram: 'Fotos, anuncios y resúmenes de cada evento.',
+      meetup: 'Mira los próximos eventos e inscríbete.',
+      whatsapp: 'Únete a la comunidad del grupo.',
+      instagram: 'Fotos y novedades del grupo.',
       linkedin: 'Novedades del grupo y contactos profesionales.',
       github: 'Repositorios y material de los talleres.',
     },
@@ -177,8 +178,8 @@ export const ui = {
   },
 
   movimiento: {
-    pausar: 'Pausar movimiento',
-    reanudar: 'Reanudar movimiento',
+    pausar: 'Pausar animaciones',
+    reanudar: 'Reanudar animaciones',
   },
 
   bitacora: {

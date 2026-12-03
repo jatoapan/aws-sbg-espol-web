@@ -1,67 +1,30 @@
 ---
-import Decoracion from '@/components/ui/Decoracion.astro';
 /**
- * Trayectoria: los hitos del grupo en orden cronológico, sobre la banda pizarra.
- * Cada entrada enlaza a su evento. Sin hitos no renderiza nada (ni el título).
- * Una de las bandas oscuras de la portada (design-brief §3, D-20).
+ * Nuestro año: la bitácora de 52 semanas con una frase que explica cómo leerla, sobre la banda
+ * pizarra (D-23: reemplaza a "Trayectoria", que repetía lo mismo). Sin bitácora no renderiza nada.
  */
-import type { Bitacora, EventSummary } from '@/lib/content';
-import BitacoraSection from './Bitacora.astro';
-import { dateShort, yearOf } from '@/lib/format';
+import Decoracion from '@/components/ui/Decoracion.astro';
+import type { Bitacora } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
+import BitacoraSection from './Bitacora.astro';
 
 interface Props {
-  milestones: EventSummary[];
-  /** La bitácora del año: 52 semanas, debajo de los hitos. */
   bitacora?: Bitacora;
 }
-const { milestones, bitacora } = Astro.props;
+const { bitacora } = Astro.props;
 ---
 {
-  (milestones.length > 0 || bitacora) && (
-    <section class="pizarra resplandor relative overflow-hidden" aria-labelledby="trayectoria-titulo">
-      <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[480px_1fr] lg:gap-24">
+  bitacora && (
+    <section class="pizarra resplandor relative overflow-hidden" aria-labelledby="nuestro-anio-titulo">
+      <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[1fr_672px] lg:items-center lg:gap-16">
         <div>
-          <p class="etiqueta text-tiza-tenue">{ui.journey.eyebrow}</p>
-          <h2 id="trayectoria-titulo" class="mt-3 text-2xl">{ui.journey.title}</h2>
+          <p class="etiqueta eyebrow text-tenue">{ui.journey.eyebrow}</p>
+          <h2 id="nuestro-anio-titulo" class="mt-3 text-2xl">{ui.journey.title}</h2>
+          <p class="mt-6 max-w-texto text-lg text-tenue">{ui.journey.lead}</p>
+          <Decoracion variante="nodos" class="pointer-events-none mt-12 hidden h-auto w-full max-w-[260px] lg:block" />
         </div>
-
-        <ol class="border-t border-cuadricula-oscura" role="list">
-          {milestones.map((m) => (
-            <li class="border-b border-cuadricula-oscura">
-              <a href={`/eventos/${m.slug}/`} class="hito grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[auto_1fr] sm:items-baseline">
-                <span class="etiqueta text-menta sm:w-24" title={dateShort(m.startsAt)}>{yearOf(m.startsAt)}</span>
-                <span>
-                  <span class="block text-lg font-medium">{m.milestoneLabel ?? m.title}</span>
-                  {m.milestoneLabel && <span class="mt-1 block text-tiza-tenue">{m.title}</span>}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
-        {bitacora && (
-          <div class="grid items-center gap-12 lg:col-span-2 lg:grid-cols-[672px_1fr]">
-            <BitacoraSection bitacora={bitacora} />
-            <Decoracion variante="nodos" class="pointer-events-none mx-auto hidden h-auto w-full max-w-[300px] lg:block" />
-          </div>
-        )}
+        <BitacoraSection bitacora={bitacora} />
       </div>
     </section>
   )
 }
-
-<style>
-  .hito {
-    transition: background-color var(--duracion-rapida) var(--ease-salida);
-  }
-  @media (hover: hover) {
-    .hito:hover {
-      background: var(--color-pizarra-2);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hito {
-      transition: none;
-    }
-  }
-</style>

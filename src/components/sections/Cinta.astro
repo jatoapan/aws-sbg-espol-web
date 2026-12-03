@@ -6,6 +6,7 @@
  * pantalla y sin enlaces. Se frena al pasar el puntero, se pausa con el botón del pie y,
  * con movimiento reducido, queda quieta y se recorta. Sin eventos no renderiza nada.
  */
+import PausaBoton from '@/components/ui/PausaBoton.astro';
 import type { EventSummary } from '@/lib/content';
 import { yearOf } from '@/lib/format';
 
@@ -18,7 +19,8 @@ const tramo = events.length > 0 ? Array.from({ length: Math.max(1, Math.ceil(12 
 ---
 {
   events.length > 0 && (
-    <div class="cinta overflow-hidden bg-naranja text-tinta" aria-hidden="true">
+    <div class="cinta relative bg-naranja text-tinta">
+      <div class="overflow-hidden" aria-hidden="true">
       <div class="pista ambiente">
         {[0, 1].map(() => (
           <ul class="flex shrink-0 items-center" role="presentation">
@@ -31,6 +33,8 @@ const tramo = events.length > 0 ? Array.from({ length: Math.max(1, Math.ceil(12 
           </ul>
         ))}
       </div>
+      </div>
+      <PausaBoton class="absolute inset-y-0 right-0 bg-naranja px-3 text-tinta" />
     </div>
   )
 }

@@ -32,27 +32,27 @@ export const siteSettings: SiteSettings = {
     {
       icon: 'build',
       title: 'Talleres prácticos',
-      text: 'Cada sesión termina con algo desplegado en tu propia cuenta: una API, un sitio, un pipeline.',
+      text: 'Aprendemos AWS construyendo, con las manos en la nube.',
     },
     {
       icon: 'talk',
       title: 'Charlas de la comunidad',
-      text: 'Estudiantes y profesionales cuentan lo que construyeron, lo que falló y cómo lo resolvieron.',
+      text: 'Estudiantes y profesionales comparten lo que han construido.',
     },
     {
       icon: 'certify',
       title: 'Ruta a la certificación',
-      text: 'Grupos de estudio para las certificaciones de AWS, con simulacros y material del grupo.',
+      text: 'Nos apoyamos para prepararnos para las certificaciones de AWS.',
     },
     {
       icon: 'community',
       title: 'Red entre carreras',
-      text: 'Computación, electrónica, industrial o diseño: la nube se aprende mejor con gente distinta.',
+      text: 'Estudiantes politécnicos de distintas carreras aprendiendo juntos.',
     },
   ],
   about: {
     title: 'Politécnicos construyendo en la nube, juntos',
-    body: 'Formamos parte del programa AWS Student Builder Groups. Nos reunimos en el campus Gustavo Galindo para aprender servicios de la nube con las manos en el teclado. No necesitas experiencia previa: solo curiosidad y ganas de construir.',
+    body: 'Formamos parte del programa AWS Student Builder Groups. Somos una comunidad de estudiantes politécnicos apasionados por el Cloud Computing: colaboramos, aprendemos y nos apoyamos.',
     stats: [
       { value: '7', label: 'personas en el Core Team' },
       { value: '24 may', label: 'fundación, 2026' },
@@ -62,19 +62,11 @@ export const siteSettings: SiteSettings = {
   faq: [
     {
       question: '¿Necesito saber programar para unirme?',
-      answer: 'No. Hay sesiones introductorias pensadas para quien recién empieza, y otras más técnicas para quien ya tiene base.',
-    },
-    {
-      question: '¿Tiene costo?',
-      answer: 'No. Los eventos del grupo son gratuitos para estudiantes.',
-    },
-    {
-      question: '¿Debo estudiar en ESPOL?',
-      answer: 'El grupo nace en ESPOL, pero la mayoría de eventos están abiertos a estudiantes de otras universidades.',
+      answer: 'No hace falta ser experto: somos una comunidad para aprender Cloud Computing juntos.',
     },
     {
       question: '¿Cómo me entero de los próximos eventos?',
-      answer: 'Publicamos todo en Meetup y en nuestra comunidad de WhatsApp. Los enlaces están en la sección Únete.',
+      answer: 'Publicamos en Meetup, en nuestra comunidad de WhatsApp y en Instagram. Los enlaces están en esta página.',
     },
   ],
   join: {

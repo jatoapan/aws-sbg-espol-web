@@ -329,3 +329,10 @@ teléfono real, con GPU ni batería: estos números sirven para comparar, no par
 - **Jerga AWS:** «Directiva» pasa a «Core Team».
 - **Íconos sociales** (`SocialIcon.astro`, SVG Logos/Simple Icons, CC0) en pie y «Únete».
 - **Pie sin avisos visibles** por pedido de la directiva: se quitaron el aviso de marcas y el enlace «Créditos de imágenes» (la página `/creditos/` sigue existiendo). **Riesgo aceptado:** las fotos CC BY-SA exigen atribución; al sustituirlas por fotos propias deja de aplicar. «Pausar movimiento» queda como botón solo con ícono y `aria-label` (WCAG 2.2.2 sigue cumplido).
+
+## D-23 · Revisión de contenido y estructura de la portada
+- **Portada:** hero con fotos → cinta → próximo evento (con cuenta regresiva) → Core Team → «Quiénes somos» (fusiona «Qué hacemos» y «Nosotros») → «Nuestro año» (bitácora, reemplaza a «Trayectoria») → eventos recientes → fotos → aliados → únete. La FAQ queda solo en `/unete/`.
+- **Lenguaje:** «bitácora/hito» pasan a «Nuestro año» y «Evento clave»; la leyenda se explica en una frase.
+- **Pausa de animaciones:** botón con ícono en la cinta y en el pie (con texto desde 1024 px); ambos comparten estado (`PausaBoton.astro`).
+- **Textos sin afirmaciones no confirmadas:** se quitaron costos, campus, simulacros y cifras inventadas de FAQ, pilares, noticias y Únete. Los eventos, charlas y noticias de ejemplo siguen siendo de ejemplo.
+- **Título de pestaña y pie** usan el nombre completo del grupo. La decoración «nube» pasó a ser el chip del grupo.

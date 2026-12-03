@@ -1,0 +1,27 @@
+---
+/**
+ * Botón que pausa o reanuda las animaciones ambientales (D-21, WCAG 2.2.2). Lleva ícono y, con
+ * `conTexto`, el texto desde 1024 px. El script que lo gobierna está en el pie (`Footer.astro`).
+ * Con movimiento reducido no se muestra: no hay nada que pausar.
+ */
+import { ui } from '@/lib/i18n/es';
+
+interface Props { class?: string; conTexto?: boolean }
+const { class: className, conTexto = false } = Astro.props;
+---
+<button
+  type="button"
+  class:list={['pausa-control inline-flex min-h-11 min-w-11 items-center justify-center', className]}
+  data-pausa-boton
+  data-pausar={ui.movimiento.pausar}
+  data-reanudar={ui.movimiento.reanudar}
+  aria-pressed="false"
+  aria-label={ui.movimiento.pausar}
+  title={ui.movimiento.pausar}
+>
+  <svg viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+    <g data-icono-pausa><rect x="3" y="2" width="2" height="8" /><rect x="7" y="2" width="2" height="8" /></g>
+    <g data-icono-play style="display:none"><rect x="3" y="2" width="2" height="8" /><rect x="5" y="3" width="2" height="6" /><rect x="7" y="4" width="2" height="4" /></g>
+  </svg>
+  {conTexto && <span class="ml-2 hidden lg:inline" data-pausa-texto>{ui.movimiento.pausar}</span>}
+</button>

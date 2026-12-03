@@ -25,7 +25,7 @@ const contador = bitacora
       .join(' · ')
   : '';
 
-const nota = (estado: string) => (estado === 'proximo' ? ' (próximo)' : estado === 'hito' ? ' (hito)' : '');
+const nota = (estado: string) => (estado === 'proximo' ? ' (próximo)' : estado === 'hito' ? ' (evento clave)' : '');
 
 // Posición de cada celda llena entre las llenas: define el escalonado de la entrada.
 let llenas = 0;
@@ -44,7 +44,7 @@ const orden = bitacora?.semanas.map((s) => (s.estado === 'vacia' ? -1 : llenas++
         class="etiqueta flex min-h-6 flex-wrap items-center justify-between gap-x-6 leading-6 text-tenue"
       >
         <span>
-          Bitácora {bitacora.year}
+          Nuestro año {bitacora.year}
           <span data-semana-texto hidden={bitacora.semanaActual === undefined}>
             {' '}· {ui.bitacora.week(bitacora.semanaActual ?? 1)}
           </span>
@@ -70,7 +70,7 @@ const orden = bitacora?.semanas.map((s) => (s.estado === 'vacia' ? -1 : llenas++
       </div>
       <div class="etiqueta mt-6 flex min-h-6 flex-wrap items-center gap-x-6 leading-6 text-tenue">
         <span class="flex items-center gap-2"><i class="leyenda semana--evento" /> Evento</span>
-        <span class="flex items-center gap-2"><i class="leyenda semana--hito" /> Hito</span>
+        <span class="flex items-center gap-2"><i class="leyenda semana--hito" /> Evento clave</span>
         <span class="flex items-center gap-2"><i class="leyenda semana--proximo" /> Próximo</span>
       </div>
     </figure>

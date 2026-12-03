@@ -24,7 +24,7 @@ interface Props {
 const { title, description, image, noindex = false, type = 'website' } = Astro.props;
 
 const settings = await getSiteSettings();
-const fullTitle = title ? `${title} · ${settings.shortName}` : settings.name;
+const fullTitle = title ? `${title} · ${settings.name}` : settings.name;
 const metaDescription = description ?? settings.description;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image ?? settings.defaultOgImage?.url;

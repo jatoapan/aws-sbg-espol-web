@@ -1,4 +1,5 @@
 ---
+import PausaBoton from '@/components/ui/PausaBoton.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
 import Chip from '@/components/ui/Chip.astro';
 import { getSiteSettings } from '@/lib/content';
@@ -50,47 +51,38 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
   </div>
   <div class="border-t border-cuadricula-oscura-2">
     <div class="mx-auto flex max-w-sitio items-center justify-between gap-6 px-6 text-sm text-tiza-tenue-2">
-      <p class="etiqueta py-3">© {new Date().getFullYear()} {settings.shortName}</p>
-      <button
-        type="button"
-        class="enlace-pie pausa-control justify-center"
-        data-pausa-boton
-        data-pausar={ui.movimiento.pausar}
-        data-reanudar={ui.movimiento.reanudar}
-        aria-pressed="false"
-        aria-label={ui.movimiento.pausar}
-        title={ui.movimiento.pausar}
-      >
-        <svg viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
-          <g data-icono-pausa><rect x="3" y="2" width="2" height="8" /><rect x="7" y="2" width="2" height="8" /></g>
-          <g data-icono-play style="display:none"><rect x="3" y="2" width="2" height="8" /><rect x="5" y="3" width="2" height="6" /><rect x="7" y="4" width="2" height="4" /></g>
-        </svg>
-      </button>
+      <p class="etiqueta py-3">© {new Date().getFullYear()} {settings.name}</p>
+      <PausaBoton class="enlace-pie" conTexto />
     </div>
   </div>
 </footer>
 
 <script>
-  // D-21: pausa el movimiento ambiental y lo recuerda. `aria-pressed` dice si está pausado.
-  const boton = document.querySelector<HTMLButtonElement>('[data-pausa-boton]');
-  if (boton) {
-    const raiz = document.documentElement;
-    const mostrar = () => {
-      const pausado = raiz.hasAttribute('data-pausa');
-      boton.setAttribute('aria-pressed', String(pausado));
+  // D-21: pausa el movimiento ambiental y lo recuerda; hay un botón en la cinta y otro en el pie,
+  // y todos se mantienen en el mismo estado. `aria-pressed` dice si está pausado.
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-pausa-boton]');
+  const raiz = document.documentElement;
+  const mostrar = () => {
+    const pausado = raiz.hasAttribute('data-pausa');
+    botones.forEach((boton) => {
       const texto = pausado ? boton.dataset.reanudar! : boton.dataset.pausar!;
+      boton.setAttribute('aria-pressed', String(pausado));
       boton.setAttribute('aria-label', texto);
       boton.title = texto;
+      const t = boton.querySelector('[data-pausa-texto]');
+      if (t) t.textContent = texto;
       boton.querySelector<SVGElement>('[data-icono-pausa]')!.style.display = pausado ? 'none' : '';
       boton.querySelector<SVGElement>('[data-icono-play]')!.style.display = pausado ? '' : 'none';
-    };
+    });
+  };
+  botones.forEach((boton) =>
     boton.addEventListener('click', () => {
       const pausado = raiz.toggleAttribute('data-pausa');
       try { localStorage.setItem('sbg-pausa', pausado ? '1' : '0'); } catch { /* sin almacenamiento: vale solo esta visita */ }
       mostrar();
-    });
-    mostrar();
-  }
+    }),
+  );
+  mostrar();
 </script>
 
 <style>

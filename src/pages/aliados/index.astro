@@ -5,7 +5,9 @@ import { getHomeGallery } from '@/lib/content';
 import PageHeader from '@/components/layout/PageHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SPONSOR_KIND_ORDER, getSponsors } from '@/lib/content';
+import { getSiteSettings } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
+const redes = (await getSiteSettings()).social;
 const fotoCabecera = (await getHomeGallery())[5]?.image;
 
 const t = ui.partnersPage;
@@ -57,7 +59,10 @@ const groups = SPONSOR_KIND_ORDER.map((kind) => ({ kind, items: sponsors.filter(
       <div class="relative mx-auto max-w-sitio px-6 py-24">
         <h2 id="aliado-cta" class="max-w-texto text-2xl">{ui.partners.cta.title}</h2>
         <p class="mt-6 max-w-texto text-lg text-tenue">{ui.partners.cta.text}</p>
-        <div class="mt-12"><Button href={ui.joinCta.href} tone="oscuro">{ui.partners.cta.button}</Button></div>
+        <div class="mt-12 flex flex-wrap gap-3">
+          {redes.instagram && <Button href={redes.instagram} tone="oscuro">{ui.partners.cta.instagram}</Button>}
+          {redes.linkedin && <Button href={redes.linkedin} tone="oscuro" variant="secundario">{ui.partners.cta.linkedin}</Button>}
+        </div>
       </div>
     </section>
   </main>
