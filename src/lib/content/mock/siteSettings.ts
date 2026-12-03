@@ -11,20 +11,20 @@ export const siteSettings: SiteSettings = {
   shortName: 'SBG ESPOL',
   university: 'Escuela Superior Politécnica del Litoral',
   city: 'Guayaquil',
-  foundedYear: 2025,
+  foundedYear: 2026,
   description:
     'Grupo estudiantil de ESPOL que aprende AWS construyendo: talleres prácticos, charlas y proyectos en la nube en Guayaquil.',
-  contactEmail: 'todo-correo@sbg-espol.invalid',
-  social: {
-    meetup: 'https://todo-meetup.invalid/',
-    whatsapp: 'https://todo-whatsapp.invalid/',
-    instagram: 'https://todo-instagram.invalid/',
+    social: {
+    meetup: 'https://www.meetup.com/aws-sbg-at-polytech-college-of-the-coast-campus-prosperina/',
+    whatsapp: 'https://chat.whatsapp.com/Ek8cwkm5bzTHfHSKfUXvAg',
+    instagram: 'https://www.instagram.com/aws.sbg.espol/',
+    linkedin: 'https://www.linkedin.com/company/student-builder-group-at-espol',
   },
   currentTermYear: 2026,
   hero: {
-    eyebrow: 'Grupo estudiantil de AWS · ESPOL',
+    eyebrow: 'Comunidad de estudiantes politécnicos',
     title: 'Aprendemos la nube construyendo',
-    lead: 'Somos estudiantes de ESPOL que se juntan a desplegar proyectos reales en AWS, compartir lo que aprenden y llegar más lejos en equipo.',
+    lead: 'Estudiantes politécnicos apasionados por el Cloud Computing. Colaboramos, aprendemos y nos apoyamos para llegar más lejos en equipo.',
     primaryCta: { label: 'Únete al grupo', url: '/unete/' },
     secondaryCta: { label: 'Ver eventos', url: '/eventos/' },
   },
@@ -54,9 +54,9 @@ export const siteSettings: SiteSettings = {
     title: 'Un grupo hecho por estudiantes, para estudiantes',
     body: 'Formamos parte del programa AWS Student Builder Groups. Nos reunimos en el campus Gustavo Galindo para aprender servicios de la nube con las manos en el teclado. No necesitas experiencia previa: solo curiosidad y ganas de construir.',
     stats: [
-      { value: '12', label: 'eventos realizados' },
-      { value: '400+', label: 'asistentes' },
-      { value: '9', label: 'personas en el Core Team' },
+      { value: '7', label: 'personas en el Core Team' },
+      { value: '24 may', label: 'fundación, 2026' },
+      { value: '4', label: 'comunidades donde nos encuentras' },
     ],
   },
   faq: [

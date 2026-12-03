@@ -9,12 +9,13 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
   .filter(([, url]) => Boolean(url))
   .map(([key, url]) => ({ key, label: ui.social[key], url: url as string }));
 ---
-<footer class="pie border-t border-cuadricula-oscura-2 bg-pizarra-3 text-tiza">
+<footer class="pie bg-pizarra-3 text-tiza">
+  <div class="franja-color" aria-hidden="true"></div>
   <div class="mx-auto grid max-w-sitio gap-12 px-6 py-12 md:grid-cols-[2fr_1fr_1fr]">
     <div>
       <div class="flex items-center gap-3">
         <Chip size={48} />
-        <p class="text-xl font-semibold tracking-titulo">{settings.name}</p>
+        <p class="text-xl leading-tight font-semibold tracking-titulo">AWS Student Builder Group<br /><span class="text-tiza-tenue-2">at ESPOL</span></p>
       </div>
       <p class="etiqueta mt-3 text-tiza-tenue-2">{settings.university} · {settings.city}</p>
     </div>
