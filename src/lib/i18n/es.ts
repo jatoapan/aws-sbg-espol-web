@@ -98,6 +98,8 @@ export const ui = {
     upcoming: 'Próximos',
     past: 'Realizados',
     none: 'Todavía no hay eventos publicados.',
+    timeline: 'Año por año',
+    timelineLead: 'Cada celda es una semana del año.',
     back: 'Todos los eventos',
     about: 'Sobre el evento',
     talks: 'Charlas del evento',

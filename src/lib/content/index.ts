@@ -95,6 +95,13 @@ export async function getBitacora(now = new Date(), lang: Lang = DEFAULT_LANG): 
   return buildBitacora(await getEvents(lang), year, now);
 }
 
+/** Una bitácora por cada año con eventos, del más reciente al más antiguo (D-19, `/eventos/`). */
+export async function getBitacoras(now = new Date(), lang: Lang = DEFAULT_LANG): Promise<Bitacora[]> {
+  const events = await getEvents(lang);
+  const years = [...new Set(events.map((e) => guayaquilWallClock(e.startsAt).getUTCFullYear()))].sort((a, b) => b - a);
+  return years.flatMap((year) => buildBitacora(events, year, now) ?? []);
+}
+
 /** Eventos ya terminados, del más reciente al más antiguo. */
 export async function getPastEvents(limit?: number, now = new Date(), lang: Lang = DEFAULT_LANG): Promise<EventSummary[]> {
   const past = (await getEvents(lang)).filter((e) => eventEnd(e) <= now);
