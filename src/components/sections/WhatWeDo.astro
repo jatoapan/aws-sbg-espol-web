@@ -1,7 +1,8 @@
 ---
 /**
  * Qué hacemos: los pilares del grupo, editables en Ajustes del sitio.
- * Sin pilares no renderiza nada (ni el título). Entradas numeradas, como un cuaderno.
+ * Sin pilares no renderiza nada (ni el título). Entradas numeradas, como un cuaderno,
+ * sobre la banda pizarra con una ficha de color por pilar (D-20).
  */
 import PixelIcon from '@/components/ui/PixelIcon.astro';
 import type { Pillar } from '@/lib/content';
@@ -11,10 +12,12 @@ interface Props {
   pillars: Pillar[];
 }
 const { pillars } = Astro.props;
+// Ficha de color de cada pilar (D-20): rellenos sin texto; el ícono va en tinta (≥ 3:1).
+const fichas = ['celeste', 'violeta', 'naranja', 'menta', 'magenta'];
 ---
 {
   pillars.length > 0 && (
-    <section class="border-b border-cuadricula" aria-labelledby="que-hacemos-titulo">
+    <section class="pizarra" aria-labelledby="que-hacemos-titulo">
       <div class="mx-auto max-w-sitio px-6 py-24">
         <p class="etiqueta text-tenue">{ui.whatWeDo.eyebrow}</p>
         <h2 id="que-hacemos-titulo" class="mt-3 max-w-texto text-2xl">{ui.whatWeDo.title}</h2>
@@ -23,7 +26,9 @@ const { pillars } = Astro.props;
           {pillars.map((pillar, i) => (
             <li class="border-t border-tinta pt-6">
               <div class="flex items-start justify-between">
-                <PixelIcon name={pillar.icon} size={48} />
+                <span class="flex h-18 w-18 items-center justify-center text-tinta" style={`background:var(--color-${fichas[i % fichas.length]})`}>
+                  <PixelIcon name={pillar.icon} size={48} />
+                </span>
                 <span class="etiqueta text-tenue">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <h3 class="mt-6 text-xl">{pillar.title}</h3>

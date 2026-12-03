@@ -7,8 +7,12 @@
  */
 interface Props {
   class?: string;
+  /** Colores que no se dibujan (p. ej. `violeta` sobre una banda violeta). */
+  excluir?: string[];
+  /** Color del contorno de la celda "próxima". */
+  contorno?: string;
 }
-const { class: className } = Astro.props;
+const { class: className, excluir = [], contorno = 'celeste' } = Astro.props;
 
 const CELDA = 24;
 const bloques: Array<[number, number, string]> = [
@@ -35,8 +39,8 @@ const bloques: Array<[number, number, string]> = [
   aria-hidden="true"
   focusable="false"
 >
-  {bloques.map(([c, f, color]) => (
+  {bloques.filter(([, , color]) => !excluir.includes(color)).map(([c, f, color]) => (
     <rect x={c * CELDA} y={f * CELDA} width={CELDA} height={CELDA} style={`fill:var(--color-${color})`} />
   ))}
-  <rect x={11 * CELDA + 1} y={6 * CELDA + 1} width={CELDA - 2} height={CELDA - 2} fill="none" style="stroke:var(--color-celeste)" stroke-width="2" />
+  <rect x={11 * CELDA + 1} y={6 * CELDA + 1} width={CELDA - 2} height={CELDA - 2} fill="none" style={`stroke:var(--color-${contorno})`} stroke-width="2" />
 </svg>
