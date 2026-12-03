@@ -7,6 +7,7 @@
  * Ficha tipo bitácora: fecha, hora, lugar y modalidad en mono.
  */
 import Button from '@/components/ui/Button.astro';
+import Modalidad from '@/components/ui/Modalidad.astro';
 import type { EventSummary } from '@/lib/content';
 import { eventEnd } from '@/lib/content';
 import { dateLong, dayOf, monthShort, timeOf } from '@/lib/format';
@@ -63,7 +64,7 @@ const hora = event
             )}
             <div class="contents">
               <dt class="etiqueta border-b border-cuadricula py-3 pr-6 text-tenue">{t.format}</dt>
-              <dd class="etiqueta border-b border-cuadricula py-3 text-right">{ui.formats[event.format]}</dd>
+              <dd class="etiqueta border-b border-cuadricula py-3 text-right"><Modalidad format={event.format} /></dd>
             </div>
           </dl>
 

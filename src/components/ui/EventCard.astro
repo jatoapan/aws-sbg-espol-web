@@ -1,5 +1,6 @@
 ---
 /** Tarjeta de un evento para listados. Toda la tarjeta es el enlace (un solo destino). */
+import Modalidad from '@/components/ui/Modalidad.astro';
 import type { EventSummary } from '@/lib/content';
 import { dateShort } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
@@ -27,7 +28,7 @@ const { event } = Astro.props;
     <p class="etiqueta flex flex-wrap gap-x-3 text-tenue">
       <time datetime={event.startsAt}>{dateShort(event.startsAt)}</time>
       <span aria-hidden="true">·</span>
-      <span>{ui.formats[event.format]}</span>
+      <Modalidad format={event.format} />
     </p>
     <h3 class="mt-3 text-xl">
       <a href={`/eventos/${event.slug}/`} class="enlace-tarjeta">{event.title}</a>

@@ -1,0 +1,18 @@
+---
+/**
+ * Modalidad de un evento: un cuadro de color y su nombre (D-20). El color es refuerzo, no
+ * el dato: el texto siempre está. presencial = naranja, virtual = violeta, híbrido = magenta.
+ */
+import type { EventSummary } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  format: EventSummary['format'];
+}
+const { format } = Astro.props;
+const color = { presencial: 'naranja', virtual: 'violeta', hibrido: 'magenta' } as const;
+---
+<span class="inline-flex items-center gap-2">
+  <i class="block h-3 w-3 shrink-0" style={`background:var(--color-${color[format]})`} aria-hidden="true"></i>
+  {ui.formats[format]}
+</span>
