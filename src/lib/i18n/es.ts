@@ -150,6 +150,21 @@ export const ui = {
     visit: 'Visitar sitio',
   },
 
+  joinPage: {
+    eyebrow: 'Únete',
+    lead: 'No hay formularios ni registro: entras por los mismos canales que usamos nosotros.',
+    channels: 'Canales',
+    contact: '¿Dudas? Escríbenos a',
+    none: 'Pronto publicaremos los canales de contacto.',
+    about: {
+      meetup: 'Inscríbete a cada evento y recibe la convocatoria en tu correo.',
+      whatsapp: 'La comunidad para avisos, dudas y recomendaciones del día a día.',
+      instagram: 'Fotos, anuncios y resúmenes de cada evento.',
+      linkedin: 'Novedades del grupo y contactos profesionales.',
+      github: 'Repositorios y material de los talleres.',
+    },
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

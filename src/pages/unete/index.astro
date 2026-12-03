@@ -1,0 +1,55 @@
+---
+import PageHeader from '@/components/layout/PageHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import Faq from '@/components/sections/Faq.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSiteSettings } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+const t = ui.joinPage;
+const settings = await getSiteSettings();
+const order = ['meetup', 'whatsapp', 'instagram', 'linkedin', 'github'] as const;
+const channels = order.filter((key) => settings.social[key]).map((key) => ({
+  key,
+  label: ui.social[key],
+  url: settings.social[key] as string,
+  text: t.about[key],
+}));
+---
+<BaseLayout title={t.eyebrow} description={settings.join.text || t.lead}>
+  <main id="contenido">
+    <PageHeader eyebrow={t.eyebrow} title={settings.join.title} lead={settings.join.text || t.lead}>
+      <p class="mt-6 max-w-texto text-tenue">{t.lead}</p>
+    </PageHeader>
+
+    <section class="border-b border-cuadricula" aria-labelledby="canales-titulo">
+      <div class="mx-auto max-w-sitio px-6 py-24">
+        <h2 id="canales-titulo" class="text-xl">{t.channels}</h2>
+        {
+          channels.length === 0 ? (
+            <p class="mt-6 text-lg text-tenue">{t.none}</p>
+          ) : (
+            <ul class="mt-12 border-t border-tinta" role="list">
+              {channels.map((c, i) => (
+                <li class="grid items-center gap-x-12 gap-y-3 border-b border-cuadricula py-6 md:grid-cols-[1fr_auto]">
+                  <div>
+                    <p class="text-lg font-semibold">{c.label}</p>
+                    <p class="mt-1 max-w-texto text-tenue">{c.text}</p>
+                  </div>
+                  <Button href={c.url} variant={i === 0 ? 'primario' : 'secundario'}>{c.label}</Button>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {settings.contactEmail && (
+          <p class="mt-12 text-lg">
+            {t.contact} <a href={`mailto:${settings.contactEmail}`} class="enlace-volver">{settings.contactEmail}</a>
+          </p>
+        )}
+      </div>
+    </section>
+
+    <Faq items={settings.faq} />
+  </main>
+</BaseLayout>
