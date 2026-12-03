@@ -91,6 +91,22 @@ export const ui = {
 
   join: { eyebrow: 'Únete' },
 
+  events: {
+    eyebrow: 'Eventos',
+    title: 'Todo lo que hemos hecho y lo que viene',
+    lead: 'Talleres, charlas y sesiones de estudio en el campus y en línea.',
+    upcoming: 'Próximos',
+    past: 'Realizados',
+    none: 'Todavía no hay eventos publicados.',
+    back: 'Todos los eventos',
+    about: 'Sobre el evento',
+    talks: 'Charlas del evento',
+    partners: 'Con el apoyo de',
+    gallery: 'Fotos',
+    ended: 'Este evento ya terminó.',
+    tags: 'Temas',
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

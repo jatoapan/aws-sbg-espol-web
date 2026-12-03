@@ -171,3 +171,28 @@
     }
   }
 }
+
+/* --- Enlaces de página interna ------------------------------------------------ */
+@layer components {
+  .enlace-volver {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--color-azul);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .enlace-fila {
+    transition: background-color var(--duracion-rapida) var(--ease-salida);
+  }
+  @media (hover: hover) {
+    .enlace-fila:hover {
+      background: var(--color-superficie);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .enlace-fila {
+      transition: none;
+    }
+  }
+}

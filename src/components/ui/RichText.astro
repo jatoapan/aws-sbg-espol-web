@@ -1,0 +1,124 @@
+---
+/**
+ * Renderiza el texto enriquecido (Portable Text acotado, ver studio/schemaTypes/objects/richText.ts):
+ * párrafos, h2, h3, cita, negrita, cursiva, código, enlaces e imágenes. Sin dependencias.
+ * Un bloque o marca desconocido se ignora en vez de romper el build.
+ * El texto de Sanity se escapa solo: nada va con set:html.
+ */
+import type { RichText } from '@/lib/content';
+
+interface Props {
+  value: RichText;
+}
+const { value } = Astro.props;
+
+interface Span {
+  _type: 'span';
+  text: string;
+  marks?: string[];
+}
+interface MarkDef {
+  _key: string;
+  _type: string;
+  href?: string;
+}
+interface Block {
+  _type: 'block';
+  _key: string;
+  style?: string;
+  markDefs?: MarkDef[];
+  children?: Span[];
+}
+interface ImageBlock {
+  _type: 'imageWithAlt';
+  _key: string;
+  url?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+}
+
+/** Solo enlaces seguros: nunca `javascript:` ni `data:`. */
+const safeHref = (href?: string) => (href && /^(https?:\/\/|mailto:|\/|#)/i.test(href) ? href : undefined);
+const external = (href: string) => /^https?:\/\//i.test(href);
+
+const blocks = value as unknown as Array<Block | ImageBlock>;
+---
+<div class="prose">
+  {
+    blocks.map((block) => {
+      if (block._type === 'imageWithAlt') {
+        return block.url ? (
+          <img src={block.url} alt={block.alt ?? ''} width={block.width} height={block.height} loading="lazy" decoding="async" class="my-12 w-full rounded-md" />
+        ) : null;
+      }
+      if (block._type !== 'block') return null;
+      const content = (block.children ?? []).map((span) => {
+        const marks = span.marks ?? [];
+        let node: unknown = span.text;
+        const linkDef = (block.markDefs ?? []).find((d) => marks.includes(d._key) && d._type === 'link');
+        const href = safeHref(linkDef?.href);
+        return { text: span.text, strong: marks.includes('strong'), em: marks.includes('em'), code: marks.includes('code'), href };
+      });
+      const inner = content.map((c) => {
+        let el: any = c.text;
+        if (c.code) el = <code>{el}</code>;
+        if (c.em) el = <em>{el}</em>;
+        if (c.strong) el = <strong>{el}</strong>;
+        if (c.href) {
+          el = (
+            <a href={c.href} {...(external(c.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              {el}
+            </a>
+          );
+        }
+        return el;
+      });
+      switch (block.style) {
+        case 'h2':
+          return <h2>{inner}</h2>;
+        case 'h3':
+          return <h3>{inner}</h3>;
+        case 'blockquote':
+          return <blockquote>{inner}</blockquote>;
+        default:
+          return <p>{inner}</p>;
+      }
+    })
+  }
+</div>
+
+<style is:global>
+  .prose {
+    max-width: var(--container-texto);
+    font-size: var(--text-lg);
+  }
+  .prose > * + * {
+    margin-top: 1.5rem;
+  }
+  .prose h2 {
+    margin-top: 3rem;
+    font-size: var(--text-xl);
+  }
+  .prose h3 {
+    margin-top: 2rem;
+    font-size: var(--text-lg);
+  }
+  .prose blockquote {
+    border-left: 3px solid var(--color-celeste);
+    padding-left: 1.5rem;
+    color: var(--color-tenue);
+  }
+  .prose a {
+    color: var(--color-azul);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-superficie);
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+  }
+</style>

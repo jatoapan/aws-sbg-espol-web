@@ -1,0 +1,121 @@
+---
+import PageHeader from '@/components/layout/PageHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import RichText from '@/components/ui/RichText.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { eventEnd, getEvent, getEvents } from '@/lib/content';
+import { dateLong, timeOf } from '@/lib/format';
+import { ui } from '@/lib/i18n/es';
+
+export async function getStaticPaths() {
+  const events = await getEvents();
+  return events.map((e) => ({ params: { slug: e.slug } }));
+}
+
+const t = ui.events;
+const event = await getEvent(Astro.params.slug!);
+if (!event) return Astro.redirect('/404/');
+
+const finished = eventEnd(event) <= new Date();
+const hora = event.endsAt ? ui.upcoming.timeRange(timeOf(event.startsAt), timeOf(event.endsAt)) : timeOf(event.startsAt);
+const rows = [
+  { label: ui.upcoming.date, value: dateLong(event.startsAt) },
+  { label: ui.upcoming.time, value: hora },
+  event.venue && { label: ui.upcoming.place, value: event.venue.name },
+  { label: ui.upcoming.format, value: ui.formats[event.format] },
+].filter(Boolean) as Array<{ label: string; value: string }>;
+const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href : undefined;
+---
+<BaseLayout title={event.title} description={event.summary} image={image}>
+  <main id="contenido">
+    <PageHeader eyebrow={t.eyebrow} title={event.title} lead={event.summary}>
+      <p class="mt-6"><a href="/eventos/" class="enlace-volver">← {t.back}</a></p>
+    </PageHeader>
+
+    <section class="border-b border-cuadricula" aria-label={t.about}>
+      <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[1fr_480px] lg:gap-24">
+        <div>
+          {event.coverImage && (
+            <img
+              src={event.coverImage.url}
+              alt={event.coverImage.alt}
+              width={event.coverImage.width}
+              height={event.coverImage.height}
+              class="mb-12 w-full rounded-md"
+            />
+          )}
+          {event.body && <RichText value={event.body} />}
+          {event.tags.length > 0 && (
+            <ul class="mt-12 flex flex-wrap gap-3" role="list" aria-label={t.tags}>
+              {event.tags.map((tag) => <li class="etiqueta rounded-sm border border-cuadricula px-3 py-1 text-tenue">{tag}</li>)}
+            </ul>
+          )}
+        </div>
+
+        <aside>
+          <dl class="grid grid-cols-[auto_1fr] border-t border-tinta">
+            {rows.map((r) => (
+              <div class="contents">
+                <dt class="etiqueta border-b border-cuadricula py-3 pr-6 text-tenue">{r.label}</dt>
+                <dd class="etiqueta border-b border-cuadricula py-3 text-right">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {event.venue?.address && <p class="mt-3 text-sm text-tenue">{event.venue.address}</p>}
+          <div class="mt-12 flex flex-wrap gap-3">
+            {finished ? (
+              <p class="text-tenue">{t.ended}</p>
+            ) : (
+              event.registrationUrl && <Button href={event.registrationUrl}>{ui.upcoming.register}</Button>
+            )}
+            {event.venue?.mapUrl && <Button href={event.venue.mapUrl} variant="secundario">Ver mapa</Button>}
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    {event.talks.length > 0 && (
+      <section class="border-b border-cuadricula" aria-labelledby="ev-charlas">
+        <div class="mx-auto max-w-sitio px-6 py-24">
+          <h2 id="ev-charlas" class="text-xl">{t.talks}</h2>
+          <ul class="mt-12 max-w-texto border-t border-cuadricula" role="list">
+            {event.talks.map((talk) => (
+              <li class="border-b border-cuadricula">
+                <a href={`/charlas/${talk.slug}/`} class="enlace-fila block py-6">
+                  <span class="block text-lg font-medium">{talk.title}</span>
+                  <span class="etiqueta mt-1 block text-tenue">{talk.speakers.map((s) => s.name).join(' · ')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {event.gallery.length > 0 && (
+      <section class="border-b border-cuadricula" aria-labelledby="ev-fotos">
+        <div class="mx-auto max-w-sitio px-6 py-24">
+          <h2 id="ev-fotos" class="text-xl">{t.gallery}</h2>
+          <ul class="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4" role="list">
+            {event.gallery.map((img) => (
+              <li>
+                <img src={img.url} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-md object-cover" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {event.partners.length > 0 && (
+      <section aria-labelledby="ev-aliados">
+        <div class="mx-auto max-w-sitio px-6 py-24">
+          <h2 id="ev-aliados" class="text-xl">{t.partners}</h2>
+          <ul class="mt-6 flex flex-wrap gap-x-12 gap-y-3" role="list">
+            {event.partners.map((p) => <li class="text-lg font-semibold">{p.name}</li>)}
+          </ul>
+        </div>
+      </section>
+    )}
+  </main>
+</BaseLayout>

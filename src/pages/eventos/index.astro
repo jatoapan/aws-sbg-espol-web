@@ -1,0 +1,40 @@
+---
+import PageHeader from '@/components/layout/PageHeader.astro';
+import EventCard from '@/components/ui/EventCard.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { eventEnd, getEvents } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+const t = ui.events;
+const now = new Date();
+const all = await getEvents();
+const upcoming = all.filter((e) => eventEnd(e) > now).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+const past = all.filter((e) => eventEnd(e) <= now);
+const groups = [
+  { id: 'proximos', title: t.upcoming, events: upcoming },
+  { id: 'realizados', title: t.past, events: past },
+].filter((g) => g.events.length > 0);
+---
+<BaseLayout title={t.eyebrow} description={t.lead}>
+  <main id="contenido">
+    <PageHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+    {
+      groups.length === 0 ? (
+        <p class="mx-auto max-w-sitio px-6 py-24 text-lg text-tenue">{t.none}</p>
+      ) : (
+        groups.map((g) => (
+          <section class="border-b border-cuadricula" aria-labelledby={`${g.id}-titulo`}>
+            <div class="mx-auto max-w-sitio px-6 py-24">
+              <h2 id={`${g.id}-titulo`} class="text-xl">{g.title}</h2>
+              <ul class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3" role="list">
+                {g.events.map((event) => (
+                  <li class="flex"><EventCard event={event} /></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))
+      )
+    }
+  </main>
+</BaseLayout>
