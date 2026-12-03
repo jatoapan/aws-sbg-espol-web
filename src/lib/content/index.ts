@@ -8,6 +8,7 @@
 import { buildBitacora, type Bitacora } from './bitacora';
 import { eventEnd, guayaquilWallClock } from './dates';
 import { mockSource } from './mock';
+import { createMixedSource } from './mixed';
 import { createSanitySource } from './sanity';
 import type { ContentSource } from './source';
 import type {
@@ -34,7 +35,14 @@ export const DEFAULT_LANG: Lang = 'es';
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
 
-const source: ContentSource = projectId ? createSanitySource(projectId, dataset) : mockSource;
+// PUBLIC_CONTENT_MIX=1: Sanity donde hay contenido y ejemplo donde no. Solo en desarrollo.
+const mix = import.meta.env.PUBLIC_CONTENT_MIX === '1';
+if (mix && import.meta.env.PROD) {
+  throw new Error('PUBLIC_CONTENT_MIX=1 es solo para desarrollo: quítala del build de producción.');
+}
+const sanitySource = projectId ? createSanitySource(projectId, dataset) : undefined;
+const source: ContentSource =
+  sanitySource && mix ? createMixedSource(sanitySource, mockSource) : (sanitySource ?? mockSource);
 
 /** `true` mientras la web muestra datos de ejemplo: el layout lo avisa en pantalla. */
 export const isMockContent = source.name === 'mock';
