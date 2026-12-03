@@ -22,13 +22,13 @@ const resto = palabras.join(' ');
 <section class="border-b border-cuadricula" aria-labelledby="hero-titulo">
   <div class:list={['mx-auto grid max-w-sitio gap-12 px-6 py-24', bitacora && 'xl:grid-cols-[480px_672px] xl:items-center xl:py-30']}>
     <div>
-      {hero.eyebrow && <p class="etiqueta text-tenue">{hero.eyebrow}</p>}
-      <h1 id="hero-titulo" class="mt-6 text-3xl font-semibold tracking-display">
+      {hero.eyebrow && <p class="etiqueta entra text-tenue" style="--n:0">{hero.eyebrow}</p>}
+      <h1 id="hero-titulo" style="--n:1" class="entra mt-6 text-3xl font-semibold tracking-display">
         {resto}{resto && ' '}<span class="anotada">{ultima}<svg class="anotacion" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 3, 90 2, 130 5 S 185 9, 198 4" /></svg></span>
       </h1>
-      <p class="mt-12 max-w-texto text-lg text-tenue">{hero.lead}</p>
+      <p class="entra mt-12 max-w-texto text-lg text-tenue" style="--n:2">{hero.lead}</p>
       {(hero.primaryCta || hero.secondaryCta) && (
-        <div class="mt-12 flex flex-wrap gap-3">
+        <div class="entra mt-12 flex flex-wrap gap-3" style="--n:3">
           {hero.primaryCta && <Button href={hero.primaryCta.url}>{hero.primaryCta.label}</Button>}
           {hero.secondaryCta && <Button href={hero.secondaryCta.url} variant="secundario">{hero.secondaryCta.label}</Button>}
         </div>
@@ -39,6 +39,34 @@ const resto = palabras.join(' ');
 </section>
 
 <style>
+  /* Entrada del hero (emil): una vez por carga. Propósito: que el ojo lea en orden
+     (etiqueta, titular, entradilla, botones). Evento único, no se repite al navegar.
+     opacity + transform (compositor), --ease-salida, 240 ms y 60 ms de escalonado: los
+     cuatro terminan en 420 ms. `backwards` los deja ocultos durante su retraso. */
+  @keyframes entra {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .entra {
+    animation: entra var(--duracion-media) var(--ease-salida) backwards;
+    animation-delay: calc(var(--n, 0) * 60ms);
+  }
+  /* Movimiento reducido: sin desplazamiento, solo un fundido corto y sin retraso. */
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes entra {
+      from {
+        opacity: 0;
+        transform: none;
+      }
+    }
+    .entra {
+      animation-duration: var(--duracion-rapida);
+      animation-delay: 0ms;
+    }
+  }
+
   /* Anotación a mano: subrayado bajo la última palabra, por debajo del descendente
      para que nunca toque letras (5,2 px de aire a 42 px de cuerpo, 8,4 a 64 px). */
   .anotada {
