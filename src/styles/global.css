@@ -266,7 +266,7 @@
     }
     .ambiente-lienzo,
     .pausa-control {
-      display: none;
+      display: none !important; /* el estilo del pie está fuera de capa y ganaría */
     }
   }
 }
@@ -332,4 +332,12 @@
   .eyebrow::before { content: '// '; color: var(--color-celeste); }
   .banda-violeta .eyebrow::before { color: var(--color-blanco); }
   .papel-cuadriculado .eyebrow::before, :not(.pizarra) > .eyebrow::before { color: var(--color-azul); }
+}
+
+/* Botón de contorno sobre violeta: blanco (4,7:1); la tiza daba 4,3:1. */
+@layer utilities {
+  .banda-violeta .boton--oscuro.boton--secundario {
+    color: var(--color-blanco);
+    border-color: var(--color-blanco);
+  }
 }
