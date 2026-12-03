@@ -22,7 +22,7 @@ const groups = SPONSOR_KIND_ORDER.map((kind) => ({ kind, items: sponsors.filter(
                 <h2 id={`${g.kind}-titulo`} class="text-xl">{t.groups[g.kind]}</h2>
                 <ul class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3" role="list">
                   {g.items.map((s) => (
-                    <li class="rounded-md border border-cuadricula bg-blanco p-6">
+                    <li class="rounded-md border border-borde bg-blanco p-6">
                       <div class="flex h-24 items-center">
                         {s.logo ? (
                           <img src={s.logo.url} alt={s.logo.alt || s.name} loading="lazy" decoding="async" class="max-h-full max-w-full object-contain" />

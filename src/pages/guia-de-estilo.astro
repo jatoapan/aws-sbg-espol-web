@@ -20,6 +20,10 @@ const colores = [
   { nombre: 'celeste', hex: '#45a8f2', uso: 'Relleno de celdas, nunca texto sobre papel', clase: 'bg-celeste', texto: 'text-tinta' },
   { nombre: 'menta', hex: '#00d98b', uso: 'Relleno de hitos, nunca texto sobre papel', clase: 'bg-menta', texto: 'text-tinta' },
   { nombre: 'pizarra', hex: '#121722', uso: 'Bandas oscuras', clase: 'pizarra', texto: 'text-tiza' },
+  { nombre: 'pizarra-3', hex: '#0c111b', uso: 'Pie de página · tiza encima 17,6:1', clase: 'bg-pizarra-3', texto: 'text-tiza' },
+  { nombre: 'tiza-tenue-2', hex: '#b4bcc9', uso: 'Secundario sobre pizarra · 9,4:1', clase: 'bg-tiza-tenue-2', texto: 'text-tinta' },
+  { nombre: 'azul-claro', hex: '#7cc0f7', uso: 'Enlaces sobre pizarra · 9,2:1', clase: 'bg-azul-claro', texto: 'text-tinta' },
+  { nombre: 'borde', hex: '#c7ced8', uso: 'Borde de tarjeta · solo separa (1,5:1)', clase: 'bg-borde', texto: 'text-tinta' },
 ];
 
 const iconos = Object.keys(PIXEL_ICONS) as PixelIconName[];
@@ -121,7 +125,7 @@ const resto = palabras.join(' ');
         <h2 id="paleta" class="mt-3 text-2xl">Paleta</h2>
         <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {colores.map((c) => (
-            <li class="overflow-hidden rounded-md border border-cuadricula bg-blanco">
+            <li class="overflow-hidden rounded-md border border-borde bg-blanco">
               <div class:list={['flex h-28 items-end p-4', c.clase, c.texto]}>
                 <span class="etiqueta">{c.hex}</span>
               </div>
@@ -164,7 +168,7 @@ const resto = palabras.join(' ');
         <p class="mt-3 max-w-texto text-tenue">A sus dos tamaños de uso: 48 px en los pilares y 24 px en línea con texto.</p>
         <ul class="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
           {iconos.map((name) => (
-            <li class="flex flex-col items-center gap-3 rounded-md border border-cuadricula bg-blanco p-6">
+            <li class="flex flex-col items-center gap-3 rounded-md border border-borde bg-blanco p-6">
               <div class="flex items-end gap-6">
                 {[48, 24].map((size) => (
                   <svg viewBox="0 0 12 12" width={size} height={size} class="text-tinta" shape-rendering="crispEdges" aria-hidden="true">
