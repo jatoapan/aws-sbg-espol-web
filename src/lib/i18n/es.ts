@@ -105,7 +105,7 @@ export const ui = {
     timelineLead: 'Cada cuadro es una semana del año. Los de color son las semanas con un evento.',
     back: 'Todos los eventos',
     about: 'Sobre el evento',
-    talks: 'Charlas del evento',
+    talks: 'Programa',
     partners: 'Con el apoyo de',
     gallery: 'Fotos',
     ended: 'Este evento ya terminó.',

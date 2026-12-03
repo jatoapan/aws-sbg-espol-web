@@ -35,15 +35,6 @@ const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href 
     <section class="border-b border-cuadricula" aria-label={t.about}>
       <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[1fr_480px] lg:gap-24">
         <div>
-          {event.coverImage && (
-            <img
-              src={event.coverImage.url}
-              alt={event.coverImage.alt}
-              width={event.coverImage.width}
-              height={event.coverImage.height}
-              class="mb-12 w-full rounded-md"
-            />
-          )}
           {event.body && <RichText value={event.body} />}
           {event.tags.length > 0 && (
             <ul class="mt-12 flex flex-wrap gap-3" role="list" aria-label={t.tags}>
@@ -81,10 +72,11 @@ const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href 
           <ul class="mt-12 max-w-texto border-t border-cuadricula" role="list">
             {event.talks.map((talk) => (
               <li class="border-b border-cuadricula">
-                <a href={`/charlas/${talk.slug}/`} class="enlace-fila block py-6">
+                <div class="py-6">
                   <span class="block text-lg font-medium">{talk.title}</span>
                   <span class="etiqueta mt-1 block text-tenue">{talk.speakers.map((s) => s.name).join(' · ')}</span>
-                </a>
+                  <span class="mt-2 block max-w-texto text-tenue">{talk.summary}</span>
+                </div>
               </li>
             ))}
           </ul>

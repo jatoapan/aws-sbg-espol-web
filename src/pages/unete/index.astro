@@ -21,7 +21,6 @@ const channels = order.filter((key) => settings.social[key]).map((key) => ({
 <BaseLayout title={t.eyebrow} description={settings.join.text || t.lead}>
   <main id="contenido">
     <PageHeader foto={fotoCabecera} eyebrow={t.eyebrow} title={settings.join.title} lead={settings.join.text || t.lead} adorno="garabatos">
-      <p class="mt-6 max-w-texto text-tenue">{t.lead}</p>
     </PageHeader>
 
     <section class="border-b border-cuadricula" aria-labelledby="canales-titulo">
@@ -38,7 +37,7 @@ const channels = order.filter((key) => settings.social[key]).map((key) => ({
                     <p class="text-lg font-semibold">{c.label}</p>
                     <p class="mt-1 max-w-texto text-tenue">{c.text}</p>
                   </div>
-                  <Button href={c.url} variant={i === 0 ? 'primario' : 'secundario'}>{c.label}</Button>
+                  <Button href={c.url} variant={i === 0 ? 'primario' : 'secundario'}>Ir a {c.label}</Button>
                 </li>
               ))}
             </ul>
