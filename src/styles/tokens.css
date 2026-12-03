@@ -21,7 +21,7 @@
 
   /* Tinta */
   --color-tinta: #121722;        /* texto principal · 16,7:1 sobre papel */
-  --color-tenue: #565d6b;        /* texto secundario · 6,2:1 sobre papel */
+  --color-tenue: #474e5a;        /* texto secundario · 7,8:1 sobre papel, 7,2:1 sobre superficie */
 
   /* Acción: enlaces y botones sobre claro */
   --color-azul: #1a63c2;         /* 5,4:1 sobre papel; texto blanco encima 5,8:1 */

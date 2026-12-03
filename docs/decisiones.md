@@ -219,3 +219,27 @@ cinco puntos que contradecían el design-brief.
 **Consecuencias.** El h1 baja de 80 a 68 px como máximo. Por debajo de 360 px de ancho
 la bitácora se achica y deja de coincidir con el módulo (excepción documentada).
 Quien escriba el titular en Sanity debe terminarlo en la palabra clave.
+
+## D-18 · Resultado del gate de taste-skill y fotos de relleno
+_Fecha: 2026-12-03 · Estado: vigente_
+
+**Contexto.** Al cerrar la Fase 4, el gate de taste-skill dio `FAIL` con 45 hallazgos. La
+mayoría exige un modelo de página distinto al aprobado (D-15, D-17): una pantalla por
+sección, hero de `100svh`, imagen en cada sección, un contenedor `.wrap` único. La skill
+admite como máximo 5 excepciones por fallo, así que el gate no puede quedar en `PASS`
+sin rehacer la identidad.
+
+**Decisión.** Mantener la identidad y no tratar el gate como bloqueante en este proyecto.
+Se corrigieron los hallazgos reales:
+- `tenue` sube de `#565d6b` a `#474e5a` (7,2:1 sobre superficie, el fondo más exigente), así
+  el texto de párrafo cumple 7:1 (AAA) sobre todos los fondos.
+- Foco visible de las tarjetas de evento dibujado en el `::after` que cubre toda la tarjeta.
+- El eyebrow del hero dice qué es el grupo ("Grupo estudiantil de AWS · ESPOL"); el titular
+  se mantiene.
+- Objetivo táctil del logo de 44 px.
+Fotos de relleno de Wikimedia Commons (sin personas) en `public/images/placeholder/`,
+con su atribución en el pie solo mientras la web usa datos de ejemplo.
+
+**Consecuencias.** El gate seguirá marcando fallos de estructura (alturas de sección,
+`.wrap`, imágenes por sección). Ver `.taste-skill/gate.json` tras cada ronda. Cualquier
+foto nueva se registra en `docs/credits.md` y en `src/lib/placeholder-credits.ts`.

@@ -1,0 +1,29 @@
+---
+/**
+ * Créditos de las fotos de relleno. Las licencias CC BY-SA piden mostrar autor y licencia:
+ * el pie enlaza aquí mientras la web usa datos de ejemplo. Misma lista que docs/credits.md.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { placeholderCredits } from '@/lib/placeholder-credits';
+---
+<BaseLayout title="Créditos de las fotos" description="Autores y licencias de las fotos de relleno de este sitio." noindex>
+  <main id="contenido">
+    <section class="mx-auto max-w-sitio px-6 py-24" aria-labelledby="creditos-titulo">
+      <p class="etiqueta text-tenue">Créditos</p>
+      <h1 id="creditos-titulo" class="mt-3 text-2xl">Créditos de las fotos</h1>
+      <p class="mt-6 max-w-texto text-lg text-tenue">
+        Estas fotos son de relleno y se reemplazarán por fotos del grupo. Vienen de Wikimedia Commons.
+      </p>
+      <ul class="mt-12 max-w-texto border-t border-cuadricula" role="list">
+        {placeholderCredits.map((c) => (
+          <li class="border-b border-cuadricula py-6">
+            <a href={c.page} class="font-semibold underline underline-offset-4" target="_blank" rel="noopener noreferrer">{c.title}</a>
+            <p class="mt-1 text-tenue">
+              {c.author} · <a href={c.licenceUrl} class="underline underline-offset-4" target="_blank" rel="noopener noreferrer">{c.licence}</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>

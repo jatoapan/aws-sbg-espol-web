@@ -23,7 +23,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // La guía de estilo es interna (noindex).
-      filter: (page) => !page.includes('/guia-de-estilo/'),
+      filter: (page) => !page.includes('/guia-de-estilo/') && !page.includes('/creditos/'),
     }),
   ],
   vite: {

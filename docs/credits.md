@@ -13,10 +13,16 @@ reemplazan por fotos propias del grupo con autorización de quienes aparecen.
 
 ## Fotos de relleno (temporales)
 
-Todavía no hay. Se agregan en la Fase 4, en `public/images/placeholder/`.
+Solo se usan en los datos de ejemplo (`src/lib/content/mock/images.ts`) y se muestran
+únicamente mientras la web usa esos datos. Sin personas. Buscadas en Wikimedia Commons
+con `photos.mjs search` (solo licencias CC0, CC BY, CC BY-SA o dominio público) y revisadas
+a tamaño completo. La atribución se muestra en el pie (`src/lib/placeholder-credits.ts`):
+mantener las dos listas iguales.
 
 | Archivo | Qué muestra | Autor | Fuente (URL) | Licencia | Temporal |
 |---|---|---|---|---|---|
+| `photo-f50041916*.jpg` | Entrada del edificio de la FIEC (ESPOL), con un mural de mosaico | Yesi B. Valdez | https://commons.wikimedia.org/wiki/File:FACHADA_DE_FIEC2.jpg | CC BY-SA 4.0 | Sí: reemplazar por foto propia |
+| `photo-f120800147*.jpg` | Pasillo de un centro de datos entre racks (no es de ESPOL) | PiDatacenters | https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg | CC BY-SA 4.0 | Sí: reemplazar por foto propia |
 
 ## Gráficos propios
 

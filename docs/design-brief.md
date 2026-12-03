@@ -67,7 +67,7 @@ tiene algo así: no hay collage, partículas ni marquee.
 | `blanco` | `#ffffff` | Tarjetas sobre papel | — |
 | `cuadricula` | `#dde1e6` | Líneas de la cuadrícula. Decorativo, nunca texto | — |
 | `tinta` | `#121722` | Texto principal | 16,7:1 sobre papel |
-| `tenue` | `#565d6b` | Texto secundario | 6,2:1 sobre papel · 5,7:1 sobre superficie |
+| `tenue` | `#474e5a` | Texto secundario | 7,8:1 sobre papel · 7,2:1 sobre superficie (AAA) |
 | `azul` | `#1a63c2` | Enlaces y botón principal | 5,4:1 sobre papel · blanco encima 5,8:1 |
 | `azul-hondo` | `#134d99` | Hover y press del azul | más que el azul |
 | `celeste` | `#45a8f2` | **Relleno**: celdas de evento, selección de texto | tinta encima 7,0:1 · **sobre papel 2,4:1: no es texto** |

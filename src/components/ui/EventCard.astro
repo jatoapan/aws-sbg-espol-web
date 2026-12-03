@@ -48,12 +48,10 @@ const { event } = Astro.props;
     position: absolute;
     inset: 0;
   }
-  .enlace-tarjeta:focus-visible {
-    outline: none;
-  }
+  /* El ::after hace que toda la tarjeta sea el enlace. El anillo de foco es el estándar
+     del sitio (sobre el título) y además el borde de la tarjeta se marca. */
   .tarjeta:has(.enlace-tarjeta:focus-visible) {
-    outline: 3px solid var(--color-azul);
-    outline-offset: 3px;
+    border-color: var(--color-tinta);
   }
   .tarjeta {
     transition: border-color var(--duracion-rapida) var(--ease-salida);

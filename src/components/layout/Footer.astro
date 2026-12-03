@@ -1,5 +1,5 @@
 ---
-import { getSiteSettings } from '@/lib/content';
+import { getSiteSettings, isMockContent } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
 const settings = await getSiteSettings();
@@ -40,6 +40,12 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
           )}
         </ul>
       </div>
+    )}
+    {isMockContent && (
+      <p class="text-sm text-tenue md:col-span-3">
+        Fotos de relleno de Wikimedia Commons:
+        <a href="/creditos/" class="enlace-pie">autores y licencias</a>.
+      </p>
     )}
   </div>
 </footer>

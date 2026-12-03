@@ -1,0 +1,49 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f50041916.jpg",
+   "files": [
+    "photo-f50041916-500.jpg",
+    "photo-f50041916-960.jpg",
+    "photo-f50041916.jpg"
+   ],
+   "id": "f50041916",
+   "alt": "FACHADA DE FIEC2",
+   "by": "Yesi B. Valdez",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:FACHADA_DE_FIEC2.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f120800147-960.jpg",
+   "files": [
+    "photo-f120800147-500.jpg",
+    "photo-f120800147-960.jpg"
+   ],
+   "id": "f120800147",
+   "alt": "Racks Amravati Data Center",
+   "by": "PiDatacenters",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f20348432.jpg",
+   "files": [
+    "photo-f20348432-500.jpg",
+    "photo-f20348432-960.jpg",
+    "photo-f20348432.jpg"
+   ],
+   "id": "f20348432",
+   "alt": "Wikimedia Foundation Servers-8055 13",
+   "by": "Victorgrigas",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_13.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

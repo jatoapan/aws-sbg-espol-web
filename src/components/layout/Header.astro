@@ -9,7 +9,7 @@ const isCurrent = (href: string) => path.startsWith(href);
 ---
 <header class="relative border-b border-cuadricula bg-papel">
   <div class="mx-auto flex h-18 max-w-sitio items-center justify-between gap-6 px-6">
-    <a href="/" class="flex items-baseline gap-3" aria-label={`${settings.name}: inicio`}>
+    <a href="/" class="flex min-h-11 items-center gap-3" aria-label={`${settings.name}: inicio`}>
       <span class="text-xl font-semibold tracking-titulo">{settings.shortName}</span>
       <span class="etiqueta hidden text-tenue xl:inline">AWS Student Builder Group</span>
     </a>

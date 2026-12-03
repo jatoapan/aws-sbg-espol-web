@@ -1,5 +1,6 @@
 import type { Event, SponsorSummary, TalkSummary } from '../types';
 import { daysFromNow, paragraphs } from './helpers';
+import { fiecFachada, pasilloRacks } from './images';
 import { sponsors } from './sponsors';
 import { talks } from './talks';
 
@@ -15,7 +16,7 @@ const partner = (slug: string): SponsorSummary => {
 /**
  * Eventos de ejemplo. El primero siempre es futuro (fecha relativa al build) para
  * que la sección "Próximo evento" tenga algo que mostrar en desarrollo.
- * Las fotos se agregan cuando haya imágenes de relleno (ver docs/credits.md).
+ * Dos eventos llevan fotos de relleno (mock/images.ts, docs/credits.md).
  */
 export const events: Event[] = [
   {
@@ -34,18 +35,20 @@ export const events: Event[] = [
     startsAt: '2026-10-17T23:00:00.000Z', endsAt: '2026-10-18T01:00:00.000Z',
     summary: 'Desplegamos APIs sin servidores y aprendimos a vigilar los costos desde el primer día.',
     format: 'presencial', venue: { name: 'Laboratorio de ejemplo, FIEC' },
+    coverImage: pasilloRacks,
     isMilestone: false, showOnHome: true, attendees: 64, tags: ['Lambda', 'Serverless'],
     body: paragraphs('Una tarde de manos al teclado con Lambda, API Gateway y DynamoDB.'),
-    gallery: [], talks: [talkSummary('primera-api-sin-servidores')], partners: [partner('comunidad-dev-gye')],
+    gallery: [pasilloRacks], talks: [talkSummary('primera-api-sin-servidores')], partners: [partner('comunidad-dev-gye')],
   },
   {
     _id: 'event-5', lang: 'es', title: 'Taller de contenedores', slug: 'taller-contenedores',
     startsAt: '2026-08-22T22:00:00.000Z',
     summary: 'Docker, ECR y ECS Fargate en un solo taller, con una app de ejemplo del grupo.',
     format: 'hibrido', venue: { name: 'Sala de ejemplo, Biblioteca Central' },
+    coverImage: fiecFachada,
     isMilestone: true, milestoneLabel: 'Primer evento híbrido del grupo',
     showOnHome: true, attendees: 85, tags: ['Contenedores', 'ECS'],
-    gallery: [], talks: [talkSummary('docker-a-ecs')], partners: [],
+    gallery: [fiecFachada], talks: [talkSummary('docker-a-ecs')], partners: [],
   },
   {
     _id: 'event-4', lang: 'es', title: 'Noche de certificaciones', slug: 'noche-de-certificaciones',
