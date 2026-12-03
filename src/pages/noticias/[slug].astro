@@ -1,4 +1,5 @@
 ---
+import { getHomeGallery } from '@/lib/content';
 import PageHeader from '@/components/layout/PageHeader.astro';
 import RichText from '@/components/ui/RichText.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -14,10 +15,11 @@ const t = ui.news;
 const post = await getNewsPost(Astro.params.slug!);
 if (!post) return Astro.redirect('/404/');
 const image = post.coverImage ? new URL(post.coverImage.url, Astro.site).href : undefined;
+const fotoCabecera = (await getHomeGallery())[0]?.image;
 ---
 <BaseLayout title={post.title} description={post.excerpt} image={image} type="article">
   <main id="contenido">
-    <PageHeader eyebrow={dateLong(post.publishedAt)} title={post.title} lead={post.excerpt}>
+    <PageHeader foto={fotoCabecera} eyebrow={dateLong(post.publishedAt)} title={post.title} lead={post.excerpt}>
       <p class="mt-6"><a href="/noticias/" class="enlace-volver">← {t.back}</a></p>
     </PageHeader>
     <article>

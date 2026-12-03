@@ -1,4 +1,5 @@
 ---
+import { getHomeGallery } from '@/lib/content';
 import PageHeader from '@/components/layout/PageHeader.astro';
 import Button from '@/components/ui/Button.astro';
 import RichText from '@/components/ui/RichText.astro';
@@ -14,10 +15,11 @@ export async function getStaticPaths() {
 const t = ui.talks;
 const talk = await getTalk(Astro.params.slug!);
 if (!talk) return Astro.redirect('/404/');
+const fotoCabecera = (await getHomeGallery())[3]?.image;
 ---
 <BaseLayout title={talk.title} description={talk.summary}>
   <main id="contenido">
-    <PageHeader eyebrow={`${t.eyebrow} · ${t.levels[talk.level]}`} title={talk.title} lead={talk.summary}>
+    <PageHeader foto={fotoCabecera} eyebrow={`${t.eyebrow} · ${t.levels[talk.level]}`} title={talk.title} lead={talk.summary}>
       <p class="mt-6"><a href="/charlas/" class="enlace-volver">← {t.back}</a></p>
     </PageHeader>
 

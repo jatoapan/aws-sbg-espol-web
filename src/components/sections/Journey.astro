@@ -5,19 +5,21 @@ import Decoracion from '@/components/ui/Decoracion.astro';
  * Cada entrada enlaza a su evento. Sin hitos no renderiza nada (ni el título).
  * Una de las bandas oscuras de la portada (design-brief §3, D-20).
  */
-import type { EventSummary } from '@/lib/content';
+import type { Bitacora, EventSummary } from '@/lib/content';
+import BitacoraSection from './Bitacora.astro';
 import { dateShort, yearOf } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
 
 interface Props {
   milestones: EventSummary[];
+  /** La bitácora del año: 52 semanas, debajo de los hitos. */
+  bitacora?: Bitacora;
 }
-const { milestones } = Astro.props;
+const { milestones, bitacora } = Astro.props;
 ---
 {
-  milestones.length > 0 && (
+  (milestones.length > 0 || bitacora) && (
     <section class="pizarra resplandor relative overflow-hidden" aria-labelledby="trayectoria-titulo">
-      <Decoracion variante="nodos" class="pointer-events-none absolute top-8 right-6 hidden lg:block" />
       <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[480px_1fr] lg:gap-24">
         <div>
           <p class="etiqueta text-tiza-tenue">{ui.journey.eyebrow}</p>
@@ -37,6 +39,12 @@ const { milestones } = Astro.props;
             </li>
           ))}
         </ol>
+        {bitacora && (
+          <div class="grid items-center gap-12 lg:col-span-2 lg:grid-cols-[672px_1fr]">
+            <BitacoraSection bitacora={bitacora} />
+            <Decoracion variante="nodos" class="pointer-events-none mx-auto hidden h-auto w-full max-w-[300px] lg:block" />
+          </div>
+        )}
       </div>
     </section>
   )

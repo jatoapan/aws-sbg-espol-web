@@ -29,7 +29,8 @@ const { eyebrow, title, lead, id = 'titulo-pagina', adorno = 'cuadritos', foto }
         <img src={foto.url} alt={foto.alt} width={foto.width} height={foto.height} loading="eager" decoding="async" class="aspect-[4/3] w-full object-cover" />
       </div>
     ) : (
-      <Decoracion variante={adorno} class="pointer-events-none absolute right-6 bottom-6 hidden lg:block" />
+      <Decoracion variante={adorno} class="pointer-events-none absolute right-6 bottom-6 hidden h-auto max-w-[240px] lg:block" />
     )}
+    {foto && <Decoracion variante={adorno} class="pointer-events-none absolute right-[380px] bottom-8 hidden h-auto w-36 xl:block" />}
   </div>
 </header>

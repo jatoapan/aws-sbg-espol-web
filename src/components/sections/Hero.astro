@@ -6,15 +6,15 @@ import Decoracion from '@/components/ui/Decoracion.astro';
  * Sobre la banda pizarra con su cuadrícula (D-19, que actualiza D-17).
  */
 import Button from '@/components/ui/Button.astro';
-import type { Bitacora, SiteSettings } from '@/lib/content';
-import BitacoraSection from './Bitacora.astro';
+import type { GalleryPhoto, SiteSettings } from '@/lib/content';
 import Particulas from './Particulas.astro';
 
 interface Props {
   hero: SiteSettings['hero'];
-  bitacora?: Bitacora;
+  /** Hasta 3 fotos del grupo para el collage de la derecha. */
+  photos?: GalleryPhoto[];
 }
-const { hero, bitacora } = Astro.props;
+const { hero, photos = [] } = Astro.props;
 
 // El subrayado va bajo la última palabra: así funciona con cualquier título de Sanity.
 const palabras = hero.title.trim().split(/\s+/);
@@ -24,7 +24,7 @@ const resto = palabras.join(' ');
 <section class="pizarra resplandor relative overflow-hidden" aria-labelledby="hero-titulo">
       <Decoracion variante="garabatos" class="pointer-events-none absolute top-6 left-1/2 hidden opacity-80 2xl:block" />
   <Particulas />
-  <div class:list={['relative mx-auto grid max-w-sitio gap-12 px-6 py-24', bitacora && 'xl:grid-cols-[480px_672px] xl:items-center xl:py-30']}>
+  <div class:list={['relative mx-auto grid max-w-sitio gap-12 px-6 py-24', photos.length > 0 && 'lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 lg:py-30']}>
     <div>
       {hero.eyebrow && <p class="etiqueta eyebrow entra text-tenue" style="--n:0">{hero.eyebrow}</p>}
       <h1 id="hero-titulo" style="--n:1" class="entra mt-6 text-3xl font-semibold tracking-display">
@@ -38,7 +38,19 @@ const resto = palabras.join(' ');
         </div>
       )}
     </div>
-    <BitacoraSection bitacora={bitacora} />
+    {photos.length > 0 && (
+      <div class="entra relative grid grid-cols-3 grid-rows-2 gap-3 sm:gap-4" style="--n:2">
+        {photos.map(({ image }, i) => (
+          <div
+            class:list={['foto-esquina relative overflow-hidden rounded-md', i === 0 ? 'col-span-2 row-span-2' : '']}
+            data-c={i}
+          >
+            <img src={image.url} alt={image.alt} width={image.width} height={image.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" class="h-full w-full object-cover" style={i === 0 ? 'aspect-ratio:4/5' : 'aspect-ratio:1/1'} />
+          </div>
+        ))}
+        <Decoracion variante="cuadritos" class="pointer-events-none absolute -top-8 -left-10 hidden w-28 opacity-90 sm:block" />
+      </div>
+    )}
   </div>
 </section>
 

@@ -63,7 +63,7 @@ const puntos: Array<[number, number, string]> = [[1, 0, 'celeste'], [11, 0, 'mag
 )}
 {variante === 'pixeles' && (
   <svg class:list={[className, 'ambiente flota']} viewBox="0 0 14 8" width="196" height="112" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-    {nube.flatMap((fila, y) => [...fila].map((ch, x) => ch === '#' ? <rect x={x} y={y} width="1" height="1" style="fill:var(--color-tiza)" /> : null))}
+    {nube.flatMap((fila, y) => [...fila].map((ch, x) => ch === '#' ? <rect x={x} y={y} width="1" height="1" style="fill:var(--color-tiza);opacity:0.28" /> : null))}
     {puntos.map(([x, y, c]) => <rect class="parpadea" x={x} y={y} width="1" height="1" style={`fill:var(--color-${c})`} />)}
   </svg>
 )}

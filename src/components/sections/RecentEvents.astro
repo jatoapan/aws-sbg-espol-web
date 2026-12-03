@@ -1,5 +1,4 @@
 ---
-import Decoracion from '@/components/ui/Decoracion.astro';
 /** Eventos recientes: los últimos terminados. Sin eventos no renderiza nada. */
 import Button from '@/components/ui/Button.astro';
 import EventCard from '@/components/ui/EventCard.astro';
@@ -14,7 +13,6 @@ const { events } = Astro.props;
 {
   events.length > 0 && (
     <section class="relative overflow-hidden border-b border-cuadricula" aria-labelledby="recientes-titulo">
-      <Decoracion variante="garabatos" class="pointer-events-none absolute right-6 top-4 hidden lg:block [&_*]:stroke-tinta" />
       <div class="mx-auto max-w-sitio px-6 py-24">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <div>
