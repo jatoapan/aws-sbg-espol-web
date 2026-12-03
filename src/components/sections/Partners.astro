@@ -1,4 +1,5 @@
 ---
+import Decoracion from '@/components/ui/Decoracion.astro';
 /**
  * Aliados y sponsors activos. Sin aliados no renderiza nada (ni el título).
  * Con logo se muestra el logo; sin él, el nombre en texto. Los logos de terceros
@@ -15,11 +16,12 @@ const { sponsors } = Astro.props;
 ---
 {
   sponsors.length > 0 && (
-    <section class="border-b border-cuadricula" aria-labelledby="aliados-titulo">
+    <section class="relative overflow-hidden border-b border-cuadricula" aria-labelledby="aliados-titulo">
+      <Decoracion variante="pixeles" class="pointer-events-none absolute -bottom-2 right-6 hidden opacity-90 lg:block" />
       <div class="mx-auto max-w-sitio px-6 py-24">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p class="etiqueta text-tenue">{ui.partners.eyebrow}</p>
+            <p class="etiqueta eyebrow text-tenue">{ui.partners.eyebrow}</p>
             <h2 id="aliados-titulo" class="mt-3 text-2xl">{ui.partners.title}</h2>
           </div>
           <Button href="/aliados/" variant="secundario">{ui.partners.all}</Button>

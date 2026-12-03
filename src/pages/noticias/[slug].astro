@@ -28,7 +28,7 @@ const image = post.coverImage ? new URL(post.coverImage.url, Astro.site).href : 
         <RichText value={post.body} />
         {post.relatedEvent && (
           <p class="mt-12 border-t border-cuadricula pt-6">
-            <span class="etiqueta text-tenue">{t.related}: </span>
+            <span class="etiqueta eyebrow text-tenue">{t.related}: </span>
             <a href={`/eventos/${post.relatedEvent.slug}/`} class="enlace-volver">{post.relatedEvent.title}</a>
           </p>
         )}

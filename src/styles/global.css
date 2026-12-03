@@ -302,3 +302,34 @@
     .ficha-cifra { transition: none; }
   }
 }
+
+/* Dos bloques de color en la esquina de una foto: la huella de la cuadrícula del grupo (D-22). */
+@layer components {
+  /* Dos bloques de color en la esquina de cada foto: la huella de la cuadrícula del grupo. */
+  .foto-esquina::before,
+  .foto-esquina::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--c1);
+    pointer-events: none;
+  }
+  .foto-esquina::after {
+    right: 24px;
+    bottom: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--c2);
+    transform: translateY(0);
+  }
+  .foto-esquina[data-c='0'] { --c1: var(--color-magenta); --c2: var(--color-celeste); }
+  .foto-esquina[data-c='1'] { --c1: var(--color-menta); --c2: var(--color-violeta); }
+  .foto-esquina[data-c='2'] { --c1: var(--color-naranja); --c2: var(--color-magenta); }
+  .foto-esquina[data-c='3'] { --c1: var(--color-celeste); --c2: var(--color-rojo); }
+  .eyebrow::before { content: '// '; color: var(--color-celeste); }
+  .banda-violeta .eyebrow::before { color: var(--color-blanco); }
+  .papel-cuadriculado .eyebrow::before, :not(.pizarra) > .eyebrow::before { color: var(--color-azul); }
+}

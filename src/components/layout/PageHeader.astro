@@ -17,7 +17,7 @@ const { eyebrow, title, lead, id = 'titulo-pagina', adorno = 'cuadritos' } = Ast
 ---
 <header class="pizarra resplandor relative overflow-hidden">
   <div class="relative mx-auto max-w-sitio px-6 py-24">
-    {eyebrow && <p class="etiqueta text-tenue">{eyebrow}</p>}
+    {eyebrow && <p class="etiqueta eyebrow text-tenue">{eyebrow}</p>}
     <h1 id={id} class="mt-3 max-w-texto text-2xl font-semibold tracking-display">{title}</h1>
     {lead && <p class="mt-6 max-w-texto text-lg text-tenue">{lead}</p>}
     <slot />
