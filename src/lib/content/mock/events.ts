@@ -1,6 +1,6 @@
 import type { Event, SponsorSummary, TalkSummary } from '../types';
 import { daysFromNow, paragraphs } from './helpers';
-import { fiecFachada, pasilloRacks } from './images';
+import { conmutadorCables, fiecFachada, guayasDesdeSantaAna, lasPenas, pasilloRacks, placaCircuito } from './images';
 import { sponsors } from './sponsors';
 import { talks } from './talks';
 
@@ -55,23 +55,25 @@ export const events: Event[] = [
     startsAt: '2026-06-12T23:00:00.000Z',
     summary: 'Personas certificadas contaron cómo estudiaron y armamos grupos de estudio por examen.',
     format: 'presencial', isMilestone: true, milestoneLabel: 'Arrancan los grupos de estudio',
+    coverImage: lasPenas,
     showOnHome: true, attendees: 52, tags: ['Certificación'],
-    gallery: [], talks: [talkSummary('cloud-practitioner-seis-semanas')], partners: [],
+    gallery: [lasPenas, conmutadorCables], talks: [talkSummary('cloud-practitioner-seis-semanas')], partners: [],
   },
   {
     _id: 'event-3', lang: 'es', title: 'Datos en tiempo real desde el campus', slug: 'datos-tiempo-real',
     startsAt: '2026-04-24T22:00:00.000Z',
     summary: 'Sensores, streaming y un tablero en vivo: un caso armado con datos del propio campus.',
-    format: 'presencial', isMilestone: false, showOnHome: false, attendees: 38, tags: ['IoT', 'Kinesis'],
-    gallery: [], talks: [talkSummary('datos-tiempo-real-kinesis')], partners: [partner('club-robotica')],
+    format: 'presencial', coverImage: placaCircuito, isMilestone: false, showOnHome: true, attendees: 38, tags: ['IoT', 'Kinesis'],
+    gallery: [placaCircuito], talks: [talkSummary('datos-tiempo-real-kinesis')], partners: [partner('club-robotica')],
   },
   {
     _id: 'event-2', lang: 'es', title: 'Introducción a la nube de AWS', slug: 'introduccion-a-la-nube',
     startsAt: '2026-01-23T22:00:00.000Z',
     summary: 'La primera sesión abierta: qué es la nube, cómo crear una cuenta y cómo no gastar de más.',
     format: 'presencial', isMilestone: true, milestoneLabel: 'Primera sesión abierta a todo el campus',
+    coverImage: guayasDesdeSantaAna,
     showOnHome: true, attendees: 120, tags: ['Fundamentos'],
-    gallery: [], talks: [], partners: [partner('laboratorio-software')],
+    gallery: [guayasDesdeSantaAna], talks: [], partners: [partner('laboratorio-software')],
   },
   {
     _id: 'event-1', lang: 'es', title: 'Lanzamiento del grupo', slug: 'lanzamiento-del-grupo',

@@ -23,6 +23,10 @@ mantener las dos listas iguales.
 |---|---|---|---|---|---|
 | `photo-f50041916*.jpg` | Entrada del edificio de la FIEC (ESPOL), con un mural de mosaico | Yesi B. Valdez | https://commons.wikimedia.org/wiki/File:FACHADA_DE_FIEC2.jpg | CC BY-SA 4.0 | Sí: reemplazar por foto propia |
 | `photo-f120800147*.jpg` | Pasillo de un centro de datos entre racks (no es de ESPOL) | PiDatacenters | https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg | CC BY-SA 4.0 | Sí: reemplazar por foto propia |
+| `photo-f736187*.jpg` | Vista del río Guayas y el centro de Guayaquil desde el cerro Santa Ana | Marc Figueras (Oersted) | https://commons.wikimedia.org/wiki/File:Guayas_from_Santa_Ana.JPG | Dominio público | Sí: reemplazar por foto propia |
+| `photo-f113714930*.jpg` | Placa de circuito grabada a mano | Tinux | https://commons.wikimedia.org/wiki/File:Circuit_board_after_manual_etching.jpg | CC0 | Sí: reemplazar por foto propia |
+| `photo-f4556037*.jpg` | Cables de red en un conmutador | ShakataGaNai | https://commons.wikimedia.org/wiki/File:Network_switches.jpg | CC BY-SA 3.0 | Sí: reemplazar por foto propia |
+| `photo-f59899878*.jpg` | Vista desde las Peñas (Guayaquil) hacia el río | Diegoarielvega | https://commons.wikimedia.org/wiki/File:Barrio_Las_Pe%C3%B1as,_Guayaquil,_Ecuador.jpg | CC BY-SA 4.0 | Sí: reemplazar por foto propia |
 
 ## Gráficos propios
 

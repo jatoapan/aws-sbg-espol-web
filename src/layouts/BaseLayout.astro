@@ -8,7 +8,7 @@
 import '@/styles/global.css';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
-import { getSiteSettings, isMockContent } from '@/lib/content';
+import { getSiteSettings } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
 interface Props {
@@ -63,13 +63,6 @@ const ogImage = image ?? settings.defaultOgImage?.url;
     >
       {ui.skipToContent}
     </a>
-    {
-      isMockContent && (
-        <p role="note" class="border-b border-cuadricula bg-superficie px-6 py-2 text-center text-sm text-tenue">
-          {ui.mockNotice}
-        </p>
-      )
-    }
     <Header />
     <slot />
     <Footer />

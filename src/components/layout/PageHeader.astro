@@ -3,7 +3,6 @@
  * Encabezado de una página interna: etiqueta, h1 y entradilla, sobre la banda pizarra con
  * un mosaico de bloques a la derecha desde 1024 px (D-20). El h1 es único por página.
  */
-import Mosaico from '@/components/ui/Mosaico.astro';
 
 interface Props {
   eyebrow?: string;
@@ -19,6 +18,5 @@ const { eyebrow, title, lead, id = 'titulo-pagina' } = Astro.props;
     <h1 id={id} class="mt-3 max-w-texto text-2xl font-semibold tracking-display">{title}</h1>
     {lead && <p class="mt-6 max-w-texto text-lg text-tenue">{lead}</p>}
     <slot />
-    <Mosaico class="pointer-events-none absolute right-6 bottom-0 hidden lg:block" />
   </div>
 </header>
