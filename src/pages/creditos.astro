@@ -17,9 +17,9 @@ import { placeholderCredits } from '@/lib/placeholder-credits';
       <ul class="mt-12 max-w-texto border-t border-cuadricula" role="list">
         {placeholderCredits.map((c) => (
           <li class="border-b border-cuadricula py-6">
-            <a href={c.page} class="font-semibold underline underline-offset-4" target="_blank" rel="noopener noreferrer">{c.title}</a>
+            <a href={c.page} class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" target="_blank" rel="noopener noreferrer">{c.title}</a>
             <p class="mt-1 text-tenue">
-              {c.author} · <a href={c.licenceUrl} class="underline underline-offset-4" target="_blank" rel="noopener noreferrer">{c.licence}</a>
+              {c.author} · <a href={c.licenceUrl} class="inline-flex min-h-11 items-center underline underline-offset-4" target="_blank" rel="noopener noreferrer">{c.licence}</a>
             </p>
           </li>
         ))}
