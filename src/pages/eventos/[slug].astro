@@ -68,6 +68,7 @@ const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href 
             ) : (
               event.registrationUrl && <Button href={event.registrationUrl}>{ui.upcoming.register}</Button>
             )}
+            {!finished && <Button href={`/eventos/${event.slug}.ics`} variant="secundario">{ui.addToCalendar}</Button>}
             {event.venue?.mapUrl && <Button href={event.venue.mapUrl} variant="secundario">Ver mapa</Button>}
           </div>
         </aside>

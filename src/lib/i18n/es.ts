@@ -11,6 +11,8 @@ export const ui = {
     'Datos de ejemplo: la web aún no está conectada a Sanity. Los nombres, fechas y enlaces no son reales.',
   menu: 'Menú',
   newTab: '(se abre en otra pestaña)',
+  whatsappFlotante: 'Únete por WhatsApp',
+  addToCalendar: 'Añadir a mi calendario',
 
   nav: [
     { label: 'Eventos', href: '/eventos/' },

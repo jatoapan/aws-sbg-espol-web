@@ -1,10 +1,14 @@
 ---
+import SocialIcon from '@/components/ui/SocialIcon.astro';
 import Chip from '@/components/ui/Chip.astro';
 import Button from '@/components/ui/Button.astro';
 import { getSiteSettings } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
 const settings = await getSiteSettings();
+const redes = (Object.entries(settings.social) as Array<[keyof typeof ui.social, string | undefined]>)
+  .filter(([, url]) => Boolean(url))
+  .map(([key, url]) => ({ key, label: ui.social[key], url: url as string }));
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path.startsWith(href);
 ---
@@ -32,7 +36,8 @@ const isCurrent = (href: string) => path.startsWith(href);
     <details class="menu md:hidden" data-menu>
       <summary class="boton boton--secundario">{ui.menu}</summary>
       <nav class="absolute inset-x-0 top-full z-20 border-b border-cuadricula bg-papel px-6 pb-6 pt-3" aria-label="Principal">
-        <ul class="divide-y divide-cuadricula">
+        <Button href={ui.joinCta.href} class="w-full">{ui.joinCta.label}</Button>
+        <ul class="mt-3 divide-y divide-cuadricula">
           {ui.nav.map((item) => (
             <li>
               <a
@@ -45,7 +50,15 @@ const isCurrent = (href: string) => path.startsWith(href);
             </li>
           ))}
         </ul>
-        <Button href={ui.joinCta.href} class="mt-6 w-full">{ui.joinCta.label}</Button>
+        <ul class="mt-6 flex gap-2" role="list" aria-label={ui.footer.follow}>
+          {redes.map((r) => (
+            <li>
+              <a href={r.url} class="flex h-12 w-12 items-center justify-center rounded-md border border-cuadricula" target="_blank" rel="noopener noreferrer">
+                <SocialIcon name={r.key} size={22} /><span class="sr-only">{r.label} {ui.newTab}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </details>
   </div>

@@ -22,7 +22,7 @@ const sponsors = await getSponsors();
 ---
 <BaseLayout>
   <main id="contenido">
-    <Hero hero={settings.hero} photos={photos.slice(0, 3)} />
+    <Hero hero={settings.hero} photos={photos.slice(0, 3)} upcoming={upcoming} />
     <Cinta events={recent} />
     <UpcomingEvent event={upcoming} />
     <CurrentTeam team={team} />

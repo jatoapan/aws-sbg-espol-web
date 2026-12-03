@@ -6,6 +6,7 @@
  * dentro de un <main id="contenido"> que pone la propia página.
  */
 import '@/styles/global.css';
+import WhatsAppFlotante from '@/components/ui/WhatsAppFlotante.astro';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
 import { getSiteSettings } from '@/lib/content';
@@ -66,5 +67,6 @@ const ogImage = image ?? settings.defaultOgImage?.url;
     <Header />
     <slot />
     <Footer />
+    <WhatsAppFlotante url={settings.social.whatsapp} />
   </body>
 </html>

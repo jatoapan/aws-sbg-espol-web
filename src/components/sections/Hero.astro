@@ -6,15 +6,18 @@ import Decoracion from '@/components/ui/Decoracion.astro';
  * Sobre la banda pizarra con su cuadrícula (D-19, que actualiza D-17).
  */
 import Button from '@/components/ui/Button.astro';
-import type { GalleryPhoto, SiteSettings } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+import type { EventSummary, GalleryPhoto, SiteSettings } from '@/lib/content';
 import Particulas from './Particulas.astro';
 
 interface Props {
   hero: SiteSettings['hero'];
   /** Hasta 3 fotos del grupo para el collage de la derecha. */
   photos?: GalleryPhoto[];
+  /** El próximo evento: si faltan 30 días o menos se anuncia bajo los botones. */
+  upcoming?: Pick<EventSummary, 'title' | 'slug' | 'startsAt'>;
 }
-const { hero, photos = [] } = Astro.props;
+const { hero, photos = [], upcoming } = Astro.props;
 
 // El subrayado va bajo la última palabra: así funciona con cualquier título de Sanity.
 const palabras = hero.title.trim().split(/\s+/);
@@ -37,6 +40,14 @@ const resto = palabras.join(' ');
           {hero.secondaryCta && <Button href={hero.secondaryCta.url} variant="secundario" tone="oscuro">{hero.secondaryCta.label}</Button>}
         </div>
       )}
+      {upcoming && (
+        <p class="entra mt-6 hidden text-tiza-tenue-2" style="--n:4" data-hero-cuenta data-starts-at={upcoming.startsAt} data-days={ui.upcoming.countdown.days} data-day={ui.upcoming.countdown.day} data-today={ui.upcoming.countdown.today} data-left={ui.upcoming.countdown.left}>
+          <a href={`/eventos/${upcoming.slug}/`} class="enlace-pie-hero inline-flex min-h-11 flex-wrap items-center gap-x-3 underline underline-offset-4">
+            <span class="etiqueta rounded-sm bg-menta px-2 py-1 text-tinta" data-hero-cuenta-texto></span>
+            <span>{upcoming.title}</span>
+          </a>
+        </p>
+      )}
     </div>
     {photos.length > 0 && (
       <div class="entra relative grid grid-cols-3 grid-rows-2 gap-3 sm:gap-4" style="--n:2">
@@ -53,6 +64,18 @@ const resto = palabras.join(' ');
     )}
   </div>
 </section>
+
+<script>
+  // Cuenta regresiva en días de Guayaquil (UTC−5): solo se muestra si el evento es dentro de 30 días o menos.
+  document.querySelectorAll<HTMLElement>('[data-hero-cuenta]').forEach((p) => {
+    const dia = (ms: number) => Math.floor((ms - 5 * 3600 * 1000) / 86_400_000);
+    const falta = dia(Date.parse(p.dataset.startsAt ?? '')) - dia(Date.now());
+    if (Number.isNaN(falta) || falta < 0 || falta > 30) return;
+    const texto = p.querySelector<HTMLElement>('[data-hero-cuenta-texto]')!;
+    texto.textContent = falta === 0 ? p.dataset.today! : `${p.dataset.left} ${falta} ${falta === 1 ? p.dataset.day : p.dataset.days}`;
+    p.classList.remove('hidden');
+  });
+</script>
 
 <style>
   /* Entrada del hero (emil): una vez por carga. Propósito: que el ojo lea en orden

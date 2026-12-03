@@ -1,0 +1,24 @@
+---
+/**
+ * Botón fijo de WhatsApp para móvil (el canal principal del grupo): abajo a la derecha, solo
+ * hasta 768 px. Sin enlace de WhatsApp en Ajustes no renderiza nada.
+ */
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import { ui } from '@/lib/i18n/es';
+
+interface Props { url?: string }
+const { url } = Astro.props;
+---
+{
+  url && (
+    <a
+      href={url}
+      class="whatsapp-flotante fixed right-4 bottom-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-md bg-menta px-4 font-medium text-tinta shadow-lg md:hidden"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <SocialIcon name="whatsapp" size={22} />
+      {ui.whatsappFlotante}<span class="sr-only"> {ui.newTab}</span>
+    </a>
+  )
+}
