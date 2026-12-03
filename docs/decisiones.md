@@ -243,3 +243,21 @@ con su atribución en el pie solo mientras la web usa datos de ejemplo.
 **Consecuencias.** El gate seguirá marcando fallos de estructura (alturas de sección,
 `.wrap`, imágenes por sección). Ver `.taste-skill/gate.json` tras cada ronda. Cualquier
 foto nueva se registra en `docs/credits.md` y en `src/lib/placeholder-credits.ts`.
+
+## D-19 · Revisión de movimiento y paleta, por etapas
+_Fecha: 2026-12-03 · Estado: vigente (etapa 1)_
+
+**Contexto.** Tras la Fase 5 se revisó el sitio contra las referencias: las 10 páginas de
+contenido son 100 % papel y se ven planas (tarjeta blanca sobre papel: 1,08:1). El usuario
+aprobó una mejora en tres etapas; D-15 y D-17 **no cambian** hasta que él lo apruebe.
+
+**Decisión (etapa 1).**
+- Cuatro tokens nuevos, sin uso visible todavía: `pizarra-3`, `tiza-tenue-2`, `azul-claro`
+  y `borde`. Su contraste lo fija `tests/unit/contraste.test.ts`.
+- Subrayado del titular que se dibuja y entrada escalonada del hero: una vez por carga,
+  `transform`/`opacity`/`stroke-dashoffset`, con movimiento reducido ya terminados.
+- "Semana X de 52" y un cursor sobre la semana en curso en la bitácora.
+
+**Consecuencias.** La semana en curso se calcula en el build y un script mínimo la corrige
+en el navegador (hora de Guayaquil), igual que D-12; sin él quedaría vieja entre builds.
+Etapas 2 y 3 (tarjetas con borde, franja por año, hero sobre pizarra) esperan aprobación.

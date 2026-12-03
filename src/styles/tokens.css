@@ -38,6 +38,12 @@
   --color-tiza: #f6f7f4;         /* texto sobre pizarra · 16,7:1 */
   --color-tiza-tenue: #a3abb9;   /* secundario sobre pizarra · 7,8:1 */
 
+  /* Etapa 1 de la revisión (D-19): más peso oscuro disponible. Aún sin uso en pantallas. */
+  --color-pizarra-3: #0c111b;    /* pie de página: más hondo que la pizarra · tiza encima 17,6:1 */
+  --color-tiza-tenue-2: #b4bcc9; /* secundario sobre pizarra y pizarra-2 · 9,4:1 / 8,3:1 */
+  --color-azul-claro: #7cc0f7;   /* enlace, subrayado y foco sobre pizarra · 9,2:1 (el azul da 3,1:1) */
+  --color-borde: #c7ced8;        /* borde de tarjeta sobre papel · SOLO separación visual, 1,5:1, nunca control */
+
   /* --- Tipografía -------------------------------------------------------- */
   --font-*: initial;
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;

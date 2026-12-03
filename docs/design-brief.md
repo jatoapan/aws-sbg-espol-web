@@ -75,6 +75,10 @@ tiene algo así: no hay collage, partículas ni marquee.
 | `pizarra` | `#121722` | Banda oscura | — |
 | `tiza` / `tiza-tenue` | `#f6f7f4` / `#a3abb9` | Texto sobre pizarra | 16,7:1 / 7,8:1 |
 | celeste, menta sobre pizarra | | Acento de texto en banda oscura | 7,0:1 / 9,7:1 |
+| `pizarra-3` | `#0c111b` | Pie de página (D-19) | tiza encima 17,6:1 |
+| `tiza-tenue-2` | `#b4bcc9` | Secundario sobre pizarra, más legible que `tiza-tenue` (D-19) | 9,4:1 sobre pizarra · 8,3:1 sobre pizarra-2 |
+| `azul-claro` | `#7cc0f7` | Enlace, subrayado y foco sobre pizarra (el `azul` da 3,1:1 ahí) (D-19) | 9,2:1 sobre pizarra |
+| `borde` | `#c7ced8` | Borde de tarjeta sobre papel. Solo separa, nunca es el único indicio de un control | 1,5:1 (no cumple 3:1) |
 
 Reglas:
 - La paleta por defecto de Tailwind está borrada: **solo existen estos colores.**
