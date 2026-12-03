@@ -1,0 +1,52 @@
+---
+import PageHeader from '@/components/layout/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SPONSOR_KIND_ORDER, getSponsors } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+const t = ui.partnersPage;
+const sponsors = await getSponsors();
+const groups = SPONSOR_KIND_ORDER.map((kind) => ({ kind, items: sponsors.filter((s) => s.kind === kind) })).filter((g) => g.items.length > 0);
+---
+<BaseLayout title="Aliados" description={t.lead}>
+  <main id="contenido">
+    <PageHeader eyebrow="Aliados" title={t.title} lead={t.lead} />
+    {
+      groups.length === 0 ? (
+        <p class="mx-auto max-w-sitio px-6 py-24 text-lg text-tenue">{t.none}</p>
+      ) : (
+        <section aria-label={t.title}>
+          <div class="mx-auto max-w-sitio px-6 py-24">
+            {groups.map((g, i) => (
+              <div class:list={[i > 0 && 'mt-12']} role="group" aria-labelledby={`${g.kind}-titulo`}>
+                <h2 id={`${g.kind}-titulo`} class="text-xl">{t.groups[g.kind]}</h2>
+                <ul class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3" role="list">
+                  {g.items.map((s) => (
+                    <li class="rounded-md border border-cuadricula bg-blanco p-6">
+                      <div class="flex h-24 items-center">
+                        {s.logo ? (
+                          <img src={s.logo.url} alt={s.logo.alt || s.name} loading="lazy" decoding="async" class="max-h-full max-w-full object-contain" />
+                        ) : (
+                          <p class="text-lg font-semibold">{s.name}</p>
+                        )}
+                      </div>
+                      {s.logo && <p class="mt-3 font-semibold">{s.name}</p>}
+                      {s.description && <p class="mt-3 text-tenue">{s.description}</p>}
+                      {s.url && (
+                        <p class="mt-3">
+                          <a href={s.url} class="enlace-volver" target="_blank" rel="noopener noreferrer">
+                            {t.visit}<span class="sr-only"> de {s.name} {ui.newTab}</span>
+                          </a>
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </main>
+</BaseLayout>

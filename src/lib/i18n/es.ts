@@ -137,6 +137,19 @@ export const ui = {
     related: 'Sobre el evento',
   },
 
+  partnersPage: {
+    title: 'Con quién construimos',
+    lead: 'Organizaciones, comunidades y empresas que hacen posible los eventos del grupo.',
+    none: 'Todavía no hay aliados publicados.',
+    groups: {
+      sponsor: 'Sponsors',
+      aliado: 'Aliados',
+      comunidad: 'Comunidades',
+      institucional: 'Instituciones',
+    },
+    visit: 'Visitar sitio',
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',
