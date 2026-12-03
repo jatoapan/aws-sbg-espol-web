@@ -44,6 +44,15 @@ export function createSanitySource(projectId: string, dataset: string): ContentS
           'Sanity no tiene el documento "Ajustes del sitio". Créalo en el Studio (docs/sanity-setup.md).',
         );
       }
+      const faltan = [
+        ['name', settings.name],
+        ['shortName', settings.shortName],
+        ['hero.title', settings.hero?.title],
+        ['hero.lead', settings.hero?.lead],
+      ].filter(([, v]) => !v).map(([k]) => k);
+      if (faltan.length > 0) {
+        throw new Error(`Faltan campos obligatorios en "Ajustes del sitio" de Sanity: ${faltan.join(', ')}. Complétalos en el Studio y vuelve a publicar.`);
+      }
       return settings;
     },
     listEvents: (lang) => fetch<EventSummary[]>(QUERIES.events, { lang }),
@@ -167,7 +176,7 @@ const SITE_SETTINGS = `*[_id == "siteSettings"][0]{
   "social": coalesce(social{ meetup, whatsapp, instagram, linkedin, github }, {}),
   currentTermYear,
   "defaultOgImage": defaultOgImage${IMAGE},
-  "hero": hero{ eyebrow, title, lead, "primaryCta": primaryCta${LINK}, "secondaryCta": secondaryCta${LINK} },
+  "hero": coalesce(hero{ eyebrow, title, lead, "primaryCta": primaryCta${LINK}, "secondaryCta": secondaryCta${LINK} }, {}),
   "pillars": coalesce(pillars[]{ title, text, icon }, []),
   "about": {
     "title": coalesce(about.title, ""),
