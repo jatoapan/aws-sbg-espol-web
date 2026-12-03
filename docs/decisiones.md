@@ -274,3 +274,19 @@ celdas vacías en `pizarra-2` y líneas `cuadricula-oscura-2`; el cursor de la s
 va en tiza. Dentro de una banda pizarra, `text-tenue` se lee como `tiza-tenue-2`.
 **Consecuencias.** Portada: hero, Trayectoria y pie oscuros; el resto, papel. Las demás
 páginas siguen con encabezado en papel y solo el pie oscuro.
+
+## D-20 · Más oscuro y más color, con los colores del grupo
+_Fecha: 2026-12-03 · Estado: vigente. Reemplaza la regla "sin violeta ni magenta" del brief_
+
+**Contexto.** Las referencias (flyer del grupo, logos de AWS, los otros cuatro repositorios)
+son casi todas oscuras y con bloques de color. El sitio seguía viéndose claro y plano. El
+usuario pidió más bandas oscuras, alternar claro y oscuro, y usar esos colores.
+
+**Decisión.** Tres colores nuevos medidos de las capturas: `violeta #9048fc`, `magenta
+#e4306c`, `naranja #ed7100`. Igual que celeste y menta, son **rellenos** y no texto. Cada
+uno lleva una restricción de contraste fijada en `tests/unit/contraste.test.ts`. Las bandas
+oscuras dejan de limitarse a "no seguidas": se alternan oscuro, claro y color.
+No se usan logos ni gráficos de AWS: solo sus colores, como paleta.
+
+**Consecuencias.** El significado de la bitácora (celeste evento, menta hito, borde próximo)
+no cambia; los colores nuevos son para modalidad, mosaico y bandas.

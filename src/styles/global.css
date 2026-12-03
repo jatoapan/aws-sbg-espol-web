@@ -216,4 +216,21 @@
   .pizarra .text-tenue {
     color: var(--color-tiza-tenue-2);
   }
+  .pizarra .border-tinta {
+    border-color: var(--color-tiza);
+  }
+  .pizarra .border-cuadricula {
+    border-color: var(--color-cuadricula-oscura-2);
+  }
+  /* Banda de color violeta (D-20): texto blanco (4,7:1), foco blanco. */
+  .banda-violeta {
+    background-color: var(--color-violeta);
+    color: var(--color-blanco);
+  }
+  .banda-violeta .text-tenue {
+    color: var(--color-blanco);
+  }
+  .banda-violeta :focus-visible {
+    outline-color: var(--color-blanco);
+  }
 }

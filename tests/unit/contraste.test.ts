@@ -35,6 +35,8 @@ const PARES: Array<[string, string, number]> = [
   ['tiza', 'pizarra-3', 7],
   ['tiza-tenue-2', 'pizarra', 7],
   ['tiza-tenue-2', 'pizarra-2', 7],
+  ['blanco', 'violeta', 4.5],
+  ['tinta', 'naranja', 4.5],
   ['tiza-tenue-2', 'pizarra-3', 7],
   ['azul-claro', 'pizarra-3', 7],
   ['azul-claro', 'pizarra', 7],
@@ -47,6 +49,11 @@ describe('contraste de los pares de texto', () => {
       assert.ok(contraste(texto, fondo) >= minimo, `${texto}/${fondo} = ${contraste(texto, fondo).toFixed(2)}`);
     });
   }
+
+  test('el magenta no lleva texto: ni tinta ni blanco llegan a 4,5:1 encima', () => {
+    assert.ok(contraste('tinta', 'magenta') < 4.5);
+    assert.ok(contraste('blanco', 'magenta') < 4.5);
+  });
 
   test('el borde de tarjeta solo separa: no se usa como único indicio de un control', () => {
     assert.ok(contraste('borde', 'papel') < 3);

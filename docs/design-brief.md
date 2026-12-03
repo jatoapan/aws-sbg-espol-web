@@ -79,13 +79,14 @@ tiene algo así: no hay collage, partículas ni marquee.
 | `tiza-tenue-2` | `#b4bcc9` | Secundario sobre pizarra, más legible que `tiza-tenue` (D-19) | 9,4:1 sobre pizarra · 8,3:1 sobre pizarra-2 |
 | `azul-claro` | `#7cc0f7` | Enlace, subrayado y foco sobre pizarra (el `azul` da 3,1:1 ahí) (D-19) | 9,2:1 sobre pizarra |
 | `cuadricula-oscura-2` | `#323b4f` | Líneas de la bitácora sobre `pizarra-2`. Decorativo, nunca texto (D-19) | — |
+| `violeta` / `magenta` / `naranja` | `#9048fc` / `#e4306c` / `#ed7100` | **Rellenos** de bloque y banda (D-20). Nunca texto de color. Violeta: texto blanco encima 4,7:1. Naranja: tinta encima 5,9:1. Magenta: sin texto encima | — |
 | `borde` | `#c7ced8` | Borde de tarjeta sobre papel. Solo separa, nunca es el único indicio de un control | 1,5:1 (no cumple 3:1) |
 
 Reglas:
 - La paleta por defecto de Tailwind está borrada: **solo existen estos colores.**
 - Celeste y menta **solo como relleno** sobre claro. Como texto, únicamente sobre pizarra.
 - **Pizarra una vez por página** (o dos en la portada, nunca seguidas), más el pie de página en `pizarra-3` en todas. Desde D-19 el hero de la portada es una de esas bandas, con la cuadrícula visible detrás del texto (D-17 punto 1 queda reemplazado); Trayectoria es la otra, y "Únete" va sobre papel para no pegarse al pie.
-- **Sin violeta, lila ni magenta.** Sin degradados.
+- **Sin degradados.** Violeta, magenta y naranja existen desde D-20, solo como relleno (ver tabla). Lila y rosa pastel siguen fuera.
 
 ## 4. Tipografía
 

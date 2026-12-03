@@ -43,7 +43,15 @@
   --color-tiza-tenue-2: #b4bcc9; /* secundario sobre pizarra y pizarra-2 · 9,4:1 / 8,3:1 */
   --color-azul-claro: #7cc0f7;   /* enlace, subrayado y foco sobre pizarra · 9,2:1 (el azul da 3,1:1) */
   --color-cuadricula-oscura-2: #323b4f; /* líneas de la bitácora sobre pizarra-2 · decorativo, nunca texto */
-  --color-borde: #c7ced8;        /* borde de tarjeta sobre papel · SOLO separación visual, 1,5:1, nunca control */
+  --color-borde: #c7ced8;
+
+  /* Colores de bloque (D-20): los de los cuadros del flyer del grupo y de los íconos de
+     servicios de AWS, medidos de las capturas de referencia. Son RELLENOS, nunca texto:
+     blanco sobre violeta 4,7:1; tinta sobre naranja 5,9:1; sobre magenta ningún texto llega
+     a 4,5:1, así que el magenta no lleva texto encima. */
+  --color-violeta: #9048fc;
+  --color-magenta: #e4306c;
+  --color-naranja: #ed7100;        /* borde de tarjeta sobre papel · SOLO separación visual, 1,5:1, nunca control */
 
   /* --- Tipografía -------------------------------------------------------- */
   --font-*: initial;
