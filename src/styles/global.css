@@ -96,6 +96,11 @@
     background-size: var(--spacing-celda) var(--spacing-celda);
   }
 
+  /* Enlace de página interna sobre pizarra: el azul solo da 3,1:1 ahí; azul-claro 9,2:1. */
+  .pizarra .enlace-volver {
+    color: var(--color-azul-claro);
+  }
+
   /* La bitácora sobre pizarra (D-19): lienzo en pizarra-2 con líneas más claras que el fondo. */
   .pizarra .papel-cuadriculado {
     background-color: var(--color-pizarra-2);
