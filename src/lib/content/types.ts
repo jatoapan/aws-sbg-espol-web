@@ -59,6 +59,8 @@ export interface Venue {
   mapUrl?: string;
 }
 
+export type EventKind = 'taller' | 'charla' | 'hackathon' | 'meetup' | 'externo' | 'otro';
+
 /** Resumen de un evento para listados y tarjetas. */
 export interface EventSummary {
   _id: string;
@@ -70,6 +72,12 @@ export interface EventSummary {
   /** Una o dos frases; se usa en tarjetas, meta description y Open Graph. */
   summary: string;
   format: EventFormat;
+  /** Qué clase de evento es. `externo`: uno en el que participamos, organizado por otros. */
+  kind: EventKind;
+  /** Quién lo organiza (sobre todo en eventos externos). */
+  organizer?: string;
+  /** Ponentes del evento. Para varias presentaciones usa `program`. */
+  speakers: Speaker[];
   venue?: Venue;
   coverImage?: ImageRef;
   /** Enlace externo de inscripción (Meetup, etc.). No hay registro propio (D-06). */
@@ -87,15 +95,13 @@ export interface EventSummary {
 export interface Event extends EventSummary {
   body?: RichText;
   gallery: ImageRef[];
-  talks: TalkSummary[];
+  program: ProgramItem[];
   partners: SponsorSummary[];
 }
 
 // ---------------------------------------------------------------------------
-// Charlas
+// Ponentes y programa (viven dentro de un evento; no hay "charlas" aparte)
 // ---------------------------------------------------------------------------
-
-export type TalkLevel = 'introductorio' | 'intermedio' | 'avanzado';
 
 export interface Speaker {
   name: string;
@@ -107,24 +113,11 @@ export interface Speaker {
   url?: string;
 }
 
-export interface TalkSummary {
-  _id: string;
-  lang: Lang;
+/** Una sesión dentro de un evento con varias presentaciones. */
+export interface ProgramItem {
   title: string;
-  slug: string;
-  date: IsoDate;
-  summary: string;
-  level: TalkLevel;
-  topics: string[];
+  summary?: string;
   speakers: Speaker[];
-}
-
-export interface Talk extends TalkSummary {
-  body?: RichText;
-  slidesUrl?: string;
-  recordingUrl?: string;
-  /** Evento donde se dio la charla, si lo hay. */
-  event?: Pick<EventSummary, 'title' | 'slug' | 'startsAt'>;
 }
 
 // ---------------------------------------------------------------------------

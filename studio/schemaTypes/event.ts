@@ -63,6 +63,60 @@ export const event = defineType({
       },
       validation: (r) => r.required(),
     }),
+    defineField({
+      name: 'kind',
+      title: 'Tipo de evento',
+      type: 'string',
+      group: 'main',
+      initialValue: 'taller',
+      description: '«Evento externo» es uno organizado por otros en el que participamos.',
+      options: {
+        list: [
+          {title: 'Taller', value: 'taller'},
+          {title: 'Charla', value: 'charla'},
+          {title: 'Hackathon', value: 'hackathon'},
+          {title: 'Meetup', value: 'meetup'},
+          {title: 'Evento externo (participamos)', value: 'externo'},
+          {title: 'Otro', value: 'otro'},
+        ],
+      },
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'organizer',
+      title: 'Quién lo organiza',
+      type: 'string',
+      group: 'main',
+      description: 'Sobre todo para eventos externos. Para los propios, déjalo vacío.',
+    }),
+    defineField({
+      name: 'speakers',
+      title: 'Ponentes',
+      type: 'array',
+      group: 'main',
+      description: 'Para una sola charla o un taller con ponente. Con varias presentaciones usa «Programa».',
+      of: [defineArrayMember({type: 'speaker'})],
+    }),
+    defineField({
+      name: 'program',
+      title: 'Programa (varias presentaciones)',
+      type: 'array',
+      group: 'main',
+      description: 'Solo si el evento tiene varias sesiones, por ejemplo un hackathon con charlas.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'sesion',
+          title: 'Sesión',
+          fields: [
+            defineField({name: 'title', title: 'Título', type: 'string', validation: (r) => r.required()}),
+            defineField({name: 'summary', title: 'Resumen', type: 'text', rows: 2}),
+            defineField({name: 'speakers', title: 'Ponentes', type: 'array', of: [defineArrayMember({type: 'speaker'})]}),
+          ],
+          preview: {select: {title: 'title', subtitle: 'speakers.0.name'}},
+        }),
+      ],
+    }),
     defineField({name: 'venue', title: 'Lugar', type: 'venue', group: 'main'}),
     defineField({
       name: 'registrationUrl',
@@ -119,13 +173,6 @@ export const event = defineType({
       description: 'Desmárcalo para que sus fotos no salgan en la galería de inicio. Sigue en /eventos/.',
     }),
 
-    defineField({
-      name: 'talks',
-      title: 'Charlas',
-      type: 'array',
-      group: 'links',
-      of: [defineArrayMember({type: 'reference', to: [{type: 'talk'}]})],
-    }),
     defineField({
       name: 'partners',
       title: 'Aliados y sponsors del evento',

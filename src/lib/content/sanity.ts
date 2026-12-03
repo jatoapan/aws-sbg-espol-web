@@ -14,8 +14,6 @@ import type {
   NewsSummary,
   SiteSettings,
   Sponsor,
-  Talk,
-  TalkSummary,
   TeamMember,
 } from './types';
 
@@ -51,8 +49,6 @@ export function createSanitySource(projectId: string, dataset: string): ContentS
     listEvents: (lang) => fetch<EventSummary[]>(QUERIES.events, { lang }),
     getEvent: (slug, lang) => fetch<Event | undefined>(QUERIES.event, { slug, lang }),
     listEventsWithGallery: (lang) => fetch<Event[]>(QUERIES.eventsWithGallery, { lang }),
-    listTalks: (lang) => fetch<TalkSummary[]>(QUERIES.talks, { lang }),
-    getTalk: (slug, lang) => fetch<Talk | undefined>(QUERIES.talk, { slug, lang }),
     listNews: (lang) => fetch<NewsSummary[]>(QUERIES.news, { lang }),
     getNewsPost: (slug, lang) => fetch<NewsPost | undefined>(QUERIES.newsPost, { slug, lang }),
     listTeamMembers: (lang) => fetch<TeamMember[]>(QUERIES.teamMembers, { lang }),
@@ -112,6 +108,9 @@ const EVENT_SUMMARY_FIELDS = `
   endsAt,
   summary,
   format,
+  "kind": coalesce(kind, "taller"),
+  organizer,
+  "speakers": coalesce(speakers[]{ name, role, organization, "photo": photo${IMAGE}, url }, []),
   "venue": venue{ name, address, mapUrl },
   "coverImage": coverImage${IMAGE},
   registrationUrl,
@@ -122,30 +121,11 @@ const EVENT_SUMMARY_FIELDS = `
   "tags": coalesce(tags, [])`;
 const EVENT_SUMMARY = `{${EVENT_SUMMARY_FIELDS}}`;
 
-const TALK_SUMMARY_FIELDS = `
-  _id,
-  "lang": coalesce(language, "es"),
-  title,
-  "slug": slug.current,
-  date,
-  summary,
-  level,
-  "topics": coalesce(topics, []),
-  "speakers": coalesce(speakers[]{ name, role, organization, "photo": photo${IMAGE}, url }, [])`;
-const TALK_SUMMARY = `{${TALK_SUMMARY_FIELDS}}`;
-
 const EVENT = `{${EVENT_SUMMARY_FIELDS},
   "body": body${RICH_TEXT},
   "gallery": coalesce(gallery[]${IMAGE}, []),
-  "talks": coalesce(talks[]->${TALK_SUMMARY}, []),
+  "program": coalesce(program[]{ title, summary, "speakers": coalesce(speakers[]{ name, role, organization, "photo": photo${IMAGE}, url }, []) }, []),
   "partners": coalesce(partners[]->{${SPONSOR_SUMMARY_FIELDS}}, [])
-}`;
-
-const TALK = `{${TALK_SUMMARY_FIELDS},
-  "body": body${RICH_TEXT},
-  slidesUrl,
-  recordingUrl,
-  "event": event->${EVENT_LINK}
 }`;
 
 const NEWS_SUMMARY_FIELDS = `
@@ -204,8 +184,6 @@ export const QUERIES = {
   events: `*[_type == "event" && ${LANG}] | order(startsAt desc) ${EVENT_SUMMARY}`,
   event: `*[_type == "event" && ${LANG} && slug.current == $slug][0] ${EVENT}`,
   eventsWithGallery: `*[_type == "event" && ${LANG} && count(gallery) > 0] | order(startsAt desc) ${EVENT}`,
-  talks: `*[_type == "talk" && ${LANG}] | order(date desc) ${TALK_SUMMARY}`,
-  talk: `*[_type == "talk" && ${LANG} && slug.current == $slug][0] ${TALK}`,
   news: `*[_type == "news" && ${LANG}] | order(publishedAt desc) ${NEWS_SUMMARY}`,
   newsPost: `*[_type == "news" && ${LANG} && slug.current == $slug][0] ${NEWS}`,
   teamMembers: `*[_type == "teamMember" && ${LANG}] | order(name asc) ${TEAM_MEMBER}`,

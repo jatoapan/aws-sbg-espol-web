@@ -23,12 +23,13 @@ const rows = [
   { label: ui.upcoming.time, value: hora },
   event.venue && { label: ui.upcoming.place, value: event.venue.name },
   { label: ui.upcoming.format, value: ui.formats[event.format] },
+  event.organizer && { label: t.organizer, value: event.organizer },
 ].filter(Boolean) as Array<{ label: string; value: string }>;
 const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href : undefined;
 ---
 <BaseLayout title={event.title} description={event.summary} image={image}>
   <main id="contenido">
-    <PageHeader foto={event.coverImage} adorno="cuadritos" eyebrow={t.eyebrow} title={event.title} lead={event.summary}>
+    <PageHeader foto={event.coverImage} adorno="cuadritos" eyebrow={ui.kinds[event.kind]} title={event.title} lead={event.summary}>
       <p class="mt-6"><a href="/eventos/" class="enlace-volver">← {t.back}</a></p>
     </PageHeader>
 
@@ -55,9 +56,9 @@ const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href 
           {event.venue?.address && <p class="mt-3 text-sm text-tenue">{event.venue.address}</p>}
           <div class="mt-12 flex flex-wrap gap-3">
             {finished ? (
-              <p class="text-tenue">{t.ended}</p>
+              <p class="text-tenue">{event.kind === 'externo' ? t.externalEnded : t.ended}</p>
             ) : (
-              event.registrationUrl && <Button href={event.registrationUrl}>{ui.upcoming.register}</Button>
+              event.registrationUrl && <Button href={event.registrationUrl}>{event.kind === 'externo' ? t.seeEvent : ui.upcoming.register}</Button>
             )}
             {event.venue?.mapUrl && <Button href={event.venue.mapUrl} variant="secundario">Ver mapa</Button>}
           </div>
@@ -65,18 +66,32 @@ const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href 
       </div>
     </section>
 
-    {event.talks.length > 0 && (
-      <section class="border-b border-cuadricula" aria-labelledby="ev-charlas">
+    {event.speakers.length > 0 && (
+      <section class="border-b border-cuadricula" aria-labelledby="ev-ponentes">
         <div class="mx-auto max-w-sitio px-6 py-24">
-          <h2 id="ev-charlas" class="text-xl">{t.talks}</h2>
+          <h2 id="ev-ponentes" class="text-xl">{t.speakers}</h2>
           <ul class="mt-12 max-w-texto border-t border-cuadricula" role="list">
-            {event.talks.map((talk) => (
-              <li class="border-b border-cuadricula">
-                <div class="py-6">
-                  <span class="block text-lg font-medium">{talk.title}</span>
-                  <span class="etiqueta mt-1 block text-tenue">{talk.speakers.map((s) => s.name).join(' · ')}</span>
-                  <span class="mt-2 block max-w-texto text-tenue">{talk.summary}</span>
-                </div>
+            {event.speakers.map((sp) => (
+              <li class="border-b border-cuadricula py-6">
+                <span class="block text-lg font-medium">{sp.name}</span>
+                {(sp.role || sp.organization) && <span class="etiqueta mt-1 block text-tenue">{[sp.role, sp.organization].filter(Boolean).join(' · ')}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {event.program.length > 0 && (
+      <section class="border-b border-cuadricula" aria-labelledby="ev-programa">
+        <div class="mx-auto max-w-sitio px-6 py-24">
+          <h2 id="ev-programa" class="text-xl">{t.talks}</h2>
+          <ul class="mt-12 max-w-texto border-t border-cuadricula" role="list">
+            {event.program.map((item) => (
+              <li class="border-b border-cuadricula py-6">
+                <span class="block text-lg font-medium">{item.title}</span>
+                {item.speakers.length > 0 && <span class="etiqueta mt-1 block text-tenue">{item.speakers.map((sp) => sp.name).join(' · ')}</span>}
+                {item.summary && <span class="mt-2 block text-tenue">{item.summary}</span>}
               </li>
             ))}
           </ul>

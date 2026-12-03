@@ -10,6 +10,8 @@ const ev = (startsAt: string, extra: Partial<EventSummary> = {}): EventSummary =
   slug: `evento-${startsAt}`,
   startsAt,
   summary: 'Resumen',
+  kind: 'taller',
+  speakers: [],
   format: 'presencial',
   isMilestone: false,
   showOnHome: true,

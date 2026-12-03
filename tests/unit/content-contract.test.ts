@@ -12,7 +12,7 @@ import { describe, test } from 'node:test';
 import { evaluate, parse } from 'groq-js';
 import { QUERIES } from '../../src/lib/content/sanity';
 import { mockSource } from '../../src/lib/content/mock';
-import type { Event, EventSummary, NewsPost, SiteSettings, Sponsor, Talk, TeamMember } from '../../src/lib/content/types';
+import type { Event, EventSummary, NewsPost, SiteSettings, Sponsor, TeamMember } from '../../src/lib/content/types';
 
 // --- Documentos crudos, como los guarda Sanity ------------------------------
 
@@ -56,18 +56,6 @@ const dataset = [
     logo: img('image-b', 'Logo de Aliado'),
   },
   {
-    _id: 'tk1',
-    _type: 'talk',
-    language: 'es',
-    title: 'Charla',
-    slug: { _type: 'slug', current: 'charla' },
-    date: '2026-05-01',
-    summary: 'Resumen',
-    level: 'intermedio',
-    speakers: [{ _key: 's1', _type: 'speaker', name: 'Ana' }],
-    event: { _type: 'reference', _ref: 'ev1' },
-  },
-  {
     _id: 'ev1',
     _type: 'event',
     language: 'es',
@@ -76,12 +64,15 @@ const dataset = [
     startsAt: '2026-05-01T22:00:00Z',
     summary: 'Resumen',
     format: 'presencial',
+    kind: 'externo',
+    organizer: 'Comunidad X',
+    speakers: [{ _key: 's1', _type: 'speaker', name: 'Ana' }],
     venue: { _type: 'venue', name: 'Auditorio' },
     coverImage: img('image-a', 'Portada'),
     isMilestone: true,
     milestoneLabel: 'Hito',
     gallery: [{ ...img('image-a', '', 'Pie'), _key: 'g1' }],
-    talks: [{ _key: 'r1', _type: 'reference', _ref: 'tk1' }],
+    program: [{ _key: 'p1', _type: 'sesion', title: 'Sesión', speakers: [{ _key: 's2', _type: 'speaker', name: 'Beto' }] }],
     partners: [{ _key: 'r2', _type: 'reference', _ref: 'sp1' }],
     body: [
       { _key: 'b1', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'c', _type: 'span', text: 'Hola', marks: [] }] },
@@ -141,6 +132,9 @@ const eventSummary = {
   startsAt: '2026-05-01T22:00:00Z',
   summary: 'Resumen',
   format: 'presencial',
+  kind: 'externo',
+  organizer: 'Comunidad X',
+  speakers: [{ name: 'Ana' }],
   venue: { name: 'Auditorio' },
   coverImage: { ...imageA, alt: 'Portada' },
   isMilestone: true,
@@ -148,18 +142,6 @@ const eventSummary = {
   showOnHome: true,
   tags: [],
 } satisfies EventSummary;
-
-const talkSummary = {
-  _id: 'tk1',
-  lang: 'es',
-  title: 'Charla',
-  slug: 'charla',
-  date: '2026-05-01',
-  summary: 'Resumen',
-  level: 'intermedio',
-  topics: [],
-  speakers: [{ name: 'Ana' }],
-} satisfies Talk;
 
 describe('consultas GROQ', () => {
   test('todas se pueden analizar', () => {
@@ -176,7 +158,7 @@ describe('consultas GROQ', () => {
         { _key: 'b2', _type: 'imageWithAlt', asset: { _type: 'reference', _ref: 'image-b' }, ...imageB, alt: 'En línea' },
       ],
       gallery: [{ ...imageA, alt: '', caption: 'Pie' }],
-      talks: [talkSummary],
+      program: [{ title: 'Sesión', speakers: [{ name: 'Beto' }] }],
       partners: [{ _id: 'sp1', name: 'Aliado', slug: 'aliado', kind: 'aliado', logo: { ...imageB, alt: 'Logo de Aliado' } }],
     } satisfies Event;
     assert.deepEqual(await run(QUERIES.event, { slug: 'evento' }), expected);
@@ -184,14 +166,6 @@ describe('consultas GROQ', () => {
 
   test('listado de eventos filtra por idioma', async () => {
     assert.deepEqual(await run(QUERIES.events), [eventSummary]);
-  });
-
-  test('charla con su evento', async () => {
-    const expected = {
-      ...talkSummary,
-      event: { title: 'Evento', slug: 'evento', startsAt: '2026-05-01T22:00:00Z' },
-    } satisfies Talk;
-    assert.deepEqual(await run(QUERIES.talk, { slug: 'charla' }), expected);
   });
 
   test('noticia sin idioma cuenta como español', async () => {
@@ -253,7 +227,6 @@ describe('datos de ejemplo', () => {
   test('los slugs son únicos por tipo', async () => {
     const groups = [
       await mockSource.listEvents('es'),
-      await mockSource.listTalks('es'),
       await mockSource.listNews('es'),
       await mockSource.listTeamMembers('es'),
       await mockSource.listSponsors('es'),
@@ -264,11 +237,4 @@ describe('datos de ejemplo', () => {
     }
   });
 
-  test('los enlaces a eventos y charlas apuntan a documentos que existen', async () => {
-    const eventSlugs = new Set((await mockSource.listEvents('es')).map((e) => e.slug));
-    for (const t of await mockSource.listTalks('es')) {
-      const talk = await mockSource.getTalk(t.slug, 'es');
-      if (talk?.event) assert.ok(eventSlugs.has(talk.event.slug), `charla "${t.slug}" apunta a un evento inexistente`);
-    }
-  });
 });

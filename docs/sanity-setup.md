@@ -61,7 +61,7 @@ En el Studio:
    redes y correo. **Los valores con `TODO` de los datos de ejemplo no se copian solos:**
    escribe los reales aquí. "Año de la directiva actual" decide quién sale como equipo
    actual.
-2. Carga eventos, charlas, equipo, noticias y aliados.
+2. Carga eventos (con su tipo, ponentes y programa), equipo, noticias y aliados.
 
 ## 4. Conectar la web a Sanity
 
@@ -101,7 +101,7 @@ La web es estática: cada cambio en Sanity necesita un build nuevo en Amplify (D
 | URL | la URL del paso 5.1 |
 | Dataset | `production` |
 | Trigger on | Create, Update, Delete |
-| Filter | `_type in ["event", "talk", "teamMember", "news", "sponsor", "siteSettings"]` |
+| Filter | `_type in ["event", "teamMember", "news", "sponsor", "siteSettings"]` |
 | Drafts | **desmarcado** (solo lo publicado dispara un build) |
 | HTTP method | POST |
 | HTTP headers | `Content-Type: application/json` |

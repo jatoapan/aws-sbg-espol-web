@@ -336,3 +336,9 @@ teléfono real, con GPU ni batería: estos números sirven para comparar, no par
 - **Pausa de animaciones:** botón con ícono en la cinta y en el pie (con texto desde 1024 px); ambos comparten estado (`PausaBoton.astro`).
 - **Textos sin afirmaciones no confirmadas:** se quitaron costos, campus, simulacros y cifras inventadas de FAQ, pilares, noticias y Únete. Los eventos, charlas y noticias de ejemplo siguen siendo de ejemplo.
 - **Título de pestaña y pie** usan el nombre completo del grupo. La decoración «nube» pasó a ser el chip del grupo.
+
+## D-24 · Todo es un evento (adiós a «Charlas»)
+- **Decisión:** no hay documento ni páginas de «Charla». Todo es un **evento** con un **tipo** (Taller, Charla, Hackathon, Meetup, Evento externo, Otro). Un evento puede tener **ponentes** (una sola charla) y un **programa** de sesiones (varias presentaciones, p. ej. un hackathon).
+- **Eventos externos:** los organizados por otros en los que participamos llevan el tipo «Evento externo» y el campo «Quién lo organiza»; el botón dice «Ver el evento» en lugar de «Inscríbete en Meetup».
+- **Por qué:** la directiva no distinguía evento de charla; en Meetup y en el calendario lo que existe es el evento.
+- **Cambio de modelo (cuatro lugares):** `studio/schemaTypes/event.ts`, `types.ts`, `sanity.ts` y `mock/`; se borraron `talk.ts`, `mock/talks.ts` y `src/pages/charlas/`.

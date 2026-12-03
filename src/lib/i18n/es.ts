@@ -29,6 +29,14 @@ export const ui = {
       'Este sitio lo mantiene el grupo estudiantil y no es un sitio oficial de AWS. «AWS» y «Amazon Web Services» son marcas de Amazon.com, Inc. o sus filiales.',
   },
 
+  kinds: {
+    taller: 'Taller',
+    charla: 'Charla',
+    hackathon: 'Hackathon',
+    meetup: 'Meetup',
+    externo: 'Evento externo',
+    otro: 'Evento',
+  },
   formats: { presencial: 'Presencial', virtual: 'Virtual', hibrido: 'Híbrido' },
 
   upcoming: {
@@ -106,24 +114,18 @@ export const ui = {
     back: 'Todos los eventos',
     about: 'Sobre el evento',
     talks: 'Programa',
+    speakers: 'Ponentes',
+    organizer: 'Organiza',
+    kind: 'Tipo',
+    seeEvent: 'Ver el evento',
+    externalEnded: 'Participamos en este evento.',
+    externalNote: 'Evento organizado por otra comunidad, en el que participamos.',
     partners: 'Con el apoyo de',
     gallery: 'Fotos',
     ended: 'Este evento ya terminó.',
     tags: 'Temas',
   },
 
-  talks: {
-    eyebrow: 'Charlas',
-    title: 'Lo que nos contaron y lo que aprendimos',
-    lead: 'Estudiantes y profesionales cuentan lo que construyeron.',
-    none: 'Todavía no hay charlas publicadas.',
-    back: 'Todas las charlas',
-    speakers: 'Ponentes',
-    slides: 'Ver diapositivas',
-    recording: 'Ver grabación',
-    event: 'Dada en',
-    levels: { introductorio: 'Introductorio', intermedio: 'Intermedio', avanzado: 'Avanzado' },
-  },
 
   teamPage: {
     title: 'Las personas detrás del grupo',

@@ -20,8 +20,6 @@ import type {
   SiteSettings,
   Sponsor,
   SponsorKind,
-  Talk,
-  TalkSummary,
   TeamGeneration,
   TeamMember,
 } from './types';
@@ -134,19 +132,6 @@ export async function getHomeGallery(limit = 8, perEvent = 2, lang: Lang = DEFAU
       })),
     )
     .slice(0, limit);
-}
-
-// ---------------------------------------------------------------------------
-// Charlas
-// ---------------------------------------------------------------------------
-
-export async function getTalks(lang: Lang = DEFAULT_LANG): Promise<TalkSummary[]> {
-  const talks = await once(`talks:${lang}`, () => source.listTalks(lang));
-  return [...talks].sort((a, b) => b.date.localeCompare(a.date));
-}
-
-export function getTalk(slug: string, lang: Lang = DEFAULT_LANG): Promise<Talk | undefined> {
-  return once(`talk:${lang}:${slug}`, () => source.getTalk(slug, lang));
 }
 
 // ---------------------------------------------------------------------------

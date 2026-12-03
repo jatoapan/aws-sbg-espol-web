@@ -8,13 +8,11 @@ import {teamTerm} from './objects/teamTerm'
 import {venue} from './objects/venue'
 import {siteSettings} from './siteSettings'
 import {sponsor} from './sponsor'
-import {talk} from './talk'
 import {teamMember} from './teamMember'
 
 export const schemaTypes = [
   // Documentos
   event,
-  talk,
   teamMember,
   news,
   sponsor,
