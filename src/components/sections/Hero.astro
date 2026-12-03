@@ -81,6 +81,24 @@ const resto = palabras.join(' ');
     height: 0.16em;
     overflow: visible;
     color: var(--color-azul);
+    /* Se dibuja de izquierda a derecha (emil): clip-path es de compositor y admite el
+       trazo con `vector-effect`, que `stroke-dashoffset` rompe. Empieza cuando el titular
+       ya entró (60 ms + 240 ms) y dura 420 ms; ocurre una vez por carga. */
+    animation: dibuja 420ms var(--ease-salida) 300ms backwards;
+  }
+  @keyframes dibuja {
+    from {
+      clip-path: inset(-1em 100% -1em 0);
+    }
+    to {
+      clip-path: inset(-1em -1em -1em 0);
+    }
+  }
+  /* Movimiento reducido: el subrayado ya está dibujado; solo un fundido corto. */
+  @media (prefers-reduced-motion: reduce) {
+    .anotacion {
+      animation: entra var(--duracion-rapida) var(--ease-salida) backwards;
+    }
   }
   .anotacion path {
     fill: none;
