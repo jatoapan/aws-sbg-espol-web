@@ -165,6 +165,13 @@ export const ui = {
     },
   },
 
+  notFound: {
+    eyebrow: 'Error 404',
+    title: 'No encontramos esa página',
+    lead: 'Puede que el enlace esté mal escrito o que la página ya no exista. Estos lugares sí existen:',
+    home: 'Ir al inicio',
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

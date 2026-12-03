@@ -1,0 +1,28 @@
+---
+/**
+ * Página 404. Amplify la sirve para rutas que no existen si se configura la regla de
+ * reescritura 404 → /404.html (ver docs/sanity-setup.md y amplify.yml, Fase 7).
+ */
+import Button from '@/components/ui/Button.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ui } from '@/lib/i18n/es';
+
+const t = ui.notFound;
+---
+<BaseLayout title="Página no encontrada" description={t.lead} noindex>
+  <main id="contenido">
+    <section aria-labelledby="titulo-404">
+      <div class="mx-auto max-w-sitio px-6 py-24">
+        <p class="etiqueta text-tenue">{t.eyebrow}</p>
+        <h1 id="titulo-404" class="mt-3 max-w-texto text-2xl font-semibold tracking-display">{t.title}</h1>
+        <p class="mt-6 max-w-texto text-lg text-tenue">{t.lead}</p>
+        <ul class="mt-12 max-w-texto border-t border-tinta" role="list">
+          {ui.nav.map((item) => (
+            <li class="border-b border-cuadricula"><a href={item.href} class="enlace-fila flex min-h-14 items-center text-lg font-medium">{item.label}</a></li>
+          ))}
+        </ul>
+        <div class="mt-12"><Button href="/">{t.home}</Button></div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
