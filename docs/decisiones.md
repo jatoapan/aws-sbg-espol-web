@@ -342,3 +342,10 @@ teléfono real, con GPU ni batería: estos números sirven para comparar, no par
 - **Eventos externos:** los organizados por otros en los que participamos llevan el tipo «Evento externo» y el campo «Quién lo organiza»; el botón dice «Ver el evento» en lugar de «Inscríbete en Meetup».
 - **Por qué:** la directiva no distinguía evento de charla; en Meetup y en el calendario lo que existe es el evento.
 - **Cambio de modelo (cuatro lugares):** `studio/schemaTypes/event.ts`, `types.ts`, `sanity.ts` y `mock/`; se borraron `talk.ts`, `mock/talks.ts` y `src/pages/charlas/`.
+
+## D-25 · SEO y compartir (Fase 6)
+- **robots.txt** generado (`src/pages/robots.txt.ts`) con la URL pública de `SITE_URL`; excluye `/guia-de-estilo/` y `/creditos/`, igual que el sitemap.
+- **Imagen al compartir:** `public/og-default.png` (1200×630, hecha para este proyecto con el chip, sin fotos de personas). Se usa si el evento o Ajustes no traen una propia. Se puede reemplazar subiendo «Imagen al compartir» en Sanity.
+- **Etiquetas:** `og:image` con tamaño y texto alternativo, y `twitter:*` completas (`summary_large_image`).
+- **Datos estructurados (schema.org):** `Organization` en la portada y `Event` en cada evento.
+- **Pendiente de datos reales:** la descripción para buscadores y la URL pública (`SITE_URL`) se definen al conectar Sanity y el dominio.

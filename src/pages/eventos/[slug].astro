@@ -27,8 +27,24 @@ const rows = [
   event.organizer && { label: t.organizer, value: event.organizer },
 ].filter(Boolean) as Array<{ label: string; value: string }>;
 const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: event.title,
+  description: event.summary,
+  startDate: event.startsAt,
+  ...(event.endsAt && { endDate: event.endsAt }),
+  eventAttendanceMode: {
+    presencial: 'https://schema.org/OfflineEventAttendanceMode',
+    virtual: 'https://schema.org/OnlineEventAttendanceMode',
+    hibrido: 'https://schema.org/MixedEventAttendanceMode',
+  }[event.format],
+  ...(event.venue && { location: { '@type': 'Place', name: event.venue.name, ...(event.venue.address && { address: event.venue.address }) } }),
+  ...(image && { image }),
+  ...(event.organizer && { organizer: { '@type': 'Organization', name: event.organizer } }),
+};
 ---
-<BaseLayout title={event.title} description={event.summary} image={image}>
+<BaseLayout title={event.title} description={event.summary} image={image} jsonLd={jsonLd}>
   <main id="contenido">
     <PageHeader foto={event.coverImage} adorno="cuadritos" eyebrow={ui.kinds[event.kind]} title={event.title} lead={event.summary}>
       <p class="mt-6"><a href="/eventos/" class="enlace-volver">← {t.back}</a></p>
