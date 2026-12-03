@@ -5,6 +5,9 @@ export default defineCliConfig({
     projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'sin-configurar',
     dataset: process.env.SANITY_STUDIO_DATASET || 'production',
   },
-  // Subdominio en *.sanity.studio al ejecutar `npm run deploy`. Lo elige la directiva.
-  // studioHost: 'sbg-espol',
+  // Studio publicado en https://aws-sbg-espol-panel.sanity.studio/ con `npm run deploy`.
+  // El appId no es secreto: evita que el deploy pregunte cuál es el Studio.
+  deployment: {
+    appId: 'ln6lpbpzr8tvdi1vnux6ttap',
+  },
 })
