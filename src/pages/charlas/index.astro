@@ -1,0 +1,39 @@
+---
+import PageHeader from '@/components/layout/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getTalks } from '@/lib/content';
+import { dateShort } from '@/lib/format';
+import { ui } from '@/lib/i18n/es';
+
+const t = ui.talks;
+const talks = await getTalks();
+---
+<BaseLayout title={t.eyebrow} description={t.lead}>
+  <main id="contenido">
+    <PageHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+    <section aria-label={t.eyebrow}>
+      <div class="mx-auto max-w-sitio px-6 py-24">
+        {
+          talks.length === 0 ? (
+            <p class="text-lg text-tenue">{t.none}</p>
+          ) : (
+            <ul class="border-t border-tinta" role="list">
+              {talks.map((talk) => (
+                <li class="border-b border-cuadricula">
+                  <a href={`/charlas/${talk.slug}/`} class="enlace-fila grid gap-x-6 gap-y-1 py-6 md:grid-cols-[160px_1fr_auto] md:items-baseline">
+                    <time datetime={talk.date} class="etiqueta text-tenue">{dateShort(talk.date)}</time>
+                    <span>
+                      <span class="block text-lg font-medium">{talk.title}</span>
+                      <span class="mt-1 block text-tenue">{talk.speakers.map((s) => s.name).join(' · ')}</span>
+                    </span>
+                    <span class="etiqueta text-tenue">{t.levels[talk.level]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </section>
+  </main>
+</BaseLayout>

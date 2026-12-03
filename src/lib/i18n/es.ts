@@ -107,6 +107,19 @@ export const ui = {
     tags: 'Temas',
   },
 
+  talks: {
+    eyebrow: 'Charlas',
+    title: 'Lo que nos contaron y lo que aprendimos',
+    lead: 'Estudiantes y profesionales cuentan lo que construyeron. Aquí quedan sus diapositivas y grabaciones.',
+    none: 'Todavía no hay charlas publicadas.',
+    back: 'Todas las charlas',
+    speakers: 'Ponentes',
+    slides: 'Ver diapositivas',
+    recording: 'Ver grabación',
+    event: 'Dada en',
+    levels: { introductorio: 'Introductorio', intermedio: 'Intermedio', avanzado: 'Avanzado' },
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',
