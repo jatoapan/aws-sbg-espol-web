@@ -128,6 +128,15 @@ export const ui = {
     links: 'Enlaces de',
   },
 
+  news: {
+    eyebrow: 'Noticias',
+    title: 'Novedades del grupo',
+    lead: 'Anuncios, resúmenes de eventos y convocatorias.',
+    none: 'Todavía no hay noticias publicadas.',
+    back: 'Todas las noticias',
+    related: 'Sobre el evento',
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

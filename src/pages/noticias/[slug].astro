@@ -1,0 +1,38 @@
+---
+import PageHeader from '@/components/layout/PageHeader.astro';
+import RichText from '@/components/ui/RichText.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getNews, getNewsPost } from '@/lib/content';
+import { dateLong } from '@/lib/format';
+import { ui } from '@/lib/i18n/es';
+
+export async function getStaticPaths() {
+  return (await getNews()).map((post) => ({ params: { slug: post.slug } }));
+}
+
+const t = ui.news;
+const post = await getNewsPost(Astro.params.slug!);
+if (!post) return Astro.redirect('/404/');
+const image = post.coverImage ? new URL(post.coverImage.url, Astro.site).href : undefined;
+---
+<BaseLayout title={post.title} description={post.excerpt} image={image} type="article">
+  <main id="contenido">
+    <PageHeader eyebrow={dateLong(post.publishedAt)} title={post.title} lead={post.excerpt}>
+      <p class="mt-6"><a href="/noticias/" class="enlace-volver">← {t.back}</a></p>
+    </PageHeader>
+    <article>
+      <div class="mx-auto max-w-sitio px-6 py-24">
+        {post.coverImage && (
+          <img src={post.coverImage.url} alt={post.coverImage.alt} width={post.coverImage.width} height={post.coverImage.height} class="mb-12 w-full max-w-[48rem] rounded-md" />
+        )}
+        <RichText value={post.body} />
+        {post.relatedEvent && (
+          <p class="mt-12 border-t border-cuadricula pt-6">
+            <span class="etiqueta text-tenue">{t.related}: </span>
+            <a href={`/eventos/${post.relatedEvent.slug}/`} class="enlace-volver">{post.relatedEvent.title}</a>
+          </p>
+        )}
+      </div>
+    </article>
+  </main>
+</BaseLayout>

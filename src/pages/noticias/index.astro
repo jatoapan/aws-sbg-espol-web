@@ -1,0 +1,38 @@
+---
+import PageHeader from '@/components/layout/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getNews } from '@/lib/content';
+import { dateShort } from '@/lib/format';
+import { ui } from '@/lib/i18n/es';
+
+const t = ui.news;
+const news = await getNews();
+---
+<BaseLayout title={t.eyebrow} description={t.lead}>
+  <main id="contenido">
+    <PageHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+    <section aria-label={t.eyebrow}>
+      <div class="mx-auto max-w-sitio px-6 py-24">
+        {
+          news.length === 0 ? (
+            <p class="text-lg text-tenue">{t.none}</p>
+          ) : (
+            <ul class="border-t border-tinta" role="list">
+              {news.map((post) => (
+                <li class="border-b border-cuadricula">
+                  <a href={`/noticias/${post.slug}/`} class="enlace-fila grid gap-x-6 gap-y-1 py-6 md:grid-cols-[160px_1fr]">
+                    <time datetime={post.publishedAt} class="etiqueta pt-1.5 text-tenue">{dateShort(post.publishedAt)}</time>
+                    <span>
+                      <span class="block text-lg font-medium">{post.title}</span>
+                      <span class="mt-1 block max-w-texto text-tenue">{post.excerpt}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </section>
+  </main>
+</BaseLayout>
