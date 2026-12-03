@@ -1,16 +1,18 @@
 ---
+import { getHomeGallery } from '@/lib/content';
 import PageHeader from '@/components/layout/PageHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getTalks } from '@/lib/content';
 import { dateShort } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
+const fotoCabecera = (await getHomeGallery())[2]?.image;
 
 const t = ui.talks;
 const talks = await getTalks();
 ---
 <BaseLayout title={t.eyebrow} description={t.lead}>
   <main id="contenido">
-    <PageHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead} adorno="nodos" />
+    <PageHeader foto={fotoCabecera} eyebrow={t.eyebrow} title={t.title} lead={t.lead} adorno="nodos" />
     <section aria-label={t.eyebrow}>
       <div class="mx-auto max-w-sitio px-6 py-24">
         {

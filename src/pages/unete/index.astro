@@ -1,10 +1,12 @@
 ---
+import { getHomeGallery } from '@/lib/content';
 import PageHeader from '@/components/layout/PageHeader.astro';
 import Button from '@/components/ui/Button.astro';
 import Faq from '@/components/sections/Faq.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getSiteSettings } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
+const fotoCabecera = (await getHomeGallery())[1]?.image;
 
 const t = ui.joinPage;
 const settings = await getSiteSettings();
@@ -18,7 +20,7 @@ const channels = order.filter((key) => settings.social[key]).map((key) => ({
 ---
 <BaseLayout title={t.eyebrow} description={settings.join.text || t.lead}>
   <main id="contenido">
-    <PageHeader eyebrow={t.eyebrow} title={settings.join.title} lead={settings.join.text || t.lead} adorno="garabatos">
+    <PageHeader foto={fotoCabecera} eyebrow={t.eyebrow} title={settings.join.title} lead={settings.join.text || t.lead} adorno="garabatos">
       <p class="mt-6 max-w-texto text-tenue">{t.lead}</p>
     </PageHeader>
 

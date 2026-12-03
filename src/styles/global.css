@@ -329,9 +329,9 @@
   .foto-esquina[data-c='1'] { --c1: var(--color-menta); --c2: var(--color-violeta); }
   .foto-esquina[data-c='2'] { --c1: var(--color-naranja); --c2: var(--color-magenta); }
   .foto-esquina[data-c='3'] { --c1: var(--color-celeste); --c2: var(--color-rojo); }
-  .eyebrow::before { content: '// '; color: var(--color-celeste); }
+  .eyebrow::before { content: '// '; color: var(--color-azul); }
+  .pizarra .eyebrow::before { color: var(--color-celeste); }
   .banda-violeta .eyebrow::before { color: var(--color-blanco); }
-  .papel-cuadriculado .eyebrow::before, :not(.pizarra) > .eyebrow::before { color: var(--color-azul); }
 }
 
 /* Botón de contorno sobre violeta: blanco (4,7:1); la tiza daba 4,3:1. */

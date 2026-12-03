@@ -22,18 +22,18 @@ const nodos: Array<[number, number, string]> = [
   [20, 30, 'celeste'], [90, 12, 'menta'], [150, 60, 'violeta'], [70, 100, 'magenta'], [200, 20, 'naranja'], [210, 110, 'celeste'], [130, 130, 'rojo'],
 ];
 const aristas: Array<[number, number]> = [[0, 1], [1, 2], [1, 3], [2, 4], [2, 5], [3, 6], [5, 6]];
-// Mapa de un pixel-art propio de 12 × 9: nube con rayo (nube de la nube).
+// Nube pixel propia de 14 × 8, con tres puntos de color que flotan al lado (como en los afiches).
 const nube = [
-  '...####.....',
-  '..######.##.',
-  '.##########.',
-  '############',
-  '.##########.',
-  '....#.#.....',
-  '...##.#.....',
-  '....###.....',
-  '.....#......',
+  '....###.......',
+  '...#####..##..',
+  '..#######.####',
+  '.#############',
+  '##############',
+  '##############',
+  '.############.',
+  '..##########..',
 ];
+const puntos: Array<[number, number, string]> = [[1, 0, 'celeste'], [11, 0, 'magenta'], [12, 6, 'menta']];
 ---
 {variante === 'cuadritos' && (
   <svg class:list={[className, 'ambiente']} viewBox={`0 0 ${10 * C} ${7 * C}`} width={10 * C} height={7 * C} shape-rendering="crispEdges" aria-hidden="true" focusable="false">
@@ -62,8 +62,9 @@ const nube = [
   </svg>
 )}
 {variante === 'pixeles' && (
-  <svg class:list={[className, 'ambiente flota']} viewBox="0 0 12 9" width="144" height="108" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-    {nube.flatMap((fila, y) => [...fila].map((ch, x) => ch === '#' ? <rect x={x} y={y} width="1" height="1" style={`fill:var(--color-${y > 4 ? 'naranja' : 'tiza'})`} /> : null))}
+  <svg class:list={[className, 'ambiente flota']} viewBox="0 0 14 8" width="196" height="112" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+    {nube.flatMap((fila, y) => [...fila].map((ch, x) => ch === '#' ? <rect x={x} y={y} width="1" height="1" style="fill:var(--color-tiza)" /> : null))}
+    {puntos.map(([x, y, c]) => <rect class="parpadea" x={x} y={y} width="1" height="1" style={`fill:var(--color-${c})`} />)}
   </svg>
 )}
 
