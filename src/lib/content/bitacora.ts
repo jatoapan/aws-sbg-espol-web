@@ -29,6 +29,8 @@ export interface Bitacora {
   semanas: Semana[];
   realizados: number;
   proximos: number;
+  /** Semana en curso (1 a 52) en hora de Guayaquil; `undefined` si `year` no es el año de `now`. */
+  semanaActual?: number;
 }
 
 /** Si una semana tiene varios eventos, gana el más "hecho": hito, luego evento, luego próximo. */
@@ -62,5 +64,8 @@ export function buildBitacora(events: EventSummary[], year: number, now = new Da
     if (PESO[estado] > PESO[semana.estado]) semana.estado = estado;
   }
 
-  return { year, semanas, realizados, proximos };
+  const hoy = now.toISOString();
+  const semanaActual = guayaquilWallClock(hoy).getUTCFullYear() === year ? semanaDe(hoy) + 1 : undefined;
+
+  return { year, semanas, realizados, proximos, semanaActual };
 }

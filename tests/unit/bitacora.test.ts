@@ -77,4 +77,18 @@ describe('bitácora del año', () => {
     const b = buildBitacora([ev('2026-12-31T20:00:00Z')], 2026, NOW)!;
     assert.equal(b.semanas[51].eventos.length, 1);
   });
+
+  test('semana en curso: 1 a 52 en hora de Guayaquil, solo en el año de hoy', () => {
+    const e = [ev('2026-05-01T20:00:00Z')];
+    // 1 de enero 04:00 UTC = 31 de diciembre 23:00 en Guayaquil: aún es el año anterior.
+    assert.equal(buildBitacora([ev('2025-05-01T20:00:00Z')], 2025, new Date('2026-01-01T04:00:00Z'))?.semanaActual, 52);
+    assert.equal(buildBitacora(e, 2026, new Date('2026-01-01T04:00:00Z'))?.semanaActual, undefined);
+    assert.equal(buildBitacora(e, 2026, new Date('2026-01-01T05:00:00Z'))?.semanaActual, 1);
+    assert.equal(buildBitacora(e, 2026, new Date('2026-01-08T05:00:00Z'))?.semanaActual, 2);
+    assert.equal(buildBitacora(e, 2026, new Date('2026-12-02T12:00:00Z'))?.semanaActual, 48);
+    // Los días 365 y 366 caen en la semana 52, no en una 53.
+    assert.equal(buildBitacora(e, 2026, new Date('2026-12-31T12:00:00Z'))?.semanaActual, 52);
+    // Otro año distinto al de hoy: sin semana en curso.
+    assert.equal(buildBitacora(e, 2026, new Date('2027-03-01T12:00:00Z'))?.semanaActual, undefined);
+  });
 });

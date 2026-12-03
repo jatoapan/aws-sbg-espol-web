@@ -172,6 +172,10 @@ export const ui = {
     home: 'Ir al inicio',
   },
 
+  bitacora: {
+    week: (n: number) => `semana ${n} de 52`,
+  },
+
   social: {
     meetup: 'Meetup',
     whatsapp: 'WhatsApp',

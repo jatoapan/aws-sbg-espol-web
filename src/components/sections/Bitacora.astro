@@ -7,6 +7,7 @@
  * sobre las líneas del papel. La entrada anima solo las celdas llenas, una vez por carga.
  */
 import type { Bitacora } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
 
 interface Props {
   bitacora?: Bitacora;
@@ -30,19 +31,24 @@ const orden = bitacora?.semanas.map((s) => (s.estado === 'vacia' ? -1 : llenas++
 ---
 {
   bitacora && (
-    <figure class="bitacora modular" aria-labelledby="bitacora-titulo">
+    <figure class="bitacora modular" aria-labelledby="bitacora-titulo" data-bitacora data-year={bitacora.year}>
       <figcaption
         id="bitacora-titulo"
         class="etiqueta flex min-h-6 flex-wrap items-center justify-between gap-x-6 leading-6 text-tenue"
       >
-        <span>Bitácora {bitacora.year}</span>
+        <span>
+          Bitácora {bitacora.year}
+          <span data-semana-texto hidden={bitacora.semanaActual === undefined}>
+            {' '}· {ui.bitacora.week(bitacora.semanaActual ?? 1)}
+          </span>
+        </span>
         <span>{contador}</span>
       </figcaption>
       <div class="papel-cuadriculado lienzo mt-6 sm:p-6">
         <ol class="semanas" role="list">
           {bitacora.semanas.map((s, i) => (
             <li
-              class:list={['semana', `semana--${s.estado}`]}
+              class:list={['semana', `semana--${s.estado}`, s.numero === bitacora.semanaActual && 'semana--actual']}
               style={orden[i] >= 0 ? `--i:${orden[i]}` : undefined}
               title={s.eventos[0]?.title}
             >
@@ -63,6 +69,29 @@ const orden = bitacora?.semanas.map((s) => (s.estado === 'vacia' ? -1 : llenas++
     </figure>
   )
 }
+
+<script>
+  // D-12/D-19: la semana en curso se calcula en el build; aquí se corrige con la fecha de
+  // hoy (Guayaquil es UTC−5 todo el año) para que no envejezca entre builds. Misma
+  // fórmula que `semanaDe` en lib/content/bitacora.ts, que prueban los tests unitarios.
+  const hoy = new Date(Date.now() - 5 * 3600 * 1000);
+  const anio = hoy.getUTCFullYear();
+  const semana = Math.min(51, Math.floor((hoy.getTime() - Date.UTC(anio, 0, 1)) / 86_400_000 / 7)) + 1;
+  document.querySelectorAll<HTMLElement>('[data-bitacora]').forEach((fig) => {
+    const celdas = fig.querySelectorAll('.semana');
+    const texto = fig.querySelector<HTMLElement>('[data-semana-texto]');
+    fig.querySelector('.semana--actual')?.classList.remove('semana--actual');
+    if (Number(fig.dataset.year) !== anio) {
+      if (texto) texto.hidden = true;
+      return;
+    }
+    celdas[semana - 1]?.classList.add('semana--actual');
+    if (texto) {
+      texto.hidden = false;
+      texto.textContent = texto.textContent!.replace(/semana \d+ de 52/, `semana ${semana} de 52`);
+    }
+  });
+</script>
 
 <style>
   .bitacora {
@@ -104,6 +133,27 @@ const orden = bitacora?.semanas.map((s) => (s.estado === 'vacia' ? -1 : llenas++
   .leyenda.semana--proximo {
     background: var(--color-papel);
     box-shadow: inset 0 0 0 2px var(--color-celeste);
+  }
+  /* Semana en curso (emil): un cursor de bloque al pie de la celda, como el de una
+     terminal. Parpadea 4 veces (4,4 s, menos de 5 s: WCAG 2.2.2) y se queda fijo.
+     Decorativo: la semana también está escrita en el título de la figura. */
+  .semana--actual::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 1px;
+    height: 4px;
+    background: var(--color-tinta);
+    animation: cursor 1100ms steps(1) 4 both;
+  }
+  @keyframes cursor {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .semana--actual::after {
+      animation: none;
+    }
   }
   .leyenda {
     position: static;
