@@ -11,8 +11,10 @@ interface Props {
   excluir?: string[];
   /** Color del contorno de la celda "próxima". */
   contorno?: string;
+  /** Flota despacio (7 s, 8 px). Se pausa con el botón del pie y no existe con movimiento reducido. */
+  flota?: boolean;
 }
-const { class: className, excluir = [], contorno = 'celeste' } = Astro.props;
+const { class: className, excluir = [], contorno = 'celeste', flota = true } = Astro.props;
 
 const CELDA = 24;
 const bloques: Array<[number, number, string]> = [
@@ -31,7 +33,7 @@ const bloques: Array<[number, number, string]> = [
 ];
 ---
 <svg
-  class={className}
+  class:list={[className, flota && 'ambiente flota']}
   viewBox={`0 0 ${12 * CELDA} ${8 * CELDA}`}
   width={12 * CELDA}
   height={8 * CELDA}

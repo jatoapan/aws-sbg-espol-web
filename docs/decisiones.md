@@ -290,3 +290,35 @@ No se usan logos ni gráficos de AWS: solo sus colores, como paleta.
 
 **Consecuencias.** El significado de la bitácora (celeste evento, menta hito, borde próximo)
 no cambia; los colores nuevos son para modalidad, mosaico y bandas.
+
+## D-21 · Movimiento ambiental (partículas, figura flotante, cinta) con pausa y medición
+_Fecha: 2026-12-03 · Estado: vigente. Reabre lo que D-19 había descartado, por pedido del usuario_
+
+**Decisión.** Tres elementos decorativos, todos propios y con las mismas reglas:
+- **Partículas** (`Particulas.astro`): canvas 2D detrás del hero, hasta 36 cuadros de 4 a
+  6 px a 30 cuadros por segundo; se detienen fuera de pantalla, con la pestaña oculta y en pausa.
+- **Figura flotante**: el mosaico de bloques sube y baja 8 px en 7 s (`transform`).
+- **Cinta** (`Cinta.astro`): franja naranja bajo el hero con los eventos realizados,
+  `transform` lineal, 60 s por vuelta; se frena con el puntero; va oculta a lectores de pantalla.
+
+Los tres duran más de 5 s y se ven junto a otro contenido, así que WCAG 2.2.2 exige poder
+pausarlos: botón "Pausar movimiento" en el pie de todas las páginas (`aria-pressed`,
+`data-pausa` en `<html>`, recordado en `localStorage`, aplicado antes de pintar). Con
+`prefers-reduced-motion` no existen (el botón tampoco).
+
+**Medición** (Chromium sin GPU en WSL2, 1280×800, 6 s por corrida, 2 corridas; CPU = tiempo
+de tareas del hilo principal / tiempo real, incluye mi contador de cuadros, que es ~2 %):
+
+| Configuración | CPU | Mejor / peor de 2 | Cuadro más lento |
+|---|---|---|---|
+| Base (todo pausado) | 2,0 % | 1,8 – 2,0 | 17 ms |
+| Solo partículas | 3,2 % | 3,0 – 3,4 | 17 ms |
+| Solo cinta | 1,8 % | 1,6 – 2,0 | 17 ms |
+| Solo figura flotante | 2,2 % | 2,1 – 2,2 | 17 ms |
+| Todo activo | 3,9 % | 3,3 – 4,5 | 17 ms |
+| Móvil: 375 px y CPU ×4 más lenta, pausado | 5,4 % | 5,3 – 5,4 | 17 ms |
+| Móvil: 375 px y CPU ×4 más lenta, todo activo | 7,4 % | 6,0 – 8,7 | 17 ms |
+
+Sin tareas largas (> 50 ms) en ninguna corrida. Lo más caro son las partículas (≈ +1,2 puntos
+de CPU); cinta y figura cuestan menos que el ruido de la medición. No se midió en un
+teléfono real, con GPU ni batería: estos números sirven para comparar, no para prometer.

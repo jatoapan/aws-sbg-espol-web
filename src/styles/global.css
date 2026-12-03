@@ -239,3 +239,34 @@
     outline-color: var(--color-blanco);
   }
 }
+
+/* --- Movimiento ambiental (D-21) -----------------------------------------------
+   Partículas, figura flotante y cinta. Son decorativos, duran más de 5 s y se ven junto
+   a otro contenido: WCAG 2.2.2 exige poder pausarlos (botón del pie, `data-pausa` en
+   <html>, guardado en localStorage). Con movimiento reducido no existen. */
+@layer components {
+  /* !important: las animaciones de cada componente están fuera de capa y ganarían. */
+  html[data-pausa] .ambiente {
+    animation-play-state: paused !important;
+  }
+  @keyframes flota {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-8px);
+    }
+  }
+  .flota {
+    animation: flota 7s var(--ease-entrada-salida) infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ambiente {
+      animation: none !important;
+    }
+    .ambiente-lienzo,
+    .pausa-control {
+      display: none;
+    }
+  }
+}

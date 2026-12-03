@@ -7,6 +7,7 @@
 import Button from '@/components/ui/Button.astro';
 import type { Bitacora, SiteSettings } from '@/lib/content';
 import BitacoraSection from './Bitacora.astro';
+import Particulas from './Particulas.astro';
 
 interface Props {
   hero: SiteSettings['hero'];
@@ -19,8 +20,9 @@ const palabras = hero.title.trim().split(/\s+/);
 const ultima = palabras.pop() ?? '';
 const resto = palabras.join(' ');
 ---
-<section class="pizarra" aria-labelledby="hero-titulo">
-  <div class:list={['mx-auto grid max-w-sitio gap-12 px-6 py-24', bitacora && 'xl:grid-cols-[480px_672px] xl:items-center xl:py-30']}>
+<section class="pizarra relative" aria-labelledby="hero-titulo">
+  <Particulas />
+  <div class:list={['relative mx-auto grid max-w-sitio gap-12 px-6 py-24', bitacora && 'xl:grid-cols-[480px_672px] xl:items-center xl:py-30']}>
     <div>
       {hero.eyebrow && <p class="etiqueta entra text-tenue" style="--n:0">{hero.eyebrow}</p>}
       <h1 id="hero-titulo" style="--n:1" class="entra mt-6 text-3xl font-semibold tracking-display">

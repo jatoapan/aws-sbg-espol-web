@@ -41,6 +41,18 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
         </ul>
       </div>
     )}
+    <div class="pausa-control md:col-span-3">
+      <button
+        type="button"
+        class="enlace-pie etiqueta"
+        data-pausa-boton
+        data-pausar={ui.movimiento.pausar}
+        data-reanudar={ui.movimiento.reanudar}
+        aria-pressed="false"
+      >
+        {ui.movimiento.pausar}
+      </button>
+    </div>
     {isMockContent && (
       <p class="text-sm text-tiza-tenue-2 md:col-span-3">
         Fotos de relleno de Wikimedia Commons:{' '}
@@ -49,6 +61,25 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
     )}
   </div>
 </footer>
+
+<script>
+  // D-21: pausa el movimiento ambiental y lo recuerda. `aria-pressed` dice si está pausado.
+  const boton = document.querySelector<HTMLButtonElement>('[data-pausa-boton]');
+  if (boton) {
+    const raiz = document.documentElement;
+    const mostrar = () => {
+      const pausado = raiz.hasAttribute('data-pausa');
+      boton.setAttribute('aria-pressed', String(pausado));
+      boton.textContent = pausado ? boton.dataset.reanudar! : boton.dataset.pausar!;
+    };
+    boton.addEventListener('click', () => {
+      const pausado = raiz.toggleAttribute('data-pausa');
+      try { localStorage.setItem('sbg-pausa', pausado ? '1' : '0'); } catch { /* sin almacenamiento: vale solo esta visita */ }
+      mostrar();
+    });
+    mostrar();
+  }
+</script>
 
 <style>
   .enlace-pie {

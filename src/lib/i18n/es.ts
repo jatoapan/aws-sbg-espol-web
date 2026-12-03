@@ -174,6 +174,11 @@ export const ui = {
     home: 'Ir al inicio',
   },
 
+  movimiento: {
+    pausar: 'Pausar movimiento',
+    reanudar: 'Reanudar movimiento',
+  },
+
   bitacora: {
     week: (n: number) => `semana ${n} de 52`,
   },

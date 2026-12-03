@@ -49,6 +49,10 @@ const ogImage = image ?? settings.defaultOgImage?.url;
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
 
+    <script is:inline>
+      // Movimiento ambiental pausado por la persona (D-21): se aplica antes de pintar.
+      try { if (localStorage.getItem('sbg-pausa') === '1') document.documentElement.setAttribute('data-pausa', ''); } catch (e) {}
+    </script>
     <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>

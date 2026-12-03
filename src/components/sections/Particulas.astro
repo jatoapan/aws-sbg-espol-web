@@ -1,0 +1,88 @@
+---
+/**
+ * Campo de píxeles que suben despacio detrás del hero (D-21). Canvas 2D propio: cuadros
+ * de 4 a 6 px en los colores del grupo, con poca opacidad, a 30 cuadros por segundo.
+ * Se detiene fuera de pantalla, con la pestaña oculta, en pausa (`data-pausa`) y no
+ * existe con movimiento reducido. Decorativo: aria-hidden y sin eventos de puntero.
+ */
+---
+<canvas class="ambiente-lienzo pointer-events-none absolute inset-0 h-full w-full" data-particulas aria-hidden="true"></canvas>
+
+<script>
+  const raiz = document.documentElement;
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+  const colores = ['celeste', 'menta', 'violeta', 'magenta', 'naranja'];
+
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-particulas]').forEach((lienzo) => {
+    const ctx = lienzo.getContext('2d');
+    if (!ctx || reducido.matches) return;
+    const estilo = getComputedStyle(raiz);
+    const paleta = colores.map((c) => estilo.getPropertyValue(`--color-${c}`).trim());
+
+    type Particula = { x: number; y: number; lado: number; vy: number; alfa: number; color: string };
+    let ancho = 0;
+    let alto = 0;
+    let particulas: Particula[] = [];
+    let visible = false;
+    let corriendo = false;
+    let ultimo = 0;
+
+    const nueva = (alAzar: boolean): Particula => ({
+      x: Math.round(Math.random() * ancho),
+      y: alAzar ? Math.random() * alto : alto + 8,
+      lado: Math.random() < 0.5 ? 4 : 6,
+      vy: -(8 + Math.random() * 16),
+      alfa: 0.18 + Math.random() * 0.22,
+      color: paleta[Math.floor(Math.random() * paleta.length)],
+    });
+    const medir = () => {
+      ancho = lienzo.clientWidth;
+      alto = lienzo.clientHeight;
+      lienzo.width = ancho;
+      lienzo.height = alto;
+      particulas = Array.from({ length: Math.min(36, Math.round((ancho * alto) / 28000)) }, () => nueva(true));
+      dibujar();
+    };
+    const dibujar = () => {
+      ctx.clearRect(0, 0, ancho, alto);
+      for (const p of particulas) {
+        ctx.globalAlpha = p.alfa;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, Math.round(p.y), p.lado, p.lado);
+      }
+    };
+    const paso = (t: number) => {
+      if (!corriendo) return;
+      if (!lienzo.isConnected) {
+        corriendo = false;
+        return;
+      }
+      requestAnimationFrame(paso);
+      if (t - ultimo < 33) return; // 30 cuadros por segundo bastan para algo tan lento
+      const dt = Math.min(0.1, (t - ultimo) / 1000);
+      ultimo = t;
+      for (const p of particulas) {
+        p.y += p.vy * dt;
+        if (p.y < -8) Object.assign(p, nueva(false));
+      }
+      dibujar();
+    };
+    const evaluar = () => {
+      const debe = visible && !document.hidden && !raiz.hasAttribute('data-pausa') && !reducido.matches;
+      if (debe && !corriendo) {
+        corriendo = true;
+        ultimo = performance.now();
+        requestAnimationFrame(paso);
+      } else if (!debe) corriendo = false;
+    };
+
+    new ResizeObserver(medir).observe(lienzo);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      evaluar();
+    }).observe(lienzo);
+    new MutationObserver(evaluar).observe(raiz, { attributes: true, attributeFilter: ['data-pausa'] });
+    document.addEventListener('visibilitychange', evaluar);
+    reducido.addEventListener('change', evaluar);
+  });
+</script>

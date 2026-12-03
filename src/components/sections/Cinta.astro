@@ -1,0 +1,59 @@
+---
+/**
+ * Cinta de eventos realizados bajo el hero (D-21): una franja naranja con los títulos en
+ * desplazamiento continuo (`transform`, lineal, 60 s por vuelta). Decorativa y repetida:
+ * los mismos eventos están en "Lo último que armamos", así que va oculta a lectores de
+ * pantalla y sin enlaces. Se frena al pasar el puntero, se pausa con el botón del pie y,
+ * con movimiento reducido, queda quieta y se recorta. Sin eventos no renderiza nada.
+ */
+import type { EventSummary } from '@/lib/content';
+import { yearOf } from '@/lib/format';
+
+interface Props {
+  events: EventSummary[];
+}
+const { events } = Astro.props;
+// Se repite la lista hasta cubrir el ancho de una pantalla grande.
+const tramo = events.length > 0 ? Array.from({ length: Math.max(1, Math.ceil(12 / events.length)) }, () => events).flat() : [];
+---
+{
+  events.length > 0 && (
+    <div class="cinta overflow-hidden bg-naranja text-tinta" aria-hidden="true">
+      <div class="pista ambiente">
+        {[0, 1].map(() => (
+          <ul class="flex shrink-0 items-center" role="presentation">
+            {tramo.map((e) => (
+              <li class="etiqueta flex items-center gap-6 py-3 pr-6 whitespace-nowrap">
+                {e.title} · {yearOf(e.startsAt)}
+                <i class="block h-3 w-3 bg-tinta" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .pista {
+    display: flex;
+    width: max-content;
+    animation: cinta 60s linear infinite;
+  }
+  @keyframes cinta {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (hover: hover) {
+    .cinta:hover .pista {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pista {
+      animation: none;
+    }
+  }
+</style>

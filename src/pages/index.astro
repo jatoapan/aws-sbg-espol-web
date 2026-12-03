@@ -1,4 +1,5 @@
 ---
+import Cinta from '@/components/sections/Cinta.astro';
 import About from '@/components/sections/About.astro';
 import CurrentTeam from '@/components/sections/CurrentTeam.astro';
 import Faq from '@/components/sections/Faq.astro';
@@ -25,6 +26,7 @@ const sponsors = await getSponsors();
 <BaseLayout>
   <main id="contenido">
     <Hero hero={settings.hero} bitacora={bitacora} />
+    <Cinta events={recent} />
     <UpcomingEvent event={upcoming} />
     <WhatWeDo pillars={settings.pillars} />
     <About about={settings.about} />
