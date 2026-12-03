@@ -149,15 +149,15 @@ export const event = defineType({
 
     defineField({
       name: 'isMilestone',
-      title: 'Es un hito',
+      title: 'Es un evento clave',
       type: 'boolean',
       group: 'home',
       initialValue: false,
-      description: 'Aparece en la sección "Trayectoria" de la portada.',
+      description: 'Se marca de otro color en «Nuestro año» (portada). Úsalo solo para los eventos más importantes.',
     }),
     defineField({
       name: 'milestoneLabel',
-      title: 'Frase del hito',
+      title: 'Frase del evento clave',
       type: 'string',
       group: 'home',
       description: 'Ej.: "Primer taller práctico del grupo".',
