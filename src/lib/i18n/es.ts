@@ -39,6 +39,7 @@ export const ui = {
     format: 'Modalidad',
     register: 'Inscríbete',
     details: 'Ver detalles',
+    countdown: { left: 'Faltan', days: 'días', day: 'día', today: 'Es hoy' },
     timeRange: (from: string, to: string) => `${from} a ${to}`,
   },
 
@@ -85,6 +86,7 @@ export const ui = {
     eyebrow: 'Aliados',
     title: 'Con quién construimos',
     all: 'Ver todos los aliados',
+    cta: { title: '¿Tu organización quiere construir con nosotros?', text: 'Escríbenos por nuestros canales y armamos algo juntos.', button: 'Contáctanos' },
   },
 
   faq: { eyebrow: 'Preguntas frecuentes', title: 'Antes de venir' },

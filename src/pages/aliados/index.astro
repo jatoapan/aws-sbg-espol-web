@@ -1,4 +1,6 @@
 ---
+import Button from '@/components/ui/Button.astro';
+import Decoracion from '@/components/ui/Decoracion.astro';
 import { getHomeGallery } from '@/lib/content';
 import PageHeader from '@/components/layout/PageHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -50,5 +52,13 @@ const groups = SPONSOR_KIND_ORDER.map((kind) => ({ kind, items: sponsors.filter(
         </section>
       )
     }
+    <section class="pizarra resplandor relative overflow-hidden" aria-labelledby="aliado-cta">
+      <Decoracion variante="garabatos" class="pointer-events-none absolute right-6 bottom-6 hidden opacity-80 lg:block" />
+      <div class="relative mx-auto max-w-sitio px-6 py-24">
+        <h2 id="aliado-cta" class="max-w-texto text-2xl">{ui.partners.cta.title}</h2>
+        <p class="mt-6 max-w-texto text-lg text-tenue">{ui.partners.cta.text}</p>
+        <div class="mt-12"><Button href={ui.joinCta.href} tone="oscuro">{ui.partners.cta.button}</Button></div>
+      </div>
+    </section>
   </main>
 </BaseLayout>

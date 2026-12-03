@@ -51,7 +51,7 @@ export const siteSettings: SiteSettings = {
     },
   ],
   about: {
-    title: 'Un grupo hecho por estudiantes, para estudiantes',
+    title: 'Politécnicos construyendo en la nube, juntos',
     body: 'Formamos parte del programa AWS Student Builder Groups. Nos reunimos en el campus Gustavo Galindo para aprender servicios de la nube con las manos en el teclado. No necesitas experiencia previa: solo curiosidad y ganas de construir.',
     stats: [
       { value: '7', label: 'personas en el Core Team' },

@@ -28,7 +28,7 @@ const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href 
 ---
 <BaseLayout title={event.title} description={event.summary} image={image}>
   <main id="contenido">
-    <PageHeader eyebrow={t.eyebrow} title={event.title} lead={event.summary}>
+    <PageHeader foto={event.coverImage} adorno="cuadritos" eyebrow={t.eyebrow} title={event.title} lead={event.summary}>
       <p class="mt-6"><a href="/eventos/" class="enlace-volver">← {t.back}</a></p>
     </PageHeader>
 

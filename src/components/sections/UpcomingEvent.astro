@@ -33,6 +33,7 @@ const hora = event
       data-ends-at={eventEnd(event).toISOString()}
     >
       <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[auto_1fr] lg:gap-24">
+        <div class="flex flex-col">
         <time
           datetime={event.startsAt}
           class="flex h-36 w-36 shrink-0 flex-col justify-between border border-tinta bg-papel p-4"
@@ -41,6 +42,12 @@ const hora = event
           <span class="etiqueta">{monthShort(event.startsAt)}</span>
           <span class="text-3xl font-semibold leading-none tracking-display">{dayOf(event.startsAt)}</span>
         </time>
+        <p class="cuenta mt-4 hidden w-36 bg-tinta p-4 text-tiza" data-cuenta data-starts-at={event.startsAt} data-left={t.countdown.left} data-days={t.countdown.days} data-day={t.countdown.day} data-today={t.countdown.today}>
+          <span class="etiqueta block text-tiza-tenue-2" data-cuenta-etiqueta></span>
+          <span class="mt-2 block text-3xl font-semibold leading-none tracking-display text-menta" data-cuenta-numero></span>
+          <span class="etiqueta mt-2 block" data-cuenta-unidad></span>
+        </p>
+        </div>
 
         <div>
           <p class="etiqueta eyebrow text-tenue">{t.eyebrow}</p>
@@ -83,5 +90,17 @@ const hora = event
   document.querySelectorAll<HTMLElement>('[data-upcoming]').forEach((section) => {
     const end = Date.parse(section.dataset.endsAt ?? '');
     if (!Number.isNaN(end) && end <= Date.now()) section.hidden = true;
+  });
+  // Cuenta regresiva en días de Guayaquil (UTC−5, sin horario de verano); sin JavaScript queda oculta.
+  document.querySelectorAll<HTMLElement>('[data-cuenta]').forEach((box) => {
+    const dia = (ms: number) => Math.floor((ms - 5 * 3600 * 1000) / 86_400_000);
+    const falta = dia(Date.parse(box.dataset.startsAt ?? '')) - dia(Date.now());
+    if (Number.isNaN(falta) || falta < 0) return;
+    const num = box.querySelector<HTMLElement>('[data-cuenta-numero]')!;
+    const et = box.querySelector<HTMLElement>('[data-cuenta-etiqueta]')!;
+    const un = box.querySelector<HTMLElement>('[data-cuenta-unidad]')!;
+    if (falta === 0) { num.textContent = box.dataset.today!; et.textContent = ''; un.textContent = ''; }
+    else { et.textContent = box.dataset.left!; num.textContent = String(falta); un.textContent = falta === 1 ? box.dataset.day! : box.dataset.days!; }
+    box.classList.remove('hidden');
   });
 </script>
