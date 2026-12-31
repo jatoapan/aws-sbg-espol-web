@@ -6,7 +6,8 @@ prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
 ## Stack
 - Astro 7 + TypeScript (estricto) + Tailwind 4 (`@tailwindcss/vite`), salida estática.
 - Identidad: marca AWS Builder, figuras negras sobre cinco colores, con el galápago de ESPOL como símbolo propio (D-28 a D-30, `docs/design-brief.md`).
-- Secciones como las de la web de CIAP, que mantiene el mismo equipo, pero sin parecerse a ella.
+- La web responde «¿cómo empiezo en la nube?» (D-31): Aprende, Eventos, Proyectos, Nosotros, Únete. No repetir
+  las secciones de la web de CIAP. Los datos de AWS de `src/lib/aprende.ts` se revisan cada semestre.
 - React solo en islands de `src/components/islands/`, y solo para animación.
 - Sanity (hospedado) como CMS. Studio en `studio/` (paquete aparte).
 - Despliegue: AWS Amplify Hosting (`amplify.yml`). Docker solo para desarrollo.

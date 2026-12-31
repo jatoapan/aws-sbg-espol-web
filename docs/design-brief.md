@@ -1,7 +1,7 @@
 # Identidad visual · AWS Student Builder Group at ESPOL
 
 Los tokens viven en `src/styles/tokens.css`. Se ve en vivo en `/guia-de-estilo/` (página interna,
-`noindex`). El porqué está en D-28 a D-30 (`docs/decisiones.md`).
+`noindex`). El porqué está en D-28 a D-31 (`docs/decisiones.md`).
 
 ## 1. La idea
 
@@ -14,7 +14,8 @@ monoespaciados. El negro queda para la cabecera, la portada, el galápago y el p
 Cada página abre con su color aguado, la trama del caparazón y su silueta en una escalera de fichas. No se usan puntos, tableros de cuadros ni el menú en
 cápsula: son de la web de CIAP o de versiones anteriores.
 
-El toque propio es el **galápago** de ESPOL (D-29): su caparazón suma una ficha por cada evento. Lo acompañan
+El toque propio es el **galápago** de ESPOL (D-29): su caparazón suma una ficha por cada evento y, en Aprende,
+una placa por cada paso que completa quien visita (D-31). Lo acompañan
 cuatro fichas más del grupo: caparazón, olas, bosque y cerro.
 
 ## 2. Color

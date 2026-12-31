@@ -457,7 +457,7 @@ grupo no exista, así que hay que abrir cada enlace.
 desplazaron al burro en el logotipo de la Espol».
 
 ## D-30 · Interior claro y piezas más finas
-_Fecha: 2026-12-31 · Estado: pendiente de aprobación visual. Ajusta D-28 y D-29_
+_Fecha: 2026-12-31 · Estado: vigente en lo visual; D-31 cambia las secciones. Ajusta D-28 y D-29_
 
 **Contexto.** La web se sentía tosca junto a la del grupo de la UG: todo en negro, bloques enormes a todo
 color y titulares gigantes en cada sección. Se pidió un punto medio, sin copiarla.
@@ -476,3 +476,25 @@ color y titulares gigantes en cada sección. Se pidió un punto medio, sin copia
 
 **Consecuencias.** Una pieza oscura dentro de una página lleva la clase `oscuro`. Los beneficios son de AWS y
 cambian: hay que revisarlos cada semestre junto con su fecha en `es.ts`.
+
+## D-31 · La web responde «¿cómo empiezo en la nube?»
+_Fecha: 2026-12-31 · Estado: pendiente de aprobación visual. Cambia las secciones de D-27 a D-30_
+
+**Contexto.** Con otros colores, la web seguía pareciendo la de CIAP: mismo menú, mismas secciones y en el mismo
+orden. La web de la UG es útil porque buena parte es una guía para el estudiante, no una presentación del grupo.
+
+**Decisión.**
+- **Menú:** Aprende, Eventos, Proyectos, Nosotros y Únete. Contacto, Galería y Noticias quedan en el pie.
+- **Aprende** (nueva): seis pasos que encienden placas del galápago (`Avance.astro`), beneficios de AWS y
+  certificaciones. Los datos están en `src/lib/aprende.ts`. El avance se guarda en el navegador, sin cuentas.
+- **Inicio:** portada, lo próximo, empieza aquí, galápago, lo último, proyectos, comunidad e invitación.
+- **Eventos** en una sola página: lo que viene y la biblioteca. Un evento puede llevar material (`resources`:
+  grabación, diapositivas, código o guía). `/eventos/pasados/` redirige.
+- **Nosotros** en una sola página: frase, historia por eventos y equipo. Salen misión y visión. `/equipo/` redirige.
+- **Únete** se queda con los canales y las preguntas.
+- **Proyectos** se mantiene. En desarrollo se ven los reales junto a los de ejemplo, rotulados; lo mismo con un
+  evento pasado de ejemplo que lleva material. El sitio publicado muestra solo lo real.
+- **No se toma de la UG** el catálogo de microcredenciales: habría que actualizarlo a cada rato.
+
+**Consecuencias.** Los $30 en créditos ya están confirmados en https://builder.aws.com/student-rewards. Hay que
+revisar `aprende.ts` cada semestre y cambiar `REVISADO`. Para cargar material falta publicar el esquema del Studio.

@@ -22,6 +22,7 @@ Opcionales que suman mucho:
 - **Enlace de inscripción:** la URL del evento en Meetup.
 - **Portada** (pestaña *Fotos*): una foto real del evento (con Texto alternativo que la describa).
 - **Galería** (pestaña *Fotos*): más fotos. Solo con autorización de quienes aparecen.
+- **Material** (pestaña *Fotos*, después del evento): grabación, diapositivas, código o guía. Sale en la biblioteca. Comprueba cada enlace sin tu sesión abierta.
 - **Ponentes:** si hubo charla o taller con ponente (nombre y rol).
 
 Déjalo vacío: Descripción larga, Temas, Asistentes, Programa, Aliados, Quién lo organiza (salvo evento externo), «Es un evento clave» (solo para los 3 o 4 más importantes del año).
