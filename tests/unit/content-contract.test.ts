@@ -12,7 +12,7 @@ import { describe, test } from 'node:test';
 import { evaluate, parse } from 'groq-js';
 import { QUERIES } from '../../src/lib/content/sanity';
 import { mockSource } from '../../src/lib/content/mock';
-import type { Event, EventSummary, NewsSummary, Project, SiteSettings, Sponsor, TeamMember } from '../../src/lib/content/types';
+import type { Event, EventSummary, Project, SiteSettings, Sponsor, TeamMember } from '../../src/lib/content/types';
 
 // --- Documentos crudos, como los guarda Sanity ------------------------------
 
@@ -79,16 +79,6 @@ const dataset = [
       { _key: 'b1', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'c', _type: 'span', text: 'Hola', marks: [] }] },
       { _key: 'b2', ...img('image-b', 'En línea') },
     ],
-  },
-  {
-    _id: 'nw1',
-    _type: 'news',
-    title: 'Noticia',
-    slug: { _type: 'slug', current: 'noticia' },
-    publishedAt: '2026-05-02T10:00:00Z',
-    excerpt: 'E',
-    body: [],
-    relatedEvent: { _type: 'reference', _ref: 'ev1' },
   },
   {
     _id: 'pr1',
@@ -179,18 +169,6 @@ describe('consultas GROQ', () => {
 
   test('listado de eventos filtra por idioma', async () => {
     assert.deepEqual(await run(QUERIES.events), [eventSummary]);
-  });
-
-  test('noticia sin idioma cuenta como español', async () => {
-    const expected = {
-      _id: 'nw1',
-      lang: 'es',
-      title: 'Noticia',
-      slug: 'noticia',
-      publishedAt: '2026-05-02T10:00:00Z',
-      excerpt: 'E',
-    } satisfies NewsSummary;
-    assert.deepEqual(await run(QUERIES.news), [expected]);
   });
 
   test('miembro del equipo con valores por defecto', async () => {

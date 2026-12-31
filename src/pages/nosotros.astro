@@ -9,27 +9,26 @@ import Foto from '@/components/ui/Foto.astro';
 import Glifo from '@/components/ui/Glifo.astro';
 import Icono from '@/components/ui/Icono.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getCurrentTeam, getNews, getPastEvents, getSiteSettings, getTeamGenerations, getUpcomingEvents, type ImageRef } from '@/lib/content';
+import { getCurrentTeam, getPastEvents, getSiteSettings, getTeamGenerations, getUpcomingEvents, type ImageRef } from '@/lib/content';
 import { hechos } from '@/lib/eventos';
 import { monthShort, yearOf } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
 import { fichas } from '@/lib/marca/figuras';
 
 const t = ui.about;
-const [{ about, foundedYear }, past, [next], news, marked, generations] = await Promise.all([
-  getSiteSettings(), getPastEvents(), getUpcomingEvents(), getNews(), getCurrentTeam(), getTeamGenerations(),
+const [{ about, foundedYear }, past, [next], marked, generations] = await Promise.all([
+  getSiteSettings(), getPastEvents(), getUpcomingEvents(), getCurrentTeam(), getTeamGenerations(),
 ]);
 const current = marked ?? generations[0];
 const previous = generations.filter(({ year }) => current && year < current.year);
 
 interface Entrada { period: string; title: string; text: string; href?: string; image?: ImageRef }
 const mes = (iso: string) => `${monthShort(iso)} ${yearOf(iso)}`;
-/** La historia sale del contenido: los eventos y noticias más recientes, en orden, y lo que sigue. */
+/** La historia sale del contenido: los eventos más recientes, en orden, y lo que sigue. */
 const MAXIMO = 8;
-const vivido = [
-  ...hechos(past).map((e) => ({ date: e.startsAt, title: e.title, text: e.milestoneLabel ?? e.summary, href: `/eventos/${e.slug}/`, image: e.coverImage })),
-  ...news.map((n) => ({ date: n.publishedAt, title: n.title, text: n.excerpt, image: n.coverImage })),
-].sort((a, b) => a.date.localeCompare(b.date)).slice(-MAXIMO);
+const vivido = hechos(past)
+  .map((e) => ({ date: e.startsAt, title: e.title, text: e.milestoneLabel ?? e.summary, href: `/eventos/${e.slug}/`, image: e.coverImage }))
+  .sort((a, b) => a.date.localeCompare(b.date)).slice(-MAXIMO);
 const historia: Entrada[] = [
   ...(foundedYear ? [{ period: String(foundedYear), title: t.founded, text: t.foundedText }] : []),
   ...vivido.map(({ date, ...entrada }) => ({ period: mes(date), ...entrada })),

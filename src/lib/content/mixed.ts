@@ -36,7 +36,6 @@ export function createMixedSource(sanity: ContentSource, mock: ContentSource): C
     getEvent: async (slug, lang) => (await sanity.getEvent(slug, lang)) ?? mock.getEvent(slug, lang),
     // Sin ejemplos: sus álbumes enlazarían a eventos que no están en la lista.
     listEventsWithGallery: (lang) => sanity.listEventsWithGallery(lang),
-    listNews: (lang) => sanity.listNews(lang),
     listTeamMembers: (lang) => orMock(() => sanity.listTeamMembers(lang), () => mock.listTeamMembers(lang)),
     listSponsors: (lang) => orMock(() => sanity.listSponsors(lang), () => mock.listSponsors(lang)),
     listProjects: (lang) => orMock(() => sanity.listProjects(lang), () => mock.listProjects(lang)),

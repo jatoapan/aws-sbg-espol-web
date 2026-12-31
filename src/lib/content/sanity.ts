@@ -10,7 +10,6 @@ import type { ContentSource } from './source';
 import type {
   Event,
   EventSummary,
-  NewsSummary,
   Project,
   SiteSettings,
   Sponsor,
@@ -58,7 +57,6 @@ export function createSanitySource(projectId: string, dataset: string): ContentS
     listEvents: (lang) => fetch<EventSummary[]>(QUERIES.events, { lang }),
     getEvent: (slug, lang) => fetch<Event | undefined>(QUERIES.event, { slug, lang }),
     listEventsWithGallery: (lang) => fetch<Event[]>(QUERIES.eventsWithGallery, { lang }),
-    listNews: (lang) => fetch<NewsSummary[]>(QUERIES.news, { lang }),
     listTeamMembers: (lang) => fetch<TeamMember[]>(QUERIES.teamMembers, { lang }),
     listSponsors: (lang) => fetch<Sponsor[]>(QUERIES.sponsors, { lang }),
     listProjects: (lang) => fetch<Project[]>(QUERIES.projects, { lang }),
@@ -137,16 +135,6 @@ const EVENT = `{${EVENT_SUMMARY_FIELDS},
   "partners": coalesce(partners[]->{${SPONSOR_SUMMARY_FIELDS}}, [])
 }`;
 
-const NEWS_SUMMARY = `{
-  _id,
-  "lang": coalesce(language, "es"),
-  title,
-  "slug": slug.current,
-  publishedAt,
-  excerpt,
-  "coverImage": coverImage${IMAGE}
-}`;
-
 const TEAM_MEMBER = `{
   _id,
   "lang": coalesce(language, "es"),
@@ -205,7 +193,6 @@ export const QUERIES = {
   events: `*[_type == "event" && ${LANG}] | order(startsAt desc) ${EVENT_SUMMARY}`,
   event: `*[_type == "event" && ${LANG} && slug.current == $slug][0] ${EVENT}`,
   eventsWithGallery: `*[_type == "event" && ${LANG} && count(gallery) > 0] | order(startsAt desc) ${EVENT}`,
-  news: `*[_type == "news" && ${LANG}] | order(publishedAt desc) ${NEWS_SUMMARY}`,
   teamMembers: `*[_type == "teamMember" && ${LANG}] | order(name asc) ${TEAM_MEMBER}`,
   projects: `*[_type == "project" && ${LANG}] | order(date desc) ${PROJECT}`,
   sponsors: `*[_type == "sponsor" && ${LANG}] | order(order asc, name asc) ${SPONSOR}`,

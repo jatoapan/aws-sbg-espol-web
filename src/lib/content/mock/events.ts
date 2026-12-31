@@ -21,7 +21,7 @@ const samples: (Omit<Event, 'resources'> & Partial<Pick<Event, 'resources'>>)[] 
     registrationUrl: 'https://www.meetup.com/aws-sbg-at-polytech-college-of-the-coast-campus-prosperina/',
     isMilestone: false, showOnHome: true, tags: ['Bedrock', 'IA generativa'],
     body: paragraphs('Trae tu laptop. Te guiamos para crear una cuenta, usar créditos de forma segura y desplegar tu primer asistente.'),
-    gallery: [], program: [], partners: [partner('espol')],
+    gallery: [], program: [], partners: [],
   },
   {
     _id: 'event-6', lang: 'es', title: 'Serverless de cero a producción', slug: 'serverless-de-cero', 

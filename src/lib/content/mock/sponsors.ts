@@ -1,7 +1,6 @@
 import type { Sponsor } from '../types';
 
-/** Aliados iniciales. CIAP: confirmar el nombre completo con el grupo. */
+/** Aliados de ejemplo: los mismos que hay en Sanity. ESPOL no figura: no hay un respaldo formal (D-33). */
 export const sponsors: Sponsor[] = [
-  { _id: 'sponsor-1', lang: 'es', name: 'ESPOL', slug: 'espol', kind: 'institucional', url: 'https://www.instagram.com/espol1/', description: 'Escuela Superior Politécnica del Litoral.', active: true, order: 1 },
-  { _id: 'sponsor-2', lang: 'es', name: 'CIAP', slug: 'ciap', kind: 'comunidad', url: 'https://www.instagram.com/ciap_espol/', description: 'Club de Inteligencia Artificial.', active: true, order: 2 },
+  { _id: 'sponsor-2', lang: 'es', name: 'CIAP', slug: 'ciap', kind: 'aliado', url: 'https://www.instagram.com/ciap_espol/', description: 'Club de Inteligencia Artificial Politécnico', active: true, order: 2 },
 ];

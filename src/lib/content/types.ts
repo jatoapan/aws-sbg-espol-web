@@ -202,20 +202,6 @@ export interface TeamGeneration {
 }
 
 // ---------------------------------------------------------------------------
-// Noticias (sin página propia desde D-33: solo dan foto a la galería e hitos a la historia)
-// ---------------------------------------------------------------------------
-
-export interface NewsSummary {
-  _id: string;
-  lang: Lang;
-  title: string;
-  slug: string;
-  publishedAt: IsoDateTime;
-  excerpt: string;
-  coverImage?: ImageRef;
-}
-
-// ---------------------------------------------------------------------------
 // Aliados y sponsors
 // ---------------------------------------------------------------------------
 

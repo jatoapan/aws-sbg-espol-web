@@ -12,7 +12,6 @@ const sanityVacia: ContentSource = {
   listEvents: async () => [],
   getEvent: async () => undefined,
   listEventsWithGallery: async () => [],
-  listNews: async () => [],
   listSponsors: async () => [],
   getSiteSettings: async () => {
     throw new Error('sin ajustes');

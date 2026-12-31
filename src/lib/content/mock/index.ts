@@ -20,7 +20,6 @@ export const mockSource: ContentSource = {
   listEvents: async (lang) => byLang(events, lang).map(toEventSummary),
   getEvent: async (slug, lang) => byLang(events, lang).find((e) => e.slug === slug),
   listEventsWithGallery: async (lang) => byLang(events, lang).filter((e) => e.gallery.length > 0),
-  listNews: async () => [],
   listTeamMembers: async (lang) => byLang(teamMembers, lang),
   listSponsors: async (lang) => byLang(sponsors, lang),
   listProjects: async (lang) => byLang(projects, lang),

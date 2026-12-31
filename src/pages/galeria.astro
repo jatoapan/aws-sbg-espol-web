@@ -45,7 +45,7 @@ const years = [...new Set(albums.map(({ date }) => yearOf(date)))];
   <Container class="pt-12">
     {albums.some(({ photos }) => photos.some((photo) => photo.placeholder)) && <p class="mb-10 text-sm text-text-muted">{ui.photos.placeholder}</p>}
     <Cierre tono="azul" figura="nodo3" title={t.closingTitle} text={t.closingText} href="/eventos/" action={t.closingAction} />
-    {albums.length > 0 && <Visor albums={albums.map((album) => paraVisor(album, album.href.startsWith('/galeria/') ? undefined : { href: album.href, label: t.seeSource }))} />}
+    {albums.length > 0 && <Visor albums={albums.map((album) => paraVisor(album, { href: album.href, label: t.seeSource }))} />}
   </Container>
 </BaseLayout>
 
