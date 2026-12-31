@@ -1,4 +1,4 @@
-# Guía rápida para cargar eventos y noticias (Sanity Studio)
+# Guía rápida para cargar eventos (Sanity Studio)
 
 Para quien carga el contenido. Solo necesitas los campos de esta guía; **todo lo demás puedes
 dejarlo vacío**. Pulsa siempre **Publish** al terminar: un borrador no llega a la web.
@@ -33,19 +33,9 @@ Igual que arriba, con **Tipo de evento = Evento externo** y **Quién lo organiza
 ### Eventos pasados (carga masiva)
 Con tantos eventos, no los llenes todos a fondo. Mínimo por evento: **Título, Dirección (Generate), Inicio, Resumen, Modalidad, Tipo**. Las fotos se pueden agregar después. Para ir rápido, **duplica** un evento (menú **⋯** → **Duplicate**) y cambia solo lo que difiere.
 
-## Noticia
+## Noticias
 
-Menú **Noticias** → **+**.
-
-| Campo | Qué poner |
-|---|---|
-| **Título** | Titular. |
-| **Dirección (URL)** | **Generate**. |
-| **Fecha de publicación** | Ya viene con hoy; cámbiala si es otra. |
-| **Entradilla** | 1 o 2 frases que resumen la noticia. |
-| **Contenido** | El texto de la noticia. |
-
-Opcionales: **Imagen** (con Texto alternativo) y **Evento relacionado** (si habla de un evento ya cargado).
+La web ya no tiene esa sección. Un encuentro al que fuimos se carga como **evento externo**; los anuncios van en Meetup, WhatsApp e Instagram.
 
 ## Reglas rápidas
 - **Fotos de personas:** solo con su autorización.

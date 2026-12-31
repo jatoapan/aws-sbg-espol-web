@@ -1,6 +1,7 @@
 # AWS Student Builder Group at ESPOL — sitio web
 
-Sitio estático del grupo estudiantil. Lo mantiene una directiva que cambia cada año:
+Sitio estático de una comunidad de estudiantes del programa AWS Student Builder Groups. No es un club
+de ESPOL: en los textos se dice «comunidad», y «Group» solo en el nombre oficial (D-33). Lo mantiene una directiva que cambia cada año:
 prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
 
 ## Stack

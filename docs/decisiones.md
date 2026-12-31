@@ -515,3 +515,19 @@ había demasiado contenido de ejemplo.
   de Meetup de cada evento y Únete suma cuatro preguntas (`moreFaq` en `es.ts`).
 
 **Consecuencias.** El sitio publicado sigue mostrando solo lo real: Proyectos aparece cuando se cargue el primero.
+
+## D-33 · Comunidad, no club, y sin Noticias
+_Fecha: 2026-12-31 · Estado: vigente. Ajusta D-31 y D-32_
+
+**Contexto.** AWS Student Builder Groups es un programa externo a ESPOL: esto es una comunidad, todavía no un club.
+Los textos decían «el grupo» o «grupo estudiantil». Además, Noticias tenía una sola entrada.
+
+**Decisión.**
+- En los textos se dice «comunidad». «Group» queda solo en el nombre oficial. Se mantiene «Core Team».
+- Nosotros, el pie y las preguntas frecuentes aclaran que es un programa externo y no un club de ESPOL.
+- En Contacto, los aliados son «organizaciones cercanas»: no se afirma que ESPOL respalde a la comunidad.
+- Se quitan las páginas de Noticias. `/noticias/` redirige a la biblioteca.
+
+**Consecuencias.** La noticia que queda en Sanity (AWS Community Day 2026) sigue dando la foto de la portada y la
+galería, y un hito en Nosotros. Al pasarla a evento externo se puede borrar `getNews` y el tipo `news` del Studio.
+El botón principal de la portada se edita en Sanity y aún dice «Únete al grupo».
