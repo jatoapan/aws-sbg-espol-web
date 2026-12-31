@@ -659,3 +659,15 @@ Las decisiones anteriores citan las rutas viejas:
 | `redes.ts` | `social.ts` |
 | `temas.ts` | `topics.ts` |
 | `visor.ts` | `viewer.ts` |
+
+## D-39 · Carga y conexión lenta
+_Fecha: 2026-12-31 · Estado: vigente_
+
+**Contexto.** Se revisó la web antes de publicarla, también con una conexión 3G lenta y un teléfono modesto.
+
+**Decisión.**
+- **Sin pantalla de carga:** cada página llega ya armada y su texto se ve de inmediato. Una pantalla previa solo la
+  retrasaría.
+- Los estilos van dentro de cada página (`inlineStylesheets`): la primera pintura pasó de 2,1 a 0,9 segundos en esa prueba.
+- La página siguiente se pide al apuntar o tocar su enlace (`prefetch`).
+- Las fotos muestran un marco mientras llegan. El visor avisa si la foto tarda o falla.

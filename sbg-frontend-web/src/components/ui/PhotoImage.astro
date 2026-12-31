@@ -9,7 +9,14 @@ interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'alt' | '
   /** Por defecto, el de la imagen. Usa "" si es decorativa. */
   alt?: string;
 }
-const { image, alt = image.alt, sizes = '100vw', loading = 'lazy', ...rest } = Astro.props;
+const { image, alt = image.alt, sizes = '100vw', loading = 'lazy', class: className, ...rest } = Astro.props;
 const { src, srcset } = fuentes(image);
 ---
-<img src={src} srcset={srcset} sizes={srcset && sizes} alt={alt} width={image.width} height={image.height} loading={loading} decoding="async" {...rest} />
+<img src={src} srcset={srcset} sizes={srcset && sizes} alt={alt} width={image.width} height={image.height} loading={loading} decoding="async" class:list={['photo', className]} {...rest} />
+
+<style>
+  /* Mientras llega, su espacio se ve como un marco y no como un hueco. */
+  .photo {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+</style>

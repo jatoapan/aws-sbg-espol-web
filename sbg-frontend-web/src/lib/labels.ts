@@ -252,6 +252,8 @@ export const ui = {
     prev: 'Foto anterior',
     next: 'Foto siguiente',
     position: 'Foto {n} de {total}',
+    loading: 'Cargando la foto…',
+    failed: 'No se pudo cargar la foto. Revisa tu conexión.',
   },
 
   social: {

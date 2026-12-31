@@ -19,6 +19,7 @@ const buttonClass = 'transition-control grid size-12 place-items-center border b
         <button type="button" data-close aria-label={t.close} class={buttonClass}><Icon name="x" size={24} /></button>
       </div>
       <img alt="" draggable="false" class="m-auto size-full object-contain" />
+      <p data-status data-loading={t.loading} data-failed={t.failed} role="status" class="pointer-events-none absolute inset-0 m-auto size-fit px-6 text-center font-mono"></p>
       <div class="flex items-center justify-between gap-4">
         <button type="button" data-step="-1" aria-label={t.prev} class={buttonClass}><Icon name="chevronLeft" size={24} /></button>
         <div class="mx-auto min-w-0 text-center text-sm">
@@ -46,6 +47,9 @@ const buttonClass = 'transition-control grid size-12 place-items-center border b
   img {
     touch-action: pan-y;
     transition: transform var(--duration-base) var(--ease-out);
+  }
+  img[data-pending] {
+    visibility: hidden;
   }
   img[data-fade] {
     animation: aparece var(--duration-base) var(--ease-out);
@@ -78,6 +82,17 @@ const buttonClass = 'transition-control grid size-12 place-items-center border b
       let album: AlbumVisor | undefined;
       let index = 0;
 
+      // Con mala conexión se avisa que la foto está en camino, en lugar de dejar un hueco.
+      const status = $('[data-status]');
+      let wait = 0;
+      const settle = (message = '') => {
+        clearTimeout(wait);
+        status.textContent = message;
+        img.toggleAttribute('data-pending', message !== '');
+      };
+      img.addEventListener('load', () => settle(), { signal });
+      img.addEventListener('error', () => settle(status.dataset['failed']), { signal });
+
       const show = (fade: boolean) => {
         const photo = album?.photos[index];
         if (!album || !photo) return;
@@ -85,7 +100,9 @@ const buttonClass = 'transition-control grid size-12 place-items-center border b
         dialog.setAttribute('aria-label', album.title);
         $('[data-title]').textContent = album.title;
         img.removeAttribute('data-fade');
+        settle();
         img.src = photo.src;
+        wait = window.setTimeout(() => !img.complete && settle(status.dataset['loading']), 250);
         img.alt = photo.alt;
         // Una foto pequeña no se estira hasta verse borrosa.
         img.style.maxWidth = photo.width ? `min(100%, ${Math.round(photo.width * 1.8)}px)` : '';

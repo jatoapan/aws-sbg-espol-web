@@ -17,6 +17,10 @@ export default defineConfig({
   // Cada página sale como carpeta/index.html; Cloudflare sirve la URL con barra final.
   trailingSlash: 'always',
   integrations: [sitemap()],
+  // Estilos dentro de cada página: la primera visita no espera otro archivo para pintarse.
+  build: { inlineStylesheets: 'always' },
+  // La página siguiente se pide al apuntar o tocar su enlace.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   vite: {
     plugins: [tailwindcss()],
   },
