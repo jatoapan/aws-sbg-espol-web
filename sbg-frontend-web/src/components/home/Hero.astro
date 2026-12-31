@@ -182,13 +182,16 @@ const piezas = [
       padding: 1.4cqw;
     }
   }
-  /* Las piezas caen en su sitio una sola vez, en diagonal. */
+  /* Las piezas caen en su sitio una sola vez, en diagonal. Con entrada, cuando sube el telón. */
+  :global(.con-entrada) .hero {
+    --espera: 700ms;
+  }
   @media (prefers-reduced-motion: no-preference) {
     .pieza {
-      animation: cae 520ms var(--ease-out) calc(var(--i, 6) * 38ms) backwards;
+      animation: cae 520ms var(--ease-out) calc(var(--espera, 0ms) + var(--i, 6) * 38ms) backwards;
     }
     .hero :global(.pieza) {
-      animation: cae 520ms var(--ease-out) calc(var(--i, 6) * 38ms) backwards;
+      animation: cae 520ms var(--ease-out) calc(var(--espera, 0ms) + var(--i, 6) * 38ms) backwards;
     }
   }
   @keyframes cae {
@@ -222,8 +225,9 @@ const piezas = [
     /** Al terminar de caer, ocho fichas dan una vuelta y se detienen: menos de cinco segundos en total. */
     saluda() {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const espera = document.documentElement.classList.contains('con-entrada') ? 2100 : 1400;
       const visibles = [...this.querySelectorAll<HTMLElement>('[data-ficha]')].filter((ficha) => ficha.offsetWidth);
-      visibles.sort(() => Math.random() - 0.5).slice(0, 8).forEach((ficha, i) => setTimeout(() => this.gira(ficha), 1400 + i * 340));
+      visibles.sort(() => Math.random() - 0.5).slice(0, 8).forEach((ficha, i) => setTimeout(() => this.gira(ficha), espera + i * 340));
     }
   }
   customElements.define('sbg-muro', SbgMuro);

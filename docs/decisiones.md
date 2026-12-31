@@ -671,3 +671,12 @@ _Fecha: 2026-12-31 · Estado: vigente_
 - Los estilos van dentro de cada página (`inlineStylesheets`): la primera pintura pasó de 2,1 a 0,9 segundos en esa prueba.
 - La página siguiente se pide al apuntar o tocar su enlace (`prefetch`).
 - Las fotos muestran un marco mientras llegan. El visor avisa si la foto tarda o falla.
+
+## D-40 · Entrada del galápago en la primera visita
+_Fecha: 2026-12-31 · Estado: vigente. Ajusta D-39_
+
+**Contexto.** Se quiso un momento de bienvenida como el de la web de la UG, sin hacer esperar.
+
+**Decisión.** En la primera visita a la portada, el galápago arma su caparazón y el telón sube, en menos de un segundo
+(`Intro.astro`). No es una pantalla de carga: la página ya está debajo. No sale al llegar desde otra página del sitio, sin
+JavaScript ni con movimiento reducido, y se salta con cualquier tecla, toque o desplazamiento. `/?entrada` la repite.

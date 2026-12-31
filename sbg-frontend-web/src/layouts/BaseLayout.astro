@@ -78,6 +78,7 @@ const datos = [organization, jsonLd].filter(Boolean);
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
+    <slot name="entrada" />
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-30 focus:bg-text-strong focus:px-5 focus:py-3 focus:font-semibold focus:text-bg">{ui.skipToContent}</a>
     <Navbar />
     <main id="contenido" tabindex="-1" class="claro @container grow overflow-x-clip outline-none"><slot /></main>

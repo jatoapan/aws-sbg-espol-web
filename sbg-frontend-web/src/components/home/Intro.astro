@@ -1,0 +1,105 @@
+---
+/**
+ * Entrada de la primera visita: el galápago arma su caparazón y el telón sube (D-40). Dura menos de un
+ * segundo, no bloquea nada y se salta con cualquier tecla, toque o desplazamiento. Sin JavaScript o con
+ * movimiento reducido no sale. Para volver a verla: `/?entrada`.
+ */
+import TortoiseArt from '@/components/sections/TortoiseArt.astro';
+import { fichas, glifo } from '@/lib/brand/figures';
+import { caparazon, LADO as L } from '@/lib/brand/shell';
+import type { Tono } from '@/lib/topics';
+
+const colores: Tono[] = ['verde', 'azul', 'naranja', 'violeta', 'rosa', 'verde'];
+const figuras = fichas('entrada', 6);
+const placas = caparazon(2).sitios.map((sitio, i) => ({ ...sitio, tono: colores[i]!, forma: glifo(figuras[i]!.glifo) }));
+---
+<div class="intro oscuro" aria-hidden="true">
+  <div class="drawing">
+    <TortoiseArt filas={2}>
+      {placas.map(({ x, y, tono, forma }, i) => (
+        <g class="plate" data-tono={tono} style={`--n: ${i}`}>
+          <rect x={x} y={y} width={L} height={L}></rect>
+          <svg x={x} y={y} width={L} height={L} viewBox={`${forma.x} ${forma.y} 150 150`}><path d={forma.d}></path></svg>
+        </g>
+      ))}
+    </TortoiseArt>
+  </div>
+</div>
+<script is:inline>
+  {
+    // Se decide antes de pintar, para que la portada no se asome primero.
+    const raiz = document.documentElement;
+    const intro = document.querySelector('.intro');
+    let vista = false;
+    try {
+      vista = localStorage.getItem('entrada') === '1';
+      localStorage.setItem('entrada', '1');
+    } catch {
+      vista = true;
+    }
+    const interna = document.referrer.startsWith(location.origin + '/');
+    const pedida = new URLSearchParams(location.search).has('entrada');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (pedida || (!vista && !interna && !location.hash))) {
+      raiz.classList.add('con-entrada');
+      const saltos = ['keydown', 'pointerdown', 'wheel', 'touchmove'];
+      const fin = () => {
+        intro.remove();
+        saltos.forEach((tipo) => removeEventListener(tipo, salta));
+      };
+      // Al saltarla, las fichas de la portada tampoco esperan.
+      const salta = () => {
+        raiz.classList.remove('con-entrada');
+        fin();
+      };
+      saltos.forEach((tipo) => addEventListener(tipo, salta, { passive: true }));
+      intro.addEventListener('animationend', ({ target }) => target === intro && fin());
+    } else intro.remove();
+  }
+</script>
+
+<style>
+  .intro {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.con-entrada) .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      background: var(--color-bg);
+      pointer-events: none;
+      animation: sube 300ms var(--ease-in-out) 660ms both;
+    }
+    .drawing {
+      width: min(68vw, 26rem);
+    }
+    /* Aquí el galápago no camina: espera sus placas. */
+    .intro :global(.walker.walker),
+    .intro :global(.leg.leg) {
+      animation: none;
+    }
+    .plate {
+      transform-box: fill-box;
+      animation: encaja 240ms var(--ease-out) calc(60ms + var(--n) * 65ms) backwards;
+    }
+  }
+  .plate rect {
+    fill: var(--tono);
+  }
+  @keyframes encaja {
+    from {
+      opacity: 0;
+      transform: translateY(-70%);
+    }
+  }
+  @keyframes sube {
+    from {
+      clip-path: inset(0);
+    }
+    to {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+</style>
