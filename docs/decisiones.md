@@ -498,3 +498,20 @@ orden. La web de la UG es útil porque buena parte es una guía para el estudian
 
 **Consecuencias.** Los $30 en créditos ya están confirmados en https://builder.aws.com/student-rewards. Hay que
 revisar `aprende.ts` cada semestre y cambiar `REVISADO`. Para cargar material falta publicar el esquema del Studio.
+
+## D-32 · Todo desde el menú y el mínimo de ejemplos
+_Fecha: 2026-12-31 · Estado: pendiente de aprobación visual. Ajusta D-31_
+
+**Contexto.** Galería, Noticias y Contacto solo se alcanzaban desde el pie y parecían secciones ocultas. Además
+había demasiado contenido de ejemplo.
+
+**Decisión.**
+- **Menú:** Inicio, Aprende, Eventos, Proyectos, Nosotros y Únete. Eventos abre la agenda, la biblioteca, Galería y
+  Noticias; Nosotros abre el grupo, el Core Team y Contacto. Galería, Noticias y Proyectos salen solo si tienen contenido.
+- **Ejemplos:** dos proyectos, un evento por venir, uno pasado y una noticia. En cuanto hay algo real de un tipo, sus
+  ejemplos desaparecen, también en proyectos (cambia D-31).
+- **Sin fotos de relleno:** se borraron, junto con `/creditos/`, que solo servía para atribuirlas.
+- **Se completa con lo comprobable:** cada tema enlaza una primera lectura en español, la biblioteca enlaza la página
+  de Meetup de cada evento y Únete suma cuatro preguntas (`moreFaq` en `es.ts`).
+
+**Consecuencias.** El sitio publicado sigue mostrando solo lo real: Proyectos aparece cuando se cargue el primero.
