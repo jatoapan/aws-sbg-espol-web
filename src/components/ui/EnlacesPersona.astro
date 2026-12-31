@@ -18,7 +18,7 @@ const { name, links } = Astro.props;
         const key = l.label.toLowerCase();
         return (
           <li>
-            <a href={l.url} class="enlace-persona inline-flex min-h-11 items-center gap-2 rounded-md border border-borde px-3" target="_blank" rel="noopener noreferrer">
+            <a href={l.url} class="enlace-persona inline-flex min-h-11 items-center gap-2 border border-borde px-3" target="_blank" rel="noopener noreferrer">
               {key in SOCIAL_ICONS && <SocialIcon name={key} size={18} />}
               <span class="text-sm">{l.label}</span>
               <span class="sr-only"> de {name} {ui.newTab}</span>

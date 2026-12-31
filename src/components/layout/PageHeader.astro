@@ -1,36 +1,27 @@
 ---
 /**
- * Encabezado de una página interna: etiqueta, h1 y entradilla, sobre la banda pizarra con
- * un adorno propio a la derecha desde 1024 px (D-22: varía por página). El h1 es único por página.
+ * Encabezado de una página interna: h1, entradilla y, a la derecha desde 1024 px, una foto o
+ * las fichas que se le pasen. El h1 es único por página.
  */
 import type { ImageRef } from '@/lib/content';
-import Decoracion from '@/components/ui/Decoracion.astro';
 
 interface Props {
   eyebrow?: string;
   title: string;
   lead?: string;
   id?: string;
-  /** Adorno de la derecha: cada página usa uno distinto. */
-  /** Foto a la derecha (desde 1024 px), con bloques de color en la esquina. */
   foto?: ImageRef;
-  adorno?: 'cuadritos' | 'garabatos' | 'nodos' | 'pixeles';
 }
-const { eyebrow, title, lead, id = 'titulo-pagina', adorno = 'cuadritos', foto } = Astro.props;
+const { eyebrow, title, lead, id = 'titulo-pagina', foto } = Astro.props;
 ---
-<header class="pizarra resplandor relative overflow-hidden">
-  <div class="relative mx-auto max-w-sitio px-6 py-24">
-    {eyebrow && <p class="etiqueta eyebrow text-tenue">{eyebrow}</p>}
-    <h1 id={id} class="mt-3 max-w-texto text-2xl font-semibold tracking-display">{title}</h1>
-    {lead && <p class="mt-6 max-w-texto text-lg text-tenue">{lead}</p>}
-    <slot />
-    {foto ? (
-      <div class="foto-esquina pointer-events-none absolute right-6 bottom-8 hidden w-[340px] overflow-hidden rounded-md lg:block" data-c="0">
-        <img src={foto.url} alt={foto.alt} width={foto.width} height={foto.height} loading="eager" decoding="async" class="aspect-[4/3] w-full object-cover" />
-      </div>
-    ) : (
-      <Decoracion variante={adorno} class="pointer-events-none absolute right-6 bottom-6 hidden h-auto max-w-[240px] lg:block" />
-    )}
-    {foto && <Decoracion variante={adorno} class="pointer-events-none absolute right-[380px] bottom-8 hidden h-auto w-36 xl:block" />}
+<header class="pizarra">
+  <div class:list={['mx-auto grid max-w-sitio gap-12 px-6 py-18 lg:py-24', foto && 'lg:grid-cols-[1fr_30rem] lg:items-center']}>
+    <div>
+      {eyebrow && <p class="etiqueta mb-3 text-tenue">{eyebrow}</p>}
+      <h1 id={id} class="max-w-texto text-2xl">{title}</h1>
+      {lead && <p class="mt-6 max-w-texto text-lg text-tenue">{lead}</p>}
+      <slot />
+    </div>
+    {foto && <img src={foto.url} alt={foto.alt} width={foto.width} height={foto.height} loading="eager" decoding="async" class="h-auto w-full" />}
   </div>
 </header>

@@ -1,10 +1,10 @@
 import { eventEnd, guayaquilWallClock } from './dates';
-import type { EventSummary } from './types';
+import type { EventKind, EventSummary } from './types';
 
 /**
  * La bitácora del año: 52 semanas, una celda por semana.
  *
- * Una celda llena es un hecho (D-15): celeste si hubo evento, menta si hubo un hito.
+ * Una celda llena es un evento realizado; el color lo pone su tipo (D-26).
  * Un evento que todavía no termina se muestra solo con borde: aún no es un hecho.
  * Función pura, sin acceso a datos: `index.ts` le pasa los eventos y la fecha de hoy.
  */
@@ -13,6 +13,7 @@ export type SemanaEstado = 'vacia' | 'evento' | 'hito' | 'proximo';
 export interface SemanaEvento {
   title: string;
   slug: string;
+  kind: EventKind;
   startsAt: string;
   estado: Exclude<SemanaEstado, 'vacia'>;
 }
@@ -60,7 +61,7 @@ export function buildBitacora(events: EventSummary[], year: number, now = new Da
     else proximos++;
 
     const semana = semanas[semanaDe(e.startsAt)];
-    semana.eventos.push({ title: e.title, slug: e.slug, startsAt: e.startsAt, estado });
+    semana.eventos.push({ title: e.title, slug: e.slug, kind: e.kind, startsAt: e.startsAt, estado });
     if (PESO[estado] > PESO[semana.estado]) semana.estado = estado;
   }
 

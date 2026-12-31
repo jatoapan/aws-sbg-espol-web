@@ -5,6 +5,7 @@ prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
 
 ## Stack
 - Astro 7 + TypeScript (estricto) + Tailwind 4 (`@tailwindcss/vite`), salida estática.
+- Identidad: cada evento es una ficha del mosaico (D-26, `docs/design-brief.md`).
 - React solo en islands de `src/components/islands/`, y solo para animación.
 - Sanity (hospedado) como CMS. Studio en `studio/` (paquete aparte).
 - Despliegue: AWS Amplify Hosting (`amplify.yml`). Docker solo para desarrollo.

@@ -205,7 +205,7 @@ export interface Sponsor extends SponsorSummary {
 export interface Pillar {
   title: string;
   text: string;
-  /** Nombre de un ícono del set propio (src/components/ui/PixelIcon.astro). */
+  /** Nombre de un ícono del set propio (ver FIGURA en About.astro). */
   icon: string;
 }
 

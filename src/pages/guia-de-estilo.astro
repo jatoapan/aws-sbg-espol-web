@@ -1,286 +1,75 @@
 ---
 /**
- * Guía de estilo viva: paleta, tipografía, íconos y patrones del sitio.
+ * Guía de estilo viva: paleta, tipografía, fichas y botones, con los tokens reales.
  * Página interna para quien mantenga el sitio: noindex y fuera del sitemap.
  * Fuente de verdad escrita: docs/design-brief.md.
  */
-import '@/styles/global.css';
-import { PIXEL_ICONS, pixelRects, type PixelIconName } from '@/components/ui/pixel-icons';
-import { eventEnd, getEvents, getSiteSettings } from '@/lib/content';
+import Button from '@/components/ui/Button.astro';
+import Ficha from '@/components/ui/Ficha.astro';
+import { COLOR_DE_TIPO, FIGURAS, type Figura } from '@/components/ui/fichas';
+import PageHeader from '@/components/layout/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { EventKind } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
 
-const settings = await getSiteSettings();
-const events = await getEvents();
-
-const colores = [
-  { nombre: 'papel', hex: '#f6f7f4', uso: 'Fondo de página', clase: 'bg-papel', texto: 'text-tinta' },
-  { nombre: 'superficie', hex: '#eceee9', uso: 'Tarjetas y bandas suaves', clase: 'bg-superficie', texto: 'text-tinta' },
-  { nombre: 'tinta', hex: '#121722', uso: 'Texto · 16,7:1', clase: 'bg-tinta', texto: 'text-tiza' },
-  { nombre: 'tenue', hex: '#474e5a', uso: 'Texto secundario · 7,8:1', clase: 'bg-tenue', texto: 'text-tiza' },
-  { nombre: 'azul', hex: '#1a63c2', uso: 'Enlaces y botones · 5,4:1', clase: 'bg-azul', texto: 'text-blanco' },
-  { nombre: 'celeste', hex: '#45a8f2', uso: 'Relleno de celdas, nunca texto sobre papel', clase: 'bg-celeste', texto: 'text-tinta' },
-  { nombre: 'menta', hex: '#00d98b', uso: 'Relleno de hitos, nunca texto sobre papel', clase: 'bg-menta', texto: 'text-tinta' },
-  { nombre: 'pizarra', hex: '#121722', uso: 'Bandas oscuras', clase: 'pizarra', texto: 'text-tiza' },
-  { nombre: 'pizarra-3', hex: '#0c111b', uso: 'Pie de página · tiza encima 17,6:1', clase: 'bg-pizarra-3', texto: 'text-tiza' },
-  { nombre: 'tiza-tenue-2', hex: '#b4bcc9', uso: 'Secundario sobre pizarra · 9,4:1', clase: 'bg-tiza-tenue-2', texto: 'text-tinta' },
-  { nombre: 'azul-claro', hex: '#7cc0f7', uso: 'Enlaces sobre pizarra · 9,2:1', clase: 'bg-azul-claro', texto: 'text-tinta' },
-  { nombre: 'violeta', hex: '#9048fc', uso: 'Bloques y banda · texto blanco 4,7:1', clase: 'bg-violeta', texto: 'text-blanco' },
-  { nombre: 'magenta', hex: '#e4306c', uso: 'Solo bloques, sin texto encima', clase: 'bg-magenta', texto: 'text-blanco' },
-  { nombre: 'naranja', hex: '#ed7100', uso: 'Bloques · tinta encima 5,9:1', clase: 'bg-naranja', texto: 'text-tinta' },
-  { nombre: 'borde', hex: '#c7ced8', uso: 'Borde de tarjeta · solo separa (1,5:1)', clase: 'bg-borde', texto: 'text-tinta' },
+const vivos = ['azul', 'verde', 'naranja', 'violeta', 'rosa'];
+const neutros = [
+  ['papel', 'Fondo de página'], ['superficie', 'Bandas suaves'], ['cuadricula', 'Líneas'], ['borde', 'Bordes'],
+  ['tenue', 'Texto secundario'], ['tinta', 'Texto y bandas'], ['pizarra-2', 'Celdas vacías sobre negro'], ['linea', 'Líneas sobre negro'], ['tiza-tenue', 'Texto secundario sobre negro'],
 ];
-
-const iconos = Object.keys(PIXEL_ICONS) as PixelIconName[];
-const nombresIconos: Record<PixelIconName, string> = {
-  build: 'Construir',
-  learn: 'Aprender',
-  community: 'Comunidad',
-  certify: 'Certificar',
-  talk: 'Charlas',
-  network: 'Red',
-};
-
-// Boceto del hero: la bitácora del año. Una celda por semana.
-// Realizado = celda llena (celeste; menta si es hito). Próximo = solo borde celeste.
-const year = 2026;
-const now = new Date();
-const semanaDe = (iso: string) => {
-  const d = new Date(iso);
-  const inicio = Date.UTC(d.getUTCFullYear(), 0, 1);
-  return Math.min(51, Math.floor((d.getTime() - inicio) / (7 * 24 * 3600 * 1000)));
-};
-type Estado = 'vacia' | 'evento' | 'hito' | 'proximo';
-const delAnio = events.filter((e) => new Date(e.startsAt).getUTCFullYear() === year);
-const realizados = delAnio.filter((e) => eventEnd(e) <= now);
-const proximos = delAnio.filter((e) => eventEnd(e) > now);
-const semanas = Array.from({ length: 52 }, (_, i) => {
-  const e = delAnio.find((ev) => semanaDe(ev.startsAt) === i);
-  const estado: Estado = !e ? 'vacia' : eventEnd(e) > now ? 'proximo' : e.isMilestone ? 'hito' : 'evento';
-  return { semana: i + 1, evento: e, estado };
-});
-const contador = [
-  `${realizados.length} ${realizados.length === 1 ? 'realizado' : 'realizados'}`,
-  proximos.length ? `${proximos.length} ${proximos.length === 1 ? 'próximo' : 'próximos'}` : null,
-].filter(Boolean).join(' · ');
-
-// La anotación a mano subraya la última palabra del titular (D-17).
-const palabras = settings.hero.title.trim().split(/\s+/);
-const ultima = palabras.pop() ?? '';
-const resto = palabras.join(' ');
+const tipos = Object.entries(COLOR_DE_TIPO) as Array<[EventKind, string]>;
+const figuras = Object.keys(FIGURAS) as Figura[];
 ---
+<BaseLayout title="Guía de estilo" noindex>
+  <main id="contenido">
+    <PageHeader title="Guía de estilo" lead="Cada evento es un cuadro del mosaico: el color dice su tipo y la figura es la suya." />
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Guía de estilo · {settings.shortName}</title>
-    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  </head>
-  <body>
-    <main>
-      <!-- 1. Boceto del hero ------------------------------------------------>
-      <!-- Texto sobre papel liso; la cuadrícula solo detrás de la bitácora.
-           Espaciado de layout en múltiplos de 24 px; dos columnas desde 1280 px
-           con medidas exactas: 480 + 48 + 672 = 1200 (50 módulos). -->
-      <section class="border-b border-cuadricula" aria-labelledby="boceto">
-        <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 xl:grid-cols-[480px_672px] xl:items-center xl:py-30">
-          <div>
-            <p class="etiqueta eyebrow text-tenue">{settings.hero.eyebrow}</p>
-            <h1 id="boceto" class="mt-6 text-3xl font-semibold tracking-display">
-              {resto} <span class="anotada">{ultima}<svg class="anotacion" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 3, 90 2, 130 5 S 185 9, 198 4" /></svg></span>
-            </h1>
-            <p class="mt-12 max-w-texto text-lg text-tenue">{settings.hero.lead}</p>
-            <div class="mt-12 flex flex-wrap gap-3">
-              <a href="#" class="rounded-md bg-azul px-6 py-3 font-medium text-blanco">Únete al grupo</a>
-              <a href="#" class="rounded-md border border-tinta px-6 py-3 font-medium">Ver eventos</a>
-            </div>
-          </div>
+    <section class="mx-auto max-w-sitio px-6 py-18" aria-labelledby="g-color">
+      <h2 id="g-color" class="text-2xl">Color</h2>
+      <p class="mt-3 max-w-texto text-tenue">El vivo es relleno y lleva tinta encima. Para texto sobre claro se usa el hondo.</p>
+      <ul class="mt-9 grid gap-6 sm:grid-cols-3 lg:grid-cols-5" role="list">
+        {vivos.map((c) => (
+          <li>
+            <p class="p-4 font-mono text-tinta" style={`background:var(--color-${c})`}>{c}</p>
+            <p class="p-4 font-mono text-blanco" style={`background:var(--color-${c}-hondo)`}>{c}-hondo</p>
+          </li>
+        ))}
+      </ul>
+      <ul class="mt-9 grid grid-cols-2 gap-6 sm:grid-cols-3" role="list">
+        {neutros.map(([c, uso]) => (
+          <li class="flex items-center gap-4">
+            <span class="block h-12 w-12 shrink-0 border border-borde" style={`background:var(--color-${c})`} />
+            <span><span class="block font-mono">{c}</span><span class="text-sm text-tenue">{uso}</span></span>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-          <figure class="bitacora modular" aria-labelledby="bitacora-titulo">
-            <figcaption id="bitacora-titulo" class="etiqueta flex min-h-6 flex-wrap leading-6 items-center justify-between gap-x-6 text-tenue">
-              <span>Bitácora {year}</span><span>{contador}</span>
-            </figcaption>
-            <div class="papel-cuadriculado lienzo mt-6 sm:p-6">
-              <ol class="semanas" role="list">
-                {semanas.map(({ semana, evento, estado }) => (
-                  <li class:list={['semana', `semana--${estado}`]} title={evento?.title}>
-                    {evento && (
-                      <span class="sr-only">
-                        Semana {semana}: {evento.title}{estado === 'proximo' ? ' (próximo)' : estado === 'hito' ? ' (hito)' : ''}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div class="etiqueta mt-6 flex min-h-6 flex-wrap items-center gap-x-6 leading-6 text-tenue">
-              <span class="flex items-center gap-2"><i class="leyenda semana--evento"></i>Evento</span>
-              <span class="flex items-center gap-2"><i class="leyenda semana--hito"></i>Hito</span>
-              <span class="flex items-center gap-2"><i class="leyenda semana--proximo"></i>Próximo</span>
-            </div>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 2. Paleta -------------------------------------------------------->
-      <section class="mx-auto max-w-sitio px-6 py-24" aria-labelledby="paleta">
-        <p class="etiqueta eyebrow text-tenue">01 · Color</p>
-        <h2 id="paleta" class="mt-3 text-2xl">Paleta</h2>
-        <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {colores.map((c) => (
-            <li class="overflow-hidden rounded-md border border-borde bg-blanco">
-              <div class:list={['flex h-28 items-end p-4', c.clase, c.texto]}>
-                <span class="etiqueta">{c.hex}</span>
-              </div>
-              <div class="p-4">
-                <p class="font-semibold">{c.nombre}</p>
-                <p class="text-sm text-tenue">{c.uso}</p>
-              </div>
-            </li>
-          ))}
+    <section class="pizarra" aria-labelledby="g-fichas">
+      <div class="mx-auto max-w-sitio px-6 py-18">
+        <h2 id="g-fichas" class="text-2xl">Fichas</h2>
+        <ul class="mt-9 grid grid-cols-3 gap-6 sm:grid-cols-6" role="list">
+          {tipos.map(([k, c]) => <li><Ficha color={c} figura="suma" /><p class="etiqueta mt-2">{ui.kinds[k]}</p></li>)}
         </ul>
-      </section>
-
-      <!-- 3. Tipografía ---------------------------------------------------->
-      <section class="border-y border-cuadricula bg-blanco" aria-labelledby="tipo">
-        <div class="mx-auto max-w-sitio px-6 py-24">
-          <p class="etiqueta eyebrow text-tenue">02 · Tipografía</p>
-          <h2 id="tipo" class="mt-3 text-2xl">Schibsted Grotesk y JetBrains Mono</h2>
-          <div class="mt-12 grid gap-12 lg:grid-cols-2">
-            <div class="space-y-6">
-              <p class="text-3xl font-semibold tracking-display">Taller de contenedores</p>
-              <p class="text-2xl">Eventos recientes</p>
-              <p class="text-xl font-semibold">Serverless de cero a producción</p>
-              <p class="text-lg text-tenue">Desplegamos APIs sin servidores y aprendimos a vigilar los costos desde el primer día.</p>
-              <p class="max-w-texto">Cuerpo a 17 px con interlineado 1,6. Las tildes, la eñe y los signos de apertura se ven así: ¿Cuándo empieza el próximo taller? ¡Mañana en la FIEC!</p>
-            </div>
-            <dl class="space-y-4">
-              <div class="flex justify-between border-b border-cuadricula pb-3"><dt class="etiqueta eyebrow text-tenue">Fecha</dt><dd class="etiqueta">17 oct 2026 · 18:00</dd></div>
-              <div class="flex justify-between border-b border-cuadricula pb-3"><dt class="etiqueta eyebrow text-tenue">Lugar</dt><dd class="etiqueta">Campus Gustavo Galindo</dd></div>
-              <div class="flex justify-between border-b border-cuadricula pb-3"><dt class="etiqueta eyebrow text-tenue">Modalidad</dt><dd class="etiqueta">Híbrido</dd></div>
-              <div class="flex justify-between border-b border-cuadricula pb-3"><dt class="etiqueta eyebrow text-tenue">Cargo</dt><dd class="etiqueta">Coordinación técnica</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Íconos -------------------------------------------------------->
-      <section class="mx-auto max-w-sitio px-6 py-24" aria-labelledby="iconos">
-        <p class="etiqueta eyebrow text-tenue">03 · Íconos</p>
-        <h2 id="iconos" class="mt-3 text-2xl">Íconos pixel, dibujados para el grupo</h2>
-        <p class="mt-3 max-w-texto text-tenue">A sus dos tamaños de uso: 48 px en los pilares y 24 px en línea con texto.</p>
-        <ul class="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-          {iconos.map((name) => (
-            <li class="flex flex-col items-center gap-3 rounded-md border border-borde bg-blanco p-6">
-              <div class="flex items-end gap-6">
-                {[48, 24].map((size) => (
-                  <svg viewBox="0 0 12 12" width={size} height={size} class="text-tinta" shape-rendering="crispEdges" aria-hidden="true">
-                    {pixelRects(name).map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill="currentColor" />)}
-                  </svg>
-                ))}
-              </div>
-              <span class="etiqueta eyebrow text-tenue">{nombresIconos[name]}</span>
-            </li>
-          ))}
+        <ul class="mt-9 grid grid-cols-5 gap-6 sm:grid-cols-10" role="list">
+          {figuras.map((f) => <li><Ficha color="blanco" figura={f} /><p class="etiqueta mt-2 text-tenue">{f}</p></li>)}
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <!-- 5. Pizarra ------------------------------------------------------->
-      <section class="pizarra" aria-labelledby="pizarra">
-        <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p class="etiqueta text-tiza-tenue">04 · Pizarra</p>
-            <h2 id="pizarra" class="mt-3 text-2xl">La banda oscura, una vez por página</h2>
-            <p class="mt-4 max-w-texto text-tiza-tenue">Sobre pizarra, celeste y menta sí funcionan como texto de acento. Se usa para la trayectoria o el cierre, nunca para dos secciones seguidas.</p>
-          </div>
-          <ol class="space-y-3">
-            {events.filter((e) => e.isMilestone).reverse().map((e) => (
-              <li class="flex items-baseline gap-4 border-b border-cuadricula-oscura pb-3">
-                <span class="etiqueta text-menta">{new Date(e.startsAt).getUTCFullYear()}</span>
-                <span>{e.milestoneLabel}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-    </main>
-  </body>
-</html>
+    <section class="mx-auto max-w-sitio px-6 py-18" aria-labelledby="g-tipo">
+      <h2 id="g-tipo" class="text-2xl">Tipografía</h2>
+      <p class="mt-9 font-mono text-3xl">JetBrains Mono, titulares</p>
+      <p class="mt-6 max-w-texto text-lg">Schibsted Grotesk, textos. ¿Cuándo empieza el próximo taller? Mañana, en la FIEC.</p>
+      <p class="etiqueta mt-6 text-tenue">Datos cortos: 17 oct 2026, 18:00</p>
+    </section>
 
-<style>
-  /* Anotación a mano: un subrayado bajo la última palabra del titular, por
-     debajo del descendente, para que nunca toque letras. */
-  .anotada {
-    position: relative;
-    display: inline-block;
-  }
-  .anotacion {
-    position: absolute;
-    left: -0.04em;
-    /* 0.16em bajo la caja de línea: deja al menos ~0.1em de aire bajo el
-       descendente más largo (medido con Playwright: 5,2 px a 42 px de cuerpo,
-       8,4 px a 64 px). */
-    top: calc(100% + 0.16em);
-    width: calc(100% + 0.08em);
-    height: 0.16em;
-    overflow: visible;
-    color: var(--color-azul);
-  }
-  .anotacion path {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 3;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-  }
-
-  /* Bitácora: 13 × 4 semanas. Una semana mide 1 módulo (24 px) y 2 módulos
-     (48 px) desde 1280 px, así sus bordes caen sobre las líneas del papel. */
-  .bitacora {
-    --semana: var(--spacing-celda);
-  }
-  @media (min-width: 80rem) {
-    .bitacora {
-      --semana: calc(var(--spacing-celda) * 2);
-    }
-  }
-  /* minmax(0, …): por debajo de 360 px de ancho las 13 semanas no caben a
-     24 px; ahí se achican (y dejan de coincidir con las líneas) en vez de
-     desbordar la pantalla. */
-  .semanas {
-    display: grid;
-    grid-template-columns: repeat(13, minmax(0, var(--semana)));
-  }
-  .semana {
-    position: relative;
-    aspect-ratio: 1;
-  }
-  /* El relleno empieza 1 px adentro para dejar ver la línea de la cuadrícula.
-     Una semana vacía es papel liso: tapa las líneas interiores del módulo. */
-  .semana::before,
-  .leyenda {
-    content: "";
-    position: absolute;
-    inset: 1px 0 0 1px;
-    background: var(--color-papel);
-  }
-  .semana--evento::before,
-  .leyenda.semana--evento {
-    background: var(--color-celeste);
-  }
-  .semana--hito::before,
-  .leyenda.semana--hito {
-    background: var(--color-menta);
-  }
-  .semana--proximo::before,
-  .leyenda.semana--proximo {
-    background: var(--color-papel);
-    box-shadow: inset 0 0 0 2px var(--color-celeste);
-  }
-  .leyenda {
-    position: static;
-    display: block;
-    width: 12px;
-    height: 12px;
-  }
-</style>
+    <section class="bg-superficie" aria-labelledby="g-botones">
+      <div class="mx-auto max-w-sitio px-6 py-18">
+        <h2 id="g-botones" class="text-2xl">Botones</h2>
+        <div class="mt-9 flex flex-wrap gap-3"><Button href="#g-botones">Primario</Button><Button href="#g-botones" variant="secundario">Secundario</Button></div>
+        <div class="pizarra mt-6 flex flex-wrap gap-3 p-6"><Button href="#g-botones" tone="oscuro">Primario</Button><Button href="#g-botones" tone="oscuro" variant="secundario">Secundario</Button></div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

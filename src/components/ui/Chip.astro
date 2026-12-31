@@ -1,6 +1,6 @@
 ---
 /**
- * Logo del grupo: el microchip pixel blanco sobre pizarra, redibujado en SVG a partir del logo
+ * Logo del grupo: el microchip pixel blanco sobre negro, redibujado en SVG a partir del logo
  * que entregó el grupo (9 × 9 cuadros). Decorativo: el nombre va en el texto vecino.
  * No es ningún logo de AWS.
  */
@@ -19,6 +19,6 @@ const filas = [
 ];
 ---
 <svg viewBox="-2 -2 13 13" width={size} height={size} class={className} shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-  <rect x="-2" y="-2" width="13" height="13" rx="1.5" style="fill:#0a1830" />
+  <rect x="-2" y="-2" width="13" height="13" style="fill:var(--color-tinta)" />
   {filas.flatMap((fila, y) => [...fila].map((c, x) => c === '#' ? <rect x={x} y={y} width="1" height="1" style="fill:var(--color-blanco)" /> : null))}
 </svg>

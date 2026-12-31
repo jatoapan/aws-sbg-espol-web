@@ -1,5 +1,9 @@
 ---
-/** Tarjeta de un evento para listados. Toda la tarjeta es el enlace (un solo destino). */
+/**
+ * Un evento en un listado: su ficha y sus datos. Toda la pieza es el enlace (un solo destino).
+ * El afiche no va aquí, repite el título: está en la página del evento.
+ */
+import Ficha from '@/components/ui/Ficha.astro';
 import Modalidad from '@/components/ui/Modalidad.astro';
 import type { EventSummary } from '@/lib/content';
 import { dateShort } from '@/lib/format';
@@ -10,63 +14,37 @@ interface Props {
 }
 const { event } = Astro.props;
 ---
-<article class="tarjeta relative flex w-full flex-col overflow-hidden rounded-md border border-borde bg-blanco">
-  {
-    event.coverImage && (
-      <img
-        src={event.coverImage.url}
-        alt={event.coverImage.alt}
-        width={event.coverImage.width}
-        height={event.coverImage.height}
-        loading="lazy"
-        decoding="async"
-        class="aspect-[3/2] w-full object-cover"
-      />
-    )
-  }
-  <div class="flex flex-1 flex-col p-6">
-    <p class="etiqueta flex flex-wrap gap-x-3 text-tenue">
-      <time datetime={event.startsAt}>{dateShort(event.startsAt)}</time>
-      <span aria-hidden="true">·</span>
-      <span>{ui.kinds[event.kind]}</span>
-      <span aria-hidden="true">·</span>
-      <Modalidad format={event.format} />
-    </p>
-    <h3 class="mt-3 text-xl">
-      <a href={`/eventos/${event.slug}/`} class="enlace-tarjeta">{event.title}</a>
-    </h3>
-    <p class="mt-3 text-tenue">{event.summary}</p>
-    {
-      event.attendees && (
-        <p class="etiqueta mt-auto pt-6 text-tenue">{ui.recentEvents.attendees(event.attendees)}</p>
-      )
-    }
+<article class="evento relative grid w-full grid-cols-[4.5rem_1fr] items-start gap-x-6 border-b border-cuadricula py-6 md:grid-cols-[7rem_1fr] md:gap-x-9">
+  <Ficha kind={event.kind} slug={event.slug} />
+  <div class="grid gap-x-12 gap-y-2 lg:grid-cols-[1fr_1fr]">
+    <div>
+      <h3 class="text-xl"><a href={`/eventos/${event.slug}/`} class="enlace">{event.title}</a></h3>
+      <p class="etiqueta mt-2 text-tenue">
+        <time datetime={event.startsAt}>{dateShort(event.startsAt)}</time>, {ui.kinds[event.kind].toLowerCase()} <span class="lowercase"><Modalidad format={event.format} /></span>
+      </p>
+    </div>
+    <p class="text-tenue">{event.summary}</p>
   </div>
 </article>
 
 <style>
-  /* El enlace cubre toda la tarjeta, pero el foco se dibuja sobre ella. */
-  .enlace-tarjeta::after {
+  .enlace::after {
     content: '';
     position: absolute;
     inset: 0;
   }
-  /* El ::after hace que toda la tarjeta sea el enlace. El anillo de foco es el estándar
-     del sitio (sobre el título) y además el borde de la tarjeta se marca. */
-  .tarjeta:has(.enlace-tarjeta:focus-visible) {
-    border-color: var(--color-tinta);
+  .enlace:focus-visible {
+    outline: none;
   }
-  .tarjeta {
-    transition: border-color var(--duracion-rapida) var(--ease-salida);
+  .evento:has(.enlace:focus-visible) {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
   }
   @media (hover: hover) {
-    .tarjeta:hover {
-      border-color: var(--color-tinta);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tarjeta {
-      transition: none;
+    .evento:hover .enlace {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
     }
   }
 </style>

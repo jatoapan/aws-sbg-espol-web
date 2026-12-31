@@ -1,12 +1,10 @@
 ---
 /**
- * Únete: cierre de la portada en banda violeta, antes del pie oscuro (D-20). Sin formularios (D-06): solo
- * enlaces a Meetup, WhatsApp e Instagram, los que estén cargados en Ajustes del sitio.
- * Sin título y texto no renderiza nada. Sin enlaces, remite a la página /unete/.
+ * Únete: cierre de la portada, en naranja con tinta encima (7:1). Sin formularios (D-06): solo
+ * los canales cargados en Ajustes. Sin título y texto no renderiza nada.
  */
 import Button from '@/components/ui/Button.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
-import Mosaico from '@/components/ui/Mosaico.astro';
 import type { SiteSettings } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
@@ -22,23 +20,23 @@ const channels = (['meetup', 'whatsapp', 'instagram'] as const)
 ---
 {
   join.title && join.text && (
-    <section class="banda-violeta relative overflow-hidden" aria-labelledby="unete-titulo">
-      <div class="relative mx-auto max-w-sitio px-6 py-24">
-        <p class="etiqueta eyebrow text-tenue">{ui.join.eyebrow}</p>
-        <h2 id="unete-titulo" class="mt-3 max-w-texto text-2xl">{join.title}</h2>
-        <p class="mt-6 max-w-texto text-lg text-tenue">{join.text}</p>
-        <div class="mt-12 flex flex-wrap gap-3">
+    <section class="bg-naranja text-tinta" aria-labelledby="unete-titulo">
+      <div class="mx-auto grid max-w-sitio gap-x-18 gap-y-9 px-6 py-18 lg:grid-cols-[1fr_auto] lg:items-end lg:py-24">
+        <div>
+          <h2 id="unete-titulo" class="max-w-texto text-2xl">{join.title}</h2>
+          <p class="mt-6 max-w-texto text-lg">{join.text}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
           {channels.length > 0 ? (
             channels.map((channel, i) => (
-              <Button href={channel.url} tone="oscuro" variant={i === 0 ? 'primario' : 'secundario'}>
+              <Button href={channel.url} variant={i === 0 ? 'primario' : 'secundario'}>
                 <span class="inline-flex items-center gap-3"><SocialIcon name={channel.key} size={20} />{channel.label}</span>
               </Button>
             ))
           ) : (
-            <Button href={ui.joinCta.href} tone="oscuro">{ui.joinCta.label}</Button>
+            <Button href={ui.joinCta.href}>{ui.joinCta.label}</Button>
           )}
         </div>
-        <Mosaico class="pointer-events-none absolute right-6 bottom-0 hidden lg:block" excluir={['violeta']} contorno="blanco" />
       </div>
     </section>
   )

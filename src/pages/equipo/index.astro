@@ -20,7 +20,7 @@ const sections = [
 ---
 <BaseLayout title="Equipo" description={t.lead}>
   <main id="contenido">
-    <PageHeader foto={fotoCabecera} eyebrow="Equipo" title={t.title} lead={t.lead} adorno="pixeles" />
+    <PageHeader foto={fotoCabecera} title={t.title} lead={t.lead} />
     {
       sections.length === 0 ? (
         <p class="mx-auto max-w-sitio px-6 py-24 text-lg text-tenue">{t.none}</p>

@@ -1,149 +1,159 @@
 ---
-import Decoracion from '@/components/ui/Decoracion.astro';
 /**
- * Portada: titular con la última palabra subrayada a mano (D-17), entradilla, dos
- * botones y la bitácora del año. Dos columnas exactas desde 1280 px: 480 + 48 + 672.
- * Sobre la banda pizarra con su cuadrícula (D-19, que actualiza D-17).
+ * Portada: titular, entradilla, dos botones y el mosaico (D-26). Cada ficha del mosaico es un
+ * evento del grupo y lleva a su página; al señalarla o enfocarla, su nombre sale debajo.
+ * Sin eventos, el texto ocupa la banda y no hay mosaico.
  */
 import Button from '@/components/ui/Button.astro';
+import Ficha from '@/components/ui/Ficha.astro';
+import type { EventSummary, SiteSettings } from '@/lib/content';
+import { dateShort } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
-import type { EventSummary, GalleryPhoto, SiteSettings } from '@/lib/content';
-import Particulas from './Particulas.astro';
 
 interface Props {
   hero: SiteSettings['hero'];
-  /** Hasta 3 fotos del grupo para el collage de la derecha. */
-  photos?: GalleryPhoto[];
-  /** El próximo evento: si faltan 30 días o menos se anuncia bajo los botones. */
-  upcoming?: Pick<EventSummary, 'title' | 'slug' | 'startsAt'>;
+  /** Del más reciente al más antiguo; se muestran hasta nueve. */
+  events: EventSummary[];
 }
-const { hero, photos = [], upcoming } = Astro.props;
+const { hero, events } = Astro.props;
 
-// El subrayado va bajo la última palabra: así funciona con cualquier título de Sanity.
-const palabras = hero.title.trim().split(/\s+/);
-const ultima = palabras.pop() ?? '';
-const resto = palabras.join(' ');
+// Lugar de cada ficha en la cuadrícula de 5 × 5: [columna, fila]. La primera (la más reciente) es doble.
+const LUGARES: Array<[number, number]> = [[3, 1], [2, 3], [5, 3], [3, 4], [1, 4], [4, 5], [5, 1], [2, 2], [2, 5]];
+const fichas = events.slice(0, LUGARES.length);
 ---
-<section class="pizarra resplandor relative overflow-hidden" aria-labelledby="hero-titulo">
-      <Decoracion variante="garabatos" class="pointer-events-none absolute top-6 left-1/2 hidden opacity-80 2xl:block" />
-  <Particulas />
-  <div class:list={['relative mx-auto grid max-w-sitio gap-12 px-6 py-24', photos.length > 0 && 'lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 lg:py-30']}>
-    <div>
-      {hero.eyebrow && <p class="etiqueta eyebrow entra text-tenue" style="--n:0">{hero.eyebrow}</p>}
-      <h1 id="hero-titulo" style="--n:1" class="entra mt-6 text-3xl font-semibold tracking-display">
-        {resto}{resto && ' '}<span class="anotada">{ultima}<svg class="anotacion" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 3, 90 2, 130 5 S 185 9, 198 4" /></svg></span>
-      </h1>
-      <p class="entra mt-12 max-w-texto text-lg text-tenue" style="--n:2">{hero.lead}</p>
+<section class="pizarra overflow-hidden" aria-labelledby="hero-titulo">
+  <div class:list={['mx-auto grid max-w-sitio px-6', fichas.length > 0 && 'lg:grid-cols-[1fr_35rem] lg:gap-12']}>
+    <div class="flex flex-col justify-center py-18 lg:py-24">
+      <h1 id="hero-titulo" class="text-3xl">{hero.title}</h1>
+      <p class="mt-6 max-w-[32rem] text-lg text-tenue">{hero.lead}</p>
       {(hero.primaryCta || hero.secondaryCta) && (
-        <div class="entra mt-12 flex flex-wrap gap-3" style="--n:3">
+        <div class="mt-9 flex flex-wrap gap-3">
           {hero.primaryCta && <Button href={hero.primaryCta.url} tone="oscuro">{hero.primaryCta.label}</Button>}
           {hero.secondaryCta && <Button href={hero.secondaryCta.url} variant="secundario" tone="oscuro">{hero.secondaryCta.label}</Button>}
         </div>
       )}
-      {upcoming && (
-        <p class="entra mt-6 hidden text-tiza-tenue-2" style="--n:4" data-hero-cuenta data-starts-at={upcoming.startsAt} data-days={ui.upcoming.countdown.days} data-day={ui.upcoming.countdown.day} data-today={ui.upcoming.countdown.today} data-left={ui.upcoming.countdown.left}>
-          <a href={`/eventos/${upcoming.slug}/`} class="enlace-pie-hero inline-flex min-h-11 flex-wrap items-center gap-x-3 underline underline-offset-4">
-            <span class="etiqueta rounded-sm bg-menta px-2 py-1 text-tinta" data-hero-cuenta-texto></span>
-            <span>{upcoming.title}</span>
-          </a>
-        </p>
-      )}
     </div>
-    {photos.length > 0 && (
-      <div class="entra relative grid grid-cols-3 grid-rows-2 gap-3 sm:gap-4" style="--n:2">
-        {photos.map(({ image }, i) => (
-          <div
-            class:list={['foto-esquina relative overflow-hidden rounded-md', i === 0 ? 'col-span-2 row-span-2' : '']}
-            data-c={i}
-          >
-            <img src={image.url} alt={image.alt} width={image.width} height={image.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" class="h-full w-full object-cover" style={i === 0 ? 'aspect-ratio:4/5' : 'aspect-ratio:1/1'} />
-          </div>
-        ))}
-        <Decoracion variante="cuadritos" class="pointer-events-none absolute -top-8 -left-10 hidden w-28 opacity-90 sm:block" />
-      </div>
+    {fichas.length > 0 && (
+      <nav class="mosaico" aria-label={ui.mosaico.label}>
+        <ul role="list">
+          {fichas.map((e, i) => (
+            <li style={`--c:${LUGARES[i][0]};--f:${LUGARES[i][1]};--n:${i}`} class={i === 0 ? 'doble' : undefined}>
+              <a href={`/eventos/${e.slug}/`}>
+                <Ficha kind={e.kind} slug={e.slug} />
+                <span class="nombre">{e.title}<span class="dato">{ui.kinds[e.kind]}, {dateShort(e.startsAt)}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="ayuda" aria-hidden="true">{ui.mosaico.lead}</p>
+      </nav>
     )}
   </div>
 </section>
 
-<script>
-  // Cuenta regresiva en días de Guayaquil (UTC−5): solo se muestra si el evento es dentro de 30 días o menos.
-  document.querySelectorAll<HTMLElement>('[data-hero-cuenta]').forEach((p) => {
-    const dia = (ms: number) => Math.floor((ms - 5 * 3600 * 1000) / 86_400_000);
-    const falta = dia(Date.parse(p.dataset.startsAt ?? '')) - dia(Date.now());
-    if (Number.isNaN(falta) || falta < 0 || falta > 30) return;
-    const texto = p.querySelector<HTMLElement>('[data-hero-cuenta-texto]')!;
-    texto.textContent = falta === 0 ? p.dataset.today! : `${p.dataset.left} ${falta} ${falta === 1 ? p.dataset.day : p.dataset.days}`;
-    p.classList.remove('hidden');
-  });
-</script>
-
 <style>
-  /* Entrada del hero (emil): una vez por carga. Propósito: que el ojo lea en orden
-     (etiqueta, titular, entradilla, botones). Evento único, no se repite al navegar.
-     opacity + transform (compositor), --ease-salida, 240 ms y 60 ms de escalonado: los
-     cuatro terminan en 420 ms. `backwards` los deja ocultos durante su retraso. */
-  @keyframes entra {
+  .mosaico {
+    position: relative;
+    padding-bottom: 5.5rem;
+    align-self: end;
+  }
+  .mosaico ul {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    aspect-ratio: 1;
+    /* Líneas de la cuadrícula: finas, siempre fuera de las fichas. */
+    background:
+      linear-gradient(to right, var(--color-linea) 1px, transparent 1px) 0 0 / 20% 100%,
+      linear-gradient(to bottom, var(--color-linea) 1px, transparent 1px) 0 0 / 100% 20%;
+    box-shadow: inset -1px -1px 0 var(--color-linea);
+  }
+  .mosaico li {
+    grid-area: var(--f) / var(--c);
+    /* Una vez por carga: las fichas se colocan de la más reciente a la más antigua. */
+    animation: colocar 360ms var(--ease-salida) backwards;
+    animation-delay: calc(var(--n) * 50ms);
+  }
+  .mosaico .doble {
+    grid-area: var(--f) / var(--c) / span 2 / span 2;
+  }
+  @keyframes colocar {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: scale(0.85);
     }
   }
-  .entra {
-    animation: entra var(--duracion-media) var(--ease-salida) backwards;
-    animation-delay: calc(var(--n, 0) * 60ms);
+  .mosaico a {
+    display: block;
+    height: 100%;
   }
-  /* Movimiento reducido: sin desplazamiento, solo un fundido corto y sin retraso. */
-  @media (prefers-reduced-motion: reduce) {
-    @keyframes entra {
-      from {
-        opacity: 0;
-        transform: none;
-      }
-    }
-    .entra {
-      animation-duration: var(--duracion-rapida);
-      animation-delay: 0ms;
-    }
+  /* Sin `position` en el enlace: el nombre se ancla al mosaico, no a la ficha. */
+  .mosaico li:has(a:focus-visible) {
+    z-index: 1;
   }
-
-  /* Anotación a mano: subrayado bajo la última palabra, por debajo del descendente
-     para que nunca toque letras (5,2 px de aire a 42 px de cuerpo, 8,4 a 64 px). */
-  .anotada {
-    position: relative;
-    display: inline-block;
+  .mosaico a:focus-visible {
+    outline-offset: 0;
   }
-  .anotacion {
+  .mosaico :global(.ficha svg) {
+    transition: transform var(--duracion-media) var(--ease-salida);
+  }
+  /* El nombre de la ficha señalada reemplaza a la ayuda, en el mismo lugar. */
+  .nombre,
+  .ayuda {
     position: absolute;
-    left: -0.04em;
-    top: calc(100% + 0.16em);
-    width: calc(100% + 0.08em);
-    height: 0.16em;
-    overflow: visible;
-    color: var(--color-azul-claro);
-    /* Se dibuja de izquierda a derecha (emil): clip-path es de compositor y admite el
-       trazo con `vector-effect`, que `stroke-dashoffset` rompe. Empieza cuando el titular
-       ya entró (60 ms + 240 ms) y dura 420 ms; ocurre una vez por carga. */
-    animation: dibuja 420ms var(--ease-salida) 300ms backwards;
+    inset: auto 0 0;
+    height: 5.5rem;
+    padding-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.5;
   }
-  @keyframes dibuja {
-    from {
-      clip-path: inset(-1em 100% -1em 0);
+  .ayuda,
+  .dato {
+    color: var(--color-tiza-tenue);
+  }
+  .dato {
+    display: block;
+  }
+  .nombre {
+    opacity: 0;
+    pointer-events: none;
+  }
+  a:focus-visible .nombre {
+    opacity: 1;
+  }
+  .mosaico:has(a:focus-visible) .ayuda {
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    a:hover .nombre {
+      opacity: 1;
     }
-    to {
-      clip-path: inset(-1em -1em -1em 0);
+    .mosaico:has(a:hover) .ayuda {
+      opacity: 0;
+    }
+    /* Con una ficha señalada, solo se lee su nombre aunque otra tenga el foco. */
+    .mosaico:has(a:hover) a:not(:hover) .nombre {
+      opacity: 0;
+    }
+    .mosaico a:hover :global(.ficha svg) {
+      transform: scale(1.12);
     }
   }
-  /* Movimiento reducido: el subrayado ya está dibujado; solo un fundido corto. */
+  @media (min-width: 64rem) {
+    .mosaico {
+      padding-top: 4.5rem;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .anotacion {
-      animation: entra var(--duracion-rapida) var(--ease-salida) backwards;
+    .mosaico li {
+      animation: none;
     }
-  }
-  .anotacion path {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 3;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
+    .mosaico :global(.ficha svg) {
+      transition: none;
+    }
+    .mosaico a:hover :global(.ficha svg) {
+      transform: none;
+    }
   }
 </style>

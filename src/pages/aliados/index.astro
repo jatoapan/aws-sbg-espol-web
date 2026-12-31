@@ -1,6 +1,5 @@
 ---
 import Button from '@/components/ui/Button.astro';
-import Decoracion from '@/components/ui/Decoracion.astro';
 import { getHomeGallery } from '@/lib/content';
 import PageHeader from '@/components/layout/PageHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -16,19 +15,19 @@ const groups = SPONSOR_KIND_ORDER.map((kind) => ({ kind, items: sponsors.filter(
 ---
 <BaseLayout title="Aliados" description={t.lead}>
   <main id="contenido">
-    <PageHeader foto={fotoCabecera} eyebrow="Aliados" title={t.title} lead={t.lead} adorno="nodos" />
+    <PageHeader foto={fotoCabecera} title={t.title} lead={t.lead} />
     {
       groups.length === 0 ? (
-        <p class="mx-auto max-w-sitio px-6 py-24 text-lg text-tenue">{t.none}</p>
+        <p class="mx-auto max-w-sitio px-6 py-18 lg:py-24 text-lg text-tenue">{t.none}</p>
       ) : (
         <section aria-label={t.title}>
-          <div class="mx-auto max-w-sitio px-6 py-24">
+          <div class="mx-auto max-w-sitio px-6 py-18 lg:py-24">
             {groups.map((g, i) => (
               <div class:list={[i > 0 && 'mt-12']} role="group" aria-labelledby={`${g.kind}-titulo`}>
                 <h2 id={`${g.kind}-titulo`} class="text-xl">{t.groups[g.kind]}</h2>
                 <ul class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3" role="list">
                   {g.items.map((s) => (
-                    <li class="rounded-md border border-borde bg-blanco p-6">
+                    <li class="border border-borde bg-blanco p-6">
                       <div class="flex h-24 items-center">
                         {s.logo ? (
                           <img src={s.logo.url} alt={s.logo.alt || s.name} loading="lazy" decoding="async" class="max-h-full max-w-full object-contain" />
@@ -54,9 +53,8 @@ const groups = SPONSOR_KIND_ORDER.map((kind) => ({ kind, items: sponsors.filter(
         </section>
       )
     }
-    <section class="pizarra resplandor relative overflow-hidden" aria-labelledby="aliado-cta">
-      <Decoracion variante="garabatos" class="pointer-events-none absolute right-6 bottom-6 hidden opacity-80 lg:block" />
-      <div class="relative mx-auto max-w-sitio px-6 py-24">
+    <section class="pizarra" aria-labelledby="aliado-cta">
+      <div class="relative mx-auto max-w-sitio px-6 py-18 lg:py-24">
         <h2 id="aliado-cta" class="max-w-texto text-2xl">{ui.partners.cta.title}</h2>
         <p class="mt-6 max-w-texto text-lg text-tenue">{ui.partners.cta.text}</p>
         <div class="mt-12 flex flex-wrap gap-3">

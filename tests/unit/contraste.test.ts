@@ -20,27 +20,17 @@ function contraste(a: string, b: string): number {
 }
 
 /** [texto, fondo, mínimo]: 4,5 es AA; 7 es AAA. */
+const VIVOS = ['azul', 'verde', 'naranja', 'violeta', 'rosa'];
 const PARES: Array<[string, string, number]> = [
   ['tinta', 'papel', 7],
   ['tenue', 'papel', 7],
   ['tenue', 'superficie', 7],
-  ['azul', 'papel', 4.5],
-  ['blanco', 'azul', 4.5],
-  ['tinta', 'celeste', 4.5],
-  ['tinta', 'menta', 4.5],
   ['tiza', 'pizarra', 7],
   ['tiza-tenue', 'pizarra', 7],
-  ['celeste', 'pizarra', 4.5],
-  ['menta', 'pizarra', 4.5],
-  ['tiza', 'pizarra-3', 7],
-  ['tiza-tenue-2', 'pizarra', 7],
-  ['tiza-tenue-2', 'pizarra-2', 7],
-  ['blanco', 'violeta', 4.5],
-  ['tinta', 'naranja', 4.5],
-  ['tiza-tenue-2', 'pizarra-3', 7],
-  ['azul-claro', 'pizarra-3', 7],
-  ['azul-claro', 'pizarra', 7],
-  ['azul-claro', 'pizarra-2', 7],
+  ['tiza-tenue', 'pizarra-2', 7],
+  ...VIVOS.map((c): [string, string, number] => ['tinta', c, 4.5]),
+  ...VIVOS.map((c): [string, string, number] => [`${c}-hondo`, 'papel', 4.5]),
+  ...VIVOS.map((c): [string, string, number] => [`${c}-hondo`, 'superficie', 4.5]),
 ];
 
 describe('contraste de los pares de texto', () => {
@@ -50,12 +40,11 @@ describe('contraste de los pares de texto', () => {
     });
   }
 
-  test('el magenta no lleva texto: ni tinta ni blanco llegan a 4,5:1 encima', () => {
-    assert.ok(contraste('tinta', 'magenta') < 4.5);
-    assert.ok(contraste('blanco', 'magenta') < 4.5);
+  test('los colores vivos no sirven como texto sobre papel', () => {
+    for (const c of VIVOS) assert.ok(contraste(c, 'papel') < 4.5, c);
   });
 
-  test('el borde de tarjeta solo separa: no se usa como único indicio de un control', () => {
+  test('el borde solo separa: no se usa como único indicio de un control', () => {
     assert.ok(contraste('borde', 'papel') < 3);
   });
 });

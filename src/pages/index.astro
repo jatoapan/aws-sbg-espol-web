@@ -1,5 +1,4 @@
 ---
-import Cinta from '@/components/sections/Cinta.astro';
 import About from '@/components/sections/About.astro';
 import CurrentTeam from '@/components/sections/CurrentTeam.astro';
 import Gallery from '@/components/sections/Gallery.astro';
@@ -8,27 +7,29 @@ import Journey from '@/components/sections/Journey.astro';
 import Partners from '@/components/sections/Partners.astro';
 import Join from '@/components/sections/Join.astro';
 import RecentEvents from '@/components/sections/RecentEvents.astro';
-import UpcomingEvent from '@/components/sections/UpcomingEvent.astro';
+import EventoDestacado from '@/components/sections/EventoDestacado.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getBitacora, getCurrentTeam, getHomeGallery, getPastEvents, getSiteSettings, getSponsors, getUpcomingEvent } from '@/lib/content';
+import { getBitacora, getCurrentTeam, getEvents, getHomeGallery, getPastEvents, getSiteSettings, getSponsors, getUpcomingEvent } from '@/lib/content';
 
 const settings = await getSiteSettings();
 const bitacora = await getBitacora();
 const upcoming = await getUpcomingEvent();
-const recent = await getPastEvents(3);
+const events = await getEvents();
+const past = await getPastEvents(5);
+// El destacado ya muestra el último realizado cuando no hay próximo: no se repite en la lista.
+const recent = (upcoming ? past : past.slice(1)).slice(0, 4);
 const photos = await getHomeGallery();
 const team = await getCurrentTeam();
 const sponsors = await getSponsors();
 ---
 <BaseLayout>
   <main id="contenido">
-    <Hero hero={settings.hero} photos={photos.slice(0, 3)} upcoming={upcoming} />
-    <Cinta events={recent} />
-    <UpcomingEvent event={upcoming} />
-    <CurrentTeam team={team} />
-    <About about={settings.about} pillars={settings.pillars} photos={photos.slice(1, 4)} />
-    <Journey bitacora={bitacora} />
+    <Hero hero={settings.hero} events={events} />
+    <EventoDestacado upcoming={upcoming} last={past[0]} meetup={settings.social.meetup} />
+    <About about={settings.about} pillars={settings.pillars} />
     <RecentEvents events={recent} />
+    <Journey bitacora={bitacora} />
+    <CurrentTeam team={team} />
     <Gallery photos={photos} />
     <Partners sponsors={sponsors} />
     <Join join={settings.join} social={settings.social} />

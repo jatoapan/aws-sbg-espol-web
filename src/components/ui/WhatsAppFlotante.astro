@@ -11,14 +11,16 @@ const { url } = Astro.props;
 ---
 {
   url && (
+    <aside aria-label="WhatsApp">
     <a
       href={url}
-      class="whatsapp-flotante fixed right-4 bottom-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-md bg-menta px-4 font-medium text-tinta shadow-lg md:hidden"
+      class="whatsapp-flotante fixed right-4 bottom-4 z-40 inline-flex h-14 w-14 items-center justify-center border border-tinta bg-verde text-tinta md:hidden"
       target="_blank"
       rel="noopener noreferrer"
     >
-      <SocialIcon name="whatsapp" size={22} />
-      {ui.whatsappFlotante}<span class="sr-only"> {ui.newTab}</span>
+      <SocialIcon name="whatsapp" size={26} />
+      <span class="sr-only">{ui.whatsappFlotante} {ui.newTab}</span>
     </a>
+    </aside>
   )
 }

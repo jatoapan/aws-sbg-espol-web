@@ -20,7 +20,7 @@ const channels = order.filter((key) => settings.social[key]).map((key) => ({
 ---
 <BaseLayout title={t.eyebrow} description={settings.join.text || t.lead}>
   <main id="contenido">
-    <PageHeader foto={fotoCabecera} eyebrow={t.eyebrow} title={settings.join.title} lead={settings.join.text || t.lead} adorno="garabatos">
+    <PageHeader foto={fotoCabecera} title={settings.join.title} lead={settings.join.text || t.lead}>
     </PageHeader>
 
     <section class="border-b border-cuadricula" aria-labelledby="canales-titulo">

@@ -15,8 +15,7 @@ export const ui = {
 
   nav: [
     { label: 'Eventos', href: '/eventos/' },
-    { label: 'Equipo', href: '/equipo/' },
-    { label: 'Noticias', href: '/noticias/' },
+    { label: 'Core Team', href: '/equipo/' },
     { label: 'Aliados', href: '/aliados/' },
   ],
   joinCta: { label: 'Únete', href: '/unete/' },
@@ -41,6 +40,10 @@ export const ui = {
 
   upcoming: {
     eyebrow: 'Próximo evento',
+    last: 'Último evento',
+    noDate: 'Todavía no hay fecha para el próximo. La anunciamos por Meetup y WhatsApp.',
+    seeLast: 'Ver el evento',
+    notify: 'Seguir en Meetup',
     date: 'Fecha',
     time: 'Hora',
     place: 'Lugar',
@@ -51,37 +54,32 @@ export const ui = {
     timeRange: (from: string, to: string) => `${from} a ${to}`,
   },
 
-  whatWeDo: {
-    eyebrow: 'Qué hacemos',
-    title: 'Así aprendemos la nube: haciendo',
+  mosaico: {
+    /** Pie del mosaico mientras no se señala ninguna ficha. */
+    lead: 'Cada cuadro es un evento del grupo.',
+    label: 'Eventos del grupo',
   },
 
-  about: { eyebrow: 'Quiénes somos' },
-
   journey: {
-    eyebrow: 'Nuestro año',
-    title: 'Semana a semana',
-    lead: 'Cada cuadro es una semana del año. Los de color son las semanas con un evento.',
+    title: (year: number) => `Nuestro ${year}, semana a semana`,
+    lead: 'Un cuadro por semana. Los de color son semanas con evento, y el color dice de qué tipo fue.',
   },
 
   recentEvents: {
-    eyebrow: 'Eventos recientes',
-    title: 'Lo último que armamos juntos',
+    title: 'Eventos recientes',
     all: 'Ver todos los eventos',
     attendees: (n: number) => `${n} asistentes`,
   },
 
   gallery: {
-    eyebrow: 'Galería',
-    title: 'Así se ven nuestros talleres',
+    title: 'Fotos de los eventos',
     from: (event: string) => `De «${event}»`,
   },
 
   team: {
-    eyebrow: 'Equipo actual',
     title: (year: number) => `Core Team ${year}`,
-    lead: 'Estudiantes de ESPOL que organizan los talleres, las charlas y los grupos de estudio.',
-    all: 'Conoce a todos los Core Team',
+    lead: 'Estudiantes de ESPOL que organizan los talleres y las charlas.',
+    all: 'Ver el Core Team',
   },
 
   sponsorKinds: {
@@ -92,15 +90,12 @@ export const ui = {
   },
 
   partners: {
-    eyebrow: 'Aliados',
     title: 'Con quién construimos',
     all: 'Ver todos los aliados',
     cta: { title: '¿Tu organización quiere construir con nosotros?', text: 'Escríbenos por nuestras redes y armamos algo juntos.', instagram: 'Escríbenos por Instagram', linkedin: 'Escríbenos por LinkedIn' },
   },
 
-  faq: { eyebrow: 'Preguntas frecuentes', title: 'Antes de venir' },
-
-  join: { eyebrow: 'Únete' },
+  faq: { title: 'Preguntas frecuentes' },
 
   events: {
     eyebrow: 'Eventos',
@@ -177,11 +172,6 @@ export const ui = {
     title: 'No encontramos esa página',
     lead: 'Puede que el enlace esté mal escrito o que la página ya no exista. Estos lugares sí existen:',
     home: 'Ir al inicio',
-  },
-
-  movimiento: {
-    pausar: 'Pausar animaciones',
-    reanudar: 'Reanudar animaciones',
   },
 
   bitacora: {

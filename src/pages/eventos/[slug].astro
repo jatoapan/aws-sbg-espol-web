@@ -46,7 +46,7 @@ const jsonLd = {
 ---
 <BaseLayout title={event.title} description={event.summary} image={image} jsonLd={jsonLd}>
   <main id="contenido">
-    <PageHeader foto={event.coverImage} adorno="cuadritos" eyebrow={ui.kinds[event.kind]} title={event.title} lead={event.summary}>
+    <PageHeader foto={event.coverImage} eyebrow={ui.kinds[event.kind]} title={event.title} lead={event.summary}>
       <p class="mt-6"><a href="/eventos/" class="enlace-volver">← {t.back}</a></p>
     </PageHeader>
 
@@ -56,7 +56,7 @@ const jsonLd = {
           {event.body && <RichText value={event.body} />}
           {event.tags.length > 0 && (
             <ul class="mt-12 flex flex-wrap gap-3" role="list" aria-label={t.tags}>
-              {event.tags.map((tag) => <li class="etiqueta rounded-sm border border-cuadricula px-3 py-1 text-tenue">{tag}</li>)}
+              {event.tags.map((tag) => <li class="etiqueta border border-cuadricula px-3 py-1 text-tenue">{tag}</li>)}
             </ul>
           )}
         </div>
@@ -135,7 +135,7 @@ const jsonLd = {
           <ul class="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4" role="list">
             {event.gallery.map((img) => (
               <li>
-                <img src={img.url} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-md object-cover" />
+                <img src={img.url} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
               </li>
             ))}
           </ul>

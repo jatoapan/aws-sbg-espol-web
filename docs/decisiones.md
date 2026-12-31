@@ -173,7 +173,7 @@ dependencias transitivas de `sanity` 6.27 (`tar`, `ws`, `js-yaml`, `smol-toml`,
 La web pública (`dist/`) no incluye nada del Studio.
 
 ## D-15 · Identidad visual: "cuaderno de ingeniería"
-_Fecha: 2026-12-02 · Estado: aprobada (con los cambios de D-17)_
+_Fecha: 2026-12-02 · Estado: reemplazada por D-26_
 
 **Contexto.** El sitio debe distinguirse de las webs de otros SBG, que comparten el kit de
 marca de AWS (morado, íconos oficiales), partículas, marquees y la misma plantilla.
@@ -201,7 +201,7 @@ tokens reales. Lleva `noindex` y está excluida del sitemap.
 algún día no se quiere pública, basta borrar `src/pages/guia-de-estilo.astro`.
 
 ## D-17 · Correcciones de la identidad tras revisar capturas
-_Fecha: 2026-12-02 · Estado: vigente salvo el punto 1, reemplazado por D-19 (etapa 3)_
+_Fecha: 2026-12-02 · Estado: reemplazada por D-26_
 
 **Contexto.** Las capturas de Playwright de `/guia-de-estilo/` a 375 y 1280 px mostraron
 cinco puntos que contradecían el design-brief.
@@ -245,7 +245,7 @@ con su atribución en el pie solo mientras la web usa datos de ejemplo.
 foto nueva se registra en `docs/credits.md` y en `src/lib/placeholder-credits.ts`.
 
 ## D-19 · Revisión de movimiento y paleta, por etapas
-_Fecha: 2026-12-03 · Estado: vigente (etapas 1 a 3, esta última sin las ideas reabiertas)_
+_Fecha: 2026-12-03 · Estado: reemplazada por D-26 (se conserva la bitácora de 52 semanas)_
 
 **Contexto.** Tras la Fase 5 se revisó el sitio contra las referencias: las 10 páginas de
 contenido son 100 % papel y se ven planas (tarjeta blanca sobre papel: 1,08:1). El usuario
@@ -276,7 +276,7 @@ va en tiza. Dentro de una banda pizarra, `text-tenue` se lee como `tiza-tenue-2`
 páginas siguen con encabezado en papel y solo el pie oscuro.
 
 ## D-20 · Más oscuro y más color, con los colores del grupo
-_Fecha: 2026-12-03 · Estado: vigente. Reemplaza la regla "sin violeta ni magenta" del brief_
+_Fecha: 2026-12-03 · Estado: reemplazada por D-26_
 
 **Contexto.** Las referencias (flyer del grupo, logos de AWS, los otros cuatro repositorios)
 son casi todas oscuras y con bloques de color. El sitio seguía viéndose claro y plano. El
@@ -292,7 +292,7 @@ No se usan logos ni gráficos de AWS: solo sus colores, como paleta.
 no cambia; los colores nuevos son para modalidad, mosaico y bandas.
 
 ## D-21 · Movimiento ambiental (partículas, figura flotante, cinta) con pausa y medición
-_Fecha: 2026-12-03 · Estado: vigente. Reabre lo que D-19 había descartado, por pedido del usuario_
+_Fecha: 2026-12-03 · Estado: reemplazada por D-26 (ya no hay movimiento ambiental)_
 
 **Decisión.** Tres elementos decorativos, todos propios y con las mismas reglas:
 - **Partículas** (`Particulas.astro`): canvas 2D detrás del hero, hasta 36 cuadros de 4 a
@@ -324,6 +324,7 @@ de CPU); cinta y figura cuestan menos que el ruido de la medición. No se midió
 teléfono real, con GPU ni batería: estos números sirven para comparar, no para prometer.
 
 ## D-22 · Identidad y decoración variada (ronda de mejoras)
+_Estado: reemplazada por D-26, salvo el chip, «Core Team» y los íconos sociales_
 - **Marca en el encabezado:** chip pixel propio (`Chip.astro`, no es un logo de AWS) + «AWS Student Builder Group at ESPOL».
 - **Decoración por página** (`Decoracion.astro`: cuadritos, garabatos, nodos, pixeles) en vez de repetir un mosaico; resplandor de color y esquinas de color en las fotos de la galería. Color rojo agregado como relleno (`--color-rojo`).
 - **Jerga AWS:** «Directiva» pasa a «Core Team».
@@ -331,6 +332,7 @@ teléfono real, con GPU ni batería: estos números sirven para comparar, no par
 - **Pie sin avisos visibles** por pedido de la directiva: se quitaron el aviso de marcas y el enlace «Créditos de imágenes» (la página `/creditos/` sigue existiendo). **Riesgo aceptado:** las fotos CC BY-SA exigen atribución; al sustituirlas por fotos propias deja de aplicar. «Pausar movimiento» queda como botón solo con ícono y `aria-label` (WCAG 2.2.2 sigue cumplido).
 
 ## D-23 · Revisión de contenido y estructura de la portada
+_Estado: el orden de la portada lo reemplaza D-26; siguen vigentes los criterios de texto_
 - **Portada:** hero con fotos → cinta → próximo evento (con cuenta regresiva) → Core Team → «Quiénes somos» (fusiona «Qué hacemos» y «Nosotros») → «Nuestro año» (bitácora, reemplaza a «Trayectoria») → eventos recientes → fotos → aliados → únete. La FAQ queda solo en `/unete/`.
 - **Lenguaje:** «bitácora/hito» pasan a «Nuestro año» y «Evento clave»; la leyenda se explica en una frase.
 - **Pausa de animaciones:** botón con ícono en la cinta y en el pie (con texto desde 1024 px); ambos comparten estado (`PausaBoton.astro`).
@@ -349,3 +351,30 @@ teléfono real, con GPU ni batería: estos números sirven para comparar, no par
 - **Etiquetas:** `og:image` con tamaño y texto alternativo, y `twitter:*` completas (`summary_large_image`).
 - **Datos estructurados (schema.org):** `Organization` en la portada y `Event` en cada evento.
 - **Pendiente de datos reales:** la descripción para buscadores y la URL pública (`SITE_URL`) se definen al conectar Sanity y el dominio.
+
+## D-26 · Rediseño por la marca nueva de AWS Builder: el mosaico
+_Fecha: 2026-12-30 · Estado: vigente, pendiente de aprobación visual. Reemplaza D-15, D-17, D-19 a D-22_
+
+**Contexto.** AWS renovó la imagen de sus comunidades: fondo negro, cuadros rectos de color con
+figuras negras y titulares monoespaciados. Otros grupos ya la usan y la web no debe parecer la misma.
+
+**Decisión.**
+- **Idea central:** cada evento es una ficha del mosaico. El color dice su tipo (azul charla, verde
+  taller, naranja hackathon, violeta meetup, rosa externo) y la figura sale de su dirección web, así
+  que es la misma en toda la web. Código en `src/components/ui/fichas.ts`.
+- **Paleta:** los cinco colores de la herramienta de diseño de AWS Builder, en versión viva (relleno
+  con tinta encima) y honda (texto sobre claro), más blanco y negro.
+- **Tipografía:** JetBrains Mono en titulares y botones; Schibsted Grotesk en textos. No se usa la
+  fuente Ember de AWS: no tenemos confirmada su licencia.
+- **Logo y figuras:** el logo sigue siendo el chip del grupo. Las figuras son propias. AWS va solo como
+  texto hasta que el programa confirme el uso de su logo y de sus símbolos.
+- **Portada:** mosaico, evento destacado, quiénes somos, eventos recientes, el año en semanas,
+  Core Team, fotos (si hay), aliados y únete.
+- **Sin próximo evento** se muestra el último realizado y dónde se anuncia el siguiente (amplía D-12).
+- **Afiches:** solo en la página de cada evento. En los listados repetían el título.
+- **Sin movimiento ambiental:** se quitan partículas, cinta y su botón de pausa. Las fichas se
+  colocan una vez al cargar.
+- **Noticias** sale del menú. Las páginas se quitan junto con el modelo de Sanity (etapa 2).
+
+**Consecuencias.** Un tipo de evento nuevo necesita un color en `fichas.ts`. Los tokens van en
+`@theme static`: sin eso, el build descarta los colores que solo se usan en estilos en línea.

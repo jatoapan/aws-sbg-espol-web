@@ -52,7 +52,7 @@ const datos = [organization, jsonLd].filter(Boolean);
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#f6f7f4" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:site_name" content={settings.name} />
@@ -71,17 +71,13 @@ const datos = [organization, jsonLd].filter(Boolean);
     <meta name="twitter:image" content={ogImage} />
     {datos.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
 
-    <script is:inline>
-      // Movimiento ambiental pausado por la persona (D-21): se aplica antes de pintar.
-      try { if (localStorage.getItem('sbg-pausa') === '1') document.documentElement.setAttribute('data-pausa', ''); } catch (e) {}
-    </script>
     <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a
       href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-3 focus:z-50 focus:rounded-md focus:bg-tinta focus:px-6 focus:py-3 focus:text-tiza"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-3 focus:z-50 focus:focus:bg-tinta focus:px-6 focus:py-3 focus:text-tiza"
     >
       {ui.skipToContent}
     </a>

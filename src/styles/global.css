@@ -35,92 +35,40 @@
   h1,
   h2,
   h3 {
-    font-weight: 600;
-    letter-spacing: var(--tracking-titulo);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-celeste);
+    background: var(--color-verde);
     color: var(--color-tinta);
   }
   :focus-visible {
-    outline: 3px solid var(--color-azul);
+    outline: 3px solid var(--color-tinta);
     outline-offset: 3px;
-    border-radius: 2px;
   }
   .pizarra :focus-visible,
   .pie :focus-visible {
-    outline-color: var(--color-celeste);
+    outline-color: var(--color-tiza);
   }
 }
 
 /* --- Patrones de marca ----------------------------------------------------- */
 @layer components {
-  /* Papel milimetrado: la cuadrícula del módulo. Decorativa: nunca bajo texto
-     largo sin un fondo liso detrás. */
-  .papel-cuadriculado {
-    background-color: var(--color-papel);
-    background-image:
-      linear-gradient(to right, var(--color-cuadricula) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-cuadricula) 1px, transparent 1px);
-    background-size: var(--spacing-celda) var(--spacing-celda);
-  }
-
-  /* Modular: un bloque cuyo ancho es un múltiplo exacto del módulo. Se coloca
-     contra el borde izquierdo del contenedor, así sus bordes caen en las líneas.
-     Lienzo: lo mismo, para un bloque con papel cuadriculado (cierra la cuadrícula). */
-  .modular {
-    width: 100%;
-    width: round(down, 100%, var(--spacing-celda));
-  }
-  .lienzo {
-    width: 100%;
-    width: round(down, 100%, var(--spacing-celda));
-    /* Cierra la cuadrícula a la derecha y abajo (el patrón solo pinta líneas
-       arriba y a la izquierda de cada celda). */
-    box-shadow:
-      inset -1px 0 0 var(--color-cuadricula),
-      inset 0 -1px 0 var(--color-cuadricula);
-  }
-
-  /* Pizarra: la misma cuadrícula en banda oscura. */
+  /* Banda negra. Dentro, `text-tenue` y las líneas cambian a su versión para fondo oscuro. */
   .pizarra {
     background-color: var(--color-pizarra);
     color: var(--color-tiza);
-    background-image:
-      linear-gradient(to right, var(--color-cuadricula-oscura) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-cuadricula-oscura) 1px, transparent 1px);
-    background-size: var(--spacing-celda) var(--spacing-celda);
   }
-
-  /* Enlace de página interna sobre pizarra: el azul solo da 3,1:1 ahí; azul-claro 9,2:1. */
-  .pizarra .enlace-volver {
-    color: var(--color-azul-claro);
-  }
-
-  /* La bitácora sobre pizarra (D-19): lienzo en pizarra-2 con líneas más claras que el fondo. */
-  .pizarra .papel-cuadriculado {
-    background-color: var(--color-pizarra-2);
-    background-image:
-      linear-gradient(to right, var(--color-cuadricula-oscura-2) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-cuadricula-oscura-2) 1px, transparent 1px);
-  }
-  .pizarra .lienzo {
-    box-shadow:
-      inset -1px 0 0 var(--color-cuadricula-oscura-2),
-      inset 0 -1px 0 var(--color-cuadricula-oscura-2);
-  }
-
-  /* Etiqueta de bitácora: fechas, lugares, cargos. La "firma" monoespaciada. */
+  /* Dato corto en monoespaciada: fechas, lugares, cargos. */
   .etiqueta {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: var(--text-xs--line-height);
-    letter-spacing: var(--tracking-mono);
-    text-transform: uppercase;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
   }
 }
 
@@ -133,10 +81,10 @@
     min-height: 3rem;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-md);
     border: 1px solid transparent;
-    padding: 0.5rem 1.5rem;
-    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 1rem;
     line-height: 1.25;
     text-align: center;
     transition:
@@ -149,14 +97,13 @@
     transform: scale(0.97);
   }
   .boton--primario {
-    background: var(--color-azul);
+    background: var(--color-tinta);
     color: var(--color-blanco);
   }
   .boton--secundario {
     border-color: var(--color-tinta);
     color: var(--color-tinta);
   }
-  /* Sobre pizarra: el azul no contrasta lo suficiente con el fondo oscuro. */
   .boton--oscuro.boton--primario {
     background: var(--color-tiza);
     color: var(--color-tinta);
@@ -174,7 +121,7 @@
       color: var(--color-papel);
     }
     .boton--oscuro.boton--primario:hover {
-      background: var(--color-celeste);
+      background: var(--color-verde);
     }
     .boton--oscuro.boton--secundario:hover {
       background: var(--color-tiza);
@@ -197,7 +144,7 @@
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    color: var(--color-azul);
+    color: inherit;
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
@@ -216,128 +163,14 @@
   }
 }
 
-/* Texto secundario dentro de una banda pizarra: el `tenue` oscuro no se lee ahí (D-19). */
 @layer utilities {
   .pizarra .text-tenue {
-    color: var(--color-tiza-tenue-2);
+    color: var(--color-tiza-tenue);
   }
   .pizarra .border-tinta {
     border-color: var(--color-tiza);
   }
   .pizarra .border-cuadricula {
-    border-color: var(--color-cuadricula-oscura-2);
-  }
-  /* Banda de color violeta (D-20): texto blanco (4,7:1), foco blanco. */
-  .banda-violeta {
-    background-color: var(--color-violeta);
-    color: var(--color-blanco);
-  }
-  .banda-violeta .text-tenue {
-    color: var(--color-blanco);
-  }
-  .banda-violeta :focus-visible {
-    outline-color: var(--color-blanco);
-  }
-}
-
-/* --- Movimiento ambiental (D-21) -----------------------------------------------
-   Partículas, figura flotante y cinta. Son decorativos, duran más de 5 s y se ven junto
-   a otro contenido: WCAG 2.2.2 exige poder pausarlos (botón del pie, `data-pausa` en
-   <html>, guardado en localStorage). Con movimiento reducido no existen. */
-@layer components {
-  /* !important: las animaciones de cada componente están fuera de capa y ganarían. */
-  html[data-pausa] .ambiente {
-    animation-play-state: paused !important;
-  }
-  @keyframes flota {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(-8px);
-    }
-  }
-  .flota {
-    animation: flota 7s var(--ease-entrada-salida) infinite alternate;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ambiente {
-      animation: none !important;
-    }
-    .ambiente-lienzo,
-    .pausa-control {
-      display: none !important; /* el estilo del pie está fuera de capa y ganaría */
-    }
-  }
-}
-
-/* --- Decoración de bandas (D-22) ------------------------------------------------
-   Resplandor: dos manchas de color muy suaves detrás del contenido de una banda oscura.
-   Franja: la línea de color que corona una banda. Ambas son decorativas y sin texto encima
-   que dependa de ellas (el contraste se midió sobre el fondo liso). */
-@layer components {
-  .resplandor {
-    background-image:
-      radial-gradient(40rem 20rem at 85% 0%, color-mix(in srgb, var(--color-violeta) 28%, transparent), transparent 70%),
-      radial-gradient(32rem 18rem at 0% 100%, color-mix(in srgb, var(--color-celeste) 16%, transparent), transparent 70%),
-      linear-gradient(to right, var(--color-cuadricula-oscura) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-cuadricula-oscura) 1px, transparent 1px);
-    background-size: auto, auto, var(--spacing-celda) var(--spacing-celda), var(--spacing-celda) var(--spacing-celda);
-  }
-  .franja-color {
-    height: 4px;
-    background: linear-gradient(to right, var(--color-celeste) 0 20%, var(--color-menta) 20% 40%, var(--color-violeta) 40% 60%, var(--color-magenta) 60% 80%, var(--color-naranja) 80% 100%);
-  }
-}
-
-/* Cifras del grupo: ficha con borde de color arriba (D-22). */
-@layer components {
-  .ficha-cifra {
-    transition: transform var(--duracion-media) var(--ease-salida);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .ficha-cifra:hover { transform: translateY(-2px); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ficha-cifra { transition: none; }
-  }
-}
-
-/* Dos bloques de color en la esquina de una foto: la huella de la cuadrícula del grupo (D-22). */
-@layer components {
-  /* Dos bloques de color en la esquina de cada foto: la huella de la cuadrícula del grupo. */
-  .foto-esquina::before,
-  .foto-esquina::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 24px;
-    height: 24px;
-    background: var(--c1);
-    pointer-events: none;
-  }
-  .foto-esquina::after {
-    right: 24px;
-    bottom: 0;
-    width: 24px;
-    height: 24px;
-    background: var(--c2);
-    transform: translateY(0);
-  }
-  .foto-esquina[data-c='0'] { --c1: var(--color-magenta); --c2: var(--color-celeste); }
-  .foto-esquina[data-c='1'] { --c1: var(--color-menta); --c2: var(--color-violeta); }
-  .foto-esquina[data-c='2'] { --c1: var(--color-naranja); --c2: var(--color-magenta); }
-  .foto-esquina[data-c='3'] { --c1: var(--color-celeste); --c2: var(--color-rojo); }
-  .eyebrow::before { content: '// '; color: var(--color-azul); }
-  .pizarra .eyebrow::before { color: var(--color-celeste); }
-  .banda-violeta .eyebrow::before { color: var(--color-blanco); }
-}
-
-/* Botón de contorno sobre violeta: blanco (4,7:1); la tiza daba 4,3:1. */
-@layer utilities {
-  .banda-violeta .boton--oscuro.boton--secundario {
-    color: var(--color-blanco);
-    border-color: var(--color-blanco);
+    border-color: var(--color-linea);
   }
 }

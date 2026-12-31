@@ -1,5 +1,4 @@
 ---
-import PausaBoton from '@/components/ui/PausaBoton.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
 import Chip from '@/components/ui/Chip.astro';
 import { getSiteSettings } from '@/lib/content';
@@ -10,19 +9,18 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
   .filter(([, url]) => Boolean(url))
   .map(([key, url]) => ({ key, label: ui.social[key], url: url as string }));
 ---
-<footer class="pie bg-pizarra-3 text-tiza">
-  <div class="franja-color" aria-hidden="true"></div>
+<footer class="pie bg-pizarra text-tiza">
   <div class="mx-auto grid max-w-sitio gap-12 px-6 py-12 md:grid-cols-[2fr_1fr_1fr]">
     <div>
       <div class="flex items-center gap-3">
         <Chip size={48} />
-        <p class="text-xl leading-tight font-semibold tracking-titulo">AWS Student Builder Group<br /><span class="text-tiza-tenue-2">at ESPOL</span></p>
+        <p class="text-lg leading-tight font-mono">AWS Student Builder Group<br /><span class="text-tiza-tenue">at ESPOL</span></p>
       </div>
-      <p class="etiqueta mt-3 text-tiza-tenue-2">{settings.university} · {settings.city}</p>
+      <p class="etiqueta mt-3 text-tiza-tenue">{settings.university} · {settings.city}</p>
     </div>
 
     <nav aria-label={ui.footer.explore}>
-      <p class="etiqueta text-tiza-tenue-2">{ui.footer.explore}</p>
+      <p class="etiqueta text-tiza-tenue">{ui.footer.explore}</p>
       <ul class="mt-3">
         {[...ui.nav, ui.joinCta].map((item) => (
           <li><a href={item.href} class="enlace-pie">{item.label}</a></li>
@@ -32,7 +30,7 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
 
     {(social.length > 0 || settings.contactEmail) && (
       <div>
-        <p class="etiqueta text-tiza-tenue-2">{ui.footer.follow}</p>
+        <p class="etiqueta text-tiza-tenue">{ui.footer.follow}</p>
         <ul class="mt-3">
           {social.map((item) => (
             <li>
@@ -49,41 +47,12 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
       </div>
     )}
   </div>
-  <div class="border-t border-cuadricula-oscura-2">
-    <div class="mx-auto flex max-w-sitio items-center justify-between gap-6 px-6 text-sm text-tiza-tenue-2">
+  <div class="border-t border-linea">
+    <div class="mx-auto flex max-w-sitio items-center justify-between gap-6 px-6 text-sm text-tiza-tenue">
       <p class="etiqueta py-3">© {new Date().getFullYear()} {settings.name}</p>
-      <PausaBoton class="enlace-pie" conTexto />
     </div>
   </div>
 </footer>
-
-<script>
-  // D-21: pausa el movimiento ambiental y lo recuerda; hay un botón en la cinta y otro en el pie,
-  // y todos se mantienen en el mismo estado. `aria-pressed` dice si está pausado.
-  const botones = document.querySelectorAll<HTMLButtonElement>('[data-pausa-boton]');
-  const raiz = document.documentElement;
-  const mostrar = () => {
-    const pausado = raiz.hasAttribute('data-pausa');
-    botones.forEach((boton) => {
-      const texto = pausado ? boton.dataset.reanudar! : boton.dataset.pausar!;
-      boton.setAttribute('aria-pressed', String(pausado));
-      boton.setAttribute('aria-label', texto);
-      boton.title = texto;
-      const t = boton.querySelector('[data-pausa-texto]');
-      if (t) t.textContent = texto;
-      boton.querySelector<SVGElement>('[data-icono-pausa]')!.style.display = pausado ? 'none' : '';
-      boton.querySelector<SVGElement>('[data-icono-play]')!.style.display = pausado ? '' : 'none';
-    });
-  };
-  botones.forEach((boton) =>
-    boton.addEventListener('click', () => {
-      const pausado = raiz.toggleAttribute('data-pausa');
-      try { localStorage.setItem('sbg-pausa', pausado ? '1' : '0'); } catch { /* sin almacenamiento: vale solo esta visita */ }
-      mostrar();
-    }),
-  );
-  mostrar();
-</script>
 
 <style>
   .enlace-pie {
@@ -92,13 +61,13 @@ const social = (Object.entries(settings.social) as Array<[keyof typeof ui.social
     min-height: 2.75rem;
     align-items: center;
     text-decoration: underline;
-    text-decoration-color: var(--color-cuadricula-oscura-2);
+    text-decoration-color: var(--color-linea);
     text-underline-offset: 0.25em;
     transition: text-decoration-color var(--duracion-rapida) var(--ease-salida);
   }
   @media (hover: hover) {
     .enlace-pie:hover {
-      text-decoration-color: var(--color-azul-claro);
+      text-decoration-color: var(--color-tiza);
     }
   }
 </style>

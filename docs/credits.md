@@ -30,7 +30,7 @@ mantener las dos listas iguales.
 
 ## Gráficos propios
 
-Los íconos pixel (`src/components/ui/pixel-icons.ts`), la cuadrícula y las anotaciones a
+Las figuras de las fichas (`src/components/ui/fichas.ts`), la cuadrícula y las anotaciones a
 mano son SVG y CSS hechos para este proyecto.
 
 ## Marcas
