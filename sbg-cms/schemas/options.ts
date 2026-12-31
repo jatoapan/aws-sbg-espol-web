@@ -1,4 +1,4 @@
-/** Listas cerradas. Los valores coinciden con los de la web (`src/lib/temas.ts`); una prueba lo comprueba. */
+/** Listas cerradas. Los valores coinciden con los de la web (`src/lib/topics.ts`); una prueba lo comprueba. */
 export const areas = [
   { value: 'nube', title: 'Fundamentos de la nube' },
   { value: 'arquitectura', title: 'Serverless y arquitectura' },

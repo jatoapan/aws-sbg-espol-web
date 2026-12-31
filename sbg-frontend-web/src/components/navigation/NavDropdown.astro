@@ -3,8 +3,8 @@
  * Desplegable sobre `<details>`: abre con teclado, táctil y sin JavaScript.
  * El script añade cierre con Escape, al pulsar fuera y al salir con Tab.
  */
-import Icono from '@/components/ui/Icono.astro';
-import { currentState, type NavGroup } from '@/lib/navegacion';
+import Icon from '@/components/ui/Icon.astro';
+import { currentState, type NavGroup } from '@/lib/navigation';
 
 interface Props {
   group: NavGroup;
@@ -27,7 +27,7 @@ const active = group.links.some((link) => currentState(link.href, pathname, href
     >
       {group.label}
       {active && <span class="sr-only">(sección actual)</span>}
-      <Icono name="chevronDown" size={16} class="chevron" />
+      <Icon name="chevronDown" size={16} class="chevron" />
     </summary>
     <ul class="panel absolute -left-px top-full z-10 w-80 border border-border-control bg-bg">
       {

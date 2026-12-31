@@ -110,7 +110,7 @@ npm run deploy:cms
 ```
 
 Actualiza <https://aws-sbg-espol-panel.sanity.studio>. Repítelo después de cada cambio en `sbg-cms/schemas/`
-o en `src/config/textos.ts`.
+o en `src/config/texts.ts`.
 
 ### A6. Invitar editores
 

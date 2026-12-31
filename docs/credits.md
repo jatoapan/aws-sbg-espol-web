@@ -26,7 +26,7 @@ En `public/images/lugares/`, sin personas reconocibles. **Sí se publican** y co
 En `public/images/placeholder/`. Son de Unsplash: su licencia no obliga a citar al autor, que no se anotó. Salen personas
 ajenas a la comunidad, así que solo decoran los muros y nunca van dentro de un evento. **Se publican** mientras hay pocas
 fotos propias: cada una que se sube a un evento en Sanity desplaza a una de estas (`getMomentos`). Cuando sobren, se borran
-los archivos y la lista `relleno` de `src/lib/fotos.ts`.
+los archivos y la lista `relleno` de `src/lib/photos.ts`.
 
 | Archivo | Origen |
 |---|---|
@@ -42,20 +42,20 @@ los archivos y la lista `relleno` de `src/lib/fotos.ts`.
 El logo del grupo está redibujado en `src/components/layout/Logo.astro`.
 
 Son dibujos propios el galápago, el caparazón, las olas, el bosque y el cerro
-(`src/lib/marca/propios.json` y `src/components/sections/GalapagoDibujo.astro`).
+(`src/lib/brand/custom-glyphs.json` y `src/components/sections/TortoiseArt.astro`).
 
 ## Figuras de AWS Builder
 
 | Recurso | Dónde | Origen | Licencia |
 |---|---|---|---|
-| 12 fichas geométricas | `src/lib/marca/glifos.json` | Herramienta de diseño de AWS Builder (`awsbuildercommunitydesign.manyone.com`) | **Por confirmar**: la herramienta no muestra condiciones de uso |
-| 26 siluetas | `src/lib/marca/siluetas.json` | La misma herramienta | **Por confirmar** |
+| 12 fichas geométricas | `src/lib/brand/glyphs.json` | Herramienta de diseño de AWS Builder (`awsbuildercommunitydesign.manyone.com`) | **Por confirmar**: la herramienta no muestra condiciones de uso |
+| 26 siluetas | `src/lib/brand/silhouettes.json` | La misma herramienta | **Por confirmar** |
 
 ## Íconos y mapa
 
 | Recurso | Dónde | Autor | Licencia |
 |---|---|---|---|
-| Íconos de interfaz | `src/components/ui/iconos.ts` | Lucide (npm `lucide-static`) | ISC |
+| Íconos de interfaz | `src/components/ui/icons.ts` | Lucide (npm `lucide-static`) | ISC |
 | Mapa del campus | `src/assets/mapa-campus.svg` | Colaboradores de OpenStreetMap; dibujo de la web de CIAP con otros colores | ODbL: la atribución se muestra junto al mapa |
 
 ## Marcas
@@ -63,5 +63,5 @@ Son dibujos propios el galápago, el caparazón, las olas, el bosque y el cerro
 "AWS" y "Amazon Web Services" son marcas de Amazon.com, Inc. o sus filiales. El sitio
 no incluye logos de AWS (ver `docs/design-brief.md`, sección 5).
 
-El mapa de Ecuador (`src/lib/marca/ecuador.json`) se genera con `scripts/mapa-ecuador.mjs` desde Natural Earth (dominio
+El mapa de Ecuador (`src/lib/brand/ecuador.json`) se genera con `scripts/ecuador-map.mjs` desde Natural Earth (dominio
 público).

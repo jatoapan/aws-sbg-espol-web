@@ -1,8 +1,8 @@
 ---
 /** Enlace con forma de botón. Los externos abren otra pestaña y lo dicen a quien usa lector de pantalla. */
 import type { HTMLAttributes } from 'astro/types';
-import { ui } from '@/config/es';
-import Icono from './Icono.astro';
+import { ui } from '@/lib/labels';
+import Icon from './Icon.astro';
 
 interface Props extends Omit<HTMLAttributes<'a'>, 'class' | 'href'> {
   href: string;
@@ -25,4 +25,4 @@ const variants = {
   class:list={['transition-control inline-flex min-h-11 items-center justify-center gap-2.5 px-5 text-sm font-mono active:scale-[0.98] max-sm:text-center sm:whitespace-nowrap', variants[variant], className]}
   {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
   {...rest}
-><slot />{external && <span class="sr-only">{ui.newTab}</span>}{arrow && <Icono name={external ? 'arrowUpRight' : 'arrowRight'} />}</a>
+><slot />{external && <span class="sr-only">{ui.newTab}</span>}{arrow && <Icon name={external ? 'arrowUpRight' : 'arrowRight'} />}</a>

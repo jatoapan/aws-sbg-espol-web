@@ -1,22 +1,22 @@
 ---
 import BackLink from '@/components/sections/BackLink.astro';
-import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
+import PhotoLink from '@/components/sections/PhotoLink.astro';
 import EventRow from '@/components/sections/EventRow.astro';
-import Visor from '@/components/sections/Visor.astro';
+import Lightbox from '@/components/interactive/Lightbox.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
-import FiguraPanel from '@/components/ui/FiguraPanel.astro';
-import Foto from '@/components/ui/Foto.astro';
-import Icono from '@/components/ui/Icono.astro';
-import type { NombreIcono } from '@/components/ui/iconos';
+import FigurePanel from '@/components/ui/FigurePanel.astro';
+import PhotoImage from '@/components/ui/PhotoImage.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { NombreIcono } from '@/components/ui/icons';
 import Section from '@/components/ui/Section.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { eventEnd, getEvents, getPastEvents, getTexts, getUpcomingEvents } from '@/lib/data';
-import { conEnlaces, datosEvento, modalidad, sinEnlaces } from '@/lib/eventos';
-import { ui } from '@/config/es';
-import { tipoDeEvento } from '@/lib/temas';
-import { paraVisor } from '@/lib/visor';
+import { conEnlaces, datosEvento, modalidad, sinEnlaces } from '@/lib/events';
+import { ui } from '@/lib/labels';
+import { tipoDeEvento } from '@/lib/topics';
+import { paraVisor } from '@/lib/viewer';
 
 export async function getStaticPaths() {
   return (await getEvents()).map((event) => ({ params: { slug: event.slug }, props: { event } }));
@@ -66,25 +66,25 @@ const jsonLd = event.sample ? undefined : {
         <div class="mt-7 flex flex-wrap gap-3">
           {event.registrationUrl && <div data-when="upcoming" hidden={!upcoming}><Button href={event.registrationUrl} arrow>{t.register}</Button></div>}
           {event.registrationUrl && <div data-when="past" hidden={upcoming}><Button href={event.registrationUrl} variant="secondary" arrow>{event.registrationUrl.includes('meetup.com') ? t.meetup : t.seeOutside}</Button></div>}
-          {photos.length > 0 && <Button href="#fotos" variant="secondary"><Icono name="camera" />{t.seePhotos(photos.length)}</Button>}
+          {photos.length > 0 && <Button href="#fotos" variant="secondary"><Icon name="camera" />{t.seePhotos(photos.length)}</Button>}
         </div>
       </div>
       {cover ? (
         <figure>
-          <EnlaceFoto photo={cover} album="portada" class="relative bg-surface-1"><Foto image={cover} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 640px, 100vw" class="max-h-[34rem] w-full object-contain" /></EnlaceFoto>
+          <PhotoLink photo={cover} album="portada" class="relative bg-surface-1"><PhotoImage image={cover} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 640px, 100vw" class="max-h-[34rem] w-full object-contain" /></PhotoLink>
         </figure>
-      ) : <FiguraPanel figura={kind.figura} tono={kind.tono} class="aspect-[16/10] w-full" />}
+      ) : <FigurePanel figura={kind.figura} tono={kind.tono} class="aspect-[16/10] w-full" />}
     </div>
     <dl aria-label={t.facts} class="facts surface-panel mt-10 grid overflow-hidden sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr">
-      {facts.map(({ icon, label, value }) => <div><dt><Icono name={icon} size={22} />{label}</dt><dd class="first-letter:uppercase">{value}</dd></div>)}
+      {facts.map(({ icon, label, value }) => <div><dt><Icon name={icon} size={22} />{label}</dt><dd class="first-letter:uppercase">{value}</dd></div>)}
     </dl>
-    {cover && <Visor albums={[paraVisor({ slug: 'portada', title: event.title, photos: [cover] }), ...(photos.length ? [paraVisor({ slug: event.slug, title: event.title, photos })] : [])]} />}
+    {cover && <Lightbox albums={[paraVisor({ slug: 'portada', title: event.title, photos: [cover] }), ...(photos.length ? [paraVisor({ slug: event.slug, title: event.title, photos })] : [])]} />}
   </Container>
 
   {photos.length > 0 && (
     <Section id="fotos" title={t.photos}>
       <ul data-reveal-items="open" class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" role="list">
-        {photos.map((photo, index) => <li><EnlaceFoto photo={photo} album={event.slug} index={index} class="relative"><Foto image={photo} sizes="(min-width: 1024px) 400px, 50vw" class="aspect-[4/3] w-full object-cover" /></EnlaceFoto></li>)}
+        {photos.map((photo, index) => <li><PhotoLink photo={photo} album={event.slug} index={index} class="relative"><PhotoImage image={photo} sizes="(min-width: 1024px) 400px, 50vw" class="aspect-[4/3] w-full object-cover" /></PhotoLink></li>)}
       </ul>
     </Section>
   )}

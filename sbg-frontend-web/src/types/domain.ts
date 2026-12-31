@@ -57,7 +57,7 @@ export interface Event {
   sample?: true;
 }
 
-/** Los temas de la comunidad. Título, texto y color de cada uno: `src/lib/temas.ts`. */
+/** Los temas de la comunidad. Título, texto y color de cada uno: `src/lib/topics.ts`. */
 export type TemaSlug = 'nube' | 'arquitectura' | 'seguridad' | 'codigo' | 'ia' | 'certificacion';
 export type ProjectStatus = 'desarrollo' | 'terminado';
 
@@ -115,4 +115,4 @@ export interface Metrics {
   followers?: string;
 }
 
-export type { Textos, TextosParciales } from '../config/textos';
+export type { Textos, TextosParciales } from '../config/texts';

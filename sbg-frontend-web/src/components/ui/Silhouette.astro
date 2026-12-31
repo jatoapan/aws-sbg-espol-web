@@ -1,0 +1,13 @@
+---
+/** Silueta negra de la marca. Va siempre sobre una pieza con `data-tono`: sus huecos son de ese color. */
+import { silueta, type Silueta } from '@/lib/brand/figures';
+
+interface Props { name: Silueta; class?: string }
+const { name, class: className } = Astro.props;
+const color = (tone?: string) => (!tone ? '#000' : tone === '#000000' ? 'var(--tono)' : 'color-mix(in srgb, #000 45%, var(--tono))');
+---
+<svg viewBox="0 0 400 400" class={className} aria-hidden="true">
+  {silueta(name).map(({ d, tone, stroke, alpha }) => (stroke
+    ? <path d={d} fill="none" style={`stroke: ${color(tone)}`} stroke-width={stroke} opacity={alpha}></path>
+    : <path d={d} style={`fill: ${color(tone)}`} opacity={alpha}></path>))}
+</svg>

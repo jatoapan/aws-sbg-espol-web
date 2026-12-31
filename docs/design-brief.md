@@ -5,10 +5,10 @@ Los tokens viven en `src/styles/tokens.css`. El porqué está en D-28 a D-31 (`d
 ## 1. La idea
 
 La marca **AWS Builder** con aire: figuras negras sobre fichas de color, páginas claras y titulares
-monoespaciados. El negro queda para la cabecera, la portada, el galápago y el pie (D-30). Hay dos familias de figuras, en `src/lib/marca/`:
+monoespaciados. El negro queda para la cabecera, la portada, el galápago y el pie (D-30). Hay dos familias de figuras, en `src/lib/brand/`:
 
-- **Fichas** (`Glifo`): doce formas geométricas. Van en muros, escaleras, el cierre de cada página y el pie.
-- **Siluetas** (`Silueta`): objetos que dicen de qué trata algo, como un micrófono para una charla.
+- **Fichas** (`Glyph`): doce formas geométricas. Van en muros, escaleras, el cierre de cada página y el pie.
+- **Siluetas** (`Silhouette`): objetos que dicen de qué trata algo, como un micrófono para una charla.
 
 Cada página abre con su color aguado, la trama del caparazón y su silueta en una escalera de fichas. No se usan puntos, tableros de cuadros ni el menú en
 cápsula: son de la web de CIAP o de versiones anteriores.

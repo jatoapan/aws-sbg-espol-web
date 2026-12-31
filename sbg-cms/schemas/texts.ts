@@ -1,7 +1,7 @@
 /** Textos de la web, una sección plegable por página. Se abren con lo que ya dice el sitio. */
 import { EditIcon } from '@sanity/icons/Edit';
 import { defineArrayMember, defineField, defineType, type FieldDefinition } from 'sanity';
-import { textosOriginales } from '../../sbg-frontend-web/src/config/textos';
+import { textosOriginales } from '../../sbg-frontend-web/src/config/texts';
 import { linkField } from './fields';
 
 const line = (name: string, title: string, max = 60) => defineField({ name, title, type: 'string', validation: (rule) => rule.max(max) });

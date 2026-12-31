@@ -156,7 +156,7 @@
     scale var(--duration-press) var(--ease-out);
 }
 
-/* Contenido que aún no entra en pantalla (scripts/movimiento.ts). */
+/* Contenido que aún no entra en pantalla (scripts/motion.ts). */
 @media screen {
   .por-entrar {
     opacity: 0;

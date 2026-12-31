@@ -1,14 +1,14 @@
 ---
 /** Portada de un evento, con la composición de las plantillas de la marca: escalera de fichas y rótulo de dos partes. */
-import Glifo from '@/components/ui/Glifo.astro';
-import Icono from '@/components/ui/Icono.astro';
-import Rotulo from '@/components/ui/Rotulo.astro';
-import Silueta from '@/components/ui/Silueta.astro';
+import Glyph from '@/components/ui/Glyph.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Label from '@/components/ui/Label.astro';
+import Silhouette from '@/components/ui/Silhouette.astro';
 import { eventEnd, type Event } from '@/lib/data';
-import { datosEvento, sinEnlaces } from '@/lib/eventos';
-import { ui } from '@/config/es';
-import { fichas } from '@/lib/marca/figuras';
-import { tipoDeEvento } from '@/lib/temas';
+import { datosEvento, sinEnlaces } from '@/lib/events';
+import { ui } from '@/lib/labels';
+import { fichas } from '@/lib/brand/figures';
+import { tipoDeEvento } from '@/lib/topics';
 
 interface Props { event: Event; hidden?: boolean; past?: boolean }
 const { event, hidden = false, past = false } = Astro.props;
@@ -20,7 +20,7 @@ const serie = fichas(event.slug, lugares.length);
 ---
 <li data-poster data-ends={eventEnd(event).toISOString()} data-tipo={event.kind} data-tono={kind.tono} hidden={hidden} class="cover card relative grid overflow-hidden tarjeta [&[hidden]]:hidden">
   <div class="flex min-w-0 flex-col p-6 sm:p-8">
-    <Rotulo tono={kind.tono}>{kind.label}<span slot="dato">{past ? ui.events.ended : when.place}</span></Rotulo>
+    <Label tono={kind.tono}>{kind.label}<span slot="dato">{past ? ui.events.ended : when.place}</span></Label>
     <h3 class="type-h2 mt-6"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
     <p class="mt-4 max-w-[52ch]">{sinEnlaces(event.summary)}</p>
     <div class="mt-auto flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-8">
@@ -29,12 +29,12 @@ const serie = fichas(event.slug, lugares.length);
         <span aria-hidden="true" class="type-h3 block">{when.day} {when.month} {when.year}</span>
         <span aria-hidden="true" class="mt-2 block text-sm">{when.time}</span>
       </time>
-      <span aria-hidden="true" class="inline-flex items-center gap-2 font-mono text-text-strong">{ui.events.see} <Icono name="arrowRight" class="arrow-nudge" /></span>
+      <span aria-hidden="true" class="inline-flex items-center gap-2 font-mono text-text-strong">{ui.events.see} <Icon name="arrowRight" class="arrow-nudge" /></span>
     </div>
   </div>
   <div class="stair" aria-hidden="true">
-    {serie.map((f, i) => <Glifo name={f.glifo} tono={f.tono} style={`grid-area: ${lugares[i]}`} />)}
-    <div class="kind"><Silueta name={kind.figura} class="size-full p-[8%]" /></div>
+    {serie.map((f, i) => <Glyph name={f.glifo} tono={f.tono} style={`grid-area: ${lugares[i]}`} />)}
+    <div class="kind"><Silhouette name={kind.figura} class="size-full p-[8%]" /></div>
   </div>
 </li>
 

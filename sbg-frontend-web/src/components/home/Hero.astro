@@ -4,15 +4,15 @@
  * título y lleva dentro contenido del grupo: una foto y el evento más cercano (o el último).
  */
 import Button from '@/components/ui/Button.astro';
-import Foto from '@/components/ui/Foto.astro';
-import Glifo from '@/components/ui/Glifo.astro';
-import Icono from '@/components/ui/Icono.astro';
+import PhotoImage from '@/components/ui/PhotoImage.astro';
+import Glyph from '@/components/ui/Glyph.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { eventEnd, getTexts, type Event, type ImageRef } from '@/lib/data';
-import { datosEvento } from '@/lib/eventos';
-import { ui } from '@/config/es';
-import type { Glifo as Nombre } from '@/lib/marca/figuras';
-import { joinLink } from '@/lib/navegacion';
-import { tipoDeEvento, type Tono } from '@/lib/temas';
+import { datosEvento } from '@/lib/events';
+import { ui } from '@/lib/labels';
+import type { Glifo as Nombre } from '@/lib/brand/figures';
+import { joinLink } from '@/lib/navigation';
+import { tipoDeEvento, type Tono } from '@/lib/topics';
 
 interface Props { event?: Event; photo?: ImageRef }
 const { event, photo } = Astro.props;
@@ -58,13 +58,13 @@ const piezas = [
     </div>
   </div>
   <div class="wall">
-  {piezas.map(({ g, t, d, m, s }, i) => <Glifo name={g} tono={t} class:list={['pieza', !m && 'sin-m', !s && 'sin-s']} style={`--d: ${d}; --m: ${m ?? 'auto'}; --s: ${s ?? 'auto'}; --i: ${i}`} />)}
-  {photo && <div class="photo pieza"><Foto image={photo} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 38vw, 75vw" class="size-full object-cover" /></div>}
+  {piezas.map(({ g, t, d, m, s }, i) => <Glyph name={g} tono={t} class:list={['pieza', !m && 'sin-m', !s && 'sin-s']} style={`--d: ${d}; --m: ${m ?? 'auto'}; --s: ${s ?? 'auto'}; --i: ${i}`} />)}
+  {photo && <div class="photo pieza"><PhotoImage image={photo} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 38vw, 75vw" class="size-full object-cover" /></div>}
   {event && when && kind && (
     <article class="event pieza a-color card" data-tono={kind.tono} data-ends={eventEnd(event).toISOString()}>
       <p class="font-mono text-sm"><span data-next>{ui.home.next}</span><span data-last hidden>{ui.home.lastOne}</span></p>
       <h2><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h2>
-      <p class="mt-auto flex items-end justify-between gap-3 font-mono text-sm"><time datetime={event.startsAt}>{when.day} {when.month} {when.year}</time><Icono name="arrowRight" class="arrow-nudge" /></p>
+      <p class="mt-auto flex items-end justify-between gap-3 font-mono text-sm"><time datetime={event.startsAt}>{when.day} {when.month} {when.year}</time><Icon name="arrowRight" class="arrow-nudge" /></p>
     </article>
   )}
   {/* El sitio es estático: el rótulo depende de la hora de quien lo visita. */}

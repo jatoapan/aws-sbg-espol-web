@@ -7,7 +7,7 @@
  *
  * - Vivo: relleno con texto negro encima (5,1:1 o más) y texto sobre fondo negro.
  * - Hondo: relleno con texto blanco encima (6,6:1 o más). Nunca como texto sobre negro.
- * Los contrastes los mide tests/unit/contraste.test.ts.
+ * Los contrastes los mide tests/unit/contrast.test.ts.
  */
 
 /* `static`: conserva todos los tokens aunque solo se usen en estilos en línea o en el lienzo. */

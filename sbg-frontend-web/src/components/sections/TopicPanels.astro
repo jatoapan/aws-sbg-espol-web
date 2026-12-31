@@ -1,0 +1,183 @@
+---
+/** Los temas del grupo en franjas de color: una está abierta y las demás esperan. Sin JavaScript se ven todas abiertas. */
+import Button from '@/components/ui/Button.astro';
+import Silhouette from '@/components/ui/Silhouette.astro';
+import { ui } from '@/lib/labels';
+import { temas } from '@/lib/topics';
+---
+<section id="temas" aria-labelledby="temas-titulo" class="py-section">
+  <div class="px-gutter pb-10">
+    <h2 id="temas-titulo" class="type-display">{ui.learn.topics}</h2>
+    <p class="mt-4 max-w-[52ch] text-lead">{ui.learn.topicsLead}</p>
+  </div>
+  <sbg-franjas class="strips mx-gutter">
+    {temas.map(({ slug, title, short, text, topics, start, tono, figura }, i) => (
+      <div id={`tema-${slug}`} data-tono={tono} data-franja data-abierta={i === 0 ? '' : undefined} class="strip a-color">
+        <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`panel-${slug}`} class="name">{short}</button></h3>
+        <div id={`panel-${slug}`} class="panel">
+          <div class="inner">
+            <Silhouette name={figura} class="art" />
+            <div class="copy">
+              <p class="type-h2">{title}</p>
+              <p class="mt-4 max-w-[38ch] font-medium">{text}</p>
+              <p class="mt-3 font-mono text-sm">{topics}</p>
+              <Button href={start.href} variant="inverse" arrow class="mt-6"><span class="sr-only">{ui.learn.topicStart}: </span>{start.label}</Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </sbg-franjas>
+</section>
+
+<style>
+  .strips {
+    display: block;
+  }
+  .strip {
+    --focus-color: #000;
+    background: var(--tinte);
+    position: relative;
+    overflow: hidden;
+  }
+  .strip[data-abierta],
+  .strip:hover {
+    background: var(--tono);
+  }
+  .name {
+    width: 100%;
+    padding: 1.1rem var(--spacing-gutter);
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: var(--text-h3);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    text-align: left;
+  }
+  .name:focus-visible {
+    outline-color: #000;
+    outline-offset: -7px;
+  }
+  .panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--duration-slow) var(--ease-in-out),
+      visibility var(--duration-slow);
+  }
+  .inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .copy {
+    padding: 0 var(--spacing-gutter) 2rem;
+  }
+  .inner :global(.art) {
+    width: min(72%, 20rem);
+    margin: -0.5rem 0 0 auto;
+  }
+  :global(html.js) .strip:not([data-abierta]) .panel {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+  @media (min-width: 64rem) {
+    :global(html.js) .strips {
+      display: flex;
+      height: clamp(22rem, 28vw, 27rem);
+    }
+    :global(html.js) .strip {
+      flex: 1 1 0;
+      transition:
+        flex-grow var(--duration-slow) var(--ease-in-out),
+        background-color var(--duration-slow);
+    }
+    :global(html.js) .strip[data-abierta] {
+      flex-grow: 7.5;
+    }
+    /* Cerrada, el nombre sube por la franja y todo el alto es botón. */
+    :global(html.js) .name {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: 1.5rem 0;
+      display: flex;
+      align-items: center;
+      writing-mode: sideways-lr;
+      font-size: 1.125rem;
+    }
+    @supports not (writing-mode: sideways-lr) {
+      :global(html.js) .name {
+        writing-mode: vertical-rl;
+      }
+    }
+    :global(html.js) .strip[data-abierta] .name {
+      opacity: 0;
+    }
+    :global(html.js) .strip[data-abierta] .name:focus-visible {
+      opacity: 1;
+      color: transparent;
+    }
+    :global(html.js) .panel,
+    :global(html.js) .strip:not([data-abierta]) .panel {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 58vw;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition:
+        opacity var(--duration-base) var(--ease-out) 160ms,
+        visibility var(--duration-slow);
+    }
+    :global(html.js) .strip:not([data-abierta]) .panel {
+      opacity: 0;
+      transition-delay: 0s;
+      transition-duration: var(--duration-fast);
+    }
+    .copy {
+      position: absolute;
+      left: 2.5rem;
+      bottom: 2.5rem;
+      width: 46%;
+      padding: 0;
+    }
+    .copy :global(a) {
+      position: relative;
+      z-index: 2;
+    }
+    .inner :global(.art) {
+      position: absolute;
+      right: 1%;
+      top: 0;
+      width: auto;
+      height: 100%;
+      max-width: 62%;
+      margin: 0;
+    }
+  }
+</style>
+
+<script>
+  class SbgFranjas extends HTMLElement {
+    connectedCallback() {
+      const franjas = [...this.querySelectorAll<HTMLElement>('[data-franja]')];
+      const ancho = matchMedia('(min-width: 64rem)');
+      const abrir = (elegida: HTMLElement | undefined) => {
+        for (const franja of franjas) {
+          const abierta = franja === elegida;
+          franja.toggleAttribute('data-abierta', abierta);
+          franja.querySelector('button')?.setAttribute('aria-expanded', String(abierta));
+        }
+      };
+      this.addEventListener('click', ({ target }) => {
+        const franja = (target as Element).closest('button')?.closest<HTMLElement>('[data-franja]');
+        if (!franja) return;
+        // En el teléfono se puede cerrar; en franjas verticales siempre queda una abierta.
+        abrir(!ancho.matches && franja.hasAttribute('data-abierta') ? undefined : franja);
+      });
+      ancho.addEventListener('change', () => ancho.matches && !this.querySelector('[data-abierta]') && abrir(franjas[0]));
+      const destino = franjas.find(({ id }) => `#${id}` === location.hash);
+      if (destino) abrir(destino);
+    }
+  }
+  customElements.define('sbg-franjas', SbgFranjas);
+</script>

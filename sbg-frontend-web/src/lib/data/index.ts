@@ -10,8 +10,8 @@ import { mockSource } from '../../mocks';
 import { createMixedSource } from './sanity/mix';
 import { createSanitySource } from './sanity';
 import type { ContentSource } from './source';
-import { lugares, relleno } from '../fotos';
-import { completarTextos } from '../../config/textos';
+import { lugares, relleno } from '../photos';
+import { completarTextos } from '../../config/texts';
 import type { Board, Event, EventKind, ImageRef, Metrics, Partner, Project, Textos } from '../../types/domain';
 
 export type * from '../../types/domain';

@@ -1,21 +1,21 @@
 ---
 import BackLink from '@/components/sections/BackLink.astro';
-import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
+import PhotoLink from '@/components/sections/PhotoLink.astro';
 import ProjectCard from '@/components/sections/ProjectCard.astro';
-import Visor from '@/components/sections/Visor.astro';
+import Lightbox from '@/components/interactive/Lightbox.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
-import FiguraPanel from '@/components/ui/FiguraPanel.astro';
-import Foto from '@/components/ui/Foto.astro';
+import FigurePanel from '@/components/ui/FigurePanel.astro';
+import PhotoImage from '@/components/ui/PhotoImage.astro';
 import Section from '@/components/ui/Section.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/data';
 import { monthShort, yearOf } from '@/lib/format';
-import { ui } from '@/config/es';
-import { temaDe } from '@/lib/temas';
-import { paraVisor } from '@/lib/visor';
+import { ui } from '@/lib/labels';
+import { temaDe } from '@/lib/topics';
+import { paraVisor } from '@/lib/viewer';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -47,11 +47,11 @@ const facts = [
       </div>
       <div style={`view-transition-name: proyecto-${project.slug}`}>
         {cover
-          ? <EnlaceFoto photo={cover} album={project.slug} class="relative"><Foto image={cover} loading="eager" sizes="(min-width: 1024px) 700px, 100vw" class="aspect-[16/10] w-full object-cover" /></EnlaceFoto>
-          : <FiguraPanel figura={temas[0]!.figura} tono={temas[0]!.tono} class="aspect-[16/10] w-full" />}
+          ? <PhotoLink photo={cover} album={project.slug} class="relative"><PhotoImage image={cover} loading="eager" sizes="(min-width: 1024px) 700px, 100vw" class="aspect-[16/10] w-full object-cover" /></PhotoLink>
+          : <FigurePanel figura={temas[0]!.figura} tono={temas[0]!.tono} class="aspect-[16/10] w-full" />}
       </div>
     </div>
-    {cover && <Visor albums={[paraVisor({ slug: project.slug, title: project.title, photos: project.images })]} />}
+    {cover && <Lightbox albums={[paraVisor({ slug: project.slug, title: project.title, photos: project.images })]} />}
   </Container>
 
   <Container class="grid gap-x-16 gap-y-12 py-section lg:grid-cols-[1.6fr_1fr]">
@@ -73,7 +73,7 @@ const facts = [
   {project.images.length > 1 && (
     <Section id="imagenes" title={t.images} class="pt-0">
       <ul data-reveal-items="open" class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" role="list">
-        {project.images.map((photo, index) => <li><EnlaceFoto photo={photo} album={project.slug} index={index} class="relative"><Foto image={photo} sizes="(min-width: 1024px) 400px, 50vw" class="aspect-[4/3] w-full object-cover" /></EnlaceFoto></li>)}
+        {project.images.map((photo, index) => <li><PhotoLink photo={photo} album={project.slug} index={index} class="relative"><PhotoImage image={photo} sizes="(min-width: 1024px) 400px, 50vw" class="aspect-[4/3] w-full object-cover" /></PhotoLink></li>)}
       </ul>
     </Section>
   )}

@@ -14,11 +14,11 @@ import { mockSource } from '../../src/mocks';
 import { adaptBoards, adaptEvents, adaptPartners, adaptProjects, QUERIES, withoutNulls } from '../../src/lib/data/sanity';
 import { slugify, uniqueSlugs } from '../../src/lib/data/slugs';
 import type { Board, Event, Partner, Project } from '../../src/types/domain';
-import { conEnlaces, modalidad, sinEnlaces } from '../../src/lib/eventos';
-import { completarTextos, textosOriginales } from '../../src/config/textos';
-import { temas, tipoDeEvento } from '../../src/lib/temas';
+import { conEnlaces, modalidad, sinEnlaces } from '../../src/lib/events';
+import { completarTextos, textosOriginales } from '../../src/config/texts';
+import { temas, tipoDeEvento } from '../../src/lib/topics';
 import { areas, audiences, eventCategories, projectStatuses } from '../../../sbg-cms/schemas/options';
-import { ui } from '../../src/config/es';
+import { ui } from '../../src/lib/labels';
 
 const asset = (id: string, width: number, height: number) => ({
   _id: id, _type: 'sanity.imageAsset', url: `https://cdn.sanity.io/images/p/d/${id}.jpg`, metadata: { dimensions: { width, height } },

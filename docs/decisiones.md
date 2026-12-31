@@ -607,7 +607,8 @@ _Fecha: 2026-12-31 · Estado: vigente. Ajusta D-04 y D-37_
 ambas. CIAP no usa Docker y aquí nadie lo usaba: con Node y `npm install` basta.
 
 **Decisión.** Un workspace de npm con `sbg-frontend-web/` y `sbg-cms/`, un solo `package-lock.json` y comandos desde la
-raíz. Se quitan `Dockerfile`, `docker-compose.yml` y `.dockerignore`. Cloudflare publica `sbg-frontend-web/dist`.
+raíz. Los archivos llevan nombre en inglés, el mismo que en CIAP cuando hacen lo mismo; las direcciones de las páginas
+siguen en español. Se quitan `Dockerfile`, `docker-compose.yml` y `.dockerignore`. Cloudflare publica `sbg-frontend-web/dist`.
 
 Las decisiones anteriores citan las rutas viejas:
 
@@ -619,4 +620,42 @@ Las decisiones anteriores citan las rutas viejas:
 | `src/lib/content/` | `src/lib/data/` (`sanity.ts` y `mixed.ts`, en `sanity/`) |
 | `src/lib/content/mock/` | `src/mocks/` |
 | `src/lib/content/types.ts` | `src/types/domain.ts` |
-| `src/lib/i18n/`, `site.ts`, `comunidad.ts`, `aprende.ts` | `src/config/` |
+| `src/lib/i18n/textos.ts`, `site.ts`, `comunidad.ts`, `aprende.ts` | `src/config/` (`texts.ts`, `site.ts`, `community.ts`, `learn.ts`) |
+| `src/lib/i18n/es.ts` | `src/lib/labels.ts` |
+| `src/lib/marca/` | `src/lib/brand/` |
+| `Empieza.astro` | `StartHere.astro` |
+| `Galapago.astro` | `Tortoise.astro` |
+| `Muro.astro` | `PhotoWall.astro` |
+| `SinFecha.astro` | `NoUpcoming.astro` |
+| `Ultimo.astro` | `LatestEvents.astro` |
+| `Avance.astro` | `Progress.astro` |
+| `Cierre.astro` | `CallToAction.astro` |
+| `Cifras.astro` | `MetricStrip.astro` |
+| `Comunidad.astro` | `CommunityMap.astro` |
+| `EnlaceFoto.astro` | `PhotoLink.astro` |
+| `EquipoGrid.astro` | `BoardGrid.astro` |
+| `EventoBiblioteca.astro` | `ArchiveRow.astro` |
+| `Frase.astro` | `Statement.astro` |
+| `GalapagoDibujo.astro` | `TortoiseArt.astro` |
+| `Persona.astro` | `Profile.astro` |
+| `Temas.astro` | `TopicPanels.astro` |
+| `Tira.astro` | `PhotoStrip.astro` |
+| `Visor.astro` | `Lightbox.astro` |
+| `FiguraPanel.astro` | `FigurePanel.astro` |
+| `Foto.astro` | `PhotoImage.astro` |
+| `Glifo.astro` | `Glyph.astro` |
+| `Icono.astro` | `Icon.astro` |
+| `Rotulo.astro` | `Label.astro` |
+| `Silueta.astro` | `Silhouette.astro` |
+| `iconos.ts` | `icons.ts` |
+| `movimiento.ts` | `motion.ts` |
+| `mapa-ecuador.mjs` | `ecuador-map.mjs` |
+| `contraste.test.ts` | `contrast.test.ts` |
+| `cifras.ts` | `metrics.ts` |
+| `eventos.ts` | `events.ts` |
+| `fotos.ts` | `photos.ts` |
+| `imagen.ts` | `image.ts` |
+| `navegacion.ts` | `navigation.ts` |
+| `redes.ts` | `social.ts` |
+| `temas.ts` | `topics.ts` |
+| `visor.ts` | `viewer.ts` |

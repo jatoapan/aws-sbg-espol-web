@@ -1,11 +1,11 @@
 ---
-import Glifo from '@/components/ui/Glifo.astro';
+import Glyph from '@/components/ui/Glyph.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
 import { getTexts } from '@/lib/data';
-import { ui } from '@/config/es';
-import { fichas } from '@/lib/marca/figuras';
-import { currentState, getNav } from '@/lib/navegacion';
-import { redes } from '@/lib/redes';
+import { ui } from '@/lib/labels';
+import { fichas } from '@/lib/brand/figures';
+import { currentState, getNav } from '@/lib/navigation';
+import { redes } from '@/lib/social';
 import { site } from '@/config/site';
 
 const [{ contact, footer: pie }, { footer }] = await Promise.all([getTexts(), getNav()]);
@@ -16,7 +16,7 @@ const t = ui.footer;
 ---
 <footer>
   <div class="friso grid grid-cols-6 overflow-hidden md:grid-cols-12" aria-hidden="true">
-    {fichas('sbg-espol', 12).map(({ glifo, tono }, i) => <Glifo name={glifo} tono={tono} class={i > 5 ? 'max-md:hidden' : undefined} />)}
+    {fichas('sbg-espol', 12).map(({ glifo, tono }, i) => <Glyph name={glifo} tono={tono} class={i > 5 ? 'max-md:hidden' : undefined} />)}
   </div>
   <div class="grid grid-cols-1 lg:grid-cols-[1.5fr_2fr]">
     <div class="flex flex-col justify-between gap-10 px-gutter py-12 lg:border-r lg:border-border">

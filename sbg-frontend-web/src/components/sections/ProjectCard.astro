@@ -1,12 +1,12 @@
 ---
 /** Proyecto: tarjeta con su imagen o la silueta de su tema. */
 import Badge from '@/components/ui/Badge.astro';
-import Foto from '@/components/ui/Foto.astro';
-import Icono from '@/components/ui/Icono.astro';
-import Silueta from '@/components/ui/Silueta.astro';
+import PhotoImage from '@/components/ui/PhotoImage.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Silhouette from '@/components/ui/Silhouette.astro';
 import type { Project } from '@/lib/data';
-import { ui } from '@/config/es';
-import { temaDe } from '@/lib/temas';
+import { ui } from '@/lib/labels';
+import { temaDe } from '@/lib/topics';
 
 interface Props {
   project: Project;
@@ -18,8 +18,8 @@ const t = ui.projects;
 <article data-tono={main.tono} class="tarjeta card relative grid h-full grid-rows-[auto_1fr] overflow-hidden">
   <div class="tinte aspect-[16/9] overflow-hidden" style={`view-transition-name: proyecto-${project.slug}`}>
     {project.images[0]
-      ? <Foto image={project.images[0]} alt="" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class="size-full object-cover" />
-      : <Silueta name={main.figura} class="size-full p-[3%]" />}
+      ? <PhotoImage image={project.images[0]} alt="" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class="size-full object-cover" />
+      : <Silhouette name={main.figura} class="size-full p-[3%]" />}
   </div>
   <div class="flex flex-col p-6">
     <p class="flex flex-wrap gap-2"><Badge tono={main.tono}>{main.title}</Badge></p>
@@ -27,7 +27,7 @@ const t = ui.projects;
     <p class="mt-2 max-w-[48ch]">{project.summary}</p>
     <div class="mt-auto pt-6">
       {project.technologies.length > 0 && <p class="border-t border-border pt-4 text-sm text-text-muted"><span class="sr-only">{t.technologies}: </span>{project.technologies.join(', ')}</p>}
-      <span aria-hidden="true" class="mt-4 inline-flex items-center gap-2 font-mono text-sm text-text-strong">{t.see} <Icono name="arrowRight" size={18} class="arrow-nudge" /></span>
+      <span aria-hidden="true" class="mt-4 inline-flex items-center gap-2 font-mono text-sm text-text-strong">{t.see} <Icon name="arrowRight" size={18} class="arrow-nudge" /></span>
     </div>
   </div>
 </article>

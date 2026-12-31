@@ -8,8 +8,8 @@ import '@/styles/global.css';
 import Footer from '@/components/layout/Footer.astro';
 import Navbar from '@/components/navigation/Navbar.astro';
 import { getTexts, isMockContent } from '@/lib/data';
-import { ui } from '@/config/es';
-import { redes } from '@/lib/redes';
+import { ui } from '@/lib/labels';
+import { redes } from '@/lib/social';
 import { site } from '@/config/site';
 
 interface Props {
@@ -85,5 +85,5 @@ const datos = [organization, jsonLd].filter(Boolean);
 </html>
 
 <script>
-  import '@/scripts/movimiento';
+  import '@/scripts/motion';
 </script>

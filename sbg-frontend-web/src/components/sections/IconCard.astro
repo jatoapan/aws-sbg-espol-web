@@ -1,17 +1,17 @@
 ---
 /** Tarjeta: silueta en una ficha de color, título y una línea. */
-import Silueta from '@/components/ui/Silueta.astro';
-import Foto from '@/components/ui/Foto.astro';
+import Silhouette from '@/components/ui/Silhouette.astro';
+import PhotoImage from '@/components/ui/PhotoImage.astro';
 import type { ImageRef } from '@/lib/data';
-import type { Silueta as Nombre } from '@/lib/marca/figuras';
-import type { Tono } from '@/lib/temas';
+import type { Silueta as Nombre } from '@/lib/brand/figures';
+import type { Tono } from '@/lib/topics';
 
 interface Props { title: string; text: string; figura: Nombre; tono: Tono; photo?: ImageRef | undefined }
 const { title, text, figura, tono, photo } = Astro.props;
 ---
 <li data-tono={tono} class="tarjeta flex min-w-0 flex-col p-6">
-  {photo && <div class="-mx-6 -mb-8 -mt-6 aspect-[3/2] overflow-hidden"><Foto image={photo} alt="" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" class="size-full object-cover" /></div>}
-  <span class="tile relative block size-16"><Silueta name={figura} class="size-full p-1" /></span>
+  {photo && <div class="-mx-6 -mb-8 -mt-6 aspect-[3/2] overflow-hidden"><PhotoImage image={photo} alt="" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" class="size-full object-cover" /></div>}
+  <span class="tile relative block size-16"><Silhouette name={figura} class="size-full p-1" /></span>
   <h3 class="type-h3 mt-6">{title}</h3>
   <p class="mt-2">{text}</p>
 </li>

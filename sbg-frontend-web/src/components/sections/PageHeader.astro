@@ -1,9 +1,9 @@
 ---
 /** Encabezado de las páginas interiores: su color aguado, la trama del caparazón y la silueta en una escalera de fichas. */
-import Glifo from '@/components/ui/Glifo.astro';
-import Silueta from '@/components/ui/Silueta.astro';
-import { fichas, type Silueta as Nombre } from '@/lib/marca/figuras';
-import type { Tono } from '@/lib/temas';
+import Glyph from '@/components/ui/Glyph.astro';
+import Silhouette from '@/components/ui/Silhouette.astro';
+import { fichas, type Silueta as Nombre } from '@/lib/brand/figures';
+import type { Tono } from '@/lib/topics';
 
 interface Props {
   title: string;
@@ -22,8 +22,8 @@ const escalera = fichas(`${figura}${tono}`, 12).filter((f) => f.tono !== tono).s
     <slot />
   </div>
   <div class="art" aria-hidden="true">
-    <div class="main-tile"><Silueta name={figura} class="size-full p-[7%]" /></div>
-    {escalera.map((f, i) => <Glifo name={f.glifo} tono={f.tono} class={`step-${i}`} />)}
+    <div class="main-tile"><Silhouette name={figura} class="size-full p-[7%]" /></div>
+    {escalera.map((f, i) => <Glyph name={f.glifo} tono={f.tono} class={`step-${i}`} />)}
   </div>
 </div>
 

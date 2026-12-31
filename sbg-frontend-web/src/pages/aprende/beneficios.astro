@@ -1,15 +1,15 @@
 ---
 /** Beneficios de AWS para estudiantes. Fuente: builder.aws.com/student-rewards; datos en `lib/aprende.ts`. */
 import BackLink from '@/components/sections/BackLink.astro';
-import Cierre from '@/components/sections/Cierre.astro';
+import CallToAction from '@/components/sections/CallToAction.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
 import Button from '@/components/ui/Button.astro';
-import Glifo from '@/components/ui/Glifo.astro';
-import Silueta from '@/components/ui/Silueta.astro';
+import Glyph from '@/components/ui/Glyph.astro';
+import Silhouette from '@/components/ui/Silhouette.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { activar, AWS, insignias, REVISADO } from '@/config/aprende';
-import { ui } from '@/config/es';
-import { GLIFOS } from '@/lib/marca/figuras';
+import { activar, AWS, insignias, REVISADO } from '@/config/learn';
+import { ui } from '@/lib/labels';
+import { GLIFOS } from '@/lib/brand/figures';
 
 const t = ui.learn.perks;
 ---
@@ -34,7 +34,7 @@ const t = ui.learn.perks;
     <ol class="mt-8" role="list">
       {activar.map(({ title, text, figura, tono }, i) => (
         <li data-tono={tono} class="step">
-          <span class="tile"><Silueta name={figura} class="size-full p-1" /></span>
+          <span class="tile"><Silhouette name={figura} class="size-full p-1" /></span>
           <h3 class="type-h3"><span aria-hidden="true">{i + 1}. </span>{title}</h3>
           <p class="max-w-[60ch]">{text}</p>
         </li>
@@ -49,7 +49,7 @@ const t = ui.learn.perks;
     <ol class="mt-8 grid gap-8 lg:gap-0" role="list">
       {insignias.map(({ total, value, text, tono }, fila) => (
         <li data-tono={tono} class="row">
-          <div class="plates" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <Glifo name={GLIFOS[(fila * 7 + i * 5) % GLIFOS.length]!} tono={tono} />)}</div>
+          <div class="plates" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <Glyph name={GLIFOS[(fila * 7 + i * 5) % GLIFOS.length]!} tono={tono} />)}</div>
           <div>
             <p class="font-mono text-sm">{t.badgesCount(total)}</p>
             <h3 class="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span class="value">{value}</span> <span class="max-w-[30ch] font-normal text-text">{text}</span></h3>
@@ -59,7 +59,7 @@ const t = ui.learn.perks;
     </ol>
     <p class="mt-8 text-sm text-text-muted">{ui.learn.source} {REVISADO}. <a href={AWS.rewards} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">builder.aws.com<span class="sr-only">{ui.newTab}</span></a></p>
   </section>
-  <Cierre tono="naranja" figura="arco3" title={t.closingTitle} text={t.closingText} href="/aprende/certificaciones/" action={t.closingAction} />
+  <CallToAction tono="naranja" figura="arco3" title={t.closingTitle} text={t.closingText} href="/aprende/certificaciones/" action={t.closingAction} />
 </BaseLayout>
 
 <style>
