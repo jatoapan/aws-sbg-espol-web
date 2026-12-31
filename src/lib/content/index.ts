@@ -10,6 +10,7 @@ import { mockSource } from './mock';
 import { createMixedSource } from './mixed';
 import { createSanitySource } from './sanity';
 import type { ContentSource } from './source';
+import { lugares } from '../fotos';
 import { completarTextos } from '../i18n/textos';
 import type { Board, Event, EventKind, ImageRef, Metrics, Partner, Project, Textos } from './types';
 
@@ -28,7 +29,12 @@ const sanitySource = projectId ? createSanitySource(projectId, dataset) : undefi
 const source: ContentSource =
   sanitySource && mix ? createMixedSource(sanitySource, mockSource) : (sanitySource ?? mockSource);
 
-/** `true` mientras la web muestra datos de ejemplo: el layout lo avisa en pantalla. */
+// En Amplify, sin Sanity, se publicarían los eventos de ejemplo como si fueran reales.
+if (import.meta.env.PROD && source.name === 'mock' && process.env['AWS_APP_ID']) {
+  throw new Error('Falta PUBLIC_SANITY_PROJECT_ID en las variables de entorno de Amplify.');
+}
+
+/** `true` mientras la web muestra datos de ejemplo: ninguna página se ofrece a los buscadores. */
 export const isMockContent = source.name === 'mock';
 
 // ---------------------------------------------------------------------------
@@ -89,6 +95,18 @@ export async function getAlbums(): Promise<Album[]> {
   return (await getEvents())
     .filter(({ gallery, sample }) => gallery.length > 0 && !sample)
     .map((e) => ({ slug: e.slug, title: e.title, kind: e.kind, date: e.startsAt, photos: e.gallery, href: `/eventos/${e.slug}/` }));
+}
+
+/**
+ * Fotos para los muros: una de cada evento por turnos, para que se vean varios, y al final las de
+ * lugares. Las reales van siempre antes que las de banco.
+ */
+export async function getMomentos(cuantas: number): Promise<ImageRef[]> {
+  const albumes = (await getAlbums()).map(({ photos }) => photos);
+  const largo = Math.max(0, ...albumes.map((fotos) => fotos.length));
+  const turnos = Array.from({ length: largo }, (_, i) => albumes.flatMap((fotos) => fotos[i] ?? [])).flat();
+  const todas = [...turnos.filter(({ sample }) => !sample), ...lugares.slice(0, 1), ...turnos.filter(({ sample }) => sample), ...lugares.slice(1)];
+  return todas.filter(({ url }, i) => todas.findIndex((otra) => otra.url === url) === i).slice(0, cuantas);
 }
 
 // ---------------------------------------------------------------------------

@@ -39,7 +39,7 @@ const facts = [
     <BackLink href="/proyectos/">{t.page}</BackLink>
     <div class="mt-6 grid items-center gap-x-12 gap-y-9 lg:grid-cols-[1fr_1.4fr]">
       <div>
-        <p class="flex flex-wrap gap-2">{temas.map((tema) => <Badge tono={tema.tono}>{tema.title}</Badge>)}{project.sample && <Badge>{ui.sample}</Badge>}</p>
+        <p class="flex flex-wrap gap-2">{temas.map((tema) => <Badge tono={tema.tono}>{tema.title}</Badge>)}</p>
         <h1 class="type-h1 mt-4">{project.title}</h1>
         <p class="mt-4 max-w-[48ch] text-lead">{project.summary}</p>
         {project.technologies.length > 0 && <ul aria-label={t.technologies} class="mt-6 flex flex-wrap gap-2" role="list">{project.technologies.map((name) => <li class="border border-border-control px-3 py-1 text-sm">{name}</li>)}</ul>}

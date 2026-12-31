@@ -17,6 +17,10 @@ export interface ImageRef {
   alt: string;
   width?: number;
   height?: number;
+  /** Autor y licencia, si la licencia pide mostrarlos. */
+  credit?: string;
+  /** Foto de banco para la vista previa. Nunca viene de Sanity. */
+  sample?: true;
 }
 
 export type EventKind =
@@ -51,7 +55,7 @@ export interface Event {
   /** Enlace externo de inscripción (Meetup, etc.). No hay registro propio (D-06). */
   registrationUrl?: string;
   gallery: ImageRef[];
-  /** Contenido de ejemplo: la web lo rotula. Nunca viene de Sanity. */
+  /** Contenido de ejemplo, solo en desarrollo. Nunca viene de Sanity. */
   sample?: true;
 }
 

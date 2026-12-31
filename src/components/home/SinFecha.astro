@@ -1,0 +1,12 @@
+---
+/** Franja para cuando no hay un evento con fecha: dónde enterarse del siguiente, sin ocupar una sección. */
+import Button from '@/components/ui/Button.astro';
+import type { Textos } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+const { contact } = Astro.props as { contact: Textos['contact'] };
+---
+<div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 px-gutter py-6">
+  <p class="type-h3 text-text-strong">{ui.events.none}. <span class="font-normal text-text">{ui.events.noneText}</span></p>
+  {contact.meetup && <Button href={contact.meetup} arrow>{ui.home.follow}</Button>}
+</div>

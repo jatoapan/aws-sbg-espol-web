@@ -1,16 +1,14 @@
 ---
-/** Lo más reciente del grupo: la última foto y los tres últimos eventos. */
+/** Los tres últimos eventos, cada uno con su afiche entero. */
 import Button from '@/components/ui/Button.astro';
 import Foto from '@/components/ui/Foto.astro';
-import type { Album, Event } from '@/lib/content';
+import Silueta from '@/components/ui/Silueta.astro';
+import type { Event } from '@/lib/content';
 import { datosEvento, sinEnlaces } from '@/lib/eventos';
-import { dateShort } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
 import { tipoDeEvento } from '@/lib/temas';
 
-interface Props { events: Event[]; album?: Album }
-const { events, album } = Astro.props;
-const photo = album?.photos[0];
+const { events } = Astro.props as { events: Event[] };
 const t = ui.home;
 ---
 {events.length > 0 && (
@@ -19,40 +17,37 @@ const t = ui.home;
       <h2 id="ultimo" class="type-display">{t.latest}</h2>
       <Button href="/eventos/#biblioteca" variant="secondary" arrow>{t.library}</Button>
     </div>
-    <div class:list={['mt-8 grid gap-5', photo && 'lg:grid-cols-[1.25fr_1fr]']}>
-      {album && photo && (
-        <article class="card tarjeta relative flex flex-col">
-          <div class="relative grow lg:min-h-64 max-lg:aspect-[16/10]"><Foto image={photo} alt="" sizes="(min-width: 1024px) 55vw, 100vw" class="absolute inset-0 size-full object-cover" /></div>
-          <div class="flex flex-wrap items-baseline justify-between gap-x-6 p-5"><h3 class="type-h3"><a href={album.href} class="card-link">{album.title}</a></h3><time datetime={album.date} class="font-mono text-sm">{dateShort(album.date)}</time></div>
-        </article>
-      )}
-      <ul class:list={['grid gap-5', !photo && 'md:grid-cols-3']} role="list">
-        {events.map((event) => {
-          const { day, month, year } = datosEvento(event);
-          const kind = tipoDeEvento[event.kind];
-          return (
-            <li data-tono={kind.tono} class="event card relative p-5">
-              <p class="font-mono text-sm">{kind.label}, <time datetime={event.startsAt}>{day} {month} {year}</time>{event.sample && ` (${ui.sample.toLowerCase()})`}</p>
+    <ul class="mt-8 grid gap-5 md:grid-cols-3" data-reveal-items="rise" role="list">
+      {events.map((event) => {
+        const { day, month, year } = datosEvento(event);
+        const kind = tipoDeEvento[event.kind];
+        const cover = event.coverImage ?? event.gallery[0];
+        return (
+          <li data-tono={kind.tono} class="event card tarjeta relative flex flex-col">
+            <div class="cover aspect-video overflow-hidden">{cover ? <Foto image={cover} alt="" sizes="(min-width: 768px) 33vw, 100vw" class="size-full object-cover" /> : <Silueta name={kind.figura} class="mx-auto h-full p-4" />}</div>
+            <div class="p-5 sm:p-6">
+              <p class="font-mono text-sm">{kind.label}, <time datetime={event.startsAt}>{day} {month} {year}</time></p>
               <h3 class="type-h3 mt-2"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
               <p class="mt-1.5 line-clamp-3 first-letter:uppercase">{sinEnlaces(event.summary)}</p>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   </section>
 )}
 
 <style>
-  .event {
-    border: 1px solid var(--color-border);
-    border-left: 0.5rem solid var(--tono);
-    background: var(--color-bg);
-    transition: background-color var(--duration-base) var(--ease-out);
+  .cover {
+    border-bottom: 0.5rem solid var(--tono);
+    background: var(--tinte);
   }
-  @media (hover: hover) {
-    .event:hover {
-      background: var(--tinte);
+  .cover :global(img) {
+    transition: scale var(--duration-slow) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .event:hover .cover :global(img) {
+      scale: 1.03;
     }
   }
 </style>

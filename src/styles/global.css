@@ -334,10 +334,61 @@ html:not(.js) [data-requires-js] {
   }
 }
 
+/* Las preguntas y las ciudades se abren con una transición corta. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    main details {
+      interpolate-size: allow-keywords;
+    }
+    main details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height var(--duration-base) var(--ease-out),
+        content-visibility var(--duration-base) allow-discrete;
+    }
+    main details[open]::details-content {
+      height: auto;
+    }
+  }
+}
+main summary {
+  cursor: pointer;
+  list-style: none;
+}
+main summary::-webkit-details-marker {
+  display: none;
+}
+main summary .chevron {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+main details[open] > summary .chevron {
+  transform: rotate(180deg);
+}
+
+/* Las fotos grandes se acercan un poco mientras pasan por la pantalla. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .acerca {
+      animation: acerca linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes acerca {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1;
+  }
+}
+
 /* Las figuras giran con el desplazamiento de la página: solo se mueven si alguien se mueve. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .gira {
+    .gira,
+    .friso svg {
       animation: gira linear both;
       animation-timeline: view();
     }

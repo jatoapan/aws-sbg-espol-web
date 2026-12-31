@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { createMixedSource } from '../../src/lib/content/mixed';
 import { mockSource } from '../../src/lib/content/mock';
-import { eventEnd } from '../../src/lib/content/dates';
 import type { ContentSource } from '../../src/lib/content/source';
 
 /** Una "Sanity" con equipo cargado y todo lo demás vacío, como al empezar. */
@@ -28,12 +27,11 @@ describe('fuente mixta (solo desarrollo)', () => {
     assert.ok((await mixta.listPartners()).length > 0);
   });
 
-  test('con eventos reales solo pasados, los próximos son de ejemplo y los pasados no se mezclan', async () => {
-    const real = { ...(await mockSource.listEvents())[0]!, slug: 'real', startsAt: '2020-01-01T20:00:00Z', endsAt: undefined, sample: undefined };
+  test('los eventos reales no se mezclan con los de ejemplo, y al que no tiene fotos se le prestan de banco', async () => {
+    const real = { ...(await mockSource.listEvents())[0]!, slug: 'real', gallery: [], sample: undefined };
     const events = await createMixedSource({ ...sanityVacia, listEvents: async () => [real] }, mockSource).listEvents();
-    const past = events.filter((e) => eventEnd(e) <= new Date());
-    assert.deepEqual(past.map(({ slug }) => slug), ['real']);
-    assert.ok(events.length > 1);
+    assert.deepEqual(events.map(({ slug }) => slug), ['real']);
+    assert.ok(events[0]!.gallery.length > 0 && events[0]!.gallery.every(({ sample }) => sample));
   });
 
   test('el primer proyecto real reemplaza a los de ejemplo', async () => {

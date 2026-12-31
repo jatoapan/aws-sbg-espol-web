@@ -3,10 +3,12 @@ import mapa from '@/assets/mapa-campus.svg?url';
 import Cierre from '@/components/sections/Cierre.astro';
 import IconCard from '@/components/sections/IconCard.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
+import Foto from '@/components/ui/Foto.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPartners, getTexts } from '@/lib/content';
+import { fiec } from '@/lib/fotos';
 import { conAncho } from '@/lib/imagen';
 import { ui } from '@/lib/i18n/es';
 import { escribir, redes } from '@/lib/redes';
@@ -26,14 +28,17 @@ const places = [
 ---
 <BaseLayout title={t.page} description={contact.intro}>
   <PageHeader figura="mensaje" tono="azul" title={contact.title} description={contact.intro}>
-    {write && <Button href={write.href} arrow class="mt-8">{write.label}</Button>}
+    <div class="mt-8 flex flex-wrap gap-3 empty:hidden">{contact.whatsapp && <Button href={contact.whatsapp} arrow>{t.writeWhatsapp}</Button>}{write && <Button href={write.href} variant="secondary" arrow>{write.label}</Button>}</div>
   </PageHeader>
   <section aria-label={t.place} class="grid border-b border-border bg-bg lg:grid-cols-[1fr_2fr]">
-    <dl class="flex flex-col justify-between gap-10 px-gutter py-12">
+    <div class="flex flex-col">
+    <figure><Foto image={fiec} sizes="(min-width: 1024px) 34vw, 100vw" class="aspect-[16/9] w-full object-cover" /><figcaption class="px-gutter pt-2 text-sm text-text-muted">{fiec.credit}</figcaption></figure>
+    <dl class="flex grow flex-col justify-between gap-8 px-gutter py-8">
       {contact.email && <div><dt class="font-mono text-sm">{t.email}</dt><dd class="mt-2"><a href={`mailto:${contact.email}`} class="type-h3 text-text-strong underline underline-offset-4">{contact.email}</a></dd></div>}
       <div><dt class="font-mono text-sm">{t.place}</dt><dd class="type-h3 mt-2 text-text-strong">{t.address.map((line) => <span class="block">{line}</span>)}</dd><dd class="mt-6"><Button href="https://www.google.com/maps/search/?api=1&query=ESPOL+Campus+Gustavo+Galindo" variant="secondary" arrow>{t.maps}</Button></dd></div>
       {social.length > 0 && <div><dt class="font-mono text-sm">{t.social}</dt><dd class="mt-2 flex flex-wrap gap-x-5">{social.map(({ label, href }) => <a href={href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center font-mono text-text-strong underline underline-offset-4">{label}<span class="sr-only">{ui.newTab}</span></a>)}</dd></div>}
     </dl>
+    </div>
     <div class="relative lg:border-l lg:border-border">
       <div class="map" role="img" aria-label={t.mapAlt}>
         <img src={mapa} alt="" width="1200" height="926" class="h-auto w-full" />

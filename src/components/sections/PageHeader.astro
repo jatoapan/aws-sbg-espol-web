@@ -62,6 +62,27 @@ const escalera = fichas(`${figura}${tono}`, 12).filter((f) => f.tono !== tono).s
   .art :global(.step-1) {
     grid-area: 1 / 1;
   }
+  /* Las fichas se destapan al entrar en la página. */
+  @media (prefers-reduced-motion: no-preference) {
+    .main-tile,
+    .art :global([data-ficha]) {
+      animation: destapa 520ms var(--ease-out) backwards;
+    }
+    .art :global(.step-0) {
+      animation-delay: 120ms;
+    }
+    .art :global(.step-1) {
+      animation-delay: 200ms;
+    }
+  }
+  @keyframes destapa {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
   @media (min-width: 48rem) {
     .head {
       --c: clamp(6rem, 11cqw, 10rem);

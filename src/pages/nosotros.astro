@@ -5,55 +5,62 @@ import Cifras from '@/components/sections/Cifras.astro';
 import EquipoGrid from '@/components/sections/EquipoGrid.astro';
 import Frase from '@/components/sections/Frase.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
+import Tira from '@/components/sections/Tira.astro';
+import Button from '@/components/ui/Button.astro';
 import Foto from '@/components/ui/Foto.astro';
 import Glifo from '@/components/ui/Glifo.astro';
 import Icono from '@/components/ui/Icono.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getBoards, getPastEvents, getTexts, getUpcomingEvents, type ImageRef } from '@/lib/content';
+import { getBoards, getPastEvents, getTexts, type Event, type ImageRef } from '@/lib/content';
 import { hechos, sinEnlaces } from '@/lib/eventos';
+import { fiec } from '@/lib/fotos';
 import { monthShort, yearOf } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
 import { fichas } from '@/lib/marca/figuras';
 import { site } from '@/lib/site';
 
 const t = ui.about;
-const [{ about, board: tx }, past, [next], [current, ...previous]] = await Promise.all([getTexts(), getPastEvents(), getUpcomingEvents(), getBoards()]);
+const [{ about, board: tx }, past, [current, ...previous]] = await Promise.all([getTexts(), getPastEvents(), getBoards()]);
 
-interface Entrada { period: string; title: string; text: string; href?: string; image?: ImageRef }
+interface Momento { period: string; title: string; text: string; href?: string; image: ImageRef | undefined }
 const mes = (iso: string) => `${monthShort(iso)} ${yearOf(iso)}`;
-/** La historia sale del contenido: los eventos más recientes, en orden, y lo que sigue. */
-const MAXIMO = 8;
-const vivido = hechos(past)
-  .map((e) => ({ date: e.startsAt, title: e.title, text: sinEnlaces(e.summary), href: `/eventos/${e.slug}/`, image: e.coverImage }))
-  .sort((a, b) => a.date.localeCompare(b.date)).slice(-MAXIMO);
-const historia: Entrada[] = [
-  { period: mes(site.founded), title: t.founded, text: t.foundedText },
-  ...vivido.map(({ date, ...entrada }) => ({ period: mes(date), ...entrada })),
-  ...(next && !next.sample ? [{ period: t.next, title: next.title, text: sinEnlaces(next.summary), href: `/eventos/${next.slug}/` }] : []),
+const enOrden = hechos(past).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+/** Los momentos salen del contenido: el primer evento, el último encuentro grande y lo más reciente. */
+const claves: [string, Event | undefined][] = [
+  [t.first, enOrden[0]],
+  ['', enOrden.findLast(({ kind }) => ['jornada', 'competencia', 'feria'].includes(kind))],
+  [t.latest, enOrden.at(-1)],
+];
+const historia: Momento[] = [
+  { period: mes(site.founded), title: t.founded, text: t.foundedText, image: fiec },
+  ...claves.flatMap(([rotulo, e], i) => (e && claves.findIndex(([, otro]) => otro === e) === i
+    ? [{ period: [mes(e.startsAt), rotulo].filter(Boolean).join(' · '), title: e.title, text: sinEnlaces(e.summary), href: `/eventos/${e.slug}/`, image: e.coverImage ?? e.gallery[0] }]
+    : [])),
 ];
 const placas = fichas('historia', historia.length);
 ---
 <BaseLayout title={t.page} description={about.intro}>
   <PageHeader figura="galapago" tono="violeta" title={about.title} description={about.intro}><Cifras /></PageHeader>
   <Frase />
+  <Tira desde={2} semilla="nosotros" />
 
   {historia.length > 1 && (
     <section aria-labelledby="historia" class="px-gutter py-section">
-      <h2 id="historia" class="type-display">{t.history}</h2>
-      <p class="mt-3 max-w-[60ch] text-lead">{t.historyLead}</p>
-      <ol class="log mt-10" role="list">
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div><h2 id="historia" class="type-display">{t.history}</h2><p class="mt-3 max-w-[60ch] text-lead">{t.historyLead}</p></div>
+        <Button href="/eventos/#biblioteca" variant="secondary" arrow>{t.all}</Button>
+      </div>
+      <ol class="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal-items="rise" role="list">
         {historia.map(({ period, title, text, href, image }, i) => (
-          <li class="entry card relative">
-            <Glifo name={placas[i]!.glifo} tono={placas[i]!.tono} class="plate" />
-            <p class="period font-mono text-sm first-letter:uppercase">{period}</p>
-            <div class="min-w-0">
-              <h3 class="type-h3">{href ? <a href={href} class="card-link">{title}</a> : title}</h3>
-              <p class="mt-1 line-clamp-2 max-w-[62ch] first-letter:uppercase">{text}</p>
-            </div>
-            {image && <div class="thumb" aria-hidden="true"><Foto image={image} alt="" sizes="176px" class="size-full object-cover" /></div>}
+          <li class="card relative">
+            <div class="aspect-video overflow-hidden bg-surface-2">{image && <Foto image={image} alt="" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" class="size-full object-cover" />}</div>
+            <p class="flex items-center gap-3 font-mono text-sm"><Glifo name={placas[i]!.glifo} tono={placas[i]!.tono} class="size-12 shrink-0" /><span class="first-letter:uppercase">{period}</span></p>
+            <h3 class="type-h3 mt-4">{href ? <a href={href} class="card-link">{title}</a> : title}</h3>
+            <p class="mt-1.5 line-clamp-3 first-letter:uppercase">{text}</p>
           </li>
         ))}
       </ol>
+      {fiec.credit && <p class="mt-8 text-sm text-text-muted">{fiec.credit}</p>}
     </section>
   )}
 
@@ -79,69 +86,3 @@ const placas = fichas('historia', historia.length);
   )}
   <Cierre tono="azul" figura="luna2" title={tx.closingTitle} text={tx.closingText} href="/contacto/#colaborar" action={ui.team.closingAction} />
 </BaseLayout>
-
-<style>
-  /* Las placas se apilan sin hueco: una columna del caparazón que crece hacia abajo. */
-  .log {
-    --placa: min(4.5rem, 22cqw);
-  }
-  .entry {
-    display: grid;
-    min-height: var(--placa);
-    grid-template-columns: var(--placa) minmax(0, 1fr);
-    column-gap: 1.25rem;
-    border-bottom: 1px solid var(--color-border);
-    padding-block: 0 1.25rem;
-  }
-  .entry :global(.plate) {
-    grid-row: 1 / span 3;
-    width: var(--placa);
-  }
-  .period {
-    padding-top: 1rem;
-  }
-  .thumb {
-    width: 9rem;
-    margin-top: 0.75rem;
-    aspect-ratio: 16/9;
-    overflow: hidden;
-  }
-  @media (min-width: 48rem) {
-    .log {
-      --placa: 7rem;
-    }
-    .entry {
-      grid-template-columns: var(--placa) 8rem 1fr 11rem;
-      column-gap: 2rem;
-      align-items: center;
-      padding: 0;
-    }
-    .entry :global(.plate) {
-      grid-row: auto;
-    }
-    .period {
-      padding: 0;
-    }
-    .thumb {
-      width: 11rem;
-      margin: 0;
-    }
-  }
-  @media (hover: hover) {
-    .entry:has(a):hover {
-      background: var(--color-bg);
-    }
-  }
-  summary {
-    list-style: none;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary :global(.chevron) {
-    transition: transform var(--duration-fast) var(--ease-out);
-  }
-  details[open] summary :global(.chevron) {
-    transform: rotate(180deg);
-  }
-</style>

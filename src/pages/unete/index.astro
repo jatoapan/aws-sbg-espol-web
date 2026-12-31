@@ -1,6 +1,7 @@
 ---
 import Cierre from '@/components/sections/Cierre.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
+import Tira from '@/components/sections/Tira.astro';
 import Button from '@/components/ui/Button.astro';
 import Icono from '@/components/ui/Icono.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
@@ -23,6 +24,7 @@ const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedi
       {contact.meetup && <Button href={contact.meetup} variant="secondary" arrow>{t.meetup}</Button>}
     </div>
   </PageHeader>
+  <Tira desde={5} semilla="unete" />
 
   <div class:list={['grid gap-x-16 gap-y-section px-gutter py-section', faq.length > 0 && 'lg:grid-cols-2']}>
     {channels.length > 0 && (
@@ -70,17 +72,5 @@ const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedi
     .channel:hover {
       background: var(--tinte);
     }
-  }
-  summary {
-    list-style: none;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary :global(.chevron) {
-    transition: transform var(--duration-fast) var(--ease-out);
-  }
-  details[open] summary :global(.chevron) {
-    transform: rotate(180deg);
   }
 </style>

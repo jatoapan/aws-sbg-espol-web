@@ -19,5 +19,5 @@ const samples: Omit<Event, 'sample' | 'gallery'>[] = [
   },
 ];
 
-/** Todos van marcados como ejemplo: la web los rotula. */
+/** Todos van marcados como ejemplo (`sample`): no cuentan en las cifras ni salen en buscadores. */
 export const events: Event[] = samples.map((event) => ({ gallery: [], ...event, sample: true }));

@@ -1,6 +1,6 @@
 import type { Project } from '../types';
 
-/** Dos proyectos de ejemplo: muestran cómo se verá la sección. La web los rotula (`sample`). */
+/** Dos proyectos de ejemplo: muestran cómo se verá la sección. Solo salen en desarrollo. */
 const samples: Omit<Project, '_id' | 'sample'>[] = [
   {
     title: 'Avisos del campus', slug: 'avisos-del-campus',

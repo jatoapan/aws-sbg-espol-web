@@ -20,7 +20,7 @@ const serie = fichas(event.slug, lugares.length);
 ---
 <li data-poster data-ends={eventEnd(event).toISOString()} data-tipo={event.kind} data-tono={kind.tono} hidden={hidden} class="cover card relative grid overflow-hidden tarjeta [&[hidden]]:hidden">
   <div class="flex min-w-0 flex-col p-6 sm:p-8">
-    <Rotulo tono={kind.tono}>{kind.label}<span slot="dato">{past ? ui.events.ended : when.place}{event.sample && `, ${ui.sample.toLowerCase()}`}</span></Rotulo>
+    <Rotulo tono={kind.tono}>{kind.label}<span slot="dato">{past ? ui.events.ended : when.place}</span></Rotulo>
     <h3 class="type-h2 mt-6"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
     <p class="mt-4 max-w-[52ch]">{sinEnlaces(event.summary)}</p>
     <div class="mt-auto flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-8">

@@ -45,7 +45,6 @@ export const textosOriginales = {
     title: 'Súmate al próximo encuentro',
     intro: 'Inscríbete en Meetup para recibir cada convocatoria, entra a la comunidad de WhatsApp y síguenos en Instagram.',
     faq: [
-      { question: '¿Son un club de ESPOL?', answer: 'No. Somos una comunidad de estudiantes de ESPOL dentro de AWS Student Builder Groups, un programa externo a la universidad.' },
       { question: '¿Necesito saber programar para unirme?', answer: 'No hace falta ser experto: somos una comunidad para aprender Cloud Computing juntos.' },
       { question: '¿Cómo me entero de los próximos eventos?', answer: 'Publicamos en Meetup, en nuestra comunidad de WhatsApp y en Instagram. Los enlaces están en esta página.' },
       { question: '¿Los eventos son presenciales o en línea?', answer: 'Hay de los dos tipos. Cada evento dice dónde es, y te inscribes desde su página en Meetup.' },
@@ -54,7 +53,7 @@ export const textosOriginales = {
       { question: '¿Puedo dar una charla?', answer: 'Proponla. Escríbenos desde Contacto y cuéntanos el tema.' },
     ] as Pregunta[],
     closingTitle: '¿Quieres sumar a tu organización?',
-    closingText: 'Trabajamos con empresas, clubes y otras comunidades en charlas y eventos.',
+    closingText: 'Trabajamos con empresas, organizaciones y otras comunidades en charlas y eventos.',
   },
   contact: {
     title: 'Hablemos',

@@ -7,8 +7,6 @@
  */
 export const ui = {
   skipToContent: 'Saltar al contenido',
-  mockNotice: 'Vista previa: lo que dice «Ejemplo» todavía no es real.',
-  sample: 'Ejemplo',
   menu: 'Menú',
   newTab: ' (se abre en otra pestaña)',
   goHome: 'ir al inicio',
@@ -16,8 +14,6 @@ export const ui = {
 
   footer: {
     place: 'Dónde estamos',
-    notOfficial:
-      'Somos una comunidad de estudiantes del programa AWS Student Builder Groups, no un club de ESPOL. Este sitio no es oficial de AWS ni de la universidad. «AWS» y «Amazon Web Services» son marcas de Amazon.com, Inc. o sus filiales.',
   },
 
   home: {
@@ -54,6 +50,7 @@ export const ui = {
     library: 'Ver la biblioteca',
     projects: 'Lo que construimos',
     allProjects: 'Ver todos los proyectos',
+    wall: 'Nos vemos en persona y en línea',
     metrics: 'La comunidad en cifras',
     members: 'personas en Meetup',
     followers: 'seguidores en Instagram',
@@ -120,13 +117,17 @@ export const ui = {
 
   about: {
     page: 'Nosotros',
-    history: 'Nuestra historia, evento a evento',
-    historyLead: 'Somos una comunidad de estudiantes dentro de AWS Student Builder Groups, un programa externo a ESPOL. No somos un club de la universidad.',
+    history: 'Nuestra historia',
+    historyLead: 'Los momentos que nos trajeron hasta aquí.',
+    first: 'Nuestro primer evento',
+    latest: 'Lo más reciente',
+    all: 'Ver todos los eventos',
+    groups: 'comunidades',
     founded: 'Nace la comunidad',
     foundedText: 'Estudiantes de ESPOL se suman al programa AWS Student Builder Groups.',
     next: 'Lo que sigue',
     network: 'La comunidad AWS en Ecuador',
-    networkText: 'Otras comunidades de estudiantes y profesionales del país. Cada nombre lleva a su página en Meetup.',
+    networkText: 'Otras comunidades de estudiantes y profesionales del país. Elige una ciudad para ver las suyas.',
     join: 'Unirme a la comunidad',
   },
 
@@ -228,6 +229,7 @@ export const ui = {
     social: 'Redes',
     address: ['Campus Gustavo Galindo, ESPOL', 'Guayaquil, Ecuador'],
     writeEmail: 'Escribir un correo',
+    writeWhatsapp: 'Preguntar en el WhatsApp',
     writeLinkedin: 'Escribir por LinkedIn',
     writeInstagram: 'Escribir por Instagram',
     maps: 'Abrir en Google Maps',
@@ -235,7 +237,7 @@ export const ui = {
     mapCredit: 'Mapa: ©',
     mapAuthors: 'colaboradores de OpenStreetMap',
     ways: 'Cómo colaboramos',
-    waysLead: 'Con empresas, docentes, clubes, profesionales y cualquier persona con una idea.',
+    waysLead: 'Con empresas, docentes, organizaciones, profesionales y cualquier persona con una idea.',
     partners: 'Nuestra alianza',
     partnersLead: 'Organizaciones con las que trabajamos de la mano.',
   },

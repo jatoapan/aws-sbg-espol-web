@@ -62,7 +62,7 @@ const piezas = [
   {photo && <div class="photo pieza"><Foto image={photo} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 38vw, 75vw" class="size-full object-cover" /></div>}
   {event && when && kind && (
     <article class="event pieza a-color card" data-tono={kind.tono} data-ends={eventEnd(event).toISOString()}>
-      <p class="font-mono text-sm"><span data-next>{ui.home.next}</span><span data-last hidden>{ui.home.lastOne}</span>{event.sample && ` (${ui.sample.toLowerCase()})`}</p>
+      <p class="font-mono text-sm"><span data-next>{ui.home.next}</span><span data-last hidden>{ui.home.lastOne}</span></p>
       <h2><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h2>
       <p class="mt-auto flex items-end justify-between gap-3 font-mono text-sm"><time datetime={event.startsAt}>{when.day} {when.month} {when.year}</time><Icono name="arrowRight" class="arrow-nudge" /></p>
     </article>
@@ -205,13 +205,25 @@ const piezas = [
   /** Cada ficha da un cuarto de vuelta cuando el cursor o el dedo pasa por encima. */
   class SbgMuro extends HTMLElement {
     connectedCallback() {
+      this.saluda();
       this.addEventListener('pointerover', ({ target }) => {
         const ficha = (target as Element).closest<HTMLElement>('[data-ficha]');
         if (!ficha || ficha.matches('[data-dentro]')) return;
         ficha.dataset['dentro'] = '';
-        ficha.style.setProperty('--giro', String(Number(ficha.style.getPropertyValue('--giro') || 0) + 1));
+        this.gira(ficha);
         ficha.addEventListener('pointerleave', () => delete ficha.dataset['dentro'], { once: true });
       });
+    }
+
+    gira(ficha: HTMLElement) {
+      ficha.style.setProperty('--giro', String(Number(ficha.style.getPropertyValue('--giro') || 0) + 1));
+    }
+
+    /** Al terminar de caer, ocho fichas dan una vuelta y se detienen: menos de cinco segundos en total. */
+    saluda() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const visibles = [...this.querySelectorAll<HTMLElement>('[data-ficha]')].filter((ficha) => ficha.offsetWidth);
+      visibles.sort(() => Math.random() - 0.5).slice(0, 8).forEach((ficha, i) => setTimeout(() => this.gira(ficha), 1400 + i * 340));
     }
   }
   customElements.define('sbg-muro', SbgMuro);

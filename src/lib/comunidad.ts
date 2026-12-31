@@ -1,7 +1,7 @@
-/** Otros grupos de la comunidad AWS en Ecuador, por ciudad. `id` es su dirección en Meetup. Revisado el 2026-12-31. */
+/** Otros grupos de la comunidad AWS en Ecuador, por ciudad. `id` es su dirección en Meetup y `en`, su ciudad en el mapa si no es la de la zona. Revisado el 2026-12-31. */
 import type { Tono } from './temas';
 
-export const comunidad: { ciudad: string; tono: Tono; grupos: { name: string; id: string }[] }[] = [
+export const comunidad: { ciudad: string; tono: Tono; grupos: { name: string; id: string; en?: string }[] }[] = [
   {
     ciudad: 'Guayaquil',
     tono: 'verde',
@@ -40,15 +40,15 @@ export const comunidad: { ciudad: string; tono: Tono; grupos: { name: string; id
     ciudad: 'Resto del país',
     tono: 'violeta',
     grupos: [
-      { name: 'ESPE, Sangolquí', id: 'aws-sbg-at-university-of-fuerzas-armadas-online-campus' },
-      { name: 'UTPL, Loja', id: 'aws-sbg-at-private-technical-university-of-loja' },
-      { name: 'ESPOCH, Riobamba', id: 'aws-sbg-at-polytechnic-higher-school-of-chimborazo' },
-      { name: 'Técnica de Machala', id: 'aws-sbg-at-technical-university-of-machal-campus-matriz' },
-      { name: 'UNEMI, Milagro', id: 'aws-sbg-at-state-university-of-milagro-milagro-main-campus' },
-      { name: 'ULEAM, Manta', id: 'aws-sbg-at-universidad-laica-eloy-alfaro-de-manabi' },
-      { name: 'Técnica del Norte, Ibarra', id: 'aws-sbg-at-technical-university-of-the-north' },
-      { name: 'Yachay Tech, Urcuquí', id: 'aws-sbg-at-yachay-tech-university' },
-      { name: 'Politécnica del Carchi, Tulcán', id: 'aws-sbg-at-carchi-state-polytechnic-university' },
+      { name: 'ESPE, Sangolquí', en: 'Sangolquí', id: 'aws-sbg-at-university-of-fuerzas-armadas-online-campus' },
+      { name: 'UTPL, Loja', en: 'Loja', id: 'aws-sbg-at-private-technical-university-of-loja' },
+      { name: 'ESPOCH, Riobamba', en: 'Riobamba', id: 'aws-sbg-at-polytechnic-higher-school-of-chimborazo' },
+      { name: 'Técnica de Machala', en: 'Machala', id: 'aws-sbg-at-technical-university-of-machal-campus-matriz' },
+      { name: 'UNEMI, Milagro', en: 'Milagro', id: 'aws-sbg-at-state-university-of-milagro-milagro-main-campus' },
+      { name: 'ULEAM, Manta', en: 'Manta', id: 'aws-sbg-at-universidad-laica-eloy-alfaro-de-manabi' },
+      { name: 'Técnica del Norte, Ibarra', en: 'Ibarra', id: 'aws-sbg-at-technical-university-of-the-north' },
+      { name: 'Yachay Tech, Urcuquí', en: 'Urcuquí', id: 'aws-sbg-at-yachay-tech-university' },
+      { name: 'Politécnica del Carchi, Tulcán', en: 'Tulcán', id: 'aws-sbg-at-carchi-state-polytechnic-university' },
     ],
   },
 ];

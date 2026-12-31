@@ -60,7 +60,6 @@ const jsonLd = event.sample ? undefined : {
         <p class="flex flex-wrap gap-2">
           <Badge tono={kind.tono}>{kind.label}</Badge>
           <span data-when="past" hidden={upcoming}><Badge>{t.ended}</Badge></span>
-          {event.sample && <Badge>{ui.sample}</Badge>}
         </p>
         <h1 class="type-h1 mt-4">{event.title}</h1>
         <p class="mt-5 max-w-[58ch] whitespace-pre-line text-lead">{conEnlaces(event.summary).map(({ text, href }) => (href ? <a href={href} target="_blank" rel="noopener noreferrer" class="text-text-strong underline underline-offset-4">{text}<span class="sr-only">{ui.newTab}</span></a> : text))}</p>

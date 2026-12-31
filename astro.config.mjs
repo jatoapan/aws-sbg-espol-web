@@ -1,4 +1,5 @@
 // @ts-check
+import { rm } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
@@ -27,6 +28,11 @@ export default defineConfig({
       // La guía de estilo es interna (noindex).
       filter: (page) => !page.includes('/guia-de-estilo/'),
     }),
+    {
+      // Las fotos de banco solo sirven a la vista previa en desarrollo: no se publican (D-36).
+      name: 'sin-fotos-de-banco',
+      hooks: { 'astro:build:done': ({ dir }) => rm(new URL('images/placeholder/', dir), { recursive: true, force: true }) },
+    },
   ],
   vite: {
     plugins: [tailwindcss()],

@@ -12,9 +12,12 @@ export const conAncho = (url: string, ancho: number): string => {
   return pedido.href;
 };
 
-/** `src` y `srcset` de una imagen: del CDN de Sanity, de las fotos de relleno o tal cual. */
+/** `src` y `srcset` de una imagen: del CDN de Sanity, de `public/images/` o tal cual. */
 export function fuentes({ url, width = 1600 }: ImageRef): { src: string; srcset?: string } {
-  if (url.endsWith('-960.jpg')) return { src: url, srcset: `${url.replace('-960.jpg', '-500.jpg')} 500w, ${url} 960w` };
+  if (url.startsWith('/images/')) {
+    const de = (ancho: number) => url.replace('-1600.jpg', `-${ancho}.jpg`);
+    return { src: de(960), srcset: `${de(500)} 500w, ${de(960)} 960w, ${url} ${Math.min(width, 1600)}w` };
+  }
   if (!url.startsWith('https://cdn.sanity.io/') || url.endsWith('.svg')) return { src: url };
   // Nunca se pide más ancho del que tiene el original.
   const anchos = [...ANCHOS.filter((ancho) => ancho < width), Math.min(width, 1600)];
