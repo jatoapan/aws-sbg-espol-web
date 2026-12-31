@@ -599,3 +599,24 @@ _Fecha: 2026-12-31 · Estado: vigente. Reemplaza D-04 y ajusta D-05, D-16 y D-36
   plano. Cada foto propia desplaza a una de ellas. Nunca van dentro de un evento, para que no parezcan suyas.
 - **Fuera:** configuración de Amplify, redirecciones de direcciones que nunca se publicaron, la guía de estilo en vivo, la
   guía técnica de Sanity (unida a la de lanzamiento), `@sanity/image-url` y los respaldos locales.
+
+## D-38 · Misma estructura de carpetas que CIAP, sin Docker
+_Fecha: 2026-12-31 · Estado: vigente. Ajusta D-04 y D-37_
+
+**Contexto.** Las dos webs las mantienen personas cercanas y conviene que un cambio se encuentre en el mismo sitio en
+ambas. CIAP no usa Docker y aquí nadie lo usaba: con Node y `npm install` basta.
+
+**Decisión.** Un workspace de npm con `sbg-frontend-web/` y `sbg-cms/`, un solo `package-lock.json` y comandos desde la
+raíz. Se quitan `Dockerfile`, `docker-compose.yml` y `.dockerignore`. Cloudflare publica `sbg-frontend-web/dist`.
+
+Las decisiones anteriores citan las rutas viejas:
+
+| Antes | Ahora |
+|---|---|
+| `src/`, `public/`, `tests/`, `scripts/` | dentro de `sbg-frontend-web/` |
+| `studio/` | `sbg-cms/` |
+| `docs/guia-editores.md` | `sbg-cms/GUIA.md` |
+| `src/lib/content/` | `src/lib/data/` (`sanity.ts` y `mixed.ts`, en `sanity/`) |
+| `src/lib/content/mock/` | `src/mocks/` |
+| `src/lib/content/types.ts` | `src/types/domain.ts` |
+| `src/lib/i18n/`, `site.ts`, `comunidad.ts`, `aprende.ts` | `src/config/` |

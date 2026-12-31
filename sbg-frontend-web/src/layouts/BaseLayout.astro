@@ -1,0 +1,89 @@
+---
+/**
+ * Estructura común de todas las páginas: <head> (título, descripción, canonical,
+ * Open Graph, favicon, fuentes), enlace para saltar al contenido, aviso de datos
+ * de ejemplo, menú, <main> y pie. El contenido de cada página va en el <slot />.
+ */
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Navbar from '@/components/navigation/Navbar.astro';
+import { getTexts, isMockContent } from '@/lib/data';
+import { ui } from '@/config/es';
+import { redes } from '@/lib/redes';
+import { site } from '@/config/site';
+
+interface Props {
+  /** Título de la página. Sin él, se usa el nombre del grupo (portada). */
+  title?: string;
+  description?: string;
+  /** URL absoluta de la imagen para compartir; si falta, la de marca. */
+  image?: string;
+  /** Páginas internas, como la guía de estilo. */
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  /** Datos estructurados (schema.org) extra de la página, p. ej. un Event. */
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description, image, noindex = false, type = 'website', jsonLd } = Astro.props;
+
+const textos = await getTexts();
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const metaDescription = description ?? textos.home.description;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Sin imagen propia, la de marca del sitio.
+const ogImage = image ?? new URL('/og-default.png', Astro.site).href;
+const ogIsDefault = ogImage.endsWith('/og-default.png');
+const organization = Astro.url.pathname === '/' && {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: new URL('/', Astro.site).href,
+  description: textos.home.description,
+  foundingDate: site.founded,
+  sameAs: redes(textos.contact).map(({ href }) => href),
+};
+const datos = [organization, jsonLd].filter(Boolean);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    {/* Con contenido de ejemplo ninguna página debe aparecer en buscadores. */}
+    {noindex || isMockContent ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {ogIsDefault && <meta property="og:image:width" content="1200" />}
+    {ogIsDefault && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={ogIsDefault ? site.name : fullTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    {datos.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-30 focus:bg-text-strong focus:px-5 focus:py-3 focus:font-semibold focus:text-bg">{ui.skipToContent}</a>
+    <Navbar />
+    <main id="contenido" tabindex="-1" class="claro @container grow overflow-x-clip outline-none"><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<script>
+  import '@/scripts/movimiento';
+</script>
