@@ -5,19 +5,20 @@
  * datos de ejemplo) y hace en un solo lugar todo lo que no es traer datos: ordenar,
  * filtrar, agrupar por directiva. Cambiar de fuente no toca nada fuera de esta carpeta.
  */
-import { buildBitacora, type Bitacora } from './bitacora';
-import { eventEnd, guayaquilWallClock } from './dates';
+import { cleanUrl, eventEnd } from './dates';
 import { mockSource } from './mock';
 import { createMixedSource } from './mixed';
 import { createSanitySource } from './sanity';
 import type { ContentSource } from './source';
 import type {
   Event,
+  EventKind,
   EventSummary,
   ImageRef,
   Lang,
   NewsPost,
   NewsSummary,
+  Project,
   SiteSettings,
   Sponsor,
   SponsorKind,
@@ -26,7 +27,6 @@ import type {
 } from './types';
 
 export type * from './types';
-export type { Bitacora, Semana, SemanaEstado } from './bitacora';
 export { eventEnd };
 
 /** Idioma por defecto del sitio. Hoy el único (D-10). */
@@ -71,41 +71,24 @@ export function getSiteSettings(lang: Lang = DEFAULT_LANG): Promise<SiteSettings
 
 const byStartDesc = (a: EventSummary, b: EventSummary) => b.startsAt.localeCompare(a.startsAt);
 
+/** Los enlaces copiados desde Meetup llevan el identificador de quien los compartió: no se publica. */
+const withCleanUrl = <T extends EventSummary>(event: T): T =>
+  event.registrationUrl ? { ...event, registrationUrl: cleanUrl(event.registrationUrl) } : event;
+
 /** Todos los eventos, del más reciente al más antiguo. */
 export async function getEvents(lang: Lang = DEFAULT_LANG): Promise<EventSummary[]> {
   const events = await once(`events:${lang}`, () => source.listEvents(lang));
-  return [...events].sort(byStartDesc);
+  return events.map(withCleanUrl).sort(byStartDesc);
 }
 
-export function getEvent(slug: string, lang: Lang = DEFAULT_LANG): Promise<Event | undefined> {
-  return once(`event:${lang}:${slug}`, () => source.getEvent(slug, lang));
+export async function getEvent(slug: string, lang: Lang = DEFAULT_LANG): Promise<Event | undefined> {
+  const event = await once(`event:${lang}:${slug}`, () => source.getEvent(slug, lang));
+  return event && withCleanUrl(event);
 }
 
-/**
- * El próximo evento que aún no termina, o `undefined`.
- *
- * Se calcula al momento del build: por eso la sección también lleva la fecha de fin
- * y se oculta en el navegador cuando pasa (ver D-12).
- */
-export async function getUpcomingEvent(now = new Date(), lang: Lang = DEFAULT_LANG): Promise<EventSummary | undefined> {
-  const events = await getEvents(lang);
-  return events.filter((e) => eventEnd(e) > now).sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0];
-}
-
-/**
- * La bitácora del año en curso (hora de Guayaquil), o `undefined` si ese año no tiene
- * eventos. Como todo lo "de hoy", se calcula en el build (D-12).
- */
-export async function getBitacora(now = new Date(), lang: Lang = DEFAULT_LANG): Promise<Bitacora | undefined> {
-  const year = guayaquilWallClock(now.toISOString()).getUTCFullYear();
-  return buildBitacora(await getEvents(lang), year, now);
-}
-
-/** Una bitácora por cada año con eventos, del más reciente al más antiguo (D-19, `/eventos/`). */
-export async function getBitacoras(now = new Date(), lang: Lang = DEFAULT_LANG): Promise<Bitacora[]> {
-  const events = await getEvents(lang);
-  const years = [...new Set(events.map((e) => guayaquilWallClock(e.startsAt).getUTCFullYear()))].sort((a, b) => b - a);
-  return years.flatMap((year) => buildBitacora(events, year, now) ?? []);
+/** Próximos eventos, del más cercano al más lejano. Se calcula en el build (D-12). */
+export async function getUpcomingEvents(now = new Date(), lang: Lang = DEFAULT_LANG): Promise<EventSummary[]> {
+  return (await getEvents(lang)).filter((e) => eventEnd(e) > now).reverse();
 }
 
 /** Eventos ya terminados, del más reciente al más antiguo. */
@@ -114,32 +97,53 @@ export async function getPastEvents(limit?: number, now = new Date(), lang: Lang
   return limit ? past.slice(0, limit) : past;
 }
 
-/** Hitos para la trayectoria, en orden cronológico (del primero al último). */
+/** Eventos marcados como evento clave, del primero al último. */
 export async function getMilestones(lang: Lang = DEFAULT_LANG): Promise<EventSummary[]> {
   return (await getEvents(lang)).filter((e) => e.isMilestone).reverse();
 }
 
-export interface GalleryPhoto {
-  image: ImageRef;
-  event: Pick<EventSummary, 'title' | 'slug' | 'startsAt'>;
+// ---------------------------------------------------------------------------
+// Fotos
+// ---------------------------------------------------------------------------
+
+/** Las fotos de un evento o de una noticia en la galería. */
+export interface Album {
+  slug: string;
+  title: string;
+  /** Tipo de evento, o `noticia`. */
+  kind: EventKind | 'noticia';
+  date: string;
+  photos: ImageRef[];
+  /** Con `false`, sus fotos no salen en la portada. */
+  onHome: boolean;
+  /** Página de la que salen las fotos. */
+  href: string;
 }
 
 /**
- * Fotos para la galería de la portada: hasta `perEvent` de cada evento marcado
- * "mostrar en portada", empezando por los más recientes.
+ * La galería se arma sola (D-27): un álbum por evento con fotos y otro por noticia con
+ * imagen. Las portadas de los eventos no cuentan: suelen ser afiches, no fotos.
  */
-export async function getHomeGallery(limit = 8, perEvent = 2, lang: Lang = DEFAULT_LANG): Promise<GalleryPhoto[]> {
-  const events = await once(`gallery:${lang}`, () => source.listEventsWithGallery(lang));
-  return [...events]
-    .filter((e) => e.showOnHome)
-    .sort(byStartDesc)
-    .flatMap((e) =>
-      e.gallery.slice(0, perEvent).map((image) => ({
-        image,
-        event: { title: e.title, slug: e.slug, startsAt: e.startsAt },
-      })),
-    )
-    .slice(0, limit);
+export async function getAlbums(lang: Lang = DEFAULT_LANG): Promise<Album[]> {
+  const [withPhotos, news] = await Promise.all([
+    once(`gallery:${lang}`, () => source.listEventsWithGallery(lang)),
+    getNews(undefined, lang),
+  ]);
+  const events = withPhotos.map((e): Album => ({ slug: e.slug, title: e.title, kind: e.kind, date: e.startsAt, photos: e.gallery, onHome: e.showOnHome, href: `/eventos/${e.slug}/` }));
+  const posts = news.flatMap((n): Album[] =>
+    n.coverImage ? [{ slug: n.slug, title: n.title, kind: 'noticia', date: n.publishedAt, photos: [n.coverImage], onHome: true, href: `/noticias/${n.slug}/` }] : [],
+  );
+  return [...events, ...posts].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// ---------------------------------------------------------------------------
+// Proyectos
+// ---------------------------------------------------------------------------
+
+/** Todos los proyectos, del más reciente al más antiguo. */
+export async function getProjects(lang: Lang = DEFAULT_LANG): Promise<Project[]> {
+  const projects = await once(`projects:${lang}`, () => source.listProjects(lang));
+  return [...projects].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // ---------------------------------------------------------------------------

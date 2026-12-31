@@ -90,6 +90,8 @@ export interface EventSummary {
   showOnHome: boolean;
   attendees?: number;
   tags: string[];
+  /** Contenido de ejemplo: la web lo rotula. Nunca viene de Sanity. */
+  sample?: true;
 }
 
 export interface Event extends EventSummary {
@@ -118,6 +120,38 @@ export interface ProgramItem {
   title: string;
   summary?: string;
   speakers: Speaker[];
+}
+
+// ---------------------------------------------------------------------------
+// Proyectos
+// ---------------------------------------------------------------------------
+
+/** Los temas del grupo. Título, texto y color de cada uno: `src/lib/temas.ts`. */
+export type TemaSlug = 'nube' | 'arquitectura' | 'seguridad' | 'codigo' | 'ia' | 'certificacion';
+
+export type ProjectStatus = 'desarrollo' | 'terminado';
+
+export interface Project {
+  _id: string;
+  lang: Lang;
+  title: string;
+  slug: string;
+  /** Una frase que dice qué hace. */
+  summary: string;
+  /** De uno a tres. El primero es el principal: da el color y la figura. */
+  temas: TemaSlug[];
+  status: ProjectStatus;
+  /** Cuándo terminó, o cuándo empezó si sigue en desarrollo. */
+  date: IsoDate;
+  /** Texto plano; una línea en blanco separa párrafos. */
+  about: string;
+  team: string[];
+  technologies: string[];
+  /** La primera es la principal. Sin ninguna se dibuja la figura de su tema. */
+  images: ImageRef[];
+  repoUrl?: string;
+  demoUrl?: string;
+  sample?: true;
 }
 
 // ---------------------------------------------------------------------------
@@ -205,7 +239,7 @@ export interface Sponsor extends SponsorSummary {
 export interface Pillar {
   title: string;
   text: string;
-  /** Nombre de un ícono del set propio (ver FIGURA en About.astro). */
+  /** Ícono elegido en el Studio. La web nueva usa los de `src/lib/temas.ts`. */
   icon: string;
 }
 

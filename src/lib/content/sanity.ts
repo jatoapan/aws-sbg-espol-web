@@ -12,6 +12,7 @@ import type {
   EventSummary,
   NewsPost,
   NewsSummary,
+  Project,
   SiteSettings,
   Sponsor,
   TeamMember,
@@ -62,6 +63,7 @@ export function createSanitySource(projectId: string, dataset: string): ContentS
     getNewsPost: (slug, lang) => fetch<NewsPost | undefined>(QUERIES.newsPost, { slug, lang }),
     listTeamMembers: (lang) => fetch<TeamMember[]>(QUERIES.teamMembers, { lang }),
     listSponsors: (lang) => fetch<Sponsor[]>(QUERIES.sponsors, { lang }),
+    listProjects: (lang) => fetch<Project[]>(QUERIES.projects, { lang }),
   };
 }
 
@@ -164,6 +166,23 @@ const TEAM_MEMBER = `{
   "terms": coalesce(terms[]{ year, role, area, "order": coalesce(order, 10) }, [])
 }`;
 
+const PROJECT = `{
+  _id,
+  "lang": coalesce(language, "es"),
+  title,
+  "slug": slug.current,
+  summary,
+  "temas": coalesce(temas, []),
+  "status": coalesce(status, "desarrollo"),
+  date,
+  "about": coalesce(about, ""),
+  "team": coalesce(team, []),
+  "technologies": coalesce(technologies, []),
+  "images": coalesce(images[]${IMAGE}, []),
+  repoUrl,
+  demoUrl
+}`;
+
 const SITE_SETTINGS = `*[_id == "siteSettings"][0]{
   "lang": coalesce(language, "es"),
   name,
@@ -196,6 +215,7 @@ export const QUERIES = {
   news: `*[_type == "news" && ${LANG}] | order(publishedAt desc) ${NEWS_SUMMARY}`,
   newsPost: `*[_type == "news" && ${LANG} && slug.current == $slug][0] ${NEWS}`,
   teamMembers: `*[_type == "teamMember" && ${LANG}] | order(name asc) ${TEAM_MEMBER}`,
+  projects: `*[_type == "project" && ${LANG}] | order(date desc) ${PROJECT}`,
   sponsors: `*[_type == "sponsor" && ${LANG}] | order(order asc, name asc) ${SPONSOR}`,
 } as const;
 

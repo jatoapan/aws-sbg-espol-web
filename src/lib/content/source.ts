@@ -4,6 +4,7 @@ import type {
   Lang,
   NewsPost,
   NewsSummary,
+  Project,
   SiteSettings,
   Sponsor,
   TeamMember,
@@ -25,4 +26,5 @@ export interface ContentSource {
   getNewsPost(slug: string, lang: Lang): Promise<NewsPost | undefined>;
   listTeamMembers(lang: Lang): Promise<TeamMember[]>;
   listSponsors(lang: Lang): Promise<Sponsor[]>;
+  listProjects(lang: Lang): Promise<Project[]>;
 }

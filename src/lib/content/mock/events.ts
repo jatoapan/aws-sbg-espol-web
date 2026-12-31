@@ -13,7 +13,7 @@ const partner = (slug: string): SponsorSummary => {
  * que la sección "Próximo evento" tenga algo que mostrar en desarrollo.
  * Dos eventos llevan fotos de relleno (mock/images.ts, docs/credits.md).
  */
-export const events: Event[] = [
+const samples: Event[] = [
   {
     _id: 'event-upcoming', lang: 'es', title: 'Construye con IA generativa en AWS', slug: 'ia-generativa-en-aws',
     startsAt: daysFromNow(18, 17), endsAt: daysFromNow(18, 20),
@@ -24,6 +24,21 @@ export const events: Event[] = [
     isMilestone: false, showOnHome: true, tags: ['Bedrock', 'IA generativa'],
     body: paragraphs('Trae tu laptop. Te guiamos para crear una cuenta, usar créditos de forma segura y desplegar tu primer asistente.'),
     gallery: [], program: [], partners: [partner('espol')],
+  },
+  {
+    _id: 'event-upcoming-2', lang: 'es', title: 'Costos bajo control desde el primer día', slug: 'costos-bajo-control',
+    startsAt: daysFromNow(32, 19), endsAt: daysFromNow(32, 20),
+    summary: 'Presupuestos, alertas y etiquetas para experimentar sin sorpresas en la factura.',
+    format: 'virtual', kind: 'charla', speakers: [], isMilestone: false, showOnHome: true, tags: ['Costos'],
+    gallery: [], program: [], partners: [],
+  },
+  {
+    _id: 'event-upcoming-3', lang: 'es', title: 'Reto de un día: tu primera app serverless', slug: 'reto-app-serverless',
+    startsAt: daysFromNow(47, 9), endsAt: daysFromNow(47, 17),
+    summary: 'Equipos de tres personas, un problema del campus y ocho horas para desplegar una solución.',
+    format: 'hibrido', kind: 'hackathon', speakers: [], venue: { name: 'Laboratorio de ejemplo, FIEC' },
+    isMilestone: false, showOnHome: true, tags: ['Serverless'],
+    gallery: [], program: [], partners: [partner('ciap')],
   },
   {
     _id: 'event-6', lang: 'es', title: 'Serverless de cero a producción', slug: 'serverless-de-cero', 
@@ -89,3 +104,6 @@ export const events: Event[] = [
     gallery: [], program: [], partners: [],
   },
 ];
+
+/** Todos van marcados como ejemplo: la web los rotula. */
+export const events: Event[] = samples.map((event) => ({ ...event, sample: true }));

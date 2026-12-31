@@ -24,6 +24,7 @@ export default defineConfig({
             S.listItem().singleton('siteSettings'),
             S.divider(),
             S.documentTypeListItem('event').title('Eventos'),
+            S.documentTypeListItem('project').title('Proyectos'),
             S.documentTypeListItem('news').title('Noticias'),
             S.documentTypeListItem('teamMember').title('Equipo'),
             S.documentTypeListItem('sponsor').title('Aliados y sponsors'),

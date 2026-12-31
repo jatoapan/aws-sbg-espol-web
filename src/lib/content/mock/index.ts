@@ -6,6 +6,7 @@ import type { ContentSource } from '../source';
 import type { Event, EventSummary, NewsSummary } from '../types';
 import { events } from './events';
 import { news } from './news';
+import { projects } from './projects';
 import { siteSettings } from './siteSettings';
 import { sponsors } from './sponsors';
 import { teamMembers } from './team';
@@ -24,4 +25,5 @@ export const mockSource: ContentSource = {
   getNewsPost: async (slug, lang) => byLang(news, lang).find((n) => n.slug === slug),
   listTeamMembers: async (lang) => byLang(teamMembers, lang),
   listSponsors: async (lang) => byLang(sponsors, lang),
+  listProjects: async (lang) => byLang(projects, lang),
 };

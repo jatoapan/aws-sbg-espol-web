@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
+import { COLUMNAS } from '../../src/lib/tablero/figuras';
 
 /** Lee los tokens de color reales de `tokens.css`: si alguien los cambia, esta prueba los vuelve a medir. */
 const css = readFileSync(new URL('../../src/styles/tokens.css', import.meta.url), 'utf8');
@@ -20,17 +21,21 @@ function contraste(a: string, b: string): number {
 }
 
 /** [texto, fondo, mínimo]: 4,5 es AA; 7 es AAA. */
-const VIVOS = ['azul', 'verde', 'naranja', 'violeta', 'rosa'];
+const VIVOS = ['naranja', 'verde', 'azul', 'violeta', 'rosa'];
+const FONDOS = ['bg', 'surface-1', 'surface-2'];
 const PARES: Array<[string, string, number]> = [
-  ['tinta', 'papel', 7],
-  ['tenue', 'papel', 7],
-  ['tenue', 'superficie', 7],
-  ['tiza', 'pizarra', 7],
-  ['tiza-tenue', 'pizarra', 7],
-  ['tiza-tenue', 'pizarra-2', 7],
-  ...VIVOS.map((c): [string, string, number] => ['tinta', c, 4.5]),
-  ...VIVOS.map((c): [string, string, number] => [`${c}-hondo`, 'papel', 4.5]),
-  ...VIVOS.map((c): [string, string, number] => [`${c}-hondo`, 'superficie', 4.5]),
+  ...FONDOS.flatMap((fondo): Array<[string, string, number]> => [
+    ['text-strong', fondo, 7],
+    ['text', fondo, 7],
+    ['text-muted', fondo, 7],
+    ['link', fondo, 7],
+    // El borde de un control se tiene que ver: 3:1.
+    ['border-control', fondo, 3],
+  ]),
+  // Texto negro sobre las piezas de color, y fechas de color sobre los paneles.
+  ...VIVOS.map((c): [string, string, number] => ['bg', c, 4.5]),
+  ...VIVOS.map((c): [string, string, number] => [c, 'surface-1', 4.5]),
+  ...VIVOS.map((c): [string, string, number] => ['text-strong', `${c}-hondo`, 4.5]),
 ];
 
 describe('contraste de los pares de texto', () => {
@@ -40,11 +45,11 @@ describe('contraste de los pares de texto', () => {
     });
   }
 
-  test('los colores vivos no sirven como texto sobre papel', () => {
-    for (const c of VIVOS) assert.ok(contraste(c, 'papel') < 4.5, c);
+  test('el borde suave solo separa: no se usa como único indicio de un control', () => {
+    assert.ok(contraste('border', 'bg') < 3);
   });
 
-  test('el borde solo separa: no se usa como único indicio de un control', () => {
-    assert.ok(contraste('borde', 'papel') < 3);
+  test('el lienzo del tablero usa los mismos colores que los tokens', () => {
+    assert.deepEqual(COLUMNAS.map((par) => [...par]), VIVOS.map((c) => [color(c), color(`${c}-hondo`)]));
   });
 });

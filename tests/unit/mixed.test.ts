@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { createMixedSource } from '../../src/lib/content/mixed';
 import { mockSource } from '../../src/lib/content/mock';
+import { eventEnd } from '../../src/lib/content/dates';
 import type { ContentSource } from '../../src/lib/content/source';
 
 /** Una "Sanity" con equipo cargado y todo lo demás vacío, como al empezar. */
@@ -36,5 +37,13 @@ describe('fuente mixta (solo desarrollo)', () => {
     assert.ok((await mixta.getSiteSettings('es')).name);
     const [first] = await mixta.listEvents('es');
     assert.ok(await mixta.getEvent(first!.slug, 'es'));
+  });
+
+  test('con eventos reales solo pasados, los próximos son de ejemplo y los pasados no se mezclan', async () => {
+    const real = { ...(await mockSource.listEvents('es'))[0]!, slug: 'real', startsAt: '2020-01-01T20:00:00Z', endsAt: undefined, sample: undefined };
+    const events = await createMixedSource({ ...sanityVacia, listEvents: async () => [real] }, mockSource).listEvents('es');
+    const past = events.filter((e) => eventEnd(e) <= new Date());
+    assert.deepEqual(past.map(({ slug }) => slug), ['real']);
+    assert.ok(events.length > 1);
   });
 });

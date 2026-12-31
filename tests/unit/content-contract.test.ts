@@ -12,7 +12,7 @@ import { describe, test } from 'node:test';
 import { evaluate, parse } from 'groq-js';
 import { QUERIES } from '../../src/lib/content/sanity';
 import { mockSource } from '../../src/lib/content/mock';
-import type { Event, EventSummary, NewsPost, SiteSettings, Sponsor, TeamMember } from '../../src/lib/content/types';
+import type { Event, EventSummary, NewsPost, Project, SiteSettings, Sponsor, TeamMember } from '../../src/lib/content/types';
 
 // --- Documentos crudos, como los guarda Sanity ------------------------------
 
@@ -88,6 +88,17 @@ const dataset = [
     excerpt: 'E',
     body: [],
     relatedEvent: { _type: 'reference', _ref: 'ev1' },
+  },
+  {
+    _id: 'pr1',
+    _type: 'project',
+    title: 'Proyecto',
+    slug: { _type: 'slug', current: 'proyecto' },
+    summary: 'Resumen',
+    temas: ['nube'],
+    date: '2026-05-01',
+    about: 'Texto',
+    images: [{ ...img('image-a', 'Captura'), _key: 'i1' }],
   },
   {
     _id: 'tm1',
@@ -196,6 +207,16 @@ describe('consultas GROQ', () => {
     assert.deepEqual(await run(QUERIES.sponsors), expected);
   });
 
+  test('proyecto con valores por defecto', async () => {
+    const expected = [
+      {
+        _id: 'pr1', lang: 'es', title: 'Proyecto', slug: 'proyecto', summary: 'Resumen', temas: ['nube'], status: 'desarrollo',
+        date: '2026-05-01', about: 'Texto', team: [], technologies: [], images: [{ ...imageA, alt: 'Captura' }],
+      },
+    ] satisfies Project[];
+    assert.deepEqual(await run(QUERIES.projects), expected);
+  });
+
   test('ajustes del sitio', async () => {
     const expected = {
       lang: 'es',
@@ -230,6 +251,7 @@ describe('datos de ejemplo', () => {
       await mockSource.listNews('es'),
       await mockSource.listTeamMembers('es'),
       await mockSource.listSponsors('es'),
+      await mockSource.listProjects('es'),
     ];
     for (const items of groups) {
       const slugs = items.map((i) => i.slug);
@@ -237,4 +259,8 @@ describe('datos de ejemplo', () => {
     }
   });
 
+  test('los eventos y proyectos de ejemplo van rotulados', async () => {
+    const items = [...(await mockSource.listEvents('es')), ...(await mockSource.listProjects('es'))];
+    assert.ok(items.every((item) => item.sample));
+  });
 });
