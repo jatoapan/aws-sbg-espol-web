@@ -8,17 +8,18 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "deploy": "sanity deploy",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "validate": "sanity schema validate"
   },
   "engines": {
     "node": ">=22.12"
   },
   "dependencies": {
-    "@sanity/icons": "^5.4.0",
-    "@sanity/vision": "^6.27.0",
+    "@sanity/icons": "5.4.1",
+    "@sanity/locale-es-es": "1.2.42",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^6.27.0",
+    "sanity": "7.1.0",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {

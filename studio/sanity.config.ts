@@ -1,41 +1,22 @@
-import {visionTool} from '@sanity/vision'
-import {defineConfig} from 'sanity'
-import {structureTool} from 'sanity/structure'
-import {schemaTypes} from './schemaTypes'
+import { esESLocale } from '@sanity/locale-es-es';
+import { defineConfig } from 'sanity';
+import { structureTool } from 'sanity/structure';
+import { dataset, projectId } from './project';
+import { schemaTypes, singletons } from './schemas';
+import { structure } from './structure';
 
-/**
- * Panel de edición del sitio. El projectId y el dataset vienen de variables de entorno
- * (studio/.env, ver .env.example) para no atar el repo a una cuenta. Ver docs/sanity-setup.md.
- */
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'sin-configurar'
-const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
-
+/** Editor para personas sin perfil técnico: en español y sin las funciones que la comunidad no usa (mismo panel que CIAP, D-34). */
 export default defineConfig({
   name: 'default',
-  title: 'SBG ESPOL · Panel',
+  title: 'SBG ESPOL',
   projectId,
   dataset,
-  plugins: [
-    structureTool({
-      structure: (S) =>
-        S.list()
-          .title('Contenido')
-          .items([
-            S.listItem().singleton('siteSettings'),
-            S.divider(),
-            S.documentTypeListItem('event').title('Eventos'),
-            S.documentTypeListItem('project').title('Proyectos'),
-            S.documentTypeListItem('news').title('Noticias (ya no salen en la web)'),
-            S.documentTypeListItem('teamMember').title('Equipo'),
-            S.documentTypeListItem('sponsor').title('Aliados y sponsors'),
-          ]),
-    }),
-    // Consola de consultas GROQ: útil para depurar, solo la ven los administradores.
-    visionTool({defaultApiVersion: '2025-02-06'}),
-  ],
-  document: {
-    // Ajustes del sitio es un documento único con id fijo "siteSettings".
-    singletons: ['siteSettings'],
-  },
-  schema: {types: schemaTypes},
-})
+  plugins: [structureTool({ title: 'Contenido', structure }), esESLocale()],
+  i18n: { locales: (all) => all.filter(({ id }) => id === 'es-ES') },
+  schema: { types: schemaTypes },
+  document: { singletons, comments: { enabled: false } },
+  tasks: { enabled: false },
+  releases: { enabled: false },
+  scheduledDrafts: { enabled: false },
+  announcements: { enabled: false },
+});
