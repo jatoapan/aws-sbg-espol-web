@@ -196,6 +196,15 @@ export const ui = {
       linkedin: 'Novedades y contactos profesionales.',
       github: 'Repositorios y material de los talleres.',
     },
+    perks: 'Lo que AWS te da por ser estudiante',
+    perksText: 'AWS verifica que estudias y te da acceso gratis. Las insignias se ganan participando en Builder Center.',
+    perkList: [
+      { value: '1 año', title: 'Skill Builder completo', text: 'Más de 900 cursos, laboratorios y preparación para exámenes.', need: 'Verifica que estudias' },
+      { value: '$30', title: 'Créditos de AWS', text: 'Diez dólares con 7 insignias y veinte más con 14, para probar tus proyectos.', need: 'Reúne 14 insignias' },
+      { value: '1 examen', title: 'Certificación inicial', text: 'Un cupón para un examen de nivel Foundational, como Cloud Practitioner.', need: 'Reúne 21 insignias' },
+    ],
+    perksAction: 'Ver las condiciones en AWS',
+    perksNote: 'Son beneficios de AWS, no del grupo, y pueden cambiar. Revisado en diciembre de 2026.',
     route: 'Tu primer semestre en la nube',
     routeText: 'Una forma de empezar desde cero. Ve a tu ritmo.',
     routeSteps: {

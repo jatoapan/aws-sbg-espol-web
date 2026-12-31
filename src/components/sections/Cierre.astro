@@ -18,10 +18,10 @@ const { x, y, d } = glifo(figura);
 ---
 <aside aria-label={title} data-tono={tono} class="close a-color relative isolate overflow-clip">
   <div class="copy px-gutter">
-    <h2 class="type-display max-w-[14ch]">{title}</h2>
-    <p class="mt-5 max-w-[40ch] text-lead font-medium">{text}</p>
+    <h2 class="type-display max-w-[20ch]">{title}</h2>
+    <p class="mt-4 max-w-[46ch] text-lead font-medium">{text}</p>
     <slot />
-    {href && action && <Button href={href} variant="inverse" arrow class="mt-8">{action}</Button>}
+    {href && action && <Button href={href} variant="inverse" arrow class="mt-7">{action}</Button>}
   </div>
   <svg viewBox={`${x + 15} ${y + 15} 120 120`} class="shape gira" aria-hidden="true"><path d={d}></path></svg>
 </aside>
@@ -31,30 +31,30 @@ const { x, y, d } = glifo(figura);
     margin-inline: calc(50% - 50cqw);
   }
   .copy {
-    padding-block: clamp(3.5rem, 8cqw, 8rem);
+    padding-block: clamp(2.5rem, 5cqw, 4.5rem);
   }
   .shape {
     position: absolute;
     z-index: -1;
-    right: -6cqw;
+    right: 5cqw;
     top: 50%;
-    width: 46cqw;
+    width: clamp(12rem, 27cqw, 24rem);
     translate: 0 -50%;
   }
   @media (min-width: 48rem) {
     .copy {
-      width: 62%;
+      width: 64%;
     }
   }
   @media (max-width: 47.99rem) {
     .copy {
-      padding-bottom: 68cqw;
+      padding-bottom: 46cqw;
     }
     .shape {
       top: auto;
-      right: 4cqw;
-      bottom: -12cqw;
-      width: 76cqw;
+      right: -4cqw;
+      bottom: -14cqw;
+      width: 56cqw;
       translate: none;
     }
   }

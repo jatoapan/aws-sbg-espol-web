@@ -41,7 +41,7 @@ const photo = albums[0]?.photos[0];
 ---
 <BaseLayout title={t.page} description={about.body}>
   <PageHeader figura="galapago" tono="violeta" title={about.title} description={about.body} />
-  <Container class="py-10"><MetricStrip /></Container>
+  <Container class="py-8"><MetricStrip /></Container>
 
   <Container class="grid gap-y-section py-section">
     {history.length > 1 && (
@@ -49,8 +49,8 @@ const photo = albums[0]?.photos[0];
         <h2 id="historia" class="type-h2">{t.history}</h2>
         <ol class="mt-9 grid md:grid-flow-col md:auto-cols-fr" role="list">
           {history.map((item, i) => (
-            <li class="border-t border-border-control py-6 md:border-l md:border-t-0 md:py-0 md:pb-6 md:pr-6">
-              <Glifo name={pasos[i]!.glifo} tono={pasos[i]!.tono} class="w-24 md:w-32" />
+            <li class="border-t border-border py-6 md:border-l md:border-t-0 md:py-0 md:pb-6 md:pr-6">
+              <Glifo name={pasos[i]!.glifo} tono={pasos[i]!.tono} class="w-16 md:w-20" />
               <div class="pt-6 md:pl-5">
                 <p class="type-h2 text-text-strong first-letter:uppercase">{item.period}</p>
                 <h3 class="mt-3 font-mono">{item.title}</h3>
@@ -63,11 +63,11 @@ const photo = albums[0]?.photos[0];
     )}
     <section aria-labelledby="mision-vision">
       <h2 id="mision-vision" class="type-h2">{t.purpose}</h2>
-      <div class="mt-9 grid lg:grid-cols-2">
+      <div class="mt-8 grid gap-5 lg:grid-cols-2">
         {purposes.map(({ title, text, figura, tono }) => (
-          <div class="a-color grid content-between gap-8 p-6 sm:p-10" data-tono={tono}>
-            <Silueta name={figura} class="-ml-4 w-[min(70%,22rem)]" />
-            <div><h3 class="type-h1">{title}</h3><p class="mt-4 max-w-[44ch] text-lead font-medium">{text}</p></div>
+          <div class="tarjeta grid gap-6 p-6 sm:grid-cols-[auto_1fr] sm:p-8" data-tono={tono}>
+            <span class="tile block size-24"><Silueta name={figura} class="size-full p-1" /></span>
+            <div><h3 class="type-h3">{title}</h3><p class="mt-2 max-w-[48ch] text-lead">{text}</p></div>
           </div>
         ))}
       </div>
@@ -75,12 +75,12 @@ const photo = albums[0]?.photos[0];
 
     <Comunidad />
 
-    <section aria-labelledby="equipo" data-reveal="rise" data-tono="naranja" class:list={['a-color relative grid overflow-hidden', photo && 'lg:grid-cols-[1fr_1.5fr]']}>
+    <section aria-labelledby="equipo" data-reveal="rise" data-tono="naranja" class:list={['tinte trama grid overflow-hidden border border-border', photo && 'lg:grid-cols-[1fr_1.5fr]']}>
       <div class="p-6 sm:p-10 lg:py-16">
         <h2 id="equipo" class="type-h2">{t.teamTitle}</h2>
         <p class="mt-3 max-w-[36ch] text-lead">{t.teamText}</p>
         <div class="mt-7 flex flex-wrap items-center gap-3">
-          <Button href="/equipo/" variant="inverse" arrow>{t.teamAction}</Button>
+          <Button href="/equipo/" arrow>{t.teamAction}</Button>
           <a href={joinLink.href} class="inline-flex min-h-target items-center px-3 font-semibold underline underline-offset-4 hover:decoration-2">{t.join}</a>
         </div>
       </div>
@@ -93,3 +93,9 @@ const photo = albums[0]?.photos[0];
   </Container>
   {photo && <Visor albums={[paraVisor({ slug: 'equipo-foto', title: t.teamTitle, photos: [photo] })]} />}
 </BaseLayout>
+
+<style>
+  .tile {
+    background: var(--tono);
+  }
+</style>

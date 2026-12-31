@@ -19,9 +19,9 @@ const used = temas.filter(({ slug }) => projects.some((project) => project.temas
   <Container class="pt-12">
     {used.length > 1 && <Filter name="tema" legend={t.filter} hideLegend target="catalogo" options={used.map(({ slug, short }) => ({ value: slug, label: short }))} />}
     <h2 class="sr-only">{t.list}</h2>
-    <ul id="catalogo" data-reveal-items="rise" class="mt-8 grid md:grid-cols-2" role="list">
-      {projects.map((project, index) => (
-        <li data-tema={project.temas.join(' ')} class:list={['[&[hidden]]:hidden', index === 0 && 'md:col-span-2']}><ProjectCard project={project} wide={index === 0} /></li>
+    <ul id="catalogo" data-reveal-items="rise" class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3" role="list">
+      {projects.map((project) => (
+        <li data-tema={project.temas.join(' ')} class="[&[hidden]]:hidden"><ProjectCard project={project} /></li>
       ))}
       <li data-filter-empty hidden={projects.length > 0} class="col-span-full [&[hidden]]:hidden"><EmptyState title={projects.length ? t.noneInFilter : t.none} description={t.noneText} /></li>
     </ul>

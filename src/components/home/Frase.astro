@@ -3,7 +3,7 @@
 import Silueta from '@/components/ui/Silueta.astro';
 import { ui } from '@/lib/i18n/es';
 ---
-<section aria-labelledby="que-hacemos" class="border-y border-border px-gutter py-[clamp(4rem,10vw,9rem)]">
+<section aria-labelledby="que-hacemos" class="trama border-b border-border bg-bg px-gutter py-section">
   <h2 id="que-hacemos" class="sr-only">{ui.home.what}</h2>
   <p class="phrase">
     {ui.home.phrase.map((parte) => typeof parte === 'string'
@@ -14,12 +14,12 @@ import { ui } from '@/lib/i18n/es';
 
 <style>
   .phrase {
-    max-width: 24ch;
+    max-width: 34ch;
     color: var(--color-text-strong);
     font-family: var(--font-mono);
-    font-size: clamp(1.875rem, 5.6vw, 6.5rem);
-    letter-spacing: -0.06em;
-    line-height: 1.16;
+    font-size: clamp(1.625rem, 1.1rem + 2.5vw, 3.375rem);
+    letter-spacing: -0.05em;
+    line-height: 1.3;
     text-wrap: wrap;
   }
   .chip {
@@ -45,7 +45,7 @@ import { ui } from '@/lib/i18n/es';
   }
   @keyframes leer {
     from {
-      color: var(--color-border-control);
+      color: var(--color-text-muted);
     }
   }
   @keyframes abrir {

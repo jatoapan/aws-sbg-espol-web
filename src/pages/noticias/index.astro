@@ -22,7 +22,7 @@ const news = await getNews();
           const wide = index === 0;
           return (
             <li class:list={[wide && 'md:col-span-2']}>
-              <article class:list={['card relative grid h-full overflow-hidden border border-border-control', wide ? 'lg:grid-cols-[1.35fr_1fr]' : 'grid-rows-[auto_1fr]']}>
+              <article class:list={['card tarjeta relative grid h-full overflow-hidden', wide ? 'lg:grid-cols-[1.35fr_1fr]' : 'grid-rows-[auto_1fr]']}>
                 {post.coverImage ? <Foto image={post.coverImage} alt="" loading={wide ? 'eager' : 'lazy'} sizes={wide ? '(min-width: 1024px) 710px, 100vw' : '(min-width: 768px) 50vw, 100vw'} class="aspect-[16/10] size-full object-cover" /> : <FiguraPanel figura="megafono" tono="naranja" class="aspect-[16/10] size-full" />}
                 <div class="flex flex-col p-6 sm:p-9">
                   <time datetime={post.publishedAt} class="font-mono text-sm">{dateShort(post.publishedAt)}</time>

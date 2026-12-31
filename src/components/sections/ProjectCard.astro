@@ -1,5 +1,6 @@
 ---
-/** Proyecto: una pieza a todo color con su imagen o la silueta de su tema. */
+/** Proyecto: tarjeta con su imagen o la silueta de su tema. */
+import Badge from '@/components/ui/Badge.astro';
 import Foto from '@/components/ui/Foto.astro';
 import Icono from '@/components/ui/Icono.astro';
 import Silueta from '@/components/ui/Silueta.astro';
@@ -9,26 +10,24 @@ import { temaDe } from '@/lib/temas';
 
 interface Props {
   project: Project;
-  /** Imagen a un lado. */
-  wide?: boolean;
 }
-const { project, wide = false } = Astro.props;
+const { project } = Astro.props;
 const main = temaDe(project.temas[0]);
 const t = ui.projects;
 ---
-<article data-tono={main.tono} class:list={['project a-color card relative grid h-full overflow-hidden', wide ? 'lg:grid-cols-2' : 'grid-rows-[auto_1fr]']}>
-  <div class:list={['art overflow-hidden', wide ? 'aspect-[16/10] lg:order-1 lg:h-full lg:w-full' : 'aspect-[16/10]']} style={`view-transition-name: proyecto-${project.slug}`}>
+<article data-tono={main.tono} class="tarjeta card relative grid h-full grid-rows-[auto_1fr] overflow-hidden">
+  <div class="tinte aspect-[16/9] overflow-hidden" style={`view-transition-name: proyecto-${project.slug}`}>
     {project.images[0]
-      ? <Foto image={project.images[0]} alt="" sizes={wide ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 768px) 50vw, 100vw'} class="size-full object-cover" />
-      : <Silueta name={main.figura} class="size-full p-[4%]" />}
+      ? <Foto image={project.images[0]} alt="" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class="size-full object-cover" />
+      : <Silueta name={main.figura} class="size-full p-[3%]" />}
   </div>
-  <div class:list={['flex flex-col p-6 sm:p-9', wide && 'lg:p-12']}>
-    <p class="font-mono text-sm">{main.title}{project.sample && ` (${ui.sample.toLowerCase()})`}</p>
-    <h3 class:list={['mt-4', wide ? 'type-h1' : 'type-h2']}><a href={`/proyectos/${project.slug}/`} class="card-link">{project.title}</a></h3>
-    <p class="mt-4 max-w-[48ch] font-medium">{project.summary}</p>
-    <div class="mt-auto flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pt-10 font-mono text-sm">
-      {project.technologies.length > 0 && <p class="max-w-[36ch]"><span class="sr-only">{t.technologies}: </span>{project.technologies.join(', ')}</p>}
-      <span aria-hidden="true" class="inline-flex items-center gap-2 text-body">{t.see} <Icono name="arrowRight" class="arrow-nudge" /></span>
+  <div class="flex flex-col p-6">
+    <p class="flex flex-wrap gap-2"><Badge tono={main.tono}>{main.title}</Badge>{project.sample && <Badge>{ui.sample}</Badge>}</p>
+    <h3 class="type-h3 mt-4"><a href={`/proyectos/${project.slug}/`} class="card-link">{project.title}</a></h3>
+    <p class="mt-2 max-w-[48ch]">{project.summary}</p>
+    <div class="mt-auto pt-6">
+      {project.technologies.length > 0 && <p class="border-t border-border pt-4 text-sm text-text-muted"><span class="sr-only">{t.technologies}: </span>{project.technologies.join(', ')}</p>}
+      <span aria-hidden="true" class="mt-4 inline-flex items-center gap-2 font-mono text-sm text-text-strong">{t.see} <Icono name="arrowRight" size={18} class="arrow-nudge" /></span>
     </div>
   </div>
 </article>

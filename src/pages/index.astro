@@ -1,5 +1,6 @@
 ---
 import Aliados from '@/components/home/Aliados.astro';
+import Beneficios from '@/components/sections/Beneficios.astro';
 import EventsPreview from '@/components/home/EventsPreview.astro';
 import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
 import Frase from '@/components/home/Frase.astro';
@@ -14,11 +15,12 @@ const [settings, upcoming, past, projects, albums, sponsors] = await Promise.all
 ---
 <BaseLayout>
   <Hero event={upcoming[0] ?? past[0]} photo={albums.find(({ onHome }) => onHome)?.photos[0]} />
-  <Galapago events={past} />
   <Frase />
   <EventsPreview upcoming={upcoming} past={past.slice(0, 3)} followUrl={settings.social.meetup} />
+  <Galapago events={past} />
   <Temas />
+  <Beneficios />
   <FeaturedProjects projects={projects.slice(0, 3)} />
   <Vida albums={albums} />
-  <div class="mt-section"><Aliados sponsors={sponsors} /></div>
+  <Aliados sponsors={sponsors} />
 </BaseLayout>

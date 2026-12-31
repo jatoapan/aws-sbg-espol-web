@@ -1,5 +1,5 @@
 ---
-/** Ficha grande: silueta, título y una línea, a todo color. */
+/** Tarjeta: silueta en una ficha de color, título y una línea. */
 import Silueta from '@/components/ui/Silueta.astro';
 import type { Silueta as Nombre } from '@/lib/marca/figuras';
 import type { Tono } from '@/lib/temas';
@@ -7,8 +7,14 @@ import type { Tono } from '@/lib/temas';
 interface Props { title: string; text: string; figura: Nombre; tono: Tono }
 const { title, text, figura, tono } = Astro.props;
 ---
-<li data-tono={tono} class="a-color flex min-w-0 flex-col p-6 sm:p-8">
-  <Silueta name={figura} class="-ml-3 size-36 sm:size-44" />
-  <h3 class="type-h3 mt-auto pt-10">{title}</h3>
-  <p class="mt-2 font-medium">{text}</p>
+<li data-tono={tono} class="tarjeta flex min-w-0 flex-col p-6">
+  <span class="tile block size-16"><Silueta name={figura} class="size-full p-1" /></span>
+  <h3 class="type-h3 mt-6">{title}</h3>
+  <p class="mt-2">{text}</p>
 </li>
+
+<style>
+  .tile {
+    background: var(--tono);
+  }
+</style>

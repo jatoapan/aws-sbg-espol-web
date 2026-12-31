@@ -185,7 +185,7 @@
 @media (hover: hover) {
   .card:hover .card-link {
     text-decoration: underline;
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
 }
@@ -215,6 +215,76 @@
   --tono: #ffffff;
   --tono-hondo: #3a3a42;
 }
+/*
+ * Interior claro. `.claro` cambia los tokens de superficie y texto; `.oscuro` los devuelve en la
+ * portada, el galápago y el visor. Los valores de `.oscuro` repiten los de tokens.css.
+ */
+.claro {
+  --color-bg: var(--color-claro-bg);
+  --color-surface-1: var(--color-claro-surface-1);
+  --color-surface-2: var(--color-claro-surface-2);
+  --color-border: var(--color-claro-border);
+  --color-border-control: var(--color-claro-border-control);
+  --color-text-strong: var(--color-claro-text-strong);
+  --color-text: var(--color-claro-text);
+  --color-text-muted: var(--color-claro-text-muted);
+  --color-link: var(--color-claro-link);
+  color-scheme: light;
+  background: var(--color-surface-1);
+  color: var(--color-text);
+}
+.oscuro {
+  --color-bg: #000000;
+  --color-surface-1: #0b0b0d;
+  --color-surface-2: #16161a;
+  --color-border: #2a2a30;
+  --color-border-control: #76767f;
+  --color-text-strong: #ffffff;
+  --color-text: #d6d6dc;
+  --color-text-muted: #a3a3ad;
+  --color-link: #6ee750;
+  color-scheme: dark;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+/* El color de la pieza, aguado: encabezados, dibujos y estados al pasar el cursor. */
+[data-tono] {
+  --tinte: color-mix(in srgb, var(--tono) 17%, #fff);
+}
+[data-tono='blanco'] {
+  --tinte: #e9e9ef;
+}
+.tinte {
+  background: var(--tinte);
+}
+/* Placas del caparazón en línea fina, como fondo. */
+.trama {
+  position: relative;
+  isolation: isolate;
+}
+.trama::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--tono, #000);
+  opacity: var(--trama, 0.09);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34' fill='none' stroke='%23000'/%3E%3C/svg%3E") 0 0 / 56px 100px, linear-gradient(100deg, transparent 25%, #000);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+/* Tarjeta: blanca, con filete. */
+@utility tarjeta {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  transition: border-color var(--duration-fast) var(--ease-out);
+  @media (hover: hover) {
+    &.card:hover {
+      border-color: var(--color-text-strong);
+    }
+  }
+}
+
 /* Pieza a todo color: texto negro, también en títulos y enlaces. */
 .a-color {
   --focus-color: #000;

@@ -1,5 +1,5 @@
 /*
- * Tokens de diseño de AWS SBG ESPOL (D-28). Fuente de verdad: docs/design-brief.md.
+ * Tokens de diseño de AWS SBG ESPOL (D-28 a D-30). Fuente de verdad: docs/design-brief.md.
  *
  * Los nombres son los mismos que en la web de CIAP, que mantiene el mismo equipo: quien
  * conoce una entiende la otra. Los valores salen del logo: negro y cinco colores, cada
@@ -33,6 +33,19 @@
   --color-text-muted: #a3a3ad;
   --color-link: #6ee750;
 
+  /* El interior de las páginas va en claro (clase `.claro` en global.css). */
+  --color-negro: #000000;
+  --color-blanco: #ffffff;
+  --color-claro-bg: #ffffff;
+  --color-claro-surface-1: #f4f4f7;
+  --color-claro-surface-2: #e9e9ef;
+  --color-claro-border: #dcdce3;
+  --color-claro-border-control: #7d7d88;
+  --color-claro-text-strong: #0b0b0d;
+  --color-claro-text: #3a3a42;
+  --color-claro-text-muted: #55555f;
+  --color-claro-link: #013357;
+
   /* Colores del logo, de izquierda a derecha */
   --color-naranja: #ff6200;
   --color-naranja-hondo: #a6360d;
@@ -49,27 +62,27 @@
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --text-display: clamp(2.25rem, 1.1rem + 5.2vw, 6rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.055em;
-  --text-h1: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-display: clamp(1.875rem, 1.35rem + 2.1vw, 3.25rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.045em;
+  --text-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
   --text-h1--line-height: 1.1;
   --text-h1--letter-spacing: -0.045em;
-  --text-h2: clamp(1.75rem, 1.3rem + 2vw, 3rem);
-  --text-h2--line-height: 1.14;
-  --text-h2--letter-spacing: -0.045em;
-  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-h2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.04em;
+  --text-h3: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
   --text-h3--line-height: 1.25;
-  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
   --text-lead--line-height: 1.5;
-  --text-body: 1.0625rem;
+  --text-body: 1rem;
   --text-body--line-height: 1.6;
-  --text-sm: 0.9375rem;
+  --text-sm: 0.875rem;
   --text-sm--line-height: 1.5;
 
   /* Espacio: la escala base de Tailwind ya es de 4 px */
   --spacing-gutter: clamp(1rem, 4vw, 2.5rem);
-  --spacing-section: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --spacing-section: clamp(3rem, 2.2rem + 3vw, 5rem);
   --spacing-target: 2.75rem;
   --container-content: 84rem;
   --container-reading: 45rem;

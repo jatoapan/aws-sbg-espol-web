@@ -32,6 +32,14 @@ const PARES: Array<[string, string, number]> = [
     // El borde de un control se tiene que ver: 3:1.
     ['border-control', fondo, 3],
   ]),
+  // Interior claro: lo mismo sobre blanco y grises.
+  ...['claro-bg', 'claro-surface-1', 'claro-surface-2'].flatMap((fondo): Array<[string, string, number]> => [
+    ['claro-text-strong', fondo, 7],
+    ['claro-text', fondo, 7],
+    ['claro-text-muted', fondo, 4.5],
+    ['claro-link', fondo, 7],
+    ['claro-border-control', fondo, 3],
+  ]),
   // Texto negro sobre las piezas de color, y fechas de color sobre los paneles.
   ...VIVOS.map((c): [string, string, number] => ['bg', c, 4.5]),
   ...VIVOS.map((c): [string, string, number] => [c, 'surface-1', 4.5]),
@@ -47,6 +55,14 @@ describe('contraste de los pares de texto', () => {
 
   test('el borde suave solo separa: no se usa como único indicio de un control', () => {
     assert.ok(contraste('border', 'bg') < 3);
+  });
+
+  test('`.oscuro` repite los valores oscuros de los tokens', () => {
+    const global = readFileSync(new URL('../../src/styles/global.css', import.meta.url), 'utf8');
+    const bloque = global.match(/\n\.oscuro \{([^}]*)\}/)?.[1] ?? '';
+    const pares = [...bloque.matchAll(/--color-([\w-]+): (#\w{6})/g)];
+    assert.equal(pares.length, 9);
+    for (const [, name, valor] of pares) assert.equal(valor, color(name!));
   });
 
   test('el logo usa los mismos colores que los tokens', () => {
