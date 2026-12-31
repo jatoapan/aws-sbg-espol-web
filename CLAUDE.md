@@ -30,9 +30,12 @@ prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
 - **Datos:** páginas y componentes importan solo de `@/lib/content` (D-03). Nunca
   importes `sanity.ts` ni `mock/` desde fuera de esa carpeta.
 - **Un modelo, cuatro lugares:** al cambiar un campo, actualiza a la vez
-  `studio/schemaTypes/`, `src/lib/content/types.ts`, la consulta en `sanity.ts` y `mock/`.
+  `studio/schemas/`, `src/lib/content/types.ts`, la consulta en `sanity.ts` y `mock/`.
 - **Secciones vacías:** toda sección recibe sus datos por props y no renderiza nada
   (ni el título) si no tiene contenido.
+- **Panel:** es el mismo que el de CIAP, con diferencias mínimas (D-34). Antes de añadir un campo, prueba si cabe en la
+  descripción. Tras cambiar `studio/schemas/`, `cd studio && npm run deploy`.
+- **Textos editables** en `src/lib/i18n/textos.ts` (los usan la web y el panel); los fijos, en `es.ts`.
 - **Textos de interfaz** en español, fuera de los componentes cuando se repitan (D-10).
 - **Estilos:** solo tokens de `src/styles/tokens.css`; nada de colores sueltos.
 - **Enlaces internos** con barra final (`/eventos/`), por `trailingSlash: 'always'` (D-07).

@@ -46,8 +46,7 @@ cd studio
 npm run deploy
 ```
 
-Pide elegir un subdominio: `<algo>.sanity.studio`. Guárdalo también en
-`studio/sanity.cli.ts` (`studioHost`) para que el próximo deploy no lo vuelva a preguntar.
+Actualiza <https://aws-sbg-espol-panel.sanity.studio>. Hazlo después de cada cambio en `studio/schemas/`.
 
 ### Invitar editores
 
@@ -59,11 +58,8 @@ directiva. ⚠️ Los nombres de los roles pueden variar según el plan.
 
 En el Studio:
 
-1. **Ajustes del sitio** (arriba de todo): completa nombre, textos de la portada,
-   redes y, si lo tienen, el correo de contacto. **Los valores con `TODO` de los datos de ejemplo no se copian solos:**
-   escribe los reales aquí. "Año de la directiva actual" decide quién sale como equipo
-   actual.
-2. Carga eventos (con su tipo, ponentes y programa), equipo, noticias y aliados.
+Sigue la [guía para editores](guia-editores.md). Un orden cómodo: **Textos de la web** (ya vienen escritos), **Personas**,
+**Core Team**, **Aliados** y **Eventos**.
 
 ## 4. Conectar la web a Sanity
 
@@ -78,8 +74,8 @@ En **Amplify** → la app → **Hosting → Environment variables**:
 En local, lo mismo en `.env` (copiado de `.env.example`).
 
 Con `PUBLIC_SANITY_PROJECT_ID` definido, la web deja los datos de ejemplo y lee de
-Sanity. Si "Ajustes del sitio" no existe todavía, **el build falla a propósito** con un
-mensaje que lo dice: así no se publica una web vacía.
+Sanity. Lo que aún no se haya cargado no se muestra, y los textos sin
+editar salen con el original (`src/lib/i18n/textos.ts`).
 
 ## 5. Rebuild automático al publicar (webhook)
 
@@ -103,7 +99,7 @@ La web es estática: cada cambio en Sanity necesita un build nuevo en Amplify (D
 | URL | la URL del paso 5.1 |
 | Dataset | `production` |
 | Trigger on | Create, Update, Delete |
-| Filter | `_type in ["event", "teamMember", "news", "sponsor", "siteSettings"]` |
+| Filter | `_type in ["event", "project", "person", "board", "partner", "metrics", "texts"]` |
 | Drafts | **desmarcado** (solo lo publicado dispara un build) |
 | HTTP method | POST |
 | HTTP headers | `Content-Type: application/json` |
@@ -133,7 +129,7 @@ No está implementado: requiere la URL del webhook, que solo existe tras el paso
 
 - Agrega a la nueva directiva como miembros del proyecto en Sanity y quita a quienes
   se van.
-- Cambia "Año de la directiva actual" en Ajustes y agrega el año nuevo a cada persona
-  en **Equipo**. No borres los periodos anteriores: forman la página de directivas pasadas.
+- Crea en **Personas** a quienes entran y, en **Core Team**, una ficha con el periodo nuevo. No borres las
+  anteriores: salen en Nosotros.
 - Si la URL del webhook de Amplify se compartió con alguien que se va, bórralo y crea
   otro (5.1 y 5.2).

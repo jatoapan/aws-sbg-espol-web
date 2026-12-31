@@ -1,43 +1,45 @@
-# Guía rápida para cargar eventos (Sanity Studio)
+# Guía para editar la web de SBG ESPOL
 
-Para quien carga el contenido. Solo necesitas los campos de esta guía; **todo lo demás puedes
-dejarlo vacío**. Pulsa siempre **Publish** al terminar: un borrador no llega a la web.
+No hace falta saber programar. Todo se hace desde el panel, en el navegador.
 
-## Evento (propio, pasado o próximo)
+## Lo básico
 
-Menú **Eventos** → **+**. Los campos con círculo rojo son obligatorios.
+1. Entra en <https://aws-sbg-espol-panel.sanity.studio> con tu cuenta, siempre con el mismo método de acceso.
+2. Elige una sección en el menú de la izquierda.
+3. Pulsa **+** para crear una ficha o haz clic en una para cambiarla.
+4. Pulsa **Publicar**. Mientras no publiques, nadie ve el cambio.
 
-| Campo | Qué poner |
-|---|---|
-| **Título** | Nombre del evento. |
-| **Dirección (URL)** | Pulsa **Generate**. |
-| **Inicio** | Fecha y hora (hora de Guayaquil). Si es futura, sale como «Próximo evento». |
-| **Resumen** | 1 o 2 frases (máx. 220 caracteres). |
-| **Modalidad** | Presencial, Virtual o Híbrido. |
-| **Tipo de evento** | Taller, Charla, Hackathon, Meetup, Evento externo u Otro. |
+Lo que dice «(opcional)» se puede dejar vacío. Si falta algo obligatorio, el panel lo marca y no deja publicar.
 
-Opcionales que suman mucho:
-- **Fin:** hora de término.
-- **Lugar → Nombre:** dónde fue o será.
-- **Enlace de inscripción:** la URL del evento en Meetup.
-- **Portada** (pestaña *Fotos*): una foto real del evento (con Texto alternativo que la describa).
-- **Galería** (pestaña *Fotos*): más fotos. Solo con autorización de quienes aparecen.
-- **Material** (pestaña *Fotos*, después del evento): grabación, diapositivas, código o guía. Sale en la biblioteca. Comprueba cada enlace sin tu sesión abierta.
-- **Ponentes:** si hubo charla o taller con ponente (nombre y rol).
+## Qué hago si quiero…
 
-Déjalo vacío: Descripción larga, Temas, Asistentes, Programa, Aliados, Quién lo organiza (salvo evento externo), «Es un evento clave» (solo para los 3 o 4 más importantes del año).
+| Quiero | Voy a |
+| :-- | :-- |
+| Anunciar un evento | **Eventos** → **Próximos** → + |
+| Decir quién da la charla | La **Descripción** del evento: «Con Ana Pérez, AWS Community Builder.» |
+| Compartir la grabación o las diapositivas | La **Descripción** del evento: pega el enlace y la web lo hace pulsable |
+| Subir las fotos de un evento que ya pasó | **Eventos** → **Pasados**, abrirlo y arrastrarlas a «Galería de fotos» |
+| Contar un evento de otra comunidad al que fuimos | **Eventos** → +, con la categoría «Evento externo» |
+| Mostrar un proyecto | **Proyectos** → + |
+| Cambiar el Core Team | Primero cada integrante en **Personas**; luego **Core Team** → +, con el periodo y los cargos |
+| Añadir el logo de un aliado | **Aliados** → + |
+| Actualizar los números | **La comunidad en cifras** |
+| Cambiar una frase, las preguntas frecuentes, el correo o las redes | **Textos de la web**, en la página que corresponda |
 
-### Evento al que fuimos como invitados
-Igual que arriba, con **Tipo de evento = Evento externo** y **Quién lo organiza** = nombre de la organización.
+## Lo que la web hace sola
 
-### Eventos pasados (carga masiva)
-Con tantos eventos, no los llenes todos a fondo. Mínimo por evento: **Título, Dirección (Generate), Inicio, Resumen, Modalidad, Tipo**. Las fotos se pueden agregar después. Para ir rápido, **duplica** un evento (menú **⋯** → **Duplicate**) y cambia solo lo que difiere.
+- Pasa un evento a la biblioteca cuando termina. No lo borres.
+- Cuenta los eventos realizados y las personas del Core Team.
+- Arma la galería y las fotos de la portada con las de los eventos.
+- Muestra primero el Core Team más reciente. No borres los anteriores.
+- Dibuja una figura donde falta una imagen.
+- Si borras un texto de **Textos de la web**, vuelve el original.
+- Oculta Proyectos y Galería mientras no tengan contenido.
 
-## Noticias
+## Cuidados
 
-La web ya no tiene esa sección. Un encuentro al que fuimos se carga como **evento externo**; los anuncios van en Meetup, WhatsApp e Instagram.
-
-## Reglas rápidas
-- **Fotos de personas:** solo con su autorización.
-- **Publish** siempre; la web se actualiza sola en unos minutos.
-- Si un campo sale en rojo, falta algo obligatorio.
+- Si cambias el nombre de un evento o de un proyecto, cambia también su dirección web, y los enlaces que ya compartiste dejan de funcionar.
+- En «Lugar» escribe «En línea», no el enlace de la reunión: la página es pública.
+- Sube fotos y nombres de personas solo con su permiso, y logos que la comunidad pueda usar.
+- Comprueba que los enlaces a grabaciones o diapositivas se abran sin tu sesión.
+- Si te equivocas, abre la ficha y recupera una versión anterior desde su historial.

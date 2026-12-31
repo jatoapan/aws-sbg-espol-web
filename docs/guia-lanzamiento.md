@@ -63,36 +63,16 @@ npm run dev
 
 Abre <http://localhost:3333>, inicia sesión con la cuenta del grupo.
 
-✅ Terminaste cuando ves el panel con: **Ajustes del sitio, Eventos, Proyectos, Noticias, Equipo, Aliados y sponsors**.
+✅ Terminaste cuando ves el panel con: **Eventos, Proyectos, Personas, Core Team, Aliados, La comunidad en cifras y Textos de la web**.
 
-### A3. Cargar el contenido (en este orden)
+### A3. Cargar el contenido
 
-El orden importa: el build **falla a propósito** si «Ajustes del sitio» no existe o le faltan
-campos obligatorios, para no publicar una web vacía.
+Sigue la [guía para editores](guia-editores.md). Un orden cómodo:
 
-1. **Ajustes del sitio** (primero, es un documento único). Completa **todas** las pestañas:
-   - *General*: nombre del grupo, nombre corto, universidad, ciudad, año de fundación (2026),
-     descripción para buscadores (máx. 160 caracteres), **año de la directiva actual** (2026:
-     decide quién sale como Core Team actual) e imagen al compartir (opcional: sin ella se usa
-     la del sitio).
-   - *Portada*: antetítulo, título, bajada, botones; las 4 fichas «Qué hacemos»; «Quiénes
-     somos» con sus cifras; preguntas frecuentes; texto de «Únete».
-   - *Redes y contacto*: Meetup, WhatsApp, Instagram, LinkedIn. El correo déjalo vacío si no
-     hay. Los textos de los datos de ejemplo (`src/lib/content/mock/`) **no se copian solos**:
-     escríbelos aquí y cámbialos por los reales.
-   Pulsa **Publish** (⚠️ no basta con guardar: un borrador no llega a la web).
-2. **Equipo**: una persona por documento, con su foto (solo con su autorización), carrera,
-   enlaces (LinkedIn) y, en «Directivas», el año (2026), el cargo y el orden en que sale.
-3. **Aliados y sponsors**: nombre, tipo, logo, enlace y orden.
-4. **Eventos**: lo más importante. Para cada uno: título, fecha de inicio, resumen, modalidad,
-   **tipo de evento** (Taller, Charla, Hackathon, Meetup, Evento externo u Otro), lugar,
-   enlace de inscripción (el de Meetup) y portada.
-   - Una sola charla o taller con ponente: usa **Ponentes**.
-   - Varias presentaciones (p. ej. un hackathon con charlas): usa **Programa**.
-   - Evento en el que participamos como invitados: tipo **Evento externo** + «Quién lo organiza».
-   - Para que sus fotos salgan en la portada: súbelas a la **galería** y deja marcado
-     «Mostrar fotos en la portada».
-5. **Noticias** (opcional al principio).
+1. **Textos de la web**: ya vienen escritos; revisa las redes y, si hay, el correo.
+2. **Personas** y después **Core Team**, con el periodo y los cargos.
+3. **Aliados** y **La comunidad en cifras**.
+4. **Eventos**.
 
 ✅ Terminaste cuando todo lo anterior está en estado **Published**.
 
@@ -116,9 +96,7 @@ npm run build
 npm run preview
 ```
 
-✅ Terminaste cuando la web muestra **tu** contenido y no el de ejemplo. Si el build termina
-con un error que dice «Faltan campos obligatorios en "Ajustes del sitio"», el mensaje te dice
-cuáles: complétalos en el Studio, publica y repite.
+✅ Terminaste cuando la web muestra **tu** contenido y no el de ejemplo.
 
 Lo más común si algo sale mal: contenido sin **Publish**, un Project ID mal copiado, o un
 campo obligatorio vacío.
@@ -205,7 +183,7 @@ Lanza el build. Tarda unos minutos.
 | URL | la del paso 1 |
 | Dataset | `production` |
 | Trigger on | Create, Update, Delete |
-| Filter | `_type in ["event", "teamMember", "news", "sponsor", "siteSettings"]` |
+| Filter | `_type in ["event", "project", "person", "board", "partner", "metrics", "texts"]` |
 | Drafts | **desmarcado** |
 | HTTP method | POST |
 | HTTP headers | `Content-Type: application/json` |
@@ -227,7 +205,7 @@ que crear donde esté registrado el dominio. Cuando el dominio funcione:
 ## Lista final antes de avisar «ya está»
 
 - [ ] La web publicada muestra el contenido real, no el de ejemplo.
-- [ ] «Ajustes del sitio», equipo (con LinkedIn), aliados y al menos el próximo evento están publicados.
+- [ ] Textos, Core Team (con LinkedIn), aliados y al menos el próximo evento están publicados.
 - [ ] Probé el menú, el botón de WhatsApp y los enlaces de redes **en un teléfono real**.
 - [ ] Un editor (no yo) pudo entrar al Studio y publicar un cambio, y la web se actualizó sola.
 - [ ] `SITE_URL` es el dominio definitivo; compartí un enlace por WhatsApp y se ve la tarjeta.

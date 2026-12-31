@@ -532,3 +532,25 @@ Los textos decían «el grupo» o «grupo estudiantil». Además, Noticias tení
 https://www.awsugecuador.com/aws-community-day/). La noticia original sigue guardada en Sanity, pero la web no la
 lee. También se cargaron en Sanity los ponentes de los seis eventos, con su permiso, y se corrigió la fecha de
 Kirologo (16 de diciembre).
+
+## D-34 · El mismo panel que CIAP
+_Fecha: 2026-12-31 · Estado: vigente. Reemplaza el modelo de contenido anterior; ajusta D-03, D-10 y D-31_
+
+**Contexto.** CIAP y esta comunidad los llevan personas cercanas. El panel tenía muchos campos que nadie llenaba y
+otro orden. Se pidió que fuera una copia del de CIAP, aunque hubiera que quitar campos con datos.
+
+**Decisión.**
+- **Panel:** Eventos (próximos y pasados), Proyectos, Personas, Core Team, Aliados, «La comunidad en cifras» y «Textos
+  de la web». Está en español y sin las funciones de Sanity que no se usan.
+- **Diferencias con CIAP:** categorías de evento y áreas propias; sin Convocatoria (se entra todo el año); sin «vínculo»
+  en Personas (no hay página de miembros); el periodo admite un solo año; preguntas frecuentes y tarjetas en los textos.
+- **Evento:** los mismos campos que CIAP. Ponentes y material van en la descripción, cuyos enlaces la web hace pulsables.
+- **Fuera:** dirección escrita a mano, idioma, modalidad, organizador, programa, texto largo, etiquetas, asistentes,
+  hitos, aliados por evento, Noticias y Ajustes del sitio.
+- **Direcciones** calculadas desde el título (`slugs.ts`). **Textos** originales en `src/lib/i18n/textos.ts`, que usan la
+  web y el panel. Nombre y fecha de inicio, en `src/lib/site.ts`.
+
+**Consecuencias.** Los datos se migraron ese día. Lo anterior está en `respaldo-sanity/` (fuera de git), incluidas las
+descripciones largas, que también siguen en Meetup. Se corrigieron horas y lugares con los de Meetup: Open Source 101
+empezó a las 9:00, no a las 10:30. Dos eventos cambian de dirección. Las ramas anteriores a esta no compilan con los
+datos nuevos.
