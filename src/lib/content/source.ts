@@ -2,7 +2,6 @@ import type {
   Event,
   EventSummary,
   Lang,
-  NewsPost,
   NewsSummary,
   Project,
   SiteSettings,
@@ -23,7 +22,6 @@ export interface ContentSource {
   /** Eventos completos con galería, para armar la galería de la portada. */
   listEventsWithGallery(lang: Lang): Promise<Event[]>;
   listNews(lang: Lang): Promise<NewsSummary[]>;
-  getNewsPost(slug: string, lang: Lang): Promise<NewsPost | undefined>;
   listTeamMembers(lang: Lang): Promise<TeamMember[]>;
   listSponsors(lang: Lang): Promise<Sponsor[]>;
   listProjects(lang: Lang): Promise<Project[]>;

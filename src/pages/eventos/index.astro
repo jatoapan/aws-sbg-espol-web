@@ -24,7 +24,7 @@ const filtros = [
   // Solo ayuda si separa unos de otros.
   ...(conMaterial && conMaterial < past.length ? [{ value: 'material', label: b.withMaterial }] : []),
 ];
-const bySlug = new Map(albums.filter(({ kind }) => kind !== 'noticia').map((album) => [album.slug, album]));
+const bySlug = new Map(albums.map((album) => [album.slug, album]));
 const shown = past.flatMap(({ slug }) => bySlug.get(slug) ?? []);
 ---
 <BaseLayout title={t.page} description={t.lead}>

@@ -1,7 +1,7 @@
 /**
  * Textos fijos de la interfaz, en español (D-10).
  *
- * Los textos que editan las personas del grupo viven en Sanity. Aquí van los que fijan el
+ * Los textos que editan las personas del equipo viven en Sanity. Aquí van los que fijan el
  * diseño: navegación, títulos, invitaciones. Para agregar inglés: copiar este archivo a
  * `en.ts`, traducirlo y elegir uno según `Lang`.
  */
@@ -19,18 +19,16 @@ export const ui = {
 
   footer: {
     phrase: 'Estudiantes de ESPOL que aprenden la nube construyendo. Nos encuentras en Guayaquil y en línea.',
-    group: 'El grupo',
-    activity: 'Actividad',
     place: 'Dónde estamos',
     notOfficial:
-      'Este sitio lo mantiene el grupo estudiantil y no es un sitio oficial de AWS. «AWS» y «Amazon Web Services» son marcas de Amazon.com, Inc. o sus filiales.',
+      'Somos una comunidad de estudiantes del programa AWS Student Builder Groups, no un club de ESPOL. Este sitio no es oficial de AWS ni de la universidad. «AWS» y «Amazon Web Services» son marcas de Amazon.com, Inc. o sus filiales.',
   },
 
   home: {
     next: 'Próximo evento',
     lastOne: 'Último evento',
     shell: 'Nuestro galápago crece con cada evento',
-    shellText: 'El galápago es símbolo de ESPOL desde 1974. El del grupo suma una ficha a su caparazón por cada evento que hacemos.',
+    shellText: 'El galápago es símbolo de ESPOL desde 1974. El nuestro suma una ficha a su caparazón por cada evento que hacemos.',
     shellCount: (n: number) => (n === 1 ? 'ficha hasta hoy' : 'fichas hasta hoy'),
     shellHint: 'Cada ficha lleva a su evento.',
     what: 'Qué hacemos',
@@ -58,11 +56,11 @@ export const ui = {
     library: 'Ver la biblioteca',
     projects: 'Lo que construimos',
     allProjects: 'Ver todos los proyectos',
-    metrics: 'El grupo en cifras',
+    metrics: 'La comunidad en cifras',
     eventsDone: (n: number) => (n === 1 ? 'evento realizado' : 'eventos realizados'),
-    closingTitle: 'Tu primera placa es entrar al grupo',
+    closingTitle: 'Tu primera placa es entrar a la comunidad',
     closingText: 'Está abierto todo el año, para cualquier carrera y semestre.',
-    closingAction: 'Unirme al grupo',
+    closingAction: 'Unirme a la comunidad',
   },
 
   learn: {
@@ -80,7 +78,7 @@ export const ui = {
     topicStart: 'Por dónde empezar',
     topicsLead: 'Son los temas de nuestras charlas y talleres. Puedes empezar por cualquiera.',
     together: 'Lo que hacemos juntos',
-    source: 'Son beneficios de AWS, no del grupo, y pueden cambiar.',
+    source: 'Son beneficios de AWS, no de nuestra comunidad, y pueden cambiar.',
     perks: {
       page: 'Beneficios',
       title: 'Lo que AWS te da por ser estudiante',
@@ -102,7 +100,7 @@ export const ui = {
     exams: {
       page: 'Certificaciones',
       title: 'Tu primera certificación',
-      lead: 'Una certificación de AWS demuestra lo que sabes con un examen oficial. No es obligatoria para participar en el grupo.',
+      lead: 'Una certificación de AWS demuestra lo que sabes con un examen oficial. No es obligatoria para participar en la comunidad.',
       first: 'Elige una para empezar',
       firstText: 'Las dos son de nivel inicial. No hace falta rendir ambas.',
       later: 'Cuando quieras más',
@@ -118,7 +116,7 @@ export const ui = {
       prepareText: 'Es el plan de cuatro pasos que propone AWS en Skill Builder.',
       source: 'Los datos de cada examen son de AWS y pueden cambiar.',
       closingTitle: 'Estudia con más gente',
-      closingText: 'En el grupo nos apoyamos para preparar los exámenes.',
+      closingText: 'En la comunidad nos apoyamos para preparar los exámenes.',
       closingAction: 'Ver los próximos eventos',
     },
   },
@@ -126,13 +124,14 @@ export const ui = {
   about: {
     page: 'Nosotros',
     history: 'Nuestra historia, evento a evento',
-    founded: 'Nace el grupo',
+    historyLead: 'Somos una comunidad de estudiantes dentro de AWS Student Builder Groups, un programa externo a ESPOL. No somos un club de la universidad.',
+    founded: 'Nace la comunidad',
     foundedText: 'Estudiantes de ESPOL se suman al programa AWS Student Builder Groups.',
     next: 'Lo que sigue',
     network: 'La comunidad AWS en Ecuador',
-    networkText: 'Otros grupos de estudiantes y profesionales del país. Cada nombre lleva a su página en Meetup.',
+    networkText: 'Otras comunidades de estudiantes y profesionales del país. Cada nombre lleva a su página en Meetup.',
     team: 'Quiénes lo organizan',
-    join: 'Unirme al grupo',
+    join: 'Unirme a la comunidad',
   },
 
   team: {
@@ -146,7 +145,7 @@ export const ui = {
 
   projects: {
     page: 'Proyectos',
-    title: 'Proyectos del grupo',
+    title: 'Proyectos de la comunidad',
     lead: 'Cada uno parte de un problema concreto. Aquí ves cómo se resolvió y quiénes lo hicieron.',
     filter: 'Tema',
     list: 'Catálogo',
@@ -216,7 +215,7 @@ export const ui = {
 
   gallery: {
     page: 'Galería',
-    title: 'Galería del grupo',
+    title: 'Galería de la comunidad',
     lead: 'Fotos de los eventos que organizamos y de los que visitamos.',
     albums: 'Álbumes',
     kind: 'Tipo',
@@ -244,13 +243,14 @@ export const ui = {
     channelText: {
       meetup: 'Fechas e inscripción a cada evento.',
       whatsapp: 'La comunidad: avisos, dudas y conversación.',
-      instagram: 'Fotos y novedades del grupo.',
+      instagram: 'Fotos y novedades.',
       linkedin: 'Novedades y contactos profesionales.',
       github: 'Repositorios y material de los talleres.',
     },
     faq: 'Preguntas frecuentes',
     /** Se suman a las de Ajustes del sitio (Sanity). Solo lo que se puede comprobar en la propia web. */
     moreFaq: [
+      { question: '¿Son un club de ESPOL?', answer: 'No. Somos una comunidad de estudiantes de ESPOL dentro de AWS Student Builder Groups, un programa externo a la universidad.' },
       { question: '¿Los eventos son presenciales o en línea?', answer: 'Hay de los dos tipos. Cada evento dice su modalidad, y te inscribes desde su página en Meetup.' },
       { question: 'Me perdí una charla, ¿dónde la busco?', answer: 'En la biblioteca de Eventos están todas las anteriores, con su resumen y su material cuando lo hay.' },
       { question: '¿Necesito una cuenta de AWS o una tarjeta?', answer: 'Para empezar, no. Los cursos y talleres gratuitos de AWS se hacen con un Builder ID y sin tarjeta. En «Aprende» está el paso a paso.' },
@@ -285,19 +285,9 @@ export const ui = {
       { title: 'Espacios y recursos', text: 'Aulas, herramientas o patrocinio para que un evento sea posible.' },
     ],
     partners: 'Con quién trabajamos',
-    partnersLead: 'Organizaciones que apoyan al grupo.',
+    partnersLead: 'Organizaciones cercanas a nuestra comunidad.',
     closingTitle: '¿Tienes una colaboración en mente?',
     closingText: 'Cuéntanos la idea. Lo que aporta cada parte se acuerda en conjunto.',
-  },
-
-  news: {
-    page: 'Noticias',
-    title: 'Noticias del grupo',
-    lead: 'Anuncios y encuentros en los que participamos.',
-    none: 'Todavía no hay noticias publicadas',
-    back: 'Noticias',
-    read: 'Leer la noticia',
-    related: 'Sobre el evento',
   },
 
   notFound: {
@@ -314,7 +304,7 @@ export const ui = {
     prev: 'Foto anterior',
     next: 'Foto siguiente',
     position: 'Foto {n} de {total}',
-    placeholder: 'Foto ilustrativa, no es del grupo.',
+    placeholder: 'Foto ilustrativa, no es de la comunidad.',
   },
 
   social: {

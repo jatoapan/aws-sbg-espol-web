@@ -10,7 +10,6 @@ import type { ContentSource } from './source';
 import type {
   Event,
   EventSummary,
-  NewsPost,
   NewsSummary,
   Project,
   SiteSettings,
@@ -60,7 +59,6 @@ export function createSanitySource(projectId: string, dataset: string): ContentS
     getEvent: (slug, lang) => fetch<Event | undefined>(QUERIES.event, { slug, lang }),
     listEventsWithGallery: (lang) => fetch<Event[]>(QUERIES.eventsWithGallery, { lang }),
     listNews: (lang) => fetch<NewsSummary[]>(QUERIES.news, { lang }),
-    getNewsPost: (slug, lang) => fetch<NewsPost | undefined>(QUERIES.newsPost, { slug, lang }),
     listTeamMembers: (lang) => fetch<TeamMember[]>(QUERIES.teamMembers, { lang }),
     listSponsors: (lang) => fetch<Sponsor[]>(QUERIES.sponsors, { lang }),
     listProjects: (lang) => fetch<Project[]>(QUERIES.projects, { lang }),
@@ -108,7 +106,6 @@ const SPONSOR = `{${SPONSOR_SUMMARY_FIELDS},
   "order": coalesce(order, 10)
 }`;
 
-const EVENT_LINK = `{ title, "slug": slug.current, startsAt }`;
 
 const EVENT_SUMMARY_FIELDS = `
   _id,
@@ -140,19 +137,14 @@ const EVENT = `{${EVENT_SUMMARY_FIELDS},
   "partners": coalesce(partners[]->{${SPONSOR_SUMMARY_FIELDS}}, [])
 }`;
 
-const NEWS_SUMMARY_FIELDS = `
+const NEWS_SUMMARY = `{
   _id,
   "lang": coalesce(language, "es"),
   title,
   "slug": slug.current,
   publishedAt,
   excerpt,
-  "coverImage": coverImage${IMAGE}`;
-const NEWS_SUMMARY = `{${NEWS_SUMMARY_FIELDS}}`;
-
-const NEWS = `{${NEWS_SUMMARY_FIELDS},
-  "body": coalesce(body${RICH_TEXT}, []),
-  "relatedEvent": relatedEvent->${EVENT_LINK}
+  "coverImage": coverImage${IMAGE}
 }`;
 
 const TEAM_MEMBER = `{
@@ -214,7 +206,6 @@ export const QUERIES = {
   event: `*[_type == "event" && ${LANG} && slug.current == $slug][0] ${EVENT}`,
   eventsWithGallery: `*[_type == "event" && ${LANG} && count(gallery) > 0] | order(startsAt desc) ${EVENT}`,
   news: `*[_type == "news" && ${LANG}] | order(publishedAt desc) ${NEWS_SUMMARY}`,
-  newsPost: `*[_type == "news" && ${LANG} && slug.current == $slug][0] ${NEWS}`,
   teamMembers: `*[_type == "teamMember" && ${LANG}] | order(name asc) ${TEAM_MEMBER}`,
   projects: `*[_type == "project" && ${LANG}] | order(date desc) ${PROJECT}`,
   sponsors: `*[_type == "sponsor" && ${LANG}] | order(order asc, name asc) ${SPONSOR}`,

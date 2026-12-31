@@ -12,7 +12,7 @@ import { describe, test } from 'node:test';
 import { evaluate, parse } from 'groq-js';
 import { QUERIES } from '../../src/lib/content/sanity';
 import { mockSource } from '../../src/lib/content/mock';
-import type { Event, EventSummary, NewsPost, Project, SiteSettings, Sponsor, TeamMember } from '../../src/lib/content/types';
+import type { Event, EventSummary, NewsSummary, Project, SiteSettings, Sponsor, TeamMember } from '../../src/lib/content/types';
 
 // --- Documentos crudos, como los guarda Sanity ------------------------------
 
@@ -189,10 +189,8 @@ describe('consultas GROQ', () => {
       slug: 'noticia',
       publishedAt: '2026-05-02T10:00:00Z',
       excerpt: 'E',
-      body: [],
-      relatedEvent: { title: 'Evento', slug: 'evento', startsAt: '2026-05-01T22:00:00Z' },
-    } satisfies NewsPost;
-    assert.deepEqual(await run(QUERIES.newsPost, { slug: 'noticia' }), expected);
+    } satisfies NewsSummary;
+    assert.deepEqual(await run(QUERIES.news), [expected]);
   });
 
   test('miembro del equipo con valores por defecto', async () => {
@@ -250,7 +248,6 @@ describe('datos de ejemplo', () => {
   test('los slugs son únicos por tipo', async () => {
     const groups = [
       await mockSource.listEvents('es'),
-      await mockSource.listNews('es'),
       await mockSource.listTeamMembers('es'),
       await mockSource.listSponsors('es'),
       await mockSource.listProjects('es'),

@@ -16,7 +16,7 @@ export const AWS = {
 /** Seis pasos: uno por placa del caparazón de `Avance.astro`. El `id` guarda el avance: no cambiarlo. */
 export interface Paso { id: string; title: string; text: string; action: string; href: string; tono: Tono }
 export const pasos = (entrada = '/unete/'): Paso[] => [
-  { id: 'grupo', title: 'Entra al grupo', text: 'Preséntate y cuenta qué estudias. Ahí avisamos cada fecha.', action: 'Ir a la comunidad', href: entrada, tono: 'verde' },
+  { id: 'grupo', title: 'Entra a la comunidad', text: 'Preséntate y cuenta qué estudias. Ahí avisamos cada fecha.', action: 'Abrir el canal', href: entrada, tono: 'verde' },
   { id: 'beneficios', title: 'Activa tus beneficios de estudiante', text: 'Con tu correo de ESPOL, AWS te da un año de cursos y laboratorios.', action: 'Ver cómo activarlos', href: '/aprende/beneficios/', tono: 'azul' },
   { id: 'curso', title: 'Termina tu primer curso', text: 'Cloud Practitioner Essentials explica la nube desde lo básico.', action: 'Abrir Skill Builder', href: AWS.skillBuilder, tono: 'naranja' },
   { id: 'taller', title: 'Ven a un evento', text: 'Trae tus dudas del curso. No necesitas experiencia previa.', action: 'Ver los eventos', href: '/eventos/', tono: 'violeta' },

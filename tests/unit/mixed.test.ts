@@ -13,7 +13,6 @@ const sanityVacia: ContentSource = {
   getEvent: async () => undefined,
   listEventsWithGallery: async () => [],
   listNews: async () => [],
-  getNewsPost: async () => undefined,
   listSponsors: async () => [],
   getSiteSettings: async () => {
     throw new Error('sin ajustes');
@@ -32,7 +31,6 @@ describe('fuente mixta (solo desarrollo)', () => {
 
   test('usa los datos de ejemplo donde Sanity está vacío o falla', async () => {
     assert.ok((await mixta.listEvents('es')).length > 0);
-    assert.ok((await mixta.listNews('es')).length > 0);
     assert.ok((await mixta.listSponsors('es')).length > 0);
     assert.ok((await mixta.getSiteSettings('es')).name);
     const [first] = await mixta.listEvents('es');

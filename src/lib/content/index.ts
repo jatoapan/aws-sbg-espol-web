@@ -16,7 +16,6 @@ import type {
   EventSummary,
   ImageRef,
   Lang,
-  NewsPost,
   NewsSummary,
   Project,
   SiteSettings,
@@ -106,12 +105,11 @@ export async function getMilestones(lang: Lang = DEFAULT_LANG): Promise<EventSum
 // Fotos
 // ---------------------------------------------------------------------------
 
-/** Las fotos de un evento o de una noticia en la galería. */
+/** Las fotos de un evento en la galería. */
 export interface Album {
   slug: string;
   title: string;
-  /** Tipo de evento, o `noticia`. */
-  kind: EventKind | 'noticia';
+  kind: EventKind;
   date: string;
   photos: ImageRef[];
   /** Con `false`, sus fotos no salen en la portada. */
@@ -122,7 +120,7 @@ export interface Album {
 
 /**
  * La galería se arma sola (D-27): un álbum por evento con fotos y otro por noticia con
- * imagen. Las portadas de los eventos no cuentan: suelen ser afiches, no fotos.
+ * imagen, que se trata como evento externo: la web ya no tiene Noticias (D-33) y lo que queda en Sanity pasa a eventos. Las portadas de los eventos no cuentan: suelen ser afiches, no fotos.
  */
 export async function getAlbums(lang: Lang = DEFAULT_LANG): Promise<Album[]> {
   const [withPhotos, news] = await Promise.all([
@@ -131,7 +129,7 @@ export async function getAlbums(lang: Lang = DEFAULT_LANG): Promise<Album[]> {
   ]);
   const events = withPhotos.map((e): Album => ({ slug: e.slug, title: e.title, kind: e.kind, date: e.startsAt, photos: e.gallery, onHome: e.showOnHome, href: `/eventos/${e.slug}/` }));
   const posts = news.flatMap((n): Album[] =>
-    n.coverImage ? [{ slug: n.slug, title: n.title, kind: 'noticia', date: n.publishedAt, photos: [n.coverImage], onHome: true, href: `/noticias/${n.slug}/` }] : [],
+    n.coverImage ? [{ slug: n.slug, title: n.title, kind: 'externo', date: n.publishedAt, photos: [n.coverImage], onHome: true, href: `/galeria/#${n.slug}` }] : [],
   );
   return [...events, ...posts].sort((a, b) => b.date.localeCompare(a.date));
 }
@@ -154,10 +152,6 @@ export async function getNews(limit?: number, lang: Lang = DEFAULT_LANG): Promis
   const news = await once(`news:${lang}`, () => source.listNews(lang));
   const sorted = [...news].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return limit ? sorted.slice(0, limit) : sorted;
-}
-
-export function getNewsPost(slug: string, lang: Lang = DEFAULT_LANG): Promise<NewsPost | undefined> {
-  return once(`newsPost:${lang}:${slug}`, () => source.getNewsPost(slug, lang));
 }
 
 // ---------------------------------------------------------------------------

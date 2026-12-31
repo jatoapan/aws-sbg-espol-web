@@ -35,18 +35,17 @@ const porSlug = new Map(temas.map((tema) => [tema.slug, tema]));
 export const temaDe = (slug: TemaSlug | undefined): Tema => (slug && porSlug.get(slug)) || temas[0]!;
 
 /** Color y figura de cada tipo de evento. */
-export const tipoDeEvento: Record<EventKind | 'noticia', { label: string; tono: Tono; figura: Silueta }> = {
+export const tipoDeEvento: Record<EventKind, { label: string; tono: Tono; figura: Silueta }> = {
   taller: { label: 'Taller', tono: 'verde', figura: 'portatil' },
   charla: { label: 'Charla', tono: 'azul', figura: 'microfono' },
   hackathon: { label: 'Hackathon', tono: 'violeta', figura: 'cohete' },
   meetup: { label: 'Meetup', tono: 'rosa', figura: 'mensaje' },
   externo: { label: 'Evento externo', tono: 'naranja', figura: 'boleto' },
   otro: { label: 'Evento', tono: 'azul', figura: 'calendario' },
-  noticia: { label: 'Noticia', tono: 'naranja', figura: 'megafono' },
 };
 
 /** Solo los tipos que tienen algo que mostrar, en su orden habitual. */
-export const tiposUsados = (items: { kind: EventKind | 'noticia' }[]) =>
-  (Object.keys(tipoDeEvento) as (EventKind | 'noticia')[])
+export const tiposUsados = (items: { kind: EventKind }[]) =>
+  (Object.keys(tipoDeEvento) as EventKind[])
     .filter((kind) => items.some((item) => item.kind === kind))
     .map((kind) => ({ value: kind, label: tipoDeEvento[kind].label }));

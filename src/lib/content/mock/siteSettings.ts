@@ -13,7 +13,7 @@ export const siteSettings: SiteSettings = {
   city: 'Guayaquil',
   foundedYear: 2026,
   description:
-    'Grupo estudiantil de ESPOL que aprende AWS construyendo: talleres prácticos, charlas y proyectos en la nube en Guayaquil.',
+    'Comunidad de estudiantes de ESPOL que aprende AWS construyendo: talleres prácticos, charlas y proyectos en la nube en Guayaquil.',
     social: {
     meetup: 'https://www.meetup.com/aws-sbg-at-polytech-college-of-the-coast-campus-prosperina/',
     whatsapp: 'https://chat.whatsapp.com/Ek8cwkm5bzTHfHSKfUXvAg',
@@ -25,7 +25,7 @@ export const siteSettings: SiteSettings = {
     eyebrow: 'Comunidad de estudiantes politécnicos',
     title: 'Aprendemos la nube construyendo',
     lead: 'Estudiantes politécnicos apasionados por el Cloud Computing. Colaboramos, aprendemos y nos apoyamos para llegar más lejos en equipo.',
-    primaryCta: { label: 'Únete al grupo', url: '/unete/' },
+    primaryCta: { label: 'Únete a la comunidad', url: '/unete/' },
     secondaryCta: { label: 'Ver eventos', url: '/eventos/' },
   },
   pillars: [

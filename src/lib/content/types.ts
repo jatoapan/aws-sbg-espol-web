@@ -202,7 +202,7 @@ export interface TeamGeneration {
 }
 
 // ---------------------------------------------------------------------------
-// Noticias
+// Noticias (sin página propia desde D-33: solo dan foto a la galería e hitos a la historia)
 // ---------------------------------------------------------------------------
 
 export interface NewsSummary {
@@ -213,11 +213,6 @@ export interface NewsSummary {
   publishedAt: IsoDateTime;
   excerpt: string;
   coverImage?: ImageRef;
-}
-
-export interface NewsPost extends NewsSummary {
-  body: RichText;
-  relatedEvent?: Pick<EventSummary, 'title' | 'slug' | 'startsAt'>;
 }
 
 // ---------------------------------------------------------------------------

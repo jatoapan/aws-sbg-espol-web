@@ -1,5 +1,5 @@
 ---
-/** El grupo en una sola página: qué hace, su historia por eventos y quiénes lo organizan. */
+/** La comunidad en una sola página: qué hace, su historia por eventos y quiénes lo organizan. */
 import Cierre from '@/components/sections/Cierre.astro';
 import Cifras from '@/components/sections/Cifras.astro';
 import EquipoGrid from '@/components/sections/EquipoGrid.astro';
@@ -28,7 +28,7 @@ const mes = (iso: string) => `${monthShort(iso)} ${yearOf(iso)}`;
 const MAXIMO = 8;
 const vivido = [
   ...hechos(past).map((e) => ({ date: e.startsAt, title: e.title, text: e.milestoneLabel ?? e.summary, href: `/eventos/${e.slug}/`, image: e.coverImage })),
-  ...news.map((n) => ({ date: n.publishedAt, title: n.title, text: n.excerpt, href: `/noticias/${n.slug}/`, image: n.coverImage })),
+  ...news.map((n) => ({ date: n.publishedAt, title: n.title, text: n.excerpt, image: n.coverImage })),
 ].sort((a, b) => a.date.localeCompare(b.date)).slice(-MAXIMO);
 const historia: Entrada[] = [
   ...(foundedYear ? [{ period: String(foundedYear), title: t.founded, text: t.foundedText }] : []),
@@ -44,6 +44,7 @@ const placas = fichas('historia', historia.length);
   {historia.length > 1 && (
     <section aria-labelledby="historia" class="px-gutter py-section">
       <h2 id="historia" class="type-display">{t.history}</h2>
+      <p class="mt-3 max-w-[60ch] text-lead">{t.historyLead}</p>
       <ol class="log mt-10" role="list">
         {historia.map(({ period, title, text, href, image }, i) => (
           <li class="entry card relative">
