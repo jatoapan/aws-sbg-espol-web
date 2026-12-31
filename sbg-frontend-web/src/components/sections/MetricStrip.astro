@@ -1,0 +1,14 @@
+---
+/** Cifras de la comunidad en rótulos de dos partes. Los eventos y el Core Team se cuentan solos. */
+import Label from '@/components/ui/Label.astro';
+import { getCifras } from '@/lib/metrics';
+import { ui } from '@/lib/labels';
+
+const cifras = await getCifras();
+const tonos = ['verde', 'azul', 'naranja', 'rosa'] as const;
+---
+{cifras.length > 0 && (
+  <ul aria-label={ui.home.metrics} class="mt-7 flex flex-wrap gap-2" role="list">
+    {cifras.map(({ value, label }, i) => <li><Label tono={tonos[i]!}>{value}<span slot="dato">{label}</span></Label></li>)}
+  </ul>
+)}

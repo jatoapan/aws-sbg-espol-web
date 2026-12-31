@@ -1,0 +1,95 @@
+---
+/** Evento en una franja de la agenda. Al señalarla toma el color aguado de su tipo. */
+import PhotoImage from '@/components/ui/PhotoImage.astro';
+import Silhouette from '@/components/ui/Silhouette.astro';
+import { eventEnd, type Event } from '@/lib/data';
+import { datosEvento } from '@/lib/events';
+import { tipoDeEvento } from '@/lib/topics';
+
+interface Props {
+  event: Event;
+  past?: boolean;
+  hidden?: boolean;
+}
+const { event, past = false, hidden = false } = Astro.props;
+const when = datosEvento(event);
+const kind = tipoDeEvento[event.kind];
+const photo = event.coverImage;
+---
+<li data-ends={eventEnd(event).toISOString()} data-tipo={event.kind} data-tono={kind.tono} hidden={hidden} class="row card relative grid border border-border bg-bg [&[hidden]]:hidden">
+  <time datetime={event.startsAt} class="date font-mono text-text-strong">
+    <span class="sr-only">{when.date}, {when.time}</span>
+    <span aria-hidden="true" class="day">{when.day}</span>
+    <span aria-hidden="true" class="text-sm">{when.month}<br class="max-md:hidden" /> {when.year}</span>
+  </time>
+  <div class="min-w-0 py-5">
+    <h3 class="type-h3"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
+    <p class="mt-1.5 text-sm text-text-muted">{kind.label}{past ? '' : `, ${when.time}`}, {when.place}</p>
+  </div>
+  <div class:list={['picture', photo && 'con-foto']} aria-hidden="true">
+    {photo ? <PhotoImage image={photo} alt="" sizes="(min-width: 640px) 214px, 100vw" class="size-full object-cover" /> : <Silhouette name={kind.figura} class="size-full p-[6%]" />}
+  </div>
+</li>
+
+<style>
+  .row {
+    --card-focus-offset: -4px;
+    margin-top: -1px;
+    grid-template-columns: 1fr 5.5rem;
+    column-gap: 1rem;
+    padding-left: 1.25rem;
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+  .date {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: baseline;
+    gap: 0.625rem;
+    padding-top: 1.25rem;
+  }
+  .day {
+    font-size: 2.25rem;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+  .picture {
+    align-self: end;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--tono);
+  }
+  .con-foto {
+    grid-column: 1 / -1;
+    margin-left: -1.25rem;
+    aspect-ratio: 16/9;
+  }
+  @media (min-width: 40rem) {
+    .row {
+      grid-template-columns: 7.5rem 1fr auto;
+      column-gap: 1.25rem;
+      align-items: center;
+      padding-left: 1.75rem;
+    }
+    .date {
+      grid-column: auto;
+      align-items: center;
+      padding: 0;
+    }
+    .day {
+      font-size: 2.75rem;
+    }
+    .picture {
+      align-self: center;
+      height: 7.5rem;
+    }
+    .con-foto {
+      grid-column: auto;
+      margin: 0;
+    }
+  }
+  @media (hover: hover) {
+    .row:hover {
+      background: var(--tinte);
+    }
+  }
+</style>

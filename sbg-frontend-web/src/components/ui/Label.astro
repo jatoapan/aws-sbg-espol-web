@@ -1,0 +1,15 @@
+---
+/** Rótulo de dos partes de la marca Builder: qué es, en blanco, y el dato, en color. */
+import type { Tono } from '@/lib/topics';
+
+interface Props { tono: Tono; class?: string }
+const { tono, class: className } = Astro.props;
+---
+<p data-tono={tono} class:list={['rotulo flex w-fit max-w-full flex-wrap font-mono text-sm', className]}><span class="bg-text-strong px-3 py-1.5 text-bg"><slot /></span><span class="dato px-3 py-1.5"><slot name="dato" /></span></p>
+
+<style>
+  .dato {
+    background: var(--tono);
+    color: #000;
+  }
+</style>

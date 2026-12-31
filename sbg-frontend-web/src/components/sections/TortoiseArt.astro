@@ -1,0 +1,82 @@
+---
+/** Cuerpo del galápago de ESPOL. Las placas del caparazón van en el `slot`, sobre los sitios de `caparazon(filas)`. */
+import { caparazon } from '@/lib/brand/shell';
+
+interface Props {
+  filas: number;
+  /** Con texto, el dibujo se anuncia como grupo; sin él, es decorativo. */
+  label?: string;
+}
+const { filas, label } = Astro.props;
+const { ancho, alto } = caparazon(filas);
+---
+<svg viewBox={`-70 -20 ${ancho + 350} ${alto + 130}`} class="walker block w-full" {...(label ? { role: 'group', 'aria-label': label } : { 'aria-hidden': 'true' })}>
+  <g class="skin" aria-hidden="true">
+    <path d={`M0 ${alto - 30}Q-50 ${alto - 20} -62 ${alto + 34}Q-20 ${alto + 34} 30 ${alto}Z`}></path>
+    {[ancho * 0.12, ancho * 0.72].map((x, i) => <path class:list={['leg', i && 'leg-b']} d={`M${x} ${alto - 20}h92v104q0 26 -26 26h-62q-26 0 -24 -26z`}></path>)}
+    <path d={`M${ancho - 40} ${alto - 40}C${ancho + 60} ${alto - 40} ${ancho + 100} ${alto - 90} ${ancho + 100} ${alto - 190}V${alto - 226}`} class="neck"></path>
+    <path d={`M${ancho + 58} ${alto - 226}c0 -48 42 -66 86 -62c58 5 96 34 96 70c0 32 -34 50 -78 54l-64 8c-24 -4 -40 -28 -40 -70z`}></path>
+    <circle cx={ancho + 168} cy={alto - 238} r="11" class="ink"></circle>
+    <path d={`M${ancho + 238} ${alto - 206}q-34 14 -66 12`} fill="none" class="smile"></path>
+  </g>
+  <slot />
+</svg>
+
+<style>
+  .walker {
+    overflow: visible;
+  }
+  .skin {
+    fill: var(--color-text-strong);
+  }
+  .neck {
+    fill: none;
+    stroke: var(--color-text-strong);
+    stroke-width: 84;
+  }
+  .ink {
+    fill: var(--color-bg);
+  }
+  .smile {
+    stroke: var(--color-bg);
+    stroke-width: 7;
+  }
+  /* Camina despacio con el desplazamiento de la página. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .walker {
+        animation: camina linear both;
+        animation-timeline: view();
+      }
+      .leg {
+        transform-box: fill-box;
+        transform-origin: 50% 0;
+        animation: paso linear both;
+        animation-timeline: view();
+      }
+      .leg-b {
+        animation-direction: reverse;
+      }
+    }
+  }
+  @keyframes camina {
+    from {
+      translate: -9% 0;
+    }
+    to {
+      translate: 5% 0;
+    }
+  }
+  @keyframes paso {
+    0%,
+    40%,
+    80% {
+      rotate: 9deg;
+    }
+    20%,
+    60%,
+    100% {
+      rotate: -9deg;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+/** Foto de una persona. Sin foto, una ficha: el mismo nombre da siempre la misma. */
+import type { ImageRef } from '@/lib/data';
+import { fichas } from '@/lib/brand/figures';
+import PhotoImage from './PhotoImage.astro';
+import Glyph from './Glyph.astro';
+
+interface Props { name: string; photo?: ImageRef; sizes?: string; class?: string }
+const { name, photo, sizes = '300px', class: className } = Astro.props;
+const [ficha] = fichas(name, 1);
+---
+{photo ? <PhotoImage image={photo} alt="" sizes={sizes} class:list={['size-full object-cover', className]} /> : <Glyph name={ficha!.glifo} tono={ficha!.tono} class={`size-full ${className ?? ''}`} />}

@@ -1,0 +1,68 @@
+---
+import PhotoLink from '@/components/sections/PhotoLink.astro';
+import CallToAction from '@/components/sections/CallToAction.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Lightbox from '@/components/interactive/Lightbox.astro';
+import Container from '@/components/ui/Container.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import Filter from '@/components/ui/Filter.astro';
+import PhotoImage from '@/components/ui/PhotoImage.astro';
+import Label from '@/components/ui/Label.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAlbums, getTexts } from '@/lib/data';
+import { yearOf } from '@/lib/format';
+import { ui } from '@/lib/labels';
+import { tipoDeEvento, tiposUsados } from '@/lib/topics';
+import { paraVisor } from '@/lib/viewer';
+
+const t = ui.gallery;
+const [albums, { gallery: tx }] = await Promise.all([getAlbums(), getTexts()]);
+const kinds = tiposUsados(albums);
+const years = [...new Set(albums.map(({ date }) => yearOf(date)))];
+---
+<BaseLayout title={t.page} description={tx.intro} noindex={albums.length === 0}>
+  <PageHeader figura="camara" tono="rosa" title={tx.title} description={tx.intro} />
+  {albums.length > 1 && (
+    <Container class="pt-12">
+      <div class="flex flex-wrap justify-between gap-x-10 gap-y-5">
+        {kinds.length > 1 && <Filter name="tipo" legend={t.kind} target="albumes" options={kinds} />}
+        {years.length > 1 && <Filter name="anio" legend={t.year} target="albumes" options={years.map((year) => ({ value: year, label: year }))} />}
+      </div>
+    </Container>
+  )}
+  <section aria-labelledby="titulo-albumes">
+    <h2 id="titulo-albumes" class="sr-only">{t.albums}</h2>
+    <ul id="albumes" class="albums mt-12 grid md:grid-cols-2" role="list">
+      {albums.map((album, i) => (
+        <li id={album.slug} data-tipo={album.kind} data-anio={yearOf(album.date)} class="relative overflow-hidden [&[hidden]]:hidden">
+          <PhotoLink photo={album.photos[0]!} album={album.slug} class="absolute inset-0"><PhotoImage image={album.photos[0]!} alt="" loading={i === 0 ? 'eager' : 'lazy'} sizes={i === 0 ? '100vw' : '(min-width: 768px) 50vw, 100vw'} class="size-full object-cover" /></PhotoLink>
+          <div class="caption"><h3 class="type-h3 w-fit bg-bg px-4 py-3">{album.title}</h3><Label tono={tipoDeEvento[album.kind].tono}>{tipoDeEvento[album.kind].label}, {yearOf(album.date)}<span slot="dato">{t.count(album.photos.length)}</span></Label></div>
+        </li>
+      ))}
+      <li data-filter-empty hidden={albums.length > 0} class="col-span-full px-gutter [&[hidden]]:hidden"><EmptyState title={albums.length > 0 ? t.noneInFilter : t.none} /></li>
+    </ul>
+  </section>
+  <Container class="pt-12">
+    <CallToAction tono="azul" figura="nodo3" title={tx.closingTitle} text={tx.closingText} href="/eventos/" action={t.closingAction} />
+    {albums.length > 0 && <Lightbox albums={albums.map((album) => paraVisor(album, { href: album.href, label: t.seeSource }))} />}
+  </Container>
+</BaseLayout>
+
+<style>
+  .albums > li:not([data-filter-empty]) {
+    aspect-ratio: 4/3;
+  }
+  .caption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    max-width: 88%;
+    pointer-events: none;
+  }
+  @media (min-width: 48rem) {
+    .albums > li:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 21/9;
+    }
+  }
+</style>

@@ -162,8 +162,7 @@ imagenes/
 !.env.example
 
 # Sanity Studio
-studio/.sanity/
-studio/dist/
+.sanity/
 
 # Estado local de taste-skill (historial de selecciones y gate)
 .taste-skill/

@@ -46,11 +46,11 @@ lo dispara solo).
 ### A2. Abrir el Studio en tu computador
 
 ```bash
-cd studio
-cp .env.example .env
+npm install
+cp sbg-cms/.env.example sbg-cms/.env
 ```
 
-Abre `studio/.env` y completa:
+Abre `sbg-cms/.env` y completa:
 
 ```
 SANITY_STUDIO_PROJECT_ID=tu_project_id
@@ -60,8 +60,7 @@ SANITY_STUDIO_DATASET=production
 Luego:
 
 ```bash
-npm install
-npm run dev
+npm run dev:cms
 ```
 
 Abre <http://localhost:3333>, inicia sesión con la cuenta del grupo.
@@ -70,7 +69,7 @@ Abre <http://localhost:3333>, inicia sesión con la cuenta del grupo.
 
 ### A3. Cargar el contenido
 
-Sigue la [guía para editores](guia-editores.md). Un orden cómodo:
+Sigue la [guía para editores](../sbg-cms/GUIA.md). Un orden cómodo:
 
 1. **Textos de la web**: ya vienen escritos; revisa las redes y, si hay, el correo.
 2. **Personas** y después **Core Team**, con el periodo y los cargos.
@@ -81,13 +80,13 @@ Sigue la [guía para editores](guia-editores.md). Un orden cómodo:
 
 ### A4. Probar la web en local contra Sanity
 
-En la raíz del repositorio (no en `studio/`):
+En la raíz del repositorio:
 
 ```bash
-cp .env.example .env
+cp sbg-frontend-web/.env.example sbg-frontend-web/.env
 ```
 
-Completa `.env`:
+Completa `sbg-frontend-web/.env`:
 
 ```
 PUBLIC_SANITY_PROJECT_ID=tu_project_id
@@ -107,12 +106,11 @@ campo obligatorio vacío.
 ### A5. Publicar el Studio para los editores
 
 ```bash
-cd studio
-npm run deploy
+npm run deploy:cms
 ```
 
-Actualiza <https://aws-sbg-espol-panel.sanity.studio>. Repítelo después de cada cambio en `studio/schemas/`
-o en `src/lib/i18n/textos.ts`.
+Actualiza <https://aws-sbg-espol-panel.sanity.studio>. Repítelo después de cada cambio en `sbg-cms/schemas/`
+o en `src/config/texts.ts`.
 
 ### A6. Invitar editores
 
@@ -146,11 +144,11 @@ Crea la cuenta con el correo del grupo y activa la verificación en dos pasos. E
 | Production branch | `main` |
 | Framework preset | Astro |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Build output directory | `sbg-frontend-web/dist` |
 | Root directory | vacío |
 
 La versión de Node sale de `.nvmrc`. No hace falta configurar la página 404 (`404.html`) ni las cabeceras
-(`public/_headers`).
+(`sbg-frontend-web/public/_headers`).
 
 ### C2. Variables de entorno
 
@@ -158,7 +156,7 @@ En la misma pantalla, o después en **Settings → Variables and Secrets**:
 
 | Variable | Valor |
 |---|---|
-| `PUBLIC_SANITY_PROJECT_ID` | el Project ID (está en tu `.env`) |
+| `PUBLIC_SANITY_PROJECT_ID` | el Project ID (está en `sbg-frontend-web/.env`) |
 | `PUBLIC_SANITY_DATASET` | `production` |
 | `SITE_URL` | la dirección pública, con `https://` y sin barra final |
 

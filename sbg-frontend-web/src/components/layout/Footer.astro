@@ -1,0 +1,52 @@
+---
+import Glyph from '@/components/ui/Glyph.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import { getTexts } from '@/lib/data';
+import { ui } from '@/lib/labels';
+import { fichas } from '@/lib/brand/figures';
+import { currentState, getNav } from '@/lib/navigation';
+import { redes } from '@/lib/social';
+import { site } from '@/config/site';
+
+const [{ contact, footer: pie }, { footer }] = await Promise.all([getTexts(), getNav()]);
+const pathname = Astro.url.pathname;
+const hrefs = footer.flatMap((group) => group.links.map((link) => link.href));
+const linkClass = 'transition-control inline-flex min-h-9 items-center underline-offset-4 hover:text-text-strong hover:underline aria-[current]:text-text-strong aria-[current]:underline';
+const t = ui.footer;
+---
+<footer>
+  <div class="friso grid grid-cols-6 overflow-hidden md:grid-cols-12" aria-hidden="true">
+    {fichas('sbg-espol', 12).map(({ glifo, tono }, i) => <Glyph name={glifo} tono={tono} class={i > 5 ? 'max-md:hidden' : undefined} />)}
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-[1.5fr_2fr]">
+    <div class="flex flex-col justify-between gap-10 px-gutter py-12 lg:border-r lg:border-border">
+      <p class="type-h2 max-w-[16ch] text-text-strong">{site.name}</p>
+      <div>
+        <p class="max-w-[40ch]">{pie.phrase}</p>
+        <ul class="-ml-3 mt-4 flex flex-wrap gap-1" role="list">
+          {redes(contact).map(({ name, label, href }) => (
+            <li><a href={href} aria-label={`${site.shortName} en ${label}${ui.newTab}`} target="_blank" rel="noopener noreferrer" class="transition-control grid size-target place-items-center hover:text-text-strong"><SocialIcon name={name} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 px-gutter py-12 max-lg:border-t max-lg:border-border sm:grid-cols-4">
+      <nav id="navegacion-pie" aria-label="Pie de página" class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-8 sm:col-span-3 sm:grid-cols-3">
+        {footer.map((group) => (
+          <div>
+            <h2 class="font-mono">{group.label}</h2>
+            <ul class="mt-3" role="list">{group.links.map((link) => <li><a href={link.href} aria-current={currentState(link.href, pathname, hrefs)} class={linkClass}>{link.label}</a></li>)}</ul>
+          </div>
+        ))}
+      </nav>
+      <div>
+        <h2 class="font-mono">{t.place}</h2>
+        {contact.email && <p class="mt-3"><a href={`mailto:${contact.email}`} class={linkClass}>{contact.email}</a></p>}
+        <address class="mt-3 text-sm not-italic text-text-muted">{ui.contact.address.map((line) => <span class="block">{line}</span>)}</address>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-wrap justify-between gap-x-10 gap-y-3 border-t border-border px-gutter py-6 text-sm text-text-muted">
+    <p>© {new Date().getFullYear()} {site.name}.</p>
+  </div>
+</footer>

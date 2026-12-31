@@ -1,0 +1,28 @@
+---
+/** Enlace con forma de botón. Los externos abren otra pestaña y lo dicen a quien usa lector de pantalla. */
+import type { HTMLAttributes } from 'astro/types';
+import { ui } from '@/lib/labels';
+import Icon from './Icon.astro';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'class' | 'href'> {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'inverse';
+  /** Flecha al final; en enlaces externos apunta hacia fuera. */
+  arrow?: boolean;
+  class?: string;
+}
+const { href, variant = 'primary', arrow = false, class: className, ...rest } = Astro.props;
+const external = /^https?:/.test(href);
+const variants = {
+  primary: 'bg-text-strong text-bg hover:bg-verde hover:text-negro',
+  secondary: 'border border-border-control bg-bg text-text-strong hover:border-text-strong hover:bg-surface-2',
+  /** Sobre una pieza de color. */
+  inverse: 'bg-negro text-blanco hover:bg-surface-2 hover:text-text-strong',
+};
+---
+<a
+  href={href}
+  class:list={['transition-control inline-flex min-h-11 items-center justify-center gap-2.5 px-5 text-sm font-mono active:scale-[0.98] max-sm:text-center sm:whitespace-nowrap', variants[variant], className]}
+  {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+  {...rest}
+><slot />{external && <span class="sr-only">{ui.newTab}</span>}{arrow && <Icon name={external ? 'arrowUpRight' : 'arrowRight'} />}</a>

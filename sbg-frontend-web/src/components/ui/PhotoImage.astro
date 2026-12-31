@@ -1,0 +1,15 @@
+---
+/** Imagen del contenido con varios tamaños: los pide el CDN de Sanity o los archivos de relleno. */
+import type { HTMLAttributes } from 'astro/types';
+import type { ImageRef } from '@/lib/data';
+import { fuentes } from '@/lib/image';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'alt' | 'width' | 'height'> {
+  image: ImageRef;
+  /** Por defecto, el de la imagen. Usa "" si es decorativa. */
+  alt?: string;
+}
+const { image, alt = image.alt, sizes = '100vw', loading = 'lazy', ...rest } = Astro.props;
+const { src, srcset } = fuentes(image);
+---
+<img src={src} srcset={srcset} sizes={srcset && sizes} alt={alt} width={image.width} height={image.height} loading={loading} decoding="async" {...rest} />
