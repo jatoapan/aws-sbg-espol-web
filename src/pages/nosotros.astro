@@ -9,35 +9,32 @@ import Foto from '@/components/ui/Foto.astro';
 import Glifo from '@/components/ui/Glifo.astro';
 import Icono from '@/components/ui/Icono.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getCurrentTeam, getPastEvents, getSiteSettings, getTeamGenerations, getUpcomingEvents, type ImageRef } from '@/lib/content';
-import { hechos } from '@/lib/eventos';
+import { getBoards, getPastEvents, getTexts, getUpcomingEvents, type ImageRef } from '@/lib/content';
+import { hechos, sinEnlaces } from '@/lib/eventos';
 import { monthShort, yearOf } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
 import { fichas } from '@/lib/marca/figuras';
+import { site } from '@/lib/site';
 
 const t = ui.about;
-const [{ about, foundedYear }, past, [next], marked, generations] = await Promise.all([
-  getSiteSettings(), getPastEvents(), getUpcomingEvents(), getCurrentTeam(), getTeamGenerations(),
-]);
-const current = marked ?? generations[0];
-const previous = generations.filter(({ year }) => current && year < current.year);
+const [{ about, board: tx }, past, [next], [current, ...previous]] = await Promise.all([getTexts(), getPastEvents(), getUpcomingEvents(), getBoards()]);
 
 interface Entrada { period: string; title: string; text: string; href?: string; image?: ImageRef }
 const mes = (iso: string) => `${monthShort(iso)} ${yearOf(iso)}`;
 /** La historia sale del contenido: los eventos más recientes, en orden, y lo que sigue. */
 const MAXIMO = 8;
 const vivido = hechos(past)
-  .map((e) => ({ date: e.startsAt, title: e.title, text: e.milestoneLabel ?? e.summary, href: `/eventos/${e.slug}/`, image: e.coverImage }))
+  .map((e) => ({ date: e.startsAt, title: e.title, text: sinEnlaces(e.summary), href: `/eventos/${e.slug}/`, image: e.coverImage }))
   .sort((a, b) => a.date.localeCompare(b.date)).slice(-MAXIMO);
 const historia: Entrada[] = [
-  ...(foundedYear ? [{ period: String(foundedYear), title: t.founded, text: t.foundedText }] : []),
+  { period: mes(site.founded), title: t.founded, text: t.foundedText },
   ...vivido.map(({ date, ...entrada }) => ({ period: mes(date), ...entrada })),
-  ...(next && !next.sample ? [{ period: t.next, title: next.title, text: next.summary, href: `/eventos/${next.slug}/` }] : []),
+  ...(next && !next.sample ? [{ period: t.next, title: next.title, text: sinEnlaces(next.summary), href: `/eventos/${next.slug}/` }] : []),
 ];
 const placas = fichas('historia', historia.length);
 ---
-<BaseLayout title={t.page} description={about.body}>
-  <PageHeader figura="galapago" tono="violeta" title={about.title} description={about.body}><Cifras /></PageHeader>
+<BaseLayout title={t.page} description={about.intro}>
+  <PageHeader figura="galapago" tono="violeta" title={about.title} description={about.intro}><Cifras /></PageHeader>
   <Frase />
 
   {historia.length > 1 && (
@@ -62,16 +59,16 @@ const placas = fichas('historia', historia.length);
 
   {current && (
     <section id="equipo" aria-labelledby="equipo-titulo" class="border-t border-border bg-bg px-gutter py-section">
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-3"><h2 id="equipo-titulo" class="type-display">{t.team}</h2><p class="pill">{ui.team.period(current.year)}</p></div>
-      <p class="mb-8 mt-3 max-w-[56ch] text-lead">{ui.team.lead}</p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3"><h2 id="equipo-titulo" class="type-display">{tx.title}</h2><p class="pill">{ui.team.period(current.period)}</p></div>
+      <p class="mb-8 mt-3 max-w-[56ch] text-lead">{tx.intro}</p>
       <EquipoGrid members={current.members} invite />
       {previous.length > 0 && (
         <div class="mt-12">
           <h3 class="type-h3">{ui.team.previous}</h3>
           <div class="mt-4 grid gap-3">
-            {previous.map(({ year, members }) => (
+            {previous.map(({ period, members }) => (
               <details class="tarjeta" name="periodos">
-                <summary class="flex min-h-14 items-center gap-3 px-5 font-semibold text-text-strong"><Icono name="history" class="text-text-muted" />{ui.team.period(year)}<Icono name="chevronDown" class="chevron ml-auto" /></summary>
+                <summary class="flex min-h-14 items-center gap-3 px-5 font-semibold text-text-strong"><Icono name="history" class="text-text-muted" />{ui.team.period(period)}<Icono name="chevronDown" class="chevron ml-auto" /></summary>
                 <div class="border-t border-border p-4 sm:p-5"><EquipoGrid members={members} /></div>
               </details>
             ))}
@@ -80,7 +77,7 @@ const placas = fichas('historia', historia.length);
       )}
     </section>
   )}
-  <Cierre tono="azul" figura="luna2" title={ui.team.closingTitle} text={ui.team.closingText} href="/contacto/#colaborar" action={ui.team.closingAction} />
+  <Cierre tono="azul" figura="luna2" title={tx.closingTitle} text={tx.closingText} href="/contacto/#colaborar" action={ui.team.closingAction} />
 </BaseLayout>
 
 <style>

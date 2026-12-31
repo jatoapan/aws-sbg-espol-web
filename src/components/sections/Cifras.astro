@@ -1,12 +1,18 @@
 ---
-/** Cifras del grupo en rótulos de dos partes: las de Ajustes del sitio y los eventos realizados, que se cuentan solos. */
+/** Cifras de la comunidad en rótulos de dos partes. Los eventos y el Core Team se cuentan solos. */
 import Rotulo from '@/components/ui/Rotulo.astro';
-import { getPastEvents, getSiteSettings } from '@/lib/content';
+import { getBoards, getMetrics, getPastEvents } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
-const [{ about }, past] = await Promise.all([getSiteSettings(), getPastEvents()]);
+const [{ members, followers }, past, [board]] = await Promise.all([getMetrics(), getPastEvents(), getBoards()]);
+const t = ui.home;
 const real = past.filter((event) => !event.sample).length;
-const cifras = [...(real ? [{ value: String(real), label: ui.home.eventsDone(real) }] : []), ...about.stats].slice(0, 4);
+const cifras = [
+  ...(members ? [{ value: members, label: t.members }] : []),
+  ...(real ? [{ value: String(real), label: t.eventsDone(real) }] : []),
+  ...(board ? [{ value: String(board.members.length), label: t.team(board.members.length) }] : []),
+  ...(followers ? [{ value: followers, label: t.followers }] : []),
+];
 const tonos = ['verde', 'azul', 'naranja', 'rosa'] as const;
 ---
 {cifras.length > 0 && (

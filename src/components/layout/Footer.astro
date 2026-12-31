@@ -1,13 +1,14 @@
 ---
 import Glifo from '@/components/ui/Glifo.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
-import { getSiteSettings } from '@/lib/content';
+import { getTexts } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 import { fichas } from '@/lib/marca/figuras';
 import { currentState, getNav } from '@/lib/navegacion';
 import { redes } from '@/lib/redes';
+import { site } from '@/lib/site';
 
-const [settings, { footer }] = await Promise.all([getSiteSettings(), getNav()]);
+const [{ contact, footer: pie }, { footer }] = await Promise.all([getTexts(), getNav()]);
 const pathname = Astro.url.pathname;
 const hrefs = footer.flatMap((group) => group.links.map((link) => link.href));
 const linkClass = 'transition-control inline-flex min-h-9 items-center underline-offset-4 hover:text-text-strong hover:underline aria-[current]:text-text-strong aria-[current]:underline';
@@ -19,12 +20,12 @@ const t = ui.footer;
   </div>
   <div class="grid lg:grid-cols-[1.5fr_2fr]">
     <div class="flex flex-col justify-between gap-10 px-gutter py-12 lg:border-r lg:border-border">
-      <p class="type-h2 max-w-[16ch] text-text-strong">{settings.name}</p>
+      <p class="type-h2 max-w-[16ch] text-text-strong">{site.name}</p>
       <div>
-        <p class="max-w-[40ch]">{t.phrase}</p>
+        <p class="max-w-[40ch]">{pie.phrase}</p>
         <ul class="-ml-3 mt-4 flex gap-1" role="list">
-          {redes(settings.social).map(({ name, label, href }) => (
-            <li><a href={href} aria-label={`${settings.shortName} en ${label}${ui.newTab}`} target="_blank" rel="noopener noreferrer" class="transition-control grid size-target place-items-center hover:text-text-strong"><SocialIcon name={name} /></a></li>
+          {redes(contact).map(({ name, label, href }) => (
+            <li><a href={href} aria-label={`${site.shortName} en ${label}${ui.newTab}`} target="_blank" rel="noopener noreferrer" class="transition-control grid size-target place-items-center hover:text-text-strong"><SocialIcon name={name} /></a></li>
           ))}
         </ul>
       </div>
@@ -40,12 +41,12 @@ const t = ui.footer;
       </nav>
       <div>
         <h2 class="font-mono">{t.place}</h2>
-        {settings.contactEmail && <p class="mt-3"><a href={`mailto:${settings.contactEmail}`} class={linkClass}>{settings.contactEmail}</a></p>}
+        {contact.email && <p class="mt-3"><a href={`mailto:${contact.email}`} class={linkClass}>{contact.email}</a></p>}
         <address class="mt-3 text-sm not-italic text-text-muted">{ui.contact.address.map((line) => <span class="block">{line}</span>)}</address>
       </div>
     </div>
   </div>
   <div class="flex flex-wrap justify-between gap-x-10 gap-y-3 border-t border-border px-gutter py-6 text-sm text-text-muted">
-    <p class="max-w-[75ch]">© {new Date().getFullYear()} {settings.name}. {t.notOfficial}</p>
+    <p class="max-w-[75ch]">© {new Date().getFullYear()} {site.name}. {t.notOfficial}</p>
   </div>
 </footer>

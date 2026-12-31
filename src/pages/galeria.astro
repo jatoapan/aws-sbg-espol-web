@@ -9,19 +9,19 @@ import Filter from '@/components/ui/Filter.astro';
 import Foto from '@/components/ui/Foto.astro';
 import Rotulo from '@/components/ui/Rotulo.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getAlbums } from '@/lib/content';
+import { getAlbums, getTexts } from '@/lib/content';
 import { yearOf } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
 import { tipoDeEvento, tiposUsados } from '@/lib/temas';
 import { paraVisor } from '@/lib/visor';
 
 const t = ui.gallery;
-const albums = await getAlbums();
+const [albums, { gallery: tx }] = await Promise.all([getAlbums(), getTexts()]);
 const kinds = tiposUsados(albums);
 const years = [...new Set(albums.map(({ date }) => yearOf(date)))];
 ---
-<BaseLayout title={t.page} description={t.lead} noindex={albums.length === 0}>
-  <PageHeader figura="camara" tono="rosa" title={t.title} description={t.lead} />
+<BaseLayout title={t.page} description={tx.intro} noindex={albums.length === 0}>
+  <PageHeader figura="camara" tono="rosa" title={tx.title} description={tx.intro} />
   {albums.length > 1 && (
     <Container class="pt-12">
       <div class="flex flex-wrap justify-between gap-x-10 gap-y-5">
@@ -43,8 +43,7 @@ const years = [...new Set(albums.map(({ date }) => yearOf(date)))];
     </ul>
   </section>
   <Container class="pt-12">
-    {albums.some(({ photos }) => photos.some((photo) => photo.placeholder)) && <p class="mb-10 text-sm text-text-muted">{ui.photos.placeholder}</p>}
-    <Cierre tono="azul" figura="nodo3" title={t.closingTitle} text={t.closingText} href="/eventos/" action={t.closingAction} />
+    <Cierre tono="azul" figura="nodo3" title={tx.closingTitle} text={tx.closingText} href="/eventos/" action={t.closingAction} />
     {albums.length > 0 && <Visor albums={albums.map((album) => paraVisor(album, { href: album.href, label: t.seeSource }))} />}
   </Container>
 </BaseLayout>

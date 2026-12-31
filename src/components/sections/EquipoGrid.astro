@@ -1,12 +1,12 @@
 ---
 /** Integrantes de un periodo. Con `invite`, la última pieza invita a sumarse. */
 import Silueta from '@/components/ui/Silueta.astro';
-import type { TeamGeneration } from '@/lib/content';
+import type { Board } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 import { joinLink } from '@/lib/navegacion';
 import Persona from './Persona.astro';
 
-interface Props { members: TeamGeneration['members']; invite?: boolean }
+interface Props { members: Board['members']; invite?: boolean }
 const { members, invite = false } = Astro.props;
 ---
 <ul class="grid grid-cols-2 gap-x-4 gap-y-8 max-[22rem]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4" role="list">

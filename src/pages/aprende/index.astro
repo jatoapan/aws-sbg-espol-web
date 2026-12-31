@@ -4,28 +4,25 @@ import IconCard from '@/components/sections/IconCard.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
 import Temas from '@/components/sections/Temas.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getSiteSettings } from '@/lib/content';
+import { getTexts } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 import type { Silueta } from '@/lib/marca/figuras';
 import type { Tono } from '@/lib/temas';
 
 const t = ui.learn;
-const { social, pillars } = await getSiteSettings();
-/** Silueta y color de cada pilar, según el que se eligió en el Studio. */
-const looks: Record<string, readonly [Silueta, Tono]> = {
-  build: ['portatil', 'verde'], talk: ['microfono', 'azul'], certify: ['medalla', 'naranja'], community: ['corazon', 'rosa'],
-};
-const orden = Object.values(looks);
+const { contact, learn: tx } = await getTexts();
+/** Silueta y color de cada tarjeta, en el orden de sus textos. */
+const looks: [Silueta, Tono][] = [['portatil', 'verde'], ['microfono', 'azul'], ['medalla', 'naranja'], ['corazon', 'rosa']];
 ---
-<BaseLayout title={t.page} description={t.lead}>
-  <PageHeader figura="libro" tono="verde" title={t.title} description={t.lead} />
-  <Avance entrada={social.whatsapp ?? social.meetup} />
+<BaseLayout title={t.page} description={tx.intro}>
+  <PageHeader figura="libro" tono="verde" title={tx.title} description={tx.intro} />
+  <Avance entrada={contact.whatsapp || contact.meetup} />
   <Temas />
-  {pillars.length > 0 && (
+  {tx.together.length > 0 && (
     <section aria-labelledby="juntos" class="border-t border-border px-gutter py-section">
       <h2 id="juntos" class="type-h2">{t.together}</h2>
       <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
-        {pillars.map(({ title, text, icon }, i) => { const [figura, tono] = looks[icon] ?? orden[i % 4]!; return <IconCard figura={figura} tono={tono} title={title} text={text} />; })}
+        {tx.together.map(({ title, text }, i) => { const [figura, tono] = looks[i % 4]!; return <IconCard figura={figura} tono={tono} title={title} text={text} />; })}
       </ul>
     </section>
   )}

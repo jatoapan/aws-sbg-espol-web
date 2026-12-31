@@ -5,7 +5,7 @@
  */
 import { eventEnd } from './dates';
 import type { ContentSource } from './source';
-import type { EventSummary } from './types';
+import type { Event } from './types';
 
 const orMock = async <T>(real: () => Promise<T[]>, mock: () => Promise<T[]>): Promise<T[]> => {
   const items = await real();
@@ -15,29 +15,21 @@ const orMock = async <T>(real: () => Promise<T[]>, mock: () => Promise<T[]>): Pr
 export function createMixedSource(sanity: ContentSource, mock: ContentSource): ContentSource {
   return {
     name: 'mock',
-    getSiteSettings: async (lang) => {
-      try {
-        return await sanity.getSiteSettings(lang);
-      } catch {
-        return mock.getSiteSettings(lang);
-      }
-    },
     // Próximos y pasados se deciden por separado: un ejemplo nunca se mezcla con lo real en una lista.
-    listEvents: async (lang) => {
-      const [real, examples] = await Promise.all([sanity.listEvents(lang), mock.listEvents(lang)]);
+    listEvents: async () => {
+      const [real, examples] = await Promise.all([sanity.listEvents(), mock.listEvents()]);
       const now = new Date();
-      const [isNext, isPast] = [(e: EventSummary) => eventEnd(e) > now, (e: EventSummary) => eventEnd(e) <= now];
+      const [isNext, isPast] = [(e: Event) => eventEnd(e) > now, (e: Event) => eventEnd(e) <= now];
       return [
         ...real,
         ...(real.some(isNext) ? [] : examples.filter(isNext)),
         ...(real.some(isPast) ? [] : examples.filter(isPast)),
       ];
     },
-    getEvent: async (slug, lang) => (await sanity.getEvent(slug, lang)) ?? mock.getEvent(slug, lang),
-    // Sin ejemplos: sus álbumes enlazarían a eventos que no están en la lista.
-    listEventsWithGallery: (lang) => sanity.listEventsWithGallery(lang),
-    listTeamMembers: (lang) => orMock(() => sanity.listTeamMembers(lang), () => mock.listTeamMembers(lang)),
-    listSponsors: (lang) => orMock(() => sanity.listSponsors(lang), () => mock.listSponsors(lang)),
-    listProjects: (lang) => orMock(() => sanity.listProjects(lang), () => mock.listProjects(lang)),
+    listProjects: () => orMock(sanity.listProjects, mock.listProjects),
+    listBoards: () => orMock(sanity.listBoards, mock.listBoards),
+    listPartners: () => orMock(sanity.listPartners, mock.listPartners),
+    getMetrics: sanity.getMetrics,
+    getTexts: sanity.getTexts,
   };
 }

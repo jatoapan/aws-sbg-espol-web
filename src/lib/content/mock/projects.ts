@@ -1,7 +1,7 @@
 import type { Project } from '../types';
 
 /** Dos proyectos de ejemplo: muestran cómo se verá la sección. La web los rotula (`sample`). */
-const samples: Omit<Project, '_id' | 'lang' | 'sample'>[] = [
+const samples: Omit<Project, '_id' | 'sample'>[] = [
   {
     title: 'Avisos del campus', slug: 'avisos-del-campus',
     summary: 'Reúne los anuncios de las facultades y te envía solo los que te interesan.',
@@ -20,4 +20,4 @@ const samples: Omit<Project, '_id' | 'lang' | 'sample'>[] = [
   },
 ];
 
-export const projects: Project[] = samples.map((project, i) => ({ ...project, _id: `project-${i + 1}`, lang: 'es', sample: true }));
+export const projects: Project[] = samples.map((project, i) => ({ ...project, _id: `project-${i + 1}`, sample: true }));

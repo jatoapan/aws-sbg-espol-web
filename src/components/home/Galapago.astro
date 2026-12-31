@@ -4,7 +4,7 @@
  * Cuando la última fila se llena, el caparazón crece y deja sitio para los siguientes.
  */
 import GalapagoDibujo from '@/components/sections/GalapagoDibujo.astro';
-import type { EventSummary } from '@/lib/content';
+import type { Event } from '@/lib/content';
 import { caparazon, LADO as L } from '@/lib/marca/caparazon';
 import { glifo, fichas } from '@/lib/marca/figuras';
 import { ui } from '@/lib/i18n/es';
@@ -12,7 +12,7 @@ import type { Tono } from '@/lib/temas';
 
 interface Props {
   /** Eventos realizados, del más reciente al más antiguo. */
-  events: EventSummary[];
+  events: Event[];
 }
 const t = ui.home;
 const events = [...Astro.props.events].reverse();

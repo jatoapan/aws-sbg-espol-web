@@ -8,23 +8,23 @@ import Ultimo from '@/components/home/Ultimo.astro';
 import Cierre from '@/components/sections/Cierre.astro';
 import Comunidad from '@/components/sections/Comunidad.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getAlbums, getPastEvents, getProjects, getSiteSettings, getUpcomingEvents } from '@/lib/content';
+import { getAlbums, getPastEvents, getProjects, getTexts, getUpcomingEvents } from '@/lib/content';
 import { hechos } from '@/lib/eventos';
 import { ui } from '@/lib/i18n/es';
 import { joinLink } from '@/lib/navegacion';
 
 const t = ui.home;
-const [settings, upcoming, todos, projects, albums] = await Promise.all([getSiteSettings(), getUpcomingEvents(), getPastEvents(), getProjects(), getAlbums()]);
+const [textos, upcoming, todos, projects, albums] = await Promise.all([getTexts(), getUpcomingEvents(), getPastEvents(), getProjects(), getAlbums()]);
 const past = hechos(todos);
-const album = albums.find(({ onHome }) => onHome);
+const [album] = albums;
 ---
 <BaseLayout>
   <Hero event={upcoming.find(({ sample }) => !sample) ?? past[0]} photo={album?.photos[0]} />
-  <EventsPreview upcoming={upcoming} social={settings.social} />
+  <EventsPreview upcoming={upcoming} contact={textos.contact} />
   <Empieza />
   <Galapago events={past} />
   <Ultimo events={past.slice(0, 3)} album={album} />
   <FeaturedProjects projects={projects.slice(0, 3)} />
   <div class="border-t border-border px-gutter py-section"><Comunidad /></div>
-  <Cierre tono="verde" figura="nodo2" title={t.closingTitle} text={t.closingText} href={joinLink.href} action={t.closingAction} />
+  <Cierre tono="verde" figura="nodo2" title={textos.home.closingTitle} text={textos.home.closingText} href={joinLink.href} action={t.closingAction} />
 </BaseLayout>

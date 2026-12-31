@@ -1,243 +1,146 @@
 /**
  * Contrato entre Sanity y los datos de ejemplo (D-03).
  *
- * Ejecuta las consultas GROQ reales de `sanity.ts` con groq-js (el motor GROQ oficial,
- * en memoria) sobre documentos con la forma cruda que guarda Sanity, y compara el
- * resultado con objetos escritos con los tipos de `types.ts`. Si alguien cambia un
- * schema o una consulta y rompe la forma que esperan los componentes, falla aquí,
- * sin necesitar una cuenta de Sanity.
+ * Ejecuta las consultas GROQ reales de `sanity.ts` con groq-js (el motor GROQ oficial, en memoria)
+ * sobre documentos con la forma cruda que guarda Sanity y compara el resultado con objetos escritos
+ * con los tipos de `types.ts`. Si alguien cambia un esquema o una consulta y rompe la forma que
+ * esperan los componentes, falla aquí, sin necesitar una cuenta de Sanity.
  */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { evaluate, parse } from 'groq-js';
-import { QUERIES } from '../../src/lib/content/sanity';
+import { eventEnd } from '../../src/lib/content/dates';
 import { mockSource } from '../../src/lib/content/mock';
-import type { Event, EventSummary, Project, SiteSettings, Sponsor, TeamMember } from '../../src/lib/content/types';
+import { adaptBoards, adaptEvents, adaptPartners, adaptProjects, QUERIES, withoutNulls } from '../../src/lib/content/sanity';
+import { slugify, uniqueSlugs } from '../../src/lib/content/slugs';
+import type { Board, Event, Partner, Project } from '../../src/lib/content/types';
+import { conEnlaces, modalidad, sinEnlaces } from '../../src/lib/eventos';
+import { completarTextos, textosOriginales } from '../../src/lib/i18n/textos';
+import { temas, tipoDeEvento } from '../../src/lib/temas';
+import { areas, audiences, eventCategories, projectStatuses } from '../../studio/schemas/options';
+import { ui } from '../../src/lib/i18n/es';
 
-// --- Documentos crudos, como los guarda Sanity ------------------------------
-
-const asset = (id: string, w: number, h: number) => ({
-  _id: id,
-  _type: 'sanity.imageAsset',
-  url: `https://cdn.sanity.io/images/p/d/${id}.jpg`,
-  metadata: { dimensions: { width: w, height: h } },
+const asset = (id: string, width: number, height: number) => ({
+  _id: id, _type: 'sanity.imageAsset', url: `https://cdn.sanity.io/images/p/d/${id}.jpg`, metadata: { dimensions: { width, height } },
 });
-const img = (ref: string, alt?: string, caption?: string) => ({
-  _type: 'imageWithAlt',
-  asset: { _type: 'reference', _ref: ref },
-  ...(alt !== undefined && { alt }),
-  ...(caption && { caption }),
-});
+const img = (ref: string, alt?: string) => ({ _type: 'image', asset: { _type: 'reference', _ref: ref }, ...(alt && { alt }) });
 
 const dataset = [
   asset('image-a', 1600, 900),
   asset('image-b', 800, 800),
   {
-    _id: 'siteSettings',
-    _type: 'siteSettings',
-    language: 'es',
-    name: 'Grupo',
-    shortName: 'G',
-    university: 'U',
-    city: 'Guayaquil',
-    description: 'Desc',
-    currentTermYear: 2026,
-    social: { _type: 'object', meetup: 'https://m.example/' },
-    hero: { title: 'T', lead: 'L', primaryCta: { _type: 'link', label: 'Únete', url: '/unete/' } },
-    pillars: [{ _key: 'k1', _type: 'pillar', title: 'P', text: 'X', icon: 'build' }],
-    faq: [{ _key: 'f1', _type: 'faqItem', question: 'Q', answer: 'A' }],
+    _id: 'ev1', _type: 'event', _createdAt: '2026-01-01T00:00:00Z', title: 'Evento', category: 'externo', audience: 'espol', startsAt: '2026-05-01T22:00:00Z',
+    endsAt: '2026-05-01T23:00:00Z', place: 'En línea', summary: 'Resumen', image: img('image-a'), photos: [{ _key: 'g1', ...img('image-b', 'Grupo') }],
   },
+  { _id: 'ev2', _type: 'event', _createdAt: '2026-01-02T00:00:00Z', title: 'Evento', startsAt: '2026-06-01T22:00:00Z' },
+  { _id: 'pr1', _type: 'project', title: 'Proyecto', summary: 'Resumen', areas: ['nube'], date: '2026-05-01', about: 'Texto', images: [{ _key: 'i1', ...img('image-a', 'Captura') }] },
+  { _id: 'pe1', _type: 'person', firstNames: 'Ana', lastNames: 'Pérez', career: 'otra', otherCareer: 'Física', linkedin: 'https://l.example/', photo: img('image-b') },
   {
-    _id: 'sp1',
-    _type: 'sponsor',
-    name: 'Aliado',
-    slug: { _type: 'slug', current: 'aliado' },
-    kind: 'aliado',
-    logo: img('image-b', 'Logo de Aliado'),
+    _id: 'bo1', _type: 'board', period: '2026',
+    members: [{ _key: 'm1', role: 'Líder', person: { _type: 'reference', _ref: 'pe1' } }, { _key: 'm2', role: 'Vocal', person: { _type: 'reference', _ref: 'borrada' } }],
   },
-  {
-    _id: 'ev1',
-    _type: 'event',
-    language: 'es',
-    title: 'Evento',
-    slug: { _type: 'slug', current: 'evento' },
-    startsAt: '2026-05-01T22:00:00Z',
-    summary: 'Resumen',
-    format: 'presencial',
-    kind: 'externo',
-    organizer: 'Comunidad X',
-    speakers: [{ _key: 's1', _type: 'speaker', name: 'Ana' }],
-    venue: { _type: 'venue', name: 'Auditorio' },
-    coverImage: img('image-a', 'Portada'),
-    isMilestone: true,
-    milestoneLabel: 'Hito',
-    resources: [{ _key: 'm1', _type: 'recurso', kind: 'grabacion', url: 'https://v.example/' }],
-    gallery: [{ ...img('image-a', '', 'Pie'), _key: 'g1' }],
-    program: [{ _key: 'p1', _type: 'sesion', title: 'Sesión', speakers: [{ _key: 's2', _type: 'speaker', name: 'Beto' }] }],
-    partners: [{ _key: 'r2', _type: 'reference', _ref: 'sp1' }],
-    body: [
-      { _key: 'b1', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'c', _type: 'span', text: 'Hola', marks: [] }] },
-      { _key: 'b2', ...img('image-b', 'En línea') },
-    ],
-  },
-  {
-    _id: 'pr1',
-    _type: 'project',
-    title: 'Proyecto',
-    slug: { _type: 'slug', current: 'proyecto' },
-    summary: 'Resumen',
-    temas: ['nube'],
-    date: '2026-05-01',
-    about: 'Texto',
-    images: [{ ...img('image-a', 'Captura'), _key: 'i1' }],
-  },
-  {
-    _id: 'tm1',
-    _type: 'teamMember',
-    name: 'Ana',
-    slug: { _type: 'slug', current: 'ana' },
-    terms: [{ _key: 't1', _type: 'teamTerm', year: 2026, role: 'Líder' }],
-  },
-  // Un documento en otro idioma no debe aparecer en consultas en español.
-  { _id: 'ev-en', _type: 'event', language: 'en', title: 'Event', slug: { _type: 'slug', current: 'event' }, startsAt: '2026-01-01T00:00:00Z' },
+  { _id: 'pa1', _type: 'partner', name: 'Aliado', logo: img('image-b'), href: 'https://a.example/' },
+  { _id: 'metrics', _type: 'metrics', members: '248' },
+  { _id: 'texts', _type: 'texts', home: { title: 'Otro título', intro: '  ' } },
 ];
 
-/** Igual que `withoutNulls` en sanity.ts: GROQ devuelve null en campos vacíos. */
-function clean(value: unknown): unknown {
-  if (value === null) return undefined;
-  if (Array.isArray(value)) return value.map(clean).filter((v) => v !== undefined);
-  if (typeof value === 'object') {
-    return Object.fromEntries(
-      Object.entries(value as Record<string, unknown>)
-        .map(([k, v]) => [k, clean(v)] as const)
-        .filter(([, v]) => v !== undefined),
-    );
-  }
-  return value;
+async function run<T>(query: string): Promise<T> {
+  return withoutNulls(await (await evaluate(parse(query), { dataset })).get()) as T;
 }
-
-async function run(query: string, params: Record<string, unknown> = {}) {
-  const result = await evaluate(parse(query), { dataset, params: { lang: 'es', ...params } });
-  return clean(await result.get());
-}
-
-// --- Resultados esperados, escritos con los tipos del sitio ------------------
+type Raw<F extends (raw: never) => unknown> = Parameters<F>[0];
 
 const imageA = { url: 'https://cdn.sanity.io/images/p/d/image-a.jpg', width: 1600, height: 900 };
 const imageB = { url: 'https://cdn.sanity.io/images/p/d/image-b.jpg', width: 800, height: 800 };
 
-const eventSummary = {
-  _id: 'ev1',
-  lang: 'es',
-  title: 'Evento',
-  slug: 'evento',
-  startsAt: '2026-05-01T22:00:00Z',
-  summary: 'Resumen',
-  format: 'presencial',
-  kind: 'externo',
-  organizer: 'Comunidad X',
-  speakers: [{ name: 'Ana' }],
-  venue: { name: 'Auditorio' },
-  coverImage: { ...imageA, alt: 'Portada' },
-  isMilestone: true,
-  milestoneLabel: 'Hito',
-  showOnHome: true,
-  tags: [],
-  resources: [{ kind: 'grabacion', url: 'https://v.example/' }],
-} satisfies EventSummary;
-
 describe('consultas GROQ', () => {
   test('todas se pueden analizar', () => {
-    for (const [name, query] of Object.entries(QUERIES)) {
-      assert.doesNotThrow(() => parse(query), `la consulta "${name}" no es GROQ válido`);
-    }
+    for (const [name, query] of Object.entries(QUERIES)) assert.doesNotThrow(() => parse(query), `la consulta "${name}" no es GROQ válido`);
   });
 
-  test('evento completo', async () => {
-    const expected = {
-      ...eventSummary,
-      body: [
-        { _key: 'b1', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'c', _type: 'span', text: 'Hola', marks: [] }] },
-        { _key: 'b2', _type: 'imageWithAlt', asset: { _type: 'reference', _ref: 'image-b' }, ...imageB, alt: 'En línea' },
-      ],
-      gallery: [{ ...imageA, alt: '', caption: 'Pie' }],
-      program: [{ title: 'Sesión', speakers: [{ name: 'Beto' }] }],
-      partners: [{ _id: 'sp1', name: 'Aliado', slug: 'aliado', kind: 'aliado', logo: { ...imageB, alt: 'Logo de Aliado' } }],
-    } satisfies Event;
-    assert.deepEqual(await run(QUERIES.event, { slug: 'evento' }), expected);
-  });
-
-  test('listado de eventos filtra por idioma', async () => {
-    assert.deepEqual(await run(QUERIES.events), [eventSummary]);
-  });
-
-  test('miembro del equipo con valores por defecto', async () => {
+  test('eventos: completo y con valores por defecto', async () => {
     const expected = [
-      { _id: 'tm1', lang: 'es', name: 'Ana', slug: 'ana', links: [], terms: [{ year: 2026, role: 'Líder', order: 10 }] },
-    ] satisfies TeamMember[];
-    assert.deepEqual(await run(QUERIES.teamMembers), expected);
-  });
-
-  test('aliado con valores por defecto', async () => {
-    const expected = [
-      { _id: 'sp1', lang: 'es', name: 'Aliado', slug: 'aliado', kind: 'aliado', logo: { ...imageB, alt: 'Logo de Aliado' }, active: true, order: 10 },
-    ] satisfies Sponsor[];
-    assert.deepEqual(await run(QUERIES.sponsors), expected);
+      {
+        _id: 'ev1', title: 'Evento', slug: 'evento', kind: 'externo', audience: 'espol', startsAt: '2026-05-01T22:00:00Z', endsAt: '2026-05-01T23:00:00Z',
+        place: 'En línea', summary: 'Resumen', coverImage: { ...imageA, alt: 'Afiche de Evento' }, gallery: [{ ...imageB, alt: 'Grupo' }],
+      },
+      { _id: 'ev2', title: 'Evento', slug: 'evento-2', kind: 'otro', audience: 'publico', startsAt: '2026-06-01T22:00:00Z', place: '', summary: '', gallery: [] },
+    ] satisfies Event[];
+    assert.deepEqual(adaptEvents(await run<Raw<typeof adaptEvents>>(QUERIES.events)), expected);
   });
 
   test('proyecto con valores por defecto', async () => {
     const expected = [
       {
-        _id: 'pr1', lang: 'es', title: 'Proyecto', slug: 'proyecto', summary: 'Resumen', temas: ['nube'], status: 'desarrollo',
-        date: '2026-05-01', about: 'Texto', team: [], technologies: [], images: [{ ...imageA, alt: 'Captura' }],
+        _id: 'pr1', title: 'Proyecto', slug: 'proyecto', summary: 'Resumen', temas: ['nube'], status: 'desarrollo', date: '2026-05-01', about: 'Texto',
+        team: [], technologies: [], images: [{ ...imageA, alt: 'Captura' }],
       },
     ] satisfies Project[];
-    assert.deepEqual(await run(QUERIES.projects), expected);
+    assert.deepEqual(adaptProjects(await run<Raw<typeof adaptProjects>>(QUERIES.projects)), expected);
   });
 
-  test('ajustes del sitio', async () => {
-    const expected = {
-      lang: 'es',
-      name: 'Grupo',
-      shortName: 'G',
-      university: 'U',
-      city: 'Guayaquil',
-      description: 'Desc',
-      social: { meetup: 'https://m.example/' },
-      currentTermYear: 2026,
-      hero: { title: 'T', lead: 'L', primaryCta: { label: 'Únete', url: '/unete/' } },
-      pillars: [{ title: 'P', text: 'X', icon: 'build' }],
-      about: { title: '', body: '', stats: [] },
-      faq: [{ question: 'Q', answer: 'A' }],
-      join: { title: '', text: '' },
-    } satisfies SiteSettings;
-    assert.deepEqual(await run(QUERIES.siteSettings), expected);
+  test('Core Team: une cargo y persona, y omite a quien ya no existe', async () => {
+    const expected = [
+      { period: '2026', members: [{ name: 'Ana Pérez', role: 'Líder', career: 'Física', photo: { ...imageB, alt: 'Foto de Ana Pérez' }, linkedin: 'https://l.example/' }] },
+    ] satisfies Board[];
+    assert.deepEqual(adaptBoards(await run<Raw<typeof adaptBoards>>(QUERIES.boards)), expected);
+  });
+
+  test('aliado', async () => {
+    const expected = [{ _id: 'pa1', name: 'Aliado', url: 'https://a.example/', logo: { ...imageB, alt: 'Logo de Aliado' } }] satisfies Partner[];
+    assert.deepEqual(adaptPartners(await run<Raw<typeof adaptPartners>>(QUERIES.partners)), expected);
+  });
+
+  test('cifras y textos', async () => {
+    assert.deepEqual(await run(QUERIES.metrics), { members: '248' });
+    const { home, join } = completarTextos(await run(QUERIES.texts));
+    assert.equal(home.title, 'Otro título');
+    assert.equal(home.intro, textosOriginales.home.intro, 'un texto en blanco deja el original');
+    assert.deepEqual(join, textosOriginales.join);
+  });
+});
+
+describe('listas del panel', () => {
+  const values = (list: { value: string }[]) => list.map(({ value }) => value).sort();
+  test('coinciden con las de la web', () => {
+    assert.deepEqual(values(areas), temas.map(({ slug }) => slug as string).sort());
+    assert.deepEqual(values(eventCategories), Object.keys(tipoDeEvento).sort());
+    assert.deepEqual(values(audiences), Object.keys(ui.events.audiences).sort());
+    assert.deepEqual(values(projectStatuses), Object.keys(ui.projects.states).sort());
+  });
+});
+
+describe('direcciones', () => {
+  test('salen del título', () => assert.equal(slugify('AWS para principiantes | 101: ¿qué es?'), 'aws-para-principiantes-101-que-es'));
+  test('no se repiten ni pisan una reservada', () => assert.deepEqual(uniqueSlugs(['A', 'a', 'Pasados'], ['pasados']), ['a', 'a-2', 'pasados-2']));
+});
+
+describe('descripción y lugar de un evento', () => {
+  const text = 'Con Ana.\nGrabación: https://youtu.be/abc.';
+  test('las direcciones se vuelven enlaces, sin el punto final', () =>
+    assert.deepEqual(conEnlaces(text), [{ text: 'Con Ana.\nGrabación: ' }, { text: 'youtu.be', href: 'https://youtu.be/abc' }, { text: '.' }]));
+  test('no son enlaces otros protocolos', () => assert.deepEqual(conEnlaces('javascript:alert(1)'), [{ text: 'javascript:alert(1)' }]));
+  test('las tarjetas no muestran direcciones', () => assert.equal(sinEnlaces(text), 'Con Ana.'));
+  test('la modalidad sale del lugar', () => {
+    assert.equal(modalidad('En línea'), 'Online');
+    assert.equal(modalidad('FIEC, aula 101'), 'Offline');
+    assert.equal(modalidad('Aula 101 y Zoom'), 'Mixed');
   });
 });
 
 describe('datos de ejemplo', () => {
   test('hay al menos un evento futuro y uno pasado', async () => {
-    const events = await mockSource.listEvents('es');
-    const now = Date.now();
-    assert.ok(events.some((e) => new Date(e.endsAt ?? e.startsAt).getTime() > now));
-    assert.ok(events.some((e) => new Date(e.endsAt ?? e.startsAt).getTime() <= now));
+    const events = await mockSource.listEvents();
+    assert.ok(events.some((e) => eventEnd(e) > new Date()));
+    assert.ok(events.some((e) => eventEnd(e) <= new Date()));
   });
 
-  test('los slugs son únicos por tipo', async () => {
-    const groups = [
-      await mockSource.listEvents('es'),
-      await mockSource.listTeamMembers('es'),
-      await mockSource.listSponsors('es'),
-      await mockSource.listProjects('es'),
-    ];
-    for (const items of groups) {
-      const slugs = items.map((i) => i.slug);
-      assert.equal(new Set(slugs).size, slugs.length, `slugs repetidos: ${slugs.join(', ')}`);
+  test('las direcciones son las que saldrían de su título', async () => {
+    for (const items of [await mockSource.listEvents(), await mockSource.listProjects()]) {
+      assert.deepEqual(items.map(({ slug }) => slug), uniqueSlugs(items.map(({ title }) => title)));
     }
   });
 
   test('los eventos y proyectos de ejemplo van rotulados', async () => {
-    const items = [...(await mockSource.listEvents('es')), ...(await mockSource.listProjects('es'))];
-    assert.ok(items.every((item) => item.sample));
+    assert.ok([...(await mockSource.listEvents()), ...(await mockSource.listProjects())].every((item) => item.sample));
   });
 });

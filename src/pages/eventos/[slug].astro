@@ -3,7 +3,6 @@ import BackLink from '@/components/sections/BackLink.astro';
 import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
 import EventRow from '@/components/sections/EventRow.astro';
 import Visor from '@/components/sections/Visor.astro';
-import Avatar from '@/components/ui/Avatar.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
@@ -11,58 +10,49 @@ import FiguraPanel from '@/components/ui/FiguraPanel.astro';
 import Foto from '@/components/ui/Foto.astro';
 import Icono from '@/components/ui/Icono.astro';
 import type { NombreIcono } from '@/components/ui/iconos';
-import RichText from '@/components/ui/RichText.astro';
 import Section from '@/components/ui/Section.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { eventEnd, getEvent, getEvents, getPastEvents, getUpcomingEvents, type Speaker } from '@/lib/content';
-import { datosEvento, material } from '@/lib/eventos';
+import { eventEnd, getEvents, getPastEvents, getTexts, getUpcomingEvents } from '@/lib/content';
+import { conEnlaces, datosEvento, modalidad, sinEnlaces } from '@/lib/eventos';
 import { ui } from '@/lib/i18n/es';
 import { tipoDeEvento } from '@/lib/temas';
 import { paraVisor } from '@/lib/visor';
 
 export async function getStaticPaths() {
-  return (await getEvents()).map((e) => ({ params: { slug: e.slug } }));
+  return (await getEvents()).map((event) => ({ params: { slug: event.slug }, props: { event } }));
 }
 const t = ui.events;
-const event = await getEvent(Astro.params.slug!);
-if (!event) return Astro.redirect('/404/');
+const { event } = Astro.props;
+const { past: biblioteca } = await getTexts();
 
 const upcoming = eventEnd(event) > new Date();
 const when = datosEvento(event);
 const kind = tipoDeEvento[event.kind];
 const photos = event.gallery;
-const recursos = material(event.resources);
 const cover = event.coverImage ?? photos[0];
 const others = (await (upcoming ? getUpcomingEvents() : getPastEvents())).filter((item) => item.slug !== event.slug).slice(0, 3);
 const facts: { icon: NombreIcono; label: string; value: string }[] = [
   { icon: 'calendar', label: t.date, value: when.date },
   { icon: 'clock', label: t.time, value: when.time },
-  // Un evento que ya pasó sin lugar anotado no lo anuncia como pendiente.
-  ...(event.venue || event.format === 'virtual' || upcoming ? [{ icon: 'mapPin', label: t.place, value: when.place } as const] : []),
-  event.organizer ? { icon: 'users', label: t.organizer, value: event.organizer } : { icon: 'monitor', label: t.format, value: ui.formats[event.format] },
+  { icon: 'mapPin', label: t.place, value: when.place },
+  { icon: 'users', label: t.audience, value: t.audiences[event.audience] },
 ];
-const role = (sp: Speaker) => [sp.role, sp.organization].filter(Boolean).join(', ');
 const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href : undefined;
 const jsonLd = event.sample ? undefined : {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: event.title,
-  description: event.summary,
+  description: sinEnlaces(event.summary),
   startDate: event.startsAt,
   ...(event.endsAt && Date.parse(event.endsAt) > Date.parse(event.startsAt) && { endDate: event.endsAt }),
-  eventAttendanceMode: {
-    presencial: 'https://schema.org/OfflineEventAttendanceMode',
-    virtual: 'https://schema.org/OnlineEventAttendanceMode',
-    hibrido: 'https://schema.org/MixedEventAttendanceMode',
-  }[event.format],
-  ...(event.venue && { location: { '@type': 'Place', name: event.venue.name, ...(event.venue.address && { address: event.venue.address }) } }),
+  eventAttendanceMode: `https://schema.org/${modalidad(event.place)}EventAttendanceMode`,
+  ...(modalidad(event.place) !== 'Online' && { location: { '@type': 'Place', name: event.place } }),
   ...(image && { image }),
-  ...(event.organizer && { organizer: { '@type': 'Organization', name: event.organizer } }),
 };
 ---
-<BaseLayout title={event.title} description={event.summary} image={image} jsonLd={jsonLd} noindex={event.sample}>
+<BaseLayout title={event.title} description={sinEnlaces(event.summary)} image={image} jsonLd={jsonLd} noindex={event.sample}>
   <Container class="pt-10">
-    <BackLink href={upcoming ? '/eventos/' : '/eventos/#biblioteca'}>{upcoming ? t.page : ui.past.title}</BackLink>
+    <BackLink href={upcoming ? '/eventos/' : '/eventos/#biblioteca'}>{upcoming ? t.page : biblioteca.title}</BackLink>
     <div class="mt-6 grid items-center gap-x-12 gap-y-9 lg:grid-cols-[1fr_1.15fr]" data-event-ends={eventEnd(event).toISOString()}>
       <div>
         <p class="flex flex-wrap gap-2">
@@ -71,70 +61,24 @@ const jsonLd = event.sample ? undefined : {
           {event.sample && <Badge>{ui.sample}</Badge>}
         </p>
         <h1 class="type-h1 mt-4">{event.title}</h1>
-        <p class="mt-5 max-w-[58ch] text-lead">{event.summary}</p>
+        <p class="mt-5 max-w-[58ch] whitespace-pre-line text-lead">{conEnlaces(event.summary).map(({ text, href }) => (href ? <a href={href} target="_blank" rel="noopener noreferrer" class="text-text-strong underline underline-offset-4">{text}<span class="sr-only">{ui.newTab}</span></a> : text))}</p>
         <div class="mt-7 flex flex-wrap gap-3">
           {event.registrationUrl && <div data-when="upcoming" hidden={!upcoming}><Button href={event.registrationUrl} arrow>{event.kind === 'externo' ? t.seeOutside : t.register}</Button></div>}
-          {event.venue?.mapUrl && <Button href={event.venue.mapUrl} variant="secondary" arrow>{t.map}</Button>}
+          {event.registrationUrl && <div data-when="past" hidden={upcoming}><Button href={event.registrationUrl} variant="secondary" arrow>{event.registrationUrl.includes('meetup.com') ? t.meetup : t.seeOutside}</Button></div>}
           {photos.length > 0 && <Button href="#fotos" variant="secondary"><Icono name="camera" />{t.seePhotos(photos.length)}</Button>}
         </div>
       </div>
       {cover ? (
         <figure>
           <EnlaceFoto photo={cover} album="portada" class="relative bg-surface-1"><Foto image={cover} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 640px, 100vw" class="max-h-[34rem] w-full object-contain" /></EnlaceFoto>
-          {cover.placeholder && <figcaption class="mt-2 text-sm text-text-muted">{ui.photos.placeholder}</figcaption>}
         </figure>
       ) : <FiguraPanel figura={kind.figura} tono={kind.tono} class="aspect-[16/10] w-full" />}
     </div>
     <dl aria-label={t.facts} class="facts surface-panel mt-10 grid overflow-hidden sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr">
       {facts.map(({ icon, label, value }) => <div><dt><Icono name={icon} size={22} />{label}</dt><dd class="first-letter:uppercase">{value}</dd></div>)}
     </dl>
-    {recursos.length > 0 && (
-      <section aria-labelledby="material" class="mt-8">
-        <h2 id="material" class="type-h3">{t.material}</h2>
-        <ul class="mt-3 flex flex-wrap gap-3" role="list">{recursos.map(({ url, label, icon }) => <li><Button href={url} variant="secondary"><Icono name={icon} size={18} />{label}</Button></li>)}</ul>
-      </section>
-    )}
-    {event.venue?.address && <p class="mt-3 text-sm text-text-muted">{event.venue.address}</p>}
     {cover && <Visor albums={[paraVisor({ slug: 'portada', title: event.title, photos: [cover] }), ...(photos.length ? [paraVisor({ slug: event.slug, title: event.title, photos })] : [])]} />}
   </Container>
-
-  {(event.body || event.speakers.length > 0 || event.program.length > 0 || event.partners.length > 0) && (
-    <Container class="grid gap-x-16 gap-y-12 py-section lg:grid-cols-[1.6fr_1fr]">
-      <div class="grid content-start gap-y-14">
-        {event.body && <section aria-labelledby="sobre"><h2 id="sobre" class="type-h2 mb-5">{t.about}</h2><RichText value={event.body} /></section>}
-        {event.program.length > 0 && (
-          <section aria-labelledby="programa">
-            <h2 id="programa" class="type-h2">{t.program}</h2>
-            <ol class="mt-5 max-w-[62ch]" role="list">
-              {event.program.map((item) => (
-                <li class="border-t border-border-control py-5">
-                  <h3 class="type-h3">{item.title}</h3>
-                  {item.speakers.length > 0 && <p class="mt-1 font-medium">{item.speakers.map(({ name }) => name).join(', ')}</p>}
-                  {item.summary && <p class="mt-1">{item.summary}</p>}
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-      </div>
-      <div class="grid content-start gap-y-10">
-        {event.speakers.length > 0 && (
-          <section aria-labelledby="ponentes">
-            <h2 id="ponentes" class="type-h3">{t.speakers}</h2>
-            <ul class="mt-4 grid gap-4" role="list">
-              {event.speakers.map((sp) => (
-                <li class="flex items-center gap-4">
-                  <div class="size-16 shrink-0 overflow-hidden"><Avatar name={sp.name} photo={sp.photo} sizes="64px" /></div>
-                  <div class="min-w-0"><p class="font-semibold text-text-strong">{sp.url ? <a href={sp.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{sp.name}<span class="sr-only">{ui.newTab}</span></a> : sp.name}</p>{role(sp) && <p class="text-sm text-text-muted">{role(sp)}</p>}</div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {event.partners.length > 0 && <section aria-labelledby="apoyo"><h2 id="apoyo" class="type-h3">{t.partners}</h2><ul class="mt-3" role="list">{event.partners.map(({ name }) => <li class="border-b border-border py-2.5 last:border-0">{name}</li>)}</ul></section>}
-      </div>
-    </Container>
-  )}
 
   {photos.length > 0 && (
     <Section id="fotos" title={t.photos}>
@@ -154,7 +98,7 @@ const jsonLd = event.sample ? undefined : {
     for (const root of document.querySelectorAll('[data-event-ends]')) {
       const upcoming = Date.parse(root.dataset.eventEnds) > Date.now();
       for (const item of root.querySelectorAll('[data-when="upcoming"]')) item.hidden = !upcoming;
-      root.querySelector('[data-when="past"]').hidden = upcoming;
+      for (const item of root.querySelectorAll('[data-when="past"]')) item.hidden = upcoming;
     }
     const agenda = document.querySelector('[data-agenda]');
     if (agenda) {

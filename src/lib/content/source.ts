@@ -1,12 +1,4 @@
-import type {
-  Event,
-  EventSummary,
-  Lang,
-  Project,
-  SiteSettings,
-  Sponsor,
-  TeamMember,
-} from './types';
+import type { Board, Event, Metrics, Partner, Project, TextosParciales } from './types';
 
 /**
  * Lo que debe saber hacer una fuente de contenido. La implementan `sanity.ts` y
@@ -15,12 +7,11 @@ import type {
  */
 export interface ContentSource {
   readonly name: 'sanity' | 'mock';
-  getSiteSettings(lang: Lang): Promise<SiteSettings>;
-  listEvents(lang: Lang): Promise<EventSummary[]>;
-  getEvent(slug: string, lang: Lang): Promise<Event | undefined>;
-  /** Eventos completos con galería, para armar la galería de la portada. */
-  listEventsWithGallery(lang: Lang): Promise<Event[]>;
-  listTeamMembers(lang: Lang): Promise<TeamMember[]>;
-  listSponsors(lang: Lang): Promise<Sponsor[]>;
-  listProjects(lang: Lang): Promise<Project[]>;
+  listEvents(): Promise<Event[]>;
+  listProjects(): Promise<Project[]>;
+  listBoards(): Promise<Board[]>;
+  listPartners(): Promise<Partner[]>;
+  getMetrics(): Promise<Metrics>;
+  /** Solo lo que se haya cambiado en el editor; el resto lo completa `index.ts`. */
+  getTexts(): Promise<TextosParciales>;
 }

@@ -1,7 +1,7 @@
 /**
  * Los temas del grupo: los de sus charlas y talleres. Cada uno usa un color del logo.
  * Fijos en el código porque el diseño depende de ellos. Al cambiar uno, actualiza también
- * la lista de `studio/schemaTypes/project.ts`.
+ * la lista de `studio/schemas/options.ts`.
  */
 import type { EventKind, TemaSlug } from './content/types';
 import type { Silueta } from './marca/figuras';

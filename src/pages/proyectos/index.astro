@@ -6,16 +6,16 @@ import Container from '@/components/ui/Container.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import Filter from '@/components/ui/Filter.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getProjects } from '@/lib/content';
+import { getProjects, getTexts } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 import { temas } from '@/lib/temas';
 
 const t = ui.projects;
-const projects = await getProjects();
+const [projects, { projects: tx }] = await Promise.all([getProjects(), getTexts()]);
 const used = temas.filter(({ slug }) => projects.some((project) => project.temas.includes(slug)));
 ---
-<BaseLayout title={t.page} description={t.lead} noindex={projects.length === 0}>
-  <PageHeader figura="cohete" tono="verde" title={t.title} description={t.lead} />
+<BaseLayout title={t.page} description={tx.intro} noindex={projects.length === 0}>
+  <PageHeader figura="cohete" tono="verde" title={tx.title} description={tx.intro} />
   <Container class="pt-12">
     {used.length > 1 && <Filter name="tema" legend={t.filter} hideLegend target="catalogo" options={used.map(({ slug, short }) => ({ value: slug, label: short }))} />}
     <h2 class="sr-only">{t.list}</h2>
@@ -25,6 +25,6 @@ const used = temas.filter(({ slug }) => projects.some((project) => project.temas
       ))}
       <li data-filter-empty hidden={projects.length > 0} class="col-span-full [&[hidden]]:hidden"><EmptyState title={projects.length ? t.noneInFilter : t.none} description={t.noneText} /></li>
     </ul>
-    <div class="mt-section"><Cierre tono="violeta" figura="eslabon2" title={t.closingTitle} text={t.closingText} href="/contacto/" action={t.closingAction} /></div>
+    <div class="mt-section"><Cierre tono="violeta" figura="eslabon2" title={tx.closingTitle} text={tx.closingText} href="/contacto/" action={t.closingAction} /></div>
   </Container>
 </BaseLayout>

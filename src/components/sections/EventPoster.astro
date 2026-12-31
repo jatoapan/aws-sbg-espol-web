@@ -4,13 +4,13 @@ import Glifo from '@/components/ui/Glifo.astro';
 import Icono from '@/components/ui/Icono.astro';
 import Rotulo from '@/components/ui/Rotulo.astro';
 import Silueta from '@/components/ui/Silueta.astro';
-import { eventEnd, type EventSummary } from '@/lib/content';
-import { datosEvento } from '@/lib/eventos';
+import { eventEnd, type Event } from '@/lib/content';
+import { datosEvento, sinEnlaces } from '@/lib/eventos';
 import { ui } from '@/lib/i18n/es';
 import { fichas } from '@/lib/marca/figuras';
 import { tipoDeEvento } from '@/lib/temas';
 
-interface Props { event: EventSummary; hidden?: boolean; past?: boolean }
+interface Props { event: Event; hidden?: boolean; past?: boolean }
 const { event, hidden = false, past = false } = Astro.props;
 const when = datosEvento(event);
 const kind = tipoDeEvento[event.kind];
@@ -20,14 +20,14 @@ const serie = fichas(event.slug, lugares.length);
 ---
 <li data-poster data-ends={eventEnd(event).toISOString()} data-tipo={event.kind} data-tono={kind.tono} hidden={hidden} class="cover card relative grid overflow-hidden tarjeta [&[hidden]]:hidden">
   <div class="flex min-w-0 flex-col p-6 sm:p-8">
-    <Rotulo tono={kind.tono}>{kind.label}<span slot="dato">{past ? ui.events.ended : ui.formats[event.format]}{event.sample && `, ${ui.sample.toLowerCase()}`}</span></Rotulo>
+    <Rotulo tono={kind.tono}>{kind.label}<span slot="dato">{past ? ui.events.ended : when.place}{event.sample && `, ${ui.sample.toLowerCase()}`}</span></Rotulo>
     <h3 class="type-h2 mt-6"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
-    <p class="mt-4 max-w-[52ch]">{event.summary}</p>
+    <p class="mt-4 max-w-[52ch]">{sinEnlaces(event.summary)}</p>
     <div class="mt-auto flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-8">
       <time datetime={event.startsAt} class="font-mono text-text-strong">
         <span class="sr-only">{when.date}, {when.time}</span>
         <span aria-hidden="true" class="type-h3 block">{when.day} {when.month} {when.year}</span>
-        <span aria-hidden="true" class="mt-2 block text-sm">{when.time}, {when.place}</span>
+        <span aria-hidden="true" class="mt-2 block text-sm">{when.time}</span>
       </time>
       <span aria-hidden="true" class="inline-flex items-center gap-2 font-mono text-text-strong">{ui.events.see} <Icono name="arrowRight" class="arrow-nudge" /></span>
     </div>

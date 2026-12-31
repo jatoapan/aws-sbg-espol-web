@@ -7,14 +7,16 @@
 import '@/styles/global.css';
 import Footer from '@/components/layout/Footer.astro';
 import Navbar from '@/components/navigation/Navbar.astro';
-import { getSiteSettings, isMockContent } from '@/lib/content';
+import { getTexts, isMockContent } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
+import { redes } from '@/lib/redes';
+import { site } from '@/lib/site';
 
 interface Props {
   /** Título de la página. Sin él, se usa el nombre del grupo (portada). */
   title?: string;
   description?: string;
-  /** URL absoluta de la imagen para compartir; si falta, la de Ajustes del sitio. */
+  /** URL absoluta de la imagen para compartir; si falta, la de marca. */
   image?: string;
   /** Páginas internas, como la guía de estilo. */
   noindex?: boolean;
@@ -24,21 +26,21 @@ interface Props {
 }
 const { title, description, image, noindex = false, type = 'website', jsonLd } = Astro.props;
 
-const settings = await getSiteSettings();
-const fullTitle = title ? `${title} · ${settings.name}` : settings.name;
-const metaDescription = description ?? settings.description;
+const textos = await getTexts();
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const metaDescription = description ?? textos.home.description;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-// Sin imagen propia: la de Ajustes del sitio y, si tampoco hay, la imagen de marca del sitio.
-const ogImage = image ?? settings.defaultOgImage?.url ?? new URL('/og-default.png', Astro.site).href;
+// Sin imagen propia, la de marca del sitio.
+const ogImage = image ?? new URL('/og-default.png', Astro.site).href;
 const ogIsDefault = ogImage.endsWith('/og-default.png');
 const organization = Astro.url.pathname === '/' && {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: settings.name,
+  name: site.name,
   url: new URL('/', Astro.site).href,
-  description: settings.description,
-  foundingDate: String(settings.foundedYear),
-  sameAs: Object.values(settings.social).filter(Boolean),
+  description: textos.home.description,
+  foundingDate: site.founded,
+  sameAs: redes(textos.contact).map(({ href }) => href),
 };
 const datos = [organization, jsonLd].filter(Boolean);
 ---
@@ -54,7 +56,7 @@ const datos = [organization, jsonLd].filter(Boolean);
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <meta property="og:site_name" content={settings.name} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="es_EC" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
@@ -63,7 +65,7 @@ const datos = [organization, jsonLd].filter(Boolean);
     <meta property="og:image" content={ogImage} />
     {ogIsDefault && <meta property="og:image:width" content="1200" />}
     {ogIsDefault && <meta property="og:image:height" content="630" />}
-    <meta property="og:image:alt" content={ogIsDefault ? settings.name : fullTitle} />
+    <meta property="og:image:alt" content={ogIsDefault ? site.name : fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={metaDescription} />

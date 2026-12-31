@@ -6,15 +6,15 @@ import PageHeader from '@/components/sections/PageHeader.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getSiteSettings, getSponsors } from '@/lib/content';
+import { getPartners, getTexts } from '@/lib/content';
 import { conAncho } from '@/lib/imagen';
 import { ui } from '@/lib/i18n/es';
 import { escribir, redes } from '@/lib/redes';
 
 const t = ui.contact;
-const [settings, sponsors] = await Promise.all([getSiteSettings(), getSponsors()]);
-const write = escribir(settings);
-const social = redes(settings.social);
+const [{ contact }, partners] = await Promise.all([getTexts(), getPartners()]);
+const write = escribir(contact);
+const social = redes(contact);
 /** Silueta y color de cada forma de colaborar, en el orden de sus textos. */
 const looks = [['microfono', 'naranja'], ['portatil', 'verde'], ['boleto', 'violeta'], ['servidor', 'rosa']] as const;
 /** Posición en % sobre el mapa. */
@@ -24,13 +24,13 @@ const places = [
   { name: 'Rectorado', left: 82.1, top: 89.4, tono: 'rosa', edge: true },
 ];
 ---
-<BaseLayout title={t.page} description={t.lead}>
-  <PageHeader figura="mensaje" tono="azul" title={t.title} description={t.lead}>
+<BaseLayout title={t.page} description={contact.intro}>
+  <PageHeader figura="mensaje" tono="azul" title={contact.title} description={contact.intro}>
     {write && <Button href={write.href} arrow class="mt-8">{write.label}</Button>}
   </PageHeader>
   <section aria-label={t.place} class="grid border-b border-border bg-bg lg:grid-cols-[1fr_2fr]">
     <dl class="flex flex-col justify-between gap-10 px-gutter py-12">
-      {settings.contactEmail && <div><dt class="font-mono text-sm">{t.email}</dt><dd class="mt-2"><a href={`mailto:${settings.contactEmail}`} class="type-h3 text-text-strong underline underline-offset-4">{settings.contactEmail}</a></dd></div>}
+      {contact.email && <div><dt class="font-mono text-sm">{t.email}</dt><dd class="mt-2"><a href={`mailto:${contact.email}`} class="type-h3 text-text-strong underline underline-offset-4">{contact.email}</a></dd></div>}
       <div><dt class="font-mono text-sm">{t.place}</dt><dd class="type-h3 mt-2 text-text-strong">{t.address.map((line) => <span class="block">{line}</span>)}</dd><dd class="mt-6"><Button href="https://www.google.com/maps/search/?api=1&query=ESPOL+Campus+Gustavo+Galindo" variant="secondary" arrow>{t.maps}</Button></dd></div>
       {social.length > 0 && <div><dt class="font-mono text-sm">{t.social}</dt><dd class="mt-2 flex flex-wrap gap-x-5">{social.map(({ label, href }) => <a href={href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center font-mono text-text-strong underline underline-offset-4">{label}<span class="sr-only">{ui.newTab}</span></a>)}</dd></div>}
     </dl>
@@ -48,25 +48,25 @@ const places = [
       <h2 id="titulo-colaborar" class="type-h2">{t.ways}</h2>
       <p class="mt-3 max-w-[56ch] text-lead">{t.waysLead}</p>
       <ul data-reveal-items="rise" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
-        {t.wayList.map(({ title, text }, i) => <IconCard figura={looks[i]![0]} tono={looks[i]![1]} title={title} text={text} />)}
+        {contact.ways.map(({ title, text }, i) => <IconCard figura={looks[i % 4]![0]} tono={looks[i % 4]![1]} title={title} text={text} />)}
       </ul>
     </section>
-    {sponsors.length > 0 && (
+    {partners.length > 0 && (
       <section id="aliados" aria-labelledby="titulo-aliados">
         <h2 id="titulo-aliados" class="type-h2">{t.partners}</h2>
         <p class="mt-3 max-w-[56ch] text-lead">{t.partnersLead}</p>
         <ul class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
-          {sponsors.map(({ name, url, logo, description }) => (
+          {partners.map(({ name, url, logo }) => (
             <li class="card tarjeta relative flex flex-col">
               {/* Los logos van sin modificar, sobre blanco. */}
               <div class="grid h-32 place-items-center border-b border-border bg-blanco p-6">{logo ? <img src={conAncho(logo.url, 600)} alt="" width={logo.width} height={logo.height} loading="lazy" decoding="async" class="max-h-24 w-auto max-w-full object-contain" /> : <span class="type-h2 text-negro" aria-hidden="true">{name}</span>}</div>
-              <div class="p-5 sm:p-6"><h3 class="type-h3">{url ? <a href={url} target="_blank" rel="noopener noreferrer" class="card-link">{name}<span class="sr-only">{ui.newTab}</span></a> : name}</h3>{description && <p class="mt-1.5">{description}</p>}</div>
+              <div class="p-5 sm:p-6"><h3 class="type-h3">{url ? <a href={url} target="_blank" rel="noopener noreferrer" class="card-link">{name}<span class="sr-only">{ui.newTab}</span></a> : name}</h3></div>
             </li>
           ))}
         </ul>
       </section>
     )}
-    <Cierre tono="verde" figura="eslabon1" title={t.closingTitle} text={t.closingText} href={write?.href} action={write?.label} />
+    <Cierre tono="verde" figura="eslabon1" title={contact.closingTitle} text={contact.closingText} href={write?.href} action={write?.label} />
   </Container>
 </BaseLayout>
 

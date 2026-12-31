@@ -5,22 +5,22 @@ import Button from '@/components/ui/Button.astro';
 import Icono from '@/components/ui/Icono.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getSiteSettings } from '@/lib/content';
+import { getTexts } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 import { redes } from '@/lib/redes';
 
 const t = ui.join;
-const { join, social, ...settings } = await getSiteSettings();
-const faq = [...settings.faq, ...t.moreFaq.filter(({ question }) => !settings.faq.some((item) => item.question === question))];
-const channels = redes(social);
+const { join: tx, contact } = await getTexts();
+const { faq } = tx;
+const channels = redes(contact);
 const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedin: 'azul', github: 'blanco' } as const;
 ---
-<BaseLayout title={t.page} description={join.text}>
-  <PageHeader figura="mochila" tono="rosa" title={join.title || t.title} description={join.text}>
+<BaseLayout title={t.page} description={tx.intro}>
+  <PageHeader figura="mochila" tono="rosa" title={tx.title} description={tx.intro}>
     <p slot="badge" class="pill">{t.always}</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      {social.whatsapp && <Button href={social.whatsapp} arrow>{t.whatsapp}</Button>}
-      {social.meetup && <Button href={social.meetup} variant="secondary" arrow>{t.meetup}</Button>}
+      {contact.whatsapp && <Button href={contact.whatsapp} arrow>{t.whatsapp}</Button>}
+      {contact.meetup && <Button href={contact.meetup} variant="secondary" arrow>{t.meetup}</Button>}
     </div>
   </PageHeader>
 
@@ -54,7 +54,7 @@ const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedi
       </section>
     )}
   </div>
-  <Cierre tono="violeta" figura="luna3" title={t.closingTitle} text={t.closingText} href="/contacto/#colaborar" action={t.closingAction} />
+  <Cierre tono="violeta" figura="luna3" title={tx.closingTitle} text={tx.closingText} href="/contacto/#colaborar" action={t.closingAction} />
 </BaseLayout>
 
 <style>

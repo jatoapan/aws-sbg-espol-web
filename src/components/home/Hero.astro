@@ -7,15 +7,16 @@ import Button from '@/components/ui/Button.astro';
 import Foto from '@/components/ui/Foto.astro';
 import Glifo from '@/components/ui/Glifo.astro';
 import Icono from '@/components/ui/Icono.astro';
-import { eventEnd, getSiteSettings, type EventSummary, type ImageRef } from '@/lib/content';
+import { eventEnd, getTexts, type Event, type ImageRef } from '@/lib/content';
 import { datosEvento } from '@/lib/eventos';
 import { ui } from '@/lib/i18n/es';
 import type { Glifo as Nombre } from '@/lib/marca/figuras';
+import { joinLink } from '@/lib/navegacion';
 import { tipoDeEvento, type Tono } from '@/lib/temas';
 
-interface Props { event?: EventSummary; photo?: ImageRef }
+interface Props { event?: Event; photo?: ImageRef }
 const { event, photo } = Astro.props;
-const { hero } = await getSiteSettings();
+const { home } = await getTexts();
 const when = event && datosEvento(event);
 const kind = event && tipoDeEvento[event.kind];
 
@@ -48,12 +49,12 @@ const piezas = [
 ---
 <sbg-muro class="hero oscuro">
   <div class="copy">
-    {hero.eyebrow && <p class="mb-5 font-mono text-sm">{hero.eyebrow}</p>}
-    <h1>{hero.title}</h1>
-    <p class="mt-6 max-w-[40ch] text-lead">{hero.lead}</p>
+    {home.eyebrow && <p class="mb-5 font-mono text-sm">{home.eyebrow}</p>}
+    <h1>{home.title}</h1>
+    <p class="mt-6 max-w-[40ch] text-lead">{home.intro}</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      {hero.primaryCta && <Button href={hero.primaryCta.url} arrow>{hero.primaryCta.label}</Button>}
-      {hero.secondaryCta && <Button href={hero.secondaryCta.url} variant="secondary">{hero.secondaryCta.label}</Button>}
+      <Button href={joinLink.href} arrow>{ui.home.primary}</Button>
+      <Button href="/eventos/" variant="secondary">{ui.home.secondary}</Button>
     </div>
   </div>
   <div class="wall">

@@ -1,7 +1,7 @@
 /**
  * Textos fijos de la interfaz, en español (D-10).
  *
- * Los textos que editan las personas del equipo viven en Sanity. Aquí van los que fijan el
+ * Los textos que se editan desde Sanity están en `textos.ts`. Aquí van los que fijan el
  * diseño: navegación, títulos, invitaciones. Para agregar inglés: copiar este archivo a
  * `en.ts`, traducirlo y elegir uno según `Lang`.
  */
@@ -13,12 +13,8 @@ export const ui = {
   newTab: ' (se abre en otra pestaña)',
   goHome: 'ir al inicio',
 
-  formats: { presencial: 'Presencial', virtual: 'Virtual', hibrido: 'Presencial y virtual' },
-  noPlace: 'Lugar por confirmar',
-  online: 'En línea',
 
   footer: {
-    phrase: 'Estudiantes de ESPOL que aprenden la nube construyendo. Nos encuentras en Guayaquil y en línea.',
     place: 'Dónde estamos',
     notOfficial:
       'Somos una comunidad de estudiantes del programa AWS Student Builder Groups, no un club de ESPOL. Este sitio no es oficial de AWS ni de la universidad. «AWS» y «Amazon Web Services» son marcas de Amazon.com, Inc. o sus filiales.',
@@ -37,6 +33,8 @@ export const ui = {
       'Nos juntamos en', { figura: 'portatil', tono: 'verde' }, 'talleres,', { figura: 'microfono', tono: 'azul' }, 'charlas y', { figura: 'mensaje', tono: 'rosa' },
       'encuentros para construir en', { figura: 'nube', tono: 'naranja' }, 'la nube y enseñar', { figura: 'foco', tono: 'violeta' }, 'lo que aprendemos.',
     ],
+    primary: 'Únete a la comunidad',
+    secondary: 'Ver eventos',
     upcoming: 'Lo próximo',
     agenda: 'Ver todos los eventos',
     follow: 'Seguir en Meetup',
@@ -57,16 +55,15 @@ export const ui = {
     projects: 'Lo que construimos',
     allProjects: 'Ver todos los proyectos',
     metrics: 'La comunidad en cifras',
+    members: 'personas en Meetup',
+    followers: 'seguidores en Instagram',
+    team: (n: number) => (n === 1 ? 'persona en el Core Team' : 'personas en el Core Team'),
     eventsDone: (n: number) => (n === 1 ? 'evento realizado' : 'eventos realizados'),
-    closingTitle: 'Tu primera placa es entrar a la comunidad',
-    closingText: 'Está abierto todo el año, para cualquier carrera y semestre.',
     closingAction: 'Unirme a la comunidad',
   },
 
   learn: {
     page: 'Aprende',
-    title: '¿Cómo empiezo en la nube?',
-    lead: 'Una ruta de seis pasos para estudiantes de ESPOL. Puedes hacerla en un semestre o a tu ritmo.',
     steps: 'Tu galápago, paso a paso',
     stepsText: 'Marca lo que ya hiciste y se enciende una placa de su caparazón.',
     count: '{n} de {total} placas',
@@ -130,23 +127,17 @@ export const ui = {
     next: 'Lo que sigue',
     network: 'La comunidad AWS en Ecuador',
     networkText: 'Otras comunidades de estudiantes y profesionales del país. Cada nombre lleva a su página en Meetup.',
-    team: 'Quiénes lo organizan',
     join: 'Unirme a la comunidad',
   },
 
   team: {
-    lead: 'Eligen los temas, invitan a los ponentes y preparan cada evento.',
-    period: (year: number) => `Periodo ${year}`,
+    period: (period: string) => `Periodo ${period.replace('-', '–')}`,
     previous: 'Periodos anteriores',
-    closingTitle: '¿Quieres dar una charla?',
-    closingText: 'Buscamos estudiantes y profesionales que quieran contar algo que hayan construido.',
     closingAction: 'Proponer un tema',
   },
 
   projects: {
     page: 'Proyectos',
-    title: 'Proyectos de la comunidad',
-    lead: 'Cada uno parte de un problema concreto. Aquí ves cómo se resolvió y quiénes lo hicieron.',
     filter: 'Tema',
     list: 'Catálogo',
     none: 'Pronto publicaremos los primeros proyectos',
@@ -165,19 +156,13 @@ export const ui = {
     team: 'Quiénes lo hacen',
     images: 'Imágenes del proyecto',
     others: 'Otros proyectos',
-    closingTitle: '¿Tienes una idea para un proyecto?',
-    closingText: 'Cuéntanos qué quieres construir y vemos juntos por dónde empezar.',
     closingAction: 'Escribirnos',
   },
 
   events: {
     page: 'Eventos',
-    lead: 'Charlas y talleres para aprender algo nuevo en una tarde. No necesitas experiencia previa.',
     list: 'Lo que viene',
-    resources: { grabacion: 'Grabación', diapositivas: 'Diapositivas', codigo: 'Código', guia: 'Guía' },
-    material: 'Material del evento',
     meetup: 'Página en Meetup',
-    with: 'Con',
     none: 'El próximo evento todavía no tiene fecha',
     noneText: 'La anunciamos primero en Meetup y WhatsApp.',
     see: 'Ver el evento',
@@ -185,38 +170,26 @@ export const ui = {
     ended: 'Finalizado',
     register: 'Inscribirme',
     seeOutside: 'Ver la página del evento',
-    map: 'Ver mapa',
-    about: 'Sobre el evento',
-    speakers: 'Ponentes',
-    program: 'Programa',
-    partners: 'Con el apoyo de',
     photos: 'Fotos del evento',
     seePhotos: (n: number) => (n === 1 ? 'Ver la foto' : `Ver ${n} fotos`),
     date: 'Fecha',
     time: 'Hora',
     place: 'Lugar',
-    format: 'Modalidad',
-    organizer: 'Organiza',
+    audience: 'Dirigido a',
+    audiences: { publico: 'Público general', espol: 'Comunidad ESPOL', comunidad: 'Nuestra comunidad' },
     facts: 'Datos del evento',
     more: 'También en la agenda',
   },
 
   past: {
-    title: 'Biblioteca',
-    lead: 'Lo que ya hicimos, con su material y sus fotos cuando los hay.',
     filter: 'Tipo de evento',
-    withMaterial: 'Con material',
     none: 'Todavía no hay eventos en la biblioteca',
     more: 'Más de la biblioteca',
-    closingTitle: '¿Qué tema falta aquí?',
-    closingText: 'Propón una charla o un taller, aunque sea tu primera vez.',
     closingAction: 'Proponer un tema',
   },
 
   gallery: {
     page: 'Galería',
-    title: 'Galería de la comunidad',
-    lead: 'Fotos de los eventos que organizamos y de los que visitamos.',
     albums: 'Álbumes',
     kind: 'Tipo',
     year: 'Año',
@@ -226,8 +199,6 @@ export const ui = {
     prev: 'Álbum anterior',
     next: 'Álbum siguiente',
     seeSource: 'Ver la página del álbum',
-    closingTitle: '¿Quieres salir en la próxima foto?',
-    closingText: 'Revisa la agenda y elige a qué evento venir.',
     closingAction: 'Ver próximos eventos',
   },
 
@@ -236,7 +207,6 @@ export const ui = {
     new: '¿Es tu primera vez en la nube?',
     newAction: 'Mira por dónde empezar',
     always: 'Abierto todo el año',
-    title: 'Construye con nosotros',
     whatsapp: 'Entrar al WhatsApp',
     meetup: 'Ver el Meetup',
     channels: 'Dónde nos encuentras',
@@ -248,23 +218,11 @@ export const ui = {
       github: 'Repositorios y material de los talleres.',
     },
     faq: 'Preguntas frecuentes',
-    /** Se suman a las de Ajustes del sitio (Sanity). Solo lo que se puede comprobar en la propia web. */
-    moreFaq: [
-      { question: '¿Son un club de ESPOL?', answer: 'No. Somos una comunidad de estudiantes de ESPOL dentro de AWS Student Builder Groups, un programa externo a la universidad.' },
-      { question: '¿Los eventos son presenciales o en línea?', answer: 'Hay de los dos tipos. Cada evento dice su modalidad, y te inscribes desde su página en Meetup.' },
-      { question: 'Me perdí una charla, ¿dónde la busco?', answer: 'En la biblioteca de Eventos están todas las anteriores, con su resumen y su material cuando lo hay.' },
-      { question: '¿Necesito una cuenta de AWS o una tarjeta?', answer: 'Para empezar, no. Los cursos y talleres gratuitos de AWS se hacen con un Builder ID y sin tarjeta. En «Aprende» está el paso a paso.' },
-      { question: '¿Puedo dar una charla?', answer: 'Proponla. Escríbenos desde Contacto y cuéntanos el tema.' },
-    ],
-    closingTitle: '¿Quieres sumar a tu organización?',
-    closingText: 'Trabajamos con empresas, clubes y otras comunidades en charlas y eventos.',
     closingAction: 'Ver cómo colaboramos',
   },
 
   contact: {
     page: 'Contacto',
-    title: 'Hablemos',
-    lead: 'Cuéntanos tu idea, tu duda o tu propuesta.',
     email: 'Correo',
     place: 'Ubicación',
     social: 'Redes',
@@ -278,16 +236,8 @@ export const ui = {
     mapAuthors: 'colaboradores de OpenStreetMap',
     ways: 'Cómo colaboramos',
     waysLead: 'Con empresas, docentes, clubes, profesionales y cualquier persona con una idea.',
-    wayList: [
-      { title: 'Charlas', text: 'Cuentas algo que hayas construido o aprendido. En persona o en línea.' },
-      { title: 'Talleres', text: 'Preparamos juntos una práctica para que la gente se lleve algo hecho.' },
-      { title: 'Eventos en conjunto', text: 'Sumamos comunidades para organizar encuentros más grandes.' },
-      { title: 'Espacios y recursos', text: 'Aulas, herramientas o patrocinio para que un evento sea posible.' },
-    ],
     partners: 'Nuestra alianza',
     partnersLead: 'Organizaciones con las que trabajamos de la mano.',
-    closingTitle: '¿Tienes una colaboración en mente?',
-    closingText: 'Cuéntanos la idea. Lo que aporta cada parte se acuerda en conjunto.',
   },
 
   notFound: {
@@ -304,7 +254,6 @@ export const ui = {
     prev: 'Foto anterior',
     next: 'Foto siguiente',
     position: 'Foto {n} de {total}',
-    placeholder: 'Foto ilustrativa, no es de la comunidad.',
   },
 
   social: {

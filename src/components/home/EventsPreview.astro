@@ -7,15 +7,15 @@ import EventPoster from '@/components/sections/EventPoster.astro';
 import EventRow from '@/components/sections/EventRow.astro';
 import Button from '@/components/ui/Button.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
-import type { EventSummary, SocialLinks } from '@/lib/content';
+import type { Event, Textos } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
 interface Props {
   /** Más de tres, para completar si alguno vence. */
-  upcoming: EventSummary[];
-  social: SocialLinks;
+  upcoming: Event[];
+  contact: Textos['contact'];
 }
-const { upcoming, social } = Astro.props;
+const { upcoming, contact } = Astro.props;
 const VISIBLE = 3;
 const t = ui.home;
 ---
@@ -38,8 +38,8 @@ const t = ui.home;
     )}
     <div data-none hidden={upcoming.length > 0} class="mt-8 bg-bg [&[hidden]]:hidden">
       <EmptyState title={ui.events.none} description={ui.events.noneText}>
-        {social.meetup && <Button href={social.meetup} arrow>{t.follow}</Button>}
-        {social.whatsapp && <Button href={social.whatsapp} variant="secondary" arrow>{ui.join.whatsapp}</Button>}
+        {contact.meetup && <Button href={contact.meetup} arrow>{t.follow}</Button>}
+        {contact.whatsapp && <Button href={contact.whatsapp} variant="secondary" arrow>{ui.join.whatsapp}</Button>}
       </EmptyState>
     </div>
   </section>

@@ -21,7 +21,7 @@ export default defineConfig({
   // Cada página sale como carpeta/index.html; Amplify sirve la URL con barra final.
   trailingSlash: 'always',
   // Páginas que pasaron a ser parte de otra (D-27, D-31, D-33).
-  redirects: { '/aliados': '/contacto/#aliados', '/equipo': '/nosotros/#equipo', '/eventos/pasados': '/eventos/#biblioteca', '/noticias': '/eventos/#biblioteca' },
+  redirects: { '/aliados': '/contacto/#aliados', '/equipo': '/nosotros/#equipo', '/eventos/pasados': '/eventos/#biblioteca', '/noticias': '/eventos/#biblioteca', '/eventos/aws-para-principiantes-or-101': '/eventos/aws-para-principiantes-101/' },
   integrations: [
     sitemap({
       // La guía de estilo es interna (noindex).

@@ -10,25 +10,11 @@ import { mockSource } from './mock';
 import { createMixedSource } from './mixed';
 import { createSanitySource } from './sanity';
 import type { ContentSource } from './source';
-import type {
-  Event,
-  EventKind,
-  EventSummary,
-  ImageRef,
-  Lang,
-  Project,
-  SiteSettings,
-  Sponsor,
-  SponsorKind,
-  TeamGeneration,
-  TeamMember,
-} from './types';
+import { completarTextos } from '../i18n/textos';
+import type { Board, Event, EventKind, ImageRef, Metrics, Partner, Project, Textos } from './types';
 
 export type * from './types';
 export { eventEnd };
-
-/** Idioma por defecto del sitio. Hoy el único (D-10). */
-export const DEFAULT_LANG: Lang = 'es';
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
@@ -56,53 +42,36 @@ function once<T>(key: string, load: () => Promise<T>): Promise<T> {
 }
 
 // ---------------------------------------------------------------------------
-// Ajustes
+// Textos y cifras
 // ---------------------------------------------------------------------------
 
-export function getSiteSettings(lang: Lang = DEFAULT_LANG): Promise<SiteSettings> {
-  return once(`settings:${lang}`, () => source.getSiteSettings(lang));
-}
+/** Los textos de cada página: los del editor y, donde falten, los originales. */
+export const getTexts = (): Promise<Textos> => once('texts', async () => completarTextos(await source.getTexts()));
+
+export const getMetrics = (): Promise<Metrics> => once('metrics', () => source.getMetrics());
 
 // ---------------------------------------------------------------------------
 // Eventos
 // ---------------------------------------------------------------------------
 
-const byStartDesc = (a: EventSummary, b: EventSummary) => b.startsAt.localeCompare(a.startsAt);
-
-/** Los enlaces copiados desde Meetup llevan el identificador de quien los compartió: no se publica. */
-const withCleanUrl = <T extends EventSummary>(event: T): T =>
-  event.registrationUrl ? { ...event, registrationUrl: cleanUrl(event.registrationUrl) } : event;
-
 /** Todos los eventos, del más reciente al más antiguo. */
-export async function getEvents(lang: Lang = DEFAULT_LANG): Promise<EventSummary[]> {
-  const events = await once(`events:${lang}`, () => source.listEvents(lang));
-  return events.map(withCleanUrl).sort(byStartDesc);
-}
-
-export async function getEvent(slug: string, lang: Lang = DEFAULT_LANG): Promise<Event | undefined> {
-  const event = await once(`event:${lang}:${slug}`, () => source.getEvent(slug, lang));
-  return event && withCleanUrl(event);
-}
+export const getEvents = (): Promise<Event[]> =>
+  once('events', async () =>
+    (await source.listEvents())
+      // Los enlaces copiados desde Meetup llevan el identificador de quien los compartió: no se publica.
+      .map((event) => (event.registrationUrl ? { ...event, registrationUrl: cleanUrl(event.registrationUrl) } : event))
+      .sort((a, b) => b.startsAt.localeCompare(a.startsAt)),
+  );
 
 /** Próximos eventos, del más cercano al más lejano. Se calcula en el build (D-12). */
-export async function getUpcomingEvents(now = new Date(), lang: Lang = DEFAULT_LANG): Promise<EventSummary[]> {
-  return (await getEvents(lang)).filter((e) => eventEnd(e) > now).reverse();
+export async function getUpcomingEvents(now = new Date()): Promise<Event[]> {
+  return (await getEvents()).filter((e) => eventEnd(e) > now).reverse();
 }
 
 /** Eventos ya terminados, del más reciente al más antiguo. */
-export async function getPastEvents(limit?: number, now = new Date(), lang: Lang = DEFAULT_LANG): Promise<EventSummary[]> {
-  const past = (await getEvents(lang)).filter((e) => eventEnd(e) <= now);
-  return limit ? past.slice(0, limit) : past;
+export async function getPastEvents(now = new Date()): Promise<Event[]> {
+  return (await getEvents()).filter((e) => eventEnd(e) <= now);
 }
-
-/** Eventos marcados como evento clave, del primero al último. */
-export async function getMilestones(lang: Lang = DEFAULT_LANG): Promise<EventSummary[]> {
-  return (await getEvents(lang)).filter((e) => e.isMilestone).reverse();
-}
-
-// ---------------------------------------------------------------------------
-// Fotos
-// ---------------------------------------------------------------------------
 
 /** Las fotos de un evento en la galería. */
 export interface Album {
@@ -111,74 +80,27 @@ export interface Album {
   kind: EventKind;
   date: string;
   photos: ImageRef[];
-  /** Con `false`, sus fotos no salen en la portada. */
-  onHome: boolean;
   /** Página de la que salen las fotos. */
   href: string;
 }
 
-/**
- * La galería se arma sola (D-27): un álbum por evento con fotos. Las portadas no cuentan: suelen ser afiches.
- */
-export async function getAlbums(lang: Lang = DEFAULT_LANG): Promise<Album[]> {
-  const withPhotos = await once(`gallery:${lang}`, () => source.listEventsWithGallery(lang));
-  return withPhotos
-    .map((e): Album => ({ slug: e.slug, title: e.title, kind: e.kind, date: e.startsAt, photos: e.gallery, onHome: e.showOnHome, href: `/eventos/${e.slug}/` }))
-    .sort((a, b) => b.date.localeCompare(a.date));
+/** La galería se arma sola (D-27): un álbum por evento con fotos. Las portadas no cuentan: suelen ser afiches. */
+export async function getAlbums(): Promise<Album[]> {
+  return (await getEvents())
+    .filter(({ gallery, sample }) => gallery.length > 0 && !sample)
+    .map((e) => ({ slug: e.slug, title: e.title, kind: e.kind, date: e.startsAt, photos: e.gallery, href: `/eventos/${e.slug}/` }));
 }
 
 // ---------------------------------------------------------------------------
-// Proyectos
+// Proyectos, Core Team y aliados
 // ---------------------------------------------------------------------------
 
 /** Todos los proyectos, del más reciente al más antiguo. */
-export async function getProjects(lang: Lang = DEFAULT_LANG): Promise<Project[]> {
-  const projects = await once(`projects:${lang}`, () => source.listProjects(lang));
-  return [...projects].sort((a, b) => b.date.localeCompare(a.date));
-}
+export const getProjects = (): Promise<Project[]> =>
+  once('projects', async () => [...(await source.listProjects())].sort((a, b) => b.date.localeCompare(a.date)));
 
-// ---------------------------------------------------------------------------
-// Equipo
-// ---------------------------------------------------------------------------
+/** Todos los periodos con personas, del más reciente al más antiguo. El primero es el actual. */
+export const getBoards = (): Promise<Board[]> =>
+  once('boards', async () => (await source.listBoards()).filter(({ members }) => members.length > 0).sort((a, b) => b.period.localeCompare(a.period)));
 
-function getTeamMembers(lang: Lang): Promise<TeamMember[]> {
-  return once(`team:${lang}`, () => source.listTeamMembers(lang));
-}
-
-/** Todas las directivas, de la más reciente a la más antigua. */
-export async function getTeamGenerations(lang: Lang = DEFAULT_LANG): Promise<TeamGeneration[]> {
-  const members = await getTeamMembers(lang);
-  const years = [...new Set(members.flatMap((m) => m.terms.map((t) => t.year)))].sort((a, b) => b - a);
-  return years.map((year) => ({
-    year,
-    members: members
-      .flatMap((member) => member.terms.filter((t) => t.year === year).map((term) => ({ ...member, term })))
-      .sort((a, b) => a.term.order - b.term.order || a.name.localeCompare(b.name, 'es')),
-  }));
-}
-
-/** La directiva del año marcado en Ajustes como actual, o `undefined` si no tiene personas. */
-export async function getCurrentTeam(lang: Lang = DEFAULT_LANG): Promise<TeamGeneration | undefined> {
-  const { currentTermYear } = await getSiteSettings(lang);
-  const generation = (await getTeamGenerations(lang)).find((g) => g.year === currentTermYear);
-  return generation && generation.members.length > 0 ? generation : undefined;
-}
-
-// ---------------------------------------------------------------------------
-// Aliados y sponsors
-// ---------------------------------------------------------------------------
-
-export const SPONSOR_KIND_ORDER: SponsorKind[] = ['sponsor', 'aliado', 'comunidad', 'institucional'];
-
-/** Aliados y sponsors activos, ordenados por tipo y luego por su campo `order`. */
-export async function getSponsors(lang: Lang = DEFAULT_LANG): Promise<Sponsor[]> {
-  const sponsors = await once(`sponsors:${lang}`, () => source.listSponsors(lang));
-  return sponsors
-    .filter((s) => s.active)
-    .sort(
-      (a, b) =>
-        SPONSOR_KIND_ORDER.indexOf(a.kind) - SPONSOR_KIND_ORDER.indexOf(b.kind) ||
-        a.order - b.order ||
-        a.name.localeCompare(b.name, 'es'),
-    );
-}
+export const getPartners = (): Promise<Partner[]> => once('partners', () => source.listPartners());

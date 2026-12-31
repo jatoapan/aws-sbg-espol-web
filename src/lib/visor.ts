@@ -20,7 +20,6 @@ export const paraVisor = ({ slug, title, photos }: Pick<Album, 'slug' | 'title' 
     alt: photo.alt,
     ...(photo.width && { width: photo.width }),
     ...(photo.height && { height: photo.height }),
-    ...(photo.caption && { note: photo.caption }),
   })),
   ...(link && { link }),
 });

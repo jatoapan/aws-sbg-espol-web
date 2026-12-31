@@ -1,11 +1,8 @@
-import { eventEnd } from './content/dates';
-import type { EventResource, EventSummary, ResourceKind } from './content/types';
-import type { NombreIcono } from '@/components/ui/iconos';
+import type { Event } from './content/types';
 import { dateLong, dayOf, monthShort, timeOf, yearOf } from './format';
-import { ui } from './i18n/es';
 
 /** Fecha, hora y lugar de un evento, listos para mostrar. Un fin anterior al inicio se ignora. */
-export function datosEvento(event: EventSummary) {
+export function datosEvento(event: Event) {
   const start = timeOf(event.startsAt);
   const hasEnd = event.endsAt && Date.parse(event.endsAt) > Date.parse(event.startsAt);
   return {
@@ -14,15 +11,30 @@ export function datosEvento(event: EventSummary) {
     month: monthShort(event.startsAt),
     year: yearOf(event.startsAt),
     time: hasEnd ? `${start} a ${timeOf(event.endsAt!)}` : start,
-    place: event.venue?.name ?? (event.format === 'virtual' ? ui.online : eventEnd(event) > new Date() ? ui.noPlace : ui.formats[event.format]),
+    place: event.place,
   };
 }
 
-/** Sin los de ejemplo, salvo que no haya ninguno real: para lo que cuenta la historia del grupo. */
-export function hechos<T extends EventSummary>(events: T[]): T[] {
+/** Sin los de ejemplo, salvo que no haya ninguno real: para lo que cuenta la historia de la comunidad. */
+export function hechos(events: Event[]): Event[] {
   const real = events.filter((event) => !event.sample);
   return real.length ? real : events;
 }
 
-const iconoDeMaterial: Record<ResourceKind, NombreIcono> = { grabacion: 'play', diapositivas: 'presentation', codigo: 'code', guia: 'fileText' };
-export const material = (resources: EventResource[]) => resources.map(({ kind, url, label }) => ({ url, label: label ?? ui.events.resources[kind], icon: iconoDeMaterial[kind] }));
+/** Si se sigue en línea, en persona o de las dos formas, según lo escrito en «Lugar». */
+export function modalidad(place: string): 'Online' | 'Offline' | 'Mixed' {
+  const online = /en l[ií]nea|online|virtual|zoom|meet\b|teams|twitch|youtube/i;
+  if (!online.test(place)) return 'Offline';
+  return / y | \+ |,/.test(place) ? 'Mixed' : 'Online';
+}
+
+/** Parte un texto en trozos y direcciones web, para mostrar estas como enlaces. */
+export function conEnlaces(text: string): { text: string; href?: string }[] {
+  return text.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:)])/).flatMap((part, i) => {
+    if (!part) return [];
+    return i % 2 ? [{ text: new URL(part).hostname.replace(/^www\./, ''), href: part }] : [{ text: part }];
+  });
+}
+/** Para tarjetas y buscadores, donde un enlace suelto estorba. */
+export const sinEnlaces = (text: string) =>
+  text.replace(/[^.!?\n]*https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim() || text;

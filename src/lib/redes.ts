@@ -1,17 +1,17 @@
-import type { SiteSettings, SocialLinks } from './content/types';
+import type { Textos } from './i18n/textos';
 import { ui } from './i18n/es';
 
 /** Redes con enlace, en el orden en que conviene usarlas. Una red vacía no sale. */
-export const redes = (social: SocialLinks) =>
+export const redes = (contact: Textos['contact']) =>
   (['whatsapp', 'meetup', 'instagram', 'linkedin', 'github'] as const).flatMap((name) => {
-    const href = social[name];
+    const href = contact[name];
     return href ? [{ name, label: ui.social[name], href }] : [];
   });
 
 /** A dónde llevan los botones de «escríbenos»: el correo del grupo o, si no hay, una red. */
-export function escribir({ contactEmail, social }: SiteSettings): { href: string; label: string } | undefined {
-  if (contactEmail) return { href: `mailto:${contactEmail}`, label: ui.contact.writeEmail };
-  if (social.linkedin) return { href: social.linkedin, label: ui.contact.writeLinkedin };
-  if (social.instagram) return { href: social.instagram, label: ui.contact.writeInstagram };
+export function escribir(contact: Textos['contact']): { href: string; label: string } | undefined {
+  if (contact.email) return { href: `mailto:${contact.email}`, label: ui.contact.writeEmail };
+  if (contact.linkedin) return { href: contact.linkedin, label: ui.contact.writeLinkedin };
+  if (contact.instagram) return { href: contact.instagram, label: ui.contact.writeInstagram };
   return undefined;
 }

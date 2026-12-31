@@ -2,13 +2,13 @@
 /** Evento en una franja de la agenda. Al señalarla toma el color aguado de su tipo. */
 import Foto from '@/components/ui/Foto.astro';
 import Silueta from '@/components/ui/Silueta.astro';
-import { eventEnd, type EventSummary } from '@/lib/content';
+import { eventEnd, type Event } from '@/lib/content';
 import { datosEvento } from '@/lib/eventos';
 import { ui } from '@/lib/i18n/es';
 import { tipoDeEvento } from '@/lib/temas';
 
 interface Props {
-  event: EventSummary;
+  event: Event;
   past?: boolean;
   hidden?: boolean;
 }

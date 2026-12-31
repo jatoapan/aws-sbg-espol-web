@@ -24,7 +24,7 @@ export async function getNav() {
   const gallery: NavLink[] = albums.length ? [{ label: 'Galería', href: '/galeria/', hint: 'Fotos por evento' }] : [];
   const events: NavLink[] = [
     { label: 'Lo que viene', href: '/eventos/', hint: 'Charlas y talleres con fecha' },
-    { label: 'Biblioteca', href: '/eventos/#biblioteca', hint: 'Lo que ya hicimos y su material' },
+    { label: 'Biblioteca', href: '/eventos/#biblioteca', hint: 'Todo lo que ya hicimos' },
     ...gallery,
   ];
   const work: NavLink[] = projects.length ? [{ label: 'Proyectos', href: '/proyectos/' }] : [];
