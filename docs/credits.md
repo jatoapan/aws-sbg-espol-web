@@ -32,6 +32,9 @@ mantener las dos listas iguales.
 
 El logo del grupo está redibujado en `src/components/layout/Logo.astro`.
 
+Son dibujos propios el galápago, el caparazón, las olas, el bosque y el cerro
+(`src/lib/marca/propios.json` y `src/components/home/Galapago.astro`).
+
 ## Figuras de AWS Builder
 
 | Recurso | Dónde | Origen | Licencia |

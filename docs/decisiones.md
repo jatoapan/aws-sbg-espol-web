@@ -409,7 +409,7 @@ correo de contacto. Mientras no haya correo, los botones de escribir llevan a Li
 `studio/schemaTypes/project.ts`). El tipo Proyecto no se ve en el panel hasta volver a publicar el Studio.
 
 ## D-28 · La marca AWS Builder, sin parecerse a CIAP
-_Fecha: 2026-12-31 · Estado: pendiente de aprobación visual. Reemplaza lo visual de D-27_
+_Fecha: 2026-12-31 · Estado: aprobada como base; D-29 la amplía. Reemplaza lo visual de D-27_
 
 **Contexto.** La versión D-27 se sentía como una copia de la web de CIAP. Se pidió dejar los puntos y los
 cuadros y usar la nueva marca de AWS Builder.
@@ -432,3 +432,26 @@ una licencia. Si el programa no lo permite, se cambian los dibujos de `src/lib/m
 `siluetas.json` sin tocar las páginas. Siguen pendientes los puntos de D-27.
 
 **Consecuencias.** Un tema o tipo de evento nuevo necesita también una silueta en `temas.ts`.
+
+## D-29 · El galápago: lo propio de ESPOL dentro de la marca
+_Fecha: 2026-12-31 · Estado: pendiente de aprobación visual. Amplía D-28_
+
+**Contexto.** D-28 gustó, pero se apegaba tanto a la marca AWS Builder que podía ser de cualquier grupo.
+Se pidió más identidad de ESPOL y tomar ideas de contenido de la web del grupo de la UG.
+
+**Decisión.**
+- **El galápago** es el símbolo del sitio. ESPOL lo adoptó como emblema en 1974. El dibujo es propio: no
+  copia el sello de ESPOL ni la tortuga de CIAP.
+- **Caparazón de fichas** en la portada (`home/Galapago.astro`): una ficha por evento realizado, con enlace
+  a su página. Sale del contenido; cuando se llena, el caparazón crece solo.
+- **Cinco fichas y una silueta propias** (`src/lib/marca/propios.json`): galápago, caparazón, olas (Litoral),
+  bosque (Prosperina) y cerro. Se mezclan con las de la marca en todo el sitio.
+- **De la UG, con otra forma:** la comunidad AWS del país (`src/lib/comunidad.ts`, en Nosotros) y una ruta
+  para empezar (`sections/Ruta.astro`, en Únete). No se copian su mapa ni sus cifras de beneficios, que no
+  pudimos comprobar.
+
+**Consecuencias.** La lista de grupos es fija: conviene revisarla cada año. Meetup responde 200 aunque un
+grupo no exista, así que hay que abrir cada enlace.
+
+**Fuentes.** Emblema de 1974: https://flagspot.net/flags/ec_espol.html y El Telégrafo, «Las tortugas
+desplazaron al burro en el logotipo de la Espol».

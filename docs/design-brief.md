@@ -1,7 +1,7 @@
 # Identidad visual · AWS Student Builder Group at ESPOL
 
 Los tokens viven en `src/styles/tokens.css`. Se ve en vivo en `/guia-de-estilo/` (página interna,
-`noindex`). El porqué está en D-28 (`docs/decisiones.md`).
+`noindex`). El porqué está en D-28 y D-29 (`docs/decisiones.md`).
 
 ## 1. La idea
 
@@ -13,6 +13,9 @@ monoespaciados. Hay dos familias de figuras, en `src/lib/marca/`:
 
 Cada página abre con su propio color y su silueta. No se usan puntos, tableros de cuadros ni el menú en
 cápsula: son de la web de CIAP o de versiones anteriores.
+
+El toque propio es el **galápago** de ESPOL (D-29): su caparazón suma una ficha por cada evento. Lo acompañan
+cuatro fichas más del grupo: caparazón, olas, bosque y cerro.
 
 ## 2. Color
 
