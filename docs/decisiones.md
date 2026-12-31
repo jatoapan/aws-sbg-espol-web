@@ -380,7 +380,7 @@ figuras negras y titulares monoespaciados. Otros grupos ya la usan y la web no d
 `@theme static`: sin eso, el build descarta los colores que solo se usan en estilos en línea.
 
 ## D-27 · Las secciones de CIAP con el logo nuevo
-_Fecha: 2026-12-30 · Estado: pendiente de aprobación visual. Reemplaza D-26_
+_Fecha: 2026-12-30 · Estado: no aprobada en lo visual (parecía una copia de CIAP), reemplazada por D-28. Siguen vigentes el modelo, los temas, el menú, los proyectos, la galería automática y los ejemplos rotulados. Reemplazó D-26_
 
 **Contexto.** CIAP administra ahora el grupo y el logo cambió: 5 × 5 cuadros de cinco colores sobre
 negro. Se pidió usar las mismas secciones e interfaces que la web de CIAP en todas las páginas.
@@ -407,3 +407,28 @@ correo de contacto. Mientras no haya correo, los botones de escribir llevan a Li
 
 **Consecuencias.** Un tema o tipo nuevo se agrega en `temas.ts` (y el tema, también en
 `studio/schemaTypes/project.ts`). El tipo Proyecto no se ve en el panel hasta volver a publicar el Studio.
+
+## D-28 · La marca AWS Builder, sin parecerse a CIAP
+_Fecha: 2026-12-31 · Estado: pendiente de aprobación visual. Reemplaza lo visual de D-27_
+
+**Contexto.** La versión D-27 se sentía como una copia de la web de CIAP. Se pidió dejar los puntos y los
+cuadros y usar la nueva marca de AWS Builder.
+
+**Decisión.**
+- **Figuras de la marca:** doce fichas geométricas y veintiséis siluetas de la herramienta de diseño de
+  AWS Builder, en negro sobre los cinco colores. Datos en `src/lib/marca/`. Reemplaza la regla de D-26
+  de usar solo figuras propias.
+- **Color a gran tamaño:** cada página abre con un campo de color y una silueta grande. La portada abre con
+  un muro de fichas que lleva dentro una foto y el evento más cercano (o el último).
+- **Tipografía:** titulares, botones y datos en JetBrains Mono; textos en Schibsted Grotesk. No se usa
+  Ember, la fuente de Amazon.
+- **Propio de este sitio:** la frase con siluetas entre palabras, los seis temas en franjas que se abren y
+  la agenda en filas que se inundan del color de su tipo.
+- **Fuera:** el tablero y su motor, los números en cuadros, el paisaje del campus, la cinta de álbumes y el
+  menú en cápsula.
+
+**Pendiente de confirmar por la directiva:** el permiso para usar las figuras. La herramienta no muestra
+una licencia. Si el programa no lo permite, se cambian los dibujos de `src/lib/marca/glifos.json` y
+`siluetas.json` sin tocar las páginas. Siguen pendientes los puntos de D-27.
+
+**Consecuencias.** Un tema o tipo de evento nuevo necesita también una silueta en `temas.ts`.

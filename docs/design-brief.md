@@ -1,16 +1,18 @@
 # Identidad visual · AWS Student Builder Group at ESPOL
 
 Los tokens viven en `src/styles/tokens.css`. Se ve en vivo en `/guia-de-estilo/` (página interna,
-`noindex`). El porqué está en D-27 (`docs/decisiones.md`).
+`noindex`). El porqué está en D-28 (`docs/decisiones.md`).
 
 ## 1. La idea
 
-Todo sale del **logo**: 5 × 5 cuadros de cinco colores sobre negro. La web es un tablero de cuadros que
-se encienden. El tablero dibuja el logo de la portada, la figura de cada página, las fechas de los
-eventos y el campus del pie. Fuera de eso no hay adornos.
+La marca **AWS Builder** a tamaño cartel: figuras negras sobre campos de color, fondo negro y titulares
+monoespaciados. Hay dos familias de figuras, en `src/lib/marca/`:
 
-La estructura de las páginas es la de la web de CIAP. Lo que cambia es la forma: allí hay puntos y
-esquinas redondas; aquí, cuadros y esquinas rectas.
+- **Fichas** (`Glifo`): doce formas geométricas. Van en muros, escaleras, el cierre de cada página y el pie.
+- **Siluetas** (`Silueta`): objetos que dicen de qué trata algo, como un micrófono para una charla.
+
+Cada página abre con su propio color y su silueta. No se usan puntos, tableros de cuadros ni el menú en
+cápsula: son de la web de CIAP o de versiones anteriores.
 
 ## 2. Color
 
@@ -29,19 +31,22 @@ esquinas redondas; aquí, cuadros y esquinas rectas.
 
 ## 3. Tipografía y forma
 
-- Schibsted Grotesk en todo; títulos en 650. JetBrains Mono solo para código.
+- JetBrains Mono 400 en titulares, botones y datos, con espaciado negativo en los títulos grandes.
+- Schibsted Grotesk en los textos.
 - Sin mayúsculas sostenidas ni etiquetas de adorno sobre los títulos.
 - Todo es recto: sin esquinas redondeadas ni degradados.
 - Botón principal blanco con texto negro; sobre una pieza de color, negro.
 
 ## 4. Movimiento
 
-El tablero se enciende al entrar en pantalla y deja una estela al paso del cursor. Las secciones entran
-una vez. Nada se mueve solo. Con movimiento reducido se ve el resultado final.
+Las fichas giran un cuarto de vuelta al pasar el cursor. Las franjas de temas se abren con clic o teclado.
+Las secciones entran una vez. Con movimiento reducido se ve el resultado final.
 
 ## 5. Marca
 
 - El logo del grupo no se recolorea, recorta ni deforma. El favicon es el mismo mosaico sin letras,
   porque a ese tamaño no se leen.
-- AWS va solo como texto. No se usan su logo, su fuente ni sus símbolos sin confirmación del programa.
+- AWS va solo como texto. No se usan su logo ni su fuente.
+- Las fichas y siluetas son de la herramienta de diseño de AWS Builder. Van siempre negras sobre un color
+  y sin deformar. Falta confirmar su permiso de uso (D-28).
 - Los logos de aliados van sin modificar, sobre blanco.

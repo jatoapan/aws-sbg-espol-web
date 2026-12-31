@@ -30,15 +30,20 @@ mantener las dos listas iguales.
 
 ## Gráficos propios
 
-El logo del grupo está redibujado en `src/components/layout/Logo.astro`. Los dibujos de los temas
-(`src/components/home/TemaArte.astro`) son propios. El campus en cuadros (`src/lib/tablero/campus.json`)
-sale de la escena de la web de CIAP.
+El logo del grupo está redibujado en `src/components/layout/Logo.astro`.
+
+## Figuras de AWS Builder
+
+| Recurso | Dónde | Origen | Licencia |
+|---|---|---|---|
+| 12 fichas geométricas | `src/lib/marca/glifos.json` | Herramienta de diseño de AWS Builder (`awsbuildercommunitydesign.manyone.com`) | **Por confirmar**: la herramienta no muestra condiciones de uso |
+| 26 siluetas | `src/lib/marca/siluetas.json` | La misma herramienta | **Por confirmar** |
 
 ## Íconos y mapa
 
 | Recurso | Dónde | Autor | Licencia |
 |---|---|---|---|
-| Íconos y figuras del tablero | `src/components/ui/iconos.ts`, `src/lib/tablero/figuras.json` | Lucide (npm `lucide-static`) | ISC |
+| Íconos de interfaz | `src/components/ui/iconos.ts` | Lucide (npm `lucide-static`) | ISC |
 | Mapa del campus | `src/assets/mapa-campus.svg` | Colaboradores de OpenStreetMap; dibujo de la web de CIAP con otros colores | ODbL: la atribución se muestra junto al mapa |
 
 ## Marcas
