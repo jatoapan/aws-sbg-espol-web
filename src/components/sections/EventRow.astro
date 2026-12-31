@@ -1,0 +1,59 @@
+---
+/** Evento en una fila. */
+import Badge from '@/components/ui/Badge.astro';
+import Digitos from '@/components/ui/Digitos.astro';
+import Icono from '@/components/ui/Icono.astro';
+import { eventEnd, type EventSummary } from '@/lib/content';
+import { datosEvento } from '@/lib/eventos';
+import { ui } from '@/lib/i18n/es';
+import { tipoDeEvento } from '@/lib/temas';
+
+interface Props {
+  event: EventSummary;
+  past?: boolean;
+  /** Sin botón, para columnas estrechas. */
+  compact?: boolean;
+  hidden?: boolean;
+}
+const { event, past = false, compact = false, hidden = false } = Astro.props;
+const when = datosEvento(event);
+const kind = tipoDeEvento[event.kind];
+---
+<li
+  data-ends={eventEnd(event).toISOString()}
+  data-tono={kind.tono}
+  hidden={hidden}
+  class="card surface-panel transition-control relative grid items-center gap-x-6 gap-y-3 p-4 hover:border-border-control hover:bg-surface-2 sm:grid-cols-[5.5rem_1fr_auto] sm:px-6 sm:py-5 [&[hidden]]:hidden"
+>
+  <time datetime={event.startsAt} class="flex items-center gap-3 sm:block">
+    <span class="sr-only">{when.date}, {when.time}</span>
+    <Digitos value={when.day} class="day" />
+    <span aria-hidden="true" class="text-sm text-text-muted sm:mt-2.5 sm:block"><span class="capitalize">{when.month}</span> {when.year}</span>
+  </time>
+  <div class="min-w-0 sm:border-l sm:border-border-control/50 sm:pl-6">
+    <h3 class="text-lead font-semibold leading-snug"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
+    <p class="mt-0.5 text-sm text-text-muted">{when.time}, {when.place}</p>
+    <p class="mt-2.5 flex flex-wrap gap-2">
+      <Badge tono={kind.tono}>{kind.label}</Badge>
+      {past && <Badge>{ui.events.ended}</Badge>}
+      {event.sample && <Badge>{ui.sample}</Badge>}
+    </p>
+  </div>
+  {/* El enlace del título ya cubre la fila; esto solo lo hace visible. */}
+  {!compact && (
+    <span aria-hidden="true" class="hidden min-h-10 items-center gap-2 border border-border-control px-4 text-sm font-semibold text-text-strong sm:inline-flex">
+      {ui.events.details} <Icono name="arrowRight" size={18} class="arrow-nudge" />
+    </span>
+  )}
+</li>
+
+<style>
+  li {
+    --card-focus-offset: -3px;
+  }
+  li :global(.day) {
+    height: 2.5rem;
+    width: auto;
+    color: var(--tono);
+  }
+</style>

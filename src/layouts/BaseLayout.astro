@@ -2,14 +2,12 @@
 /**
  * Estructura común de todas las páginas: <head> (título, descripción, canonical,
  * Open Graph, favicon, fuentes), enlace para saltar al contenido, aviso de datos
- * de ejemplo, cabecera y pie. El contenido de cada página va en el <slot />,
- * dentro de un <main id="contenido"> que pone la propia página.
+ * de ejemplo, menú, <main> y pie. El contenido de cada página va en el <slot />.
  */
 import '@/styles/global.css';
-import WhatsAppFlotante from '@/components/ui/WhatsAppFlotante.astro';
 import Footer from '@/components/layout/Footer.astro';
-import Header from '@/components/layout/Header.astro';
-import { getSiteSettings } from '@/lib/content';
+import Navbar from '@/components/navigation/Navbar.astro';
+import { getSiteSettings, isMockContent } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
 interface Props {
@@ -21,10 +19,12 @@ interface Props {
   /** Páginas internas, como la guía de estilo. */
   noindex?: boolean;
   type?: 'website' | 'article';
+  /** `false` si la página ya lleva el campus arriba. */
+  scene?: boolean;
   /** Datos estructurados (schema.org) extra de la página, p. ej. un Event. */
   jsonLd?: Record<string, unknown>;
 }
-const { title, description, image, noindex = false, type = 'website', jsonLd } = Astro.props;
+const { title, description, image, noindex = false, type = 'website', jsonLd, scene = true } = Astro.props;
 
 const settings = await getSiteSettings();
 const fullTitle = title ? `${title} · ${settings.name}` : settings.name;
@@ -51,7 +51,8 @@ const datos = [organization, jsonLd].filter(Boolean);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {/* Con contenido de ejemplo ninguna página debe aparecer en buscadores. */}
+    {noindex || isMockContent ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -72,18 +73,17 @@ const datos = [organization, jsonLd].filter(Boolean);
     {datos.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
 
     <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a
-      href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-3 focus:z-50 focus:focus:bg-tinta focus:px-6 focus:py-3 focus:text-tiza"
-    >
-      {ui.skipToContent}
-    </a>
-    <Header />
-    <slot />
-    <Footer />
-    <WhatsAppFlotante url={settings.social.whatsapp} />
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-30 focus:bg-text-strong focus:px-5 focus:py-3 focus:font-semibold focus:text-bg">{ui.skipToContent}</a>
+    <Navbar />
+    <main id="contenido" tabindex="-1" class="grow outline-none"><slot /></main>
+    {isMockContent && <aside aria-label="Aviso" class="border-t border-border bg-surface-2 px-gutter py-3 text-center text-sm">{ui.mockNotice}</aside>}
+    <Footer scene={scene} />
   </body>
 </html>
+
+<script>
+  import '@/scripts/movimiento';
+</script>

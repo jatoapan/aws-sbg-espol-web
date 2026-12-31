@@ -1,0 +1,9 @@
+---
+/** El día de un evento escrito con cuadros. Decorativo: la fecha completa va en el <time>. */
+import { cuadrosDeTexto, trazado } from '@/lib/tablero/figuras';
+
+interface Props { value: string; class?: string }
+const { value, class: className } = Astro.props;
+const { cuadros, ancho } = cuadrosDeTexto(value);
+---
+<svg viewBox={`0 0 ${ancho} 7`} class={className} fill="currentColor" aria-hidden="true"><path d={trazado(cuadros, 0.92)}></path></svg>

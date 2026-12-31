@@ -1,0 +1,8 @@
+---
+/** Ícono de Lucide (ISC), decorativo: el texto o el nombre accesible va siempre al lado. */
+import { iconos, type NombreIcono } from './iconos';
+
+interface Props { name: NombreIcono; size?: number; class?: string }
+const { name, size = 20, class: className } = Astro.props;
+---
+<svg viewBox="0 0 24 24" width={size} height={size} class:list={['shrink-0', className]} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false" set:html={iconos[name]} />

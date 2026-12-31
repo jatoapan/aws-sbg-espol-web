@@ -1,0 +1,31 @@
+---
+/**
+ * Tablero de cuadros: el dibujo común de la portada, los encabezados y los cierres (D-27).
+ * Llena su contenedor (que debe estar posicionado) y enciende la figura dentro de `box`.
+ * Es decorativo: lo que cuenta se escribe siempre al lado.
+ */
+import { figuraDatos, figuraPortada, LADO, LADO_PORTADA, type Figura, type FiguraPortada } from '@/lib/tablero/figuras';
+
+type Props = {
+  /** Id del elemento que marca dónde va la figura. Sin él ocupa todo el tablero. */
+  box?: string;
+  /** Sobre una pieza de color: cuadros negros. */
+  onColor?: boolean;
+  class?: string;
+} & (
+  | { figura: Figura; portada?: undefined }
+  /** Portada: empieza con el logo y puede cambiar a la figura de cada tema. */
+  | { figura?: undefined; portada: { figura: FiguraPortada; tinte: string }[] }
+);
+const { figura, portada, box, onColor = false, class: className } = Astro.props;
+const fichas = portada
+  ? [{ hex: 'logo' }, ...portada.map((p) => ({ hex: figuraPortada(p.figura), tinte: p.tinte }))]
+  : [{ hex: figuraDatos(figura!), ...(onColor && { tinte: '#000000' }) }];
+---
+<sbg-tablero data-requires-js data-figuras={JSON.stringify(fichas)} data-caja={box} data-lado={portada ? LADO_PORTADA : LADO} data-sobre-color={onColor || undefined} aria-hidden="true" class:list={['block', className]}>
+  <canvas class="block size-full"></canvas>
+</sbg-tablero>
+
+<script>
+  import '@/scripts/tablero';
+</script>

@@ -1,37 +1,25 @@
 ---
-import About from '@/components/sections/About.astro';
-import CurrentTeam from '@/components/sections/CurrentTeam.astro';
-import Gallery from '@/components/sections/Gallery.astro';
-import Hero from '@/components/sections/Hero.astro';
-import Journey from '@/components/sections/Journey.astro';
-import Partners from '@/components/sections/Partners.astro';
-import Join from '@/components/sections/Join.astro';
-import RecentEvents from '@/components/sections/RecentEvents.astro';
-import EventoDestacado from '@/components/sections/EventoDestacado.astro';
+import Aliados from '@/components/home/Aliados.astro';
+import EventsPreview from '@/components/home/EventsPreview.astro';
+import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
+import Hero from '@/components/home/Hero.astro';
+import MetricStrip from '@/components/home/MetricStrip.astro';
+import Temas from '@/components/home/Temas.astro';
+import Vida from '@/components/home/Vida.astro';
+import Container from '@/components/ui/Container.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getBitacora, getCurrentTeam, getEvents, getHomeGallery, getPastEvents, getSiteSettings, getSponsors, getUpcomingEvent } from '@/lib/content';
+import { getAlbums, getPastEvents, getProjects, getSiteSettings, getSponsors, getUpcomingEvents } from '@/lib/content';
 
-const settings = await getSiteSettings();
-const bitacora = await getBitacora();
-const upcoming = await getUpcomingEvent();
-const events = await getEvents();
-const past = await getPastEvents(5);
-// El destacado ya muestra el último realizado cuando no hay próximo: no se repite en la lista.
-const recent = (upcoming ? past : past.slice(1)).slice(0, 4);
-const photos = await getHomeGallery();
-const team = await getCurrentTeam();
-const sponsors = await getSponsors();
+const [settings, upcoming, past, projects, albums, sponsors] = await Promise.all([getSiteSettings(), getUpcomingEvents(), getPastEvents(3), getProjects(), getAlbums(), getSponsors()]);
 ---
 <BaseLayout>
-  <main id="contenido">
-    <Hero hero={settings.hero} events={events} />
-    <EventoDestacado upcoming={upcoming} last={past[0]} meetup={settings.social.meetup} />
-    <About about={settings.about} pillars={settings.pillars} />
-    <RecentEvents events={recent} />
-    <Journey bitacora={bitacora} />
-    <CurrentTeam team={team} />
-    <Gallery photos={photos} />
-    <Partners sponsors={sponsors} />
-    <Join join={settings.join} social={settings.social} />
-  </main>
+  <Hero />
+  <EventsPreview upcoming={upcoming} past={past} followUrl={settings.social.meetup} />
+  <Temas />
+  <FeaturedProjects projects={projects.slice(0, 3)} />
+  <Vida albums={albums} />
+  <Container class="grid gap-y-14 pb-section">
+    <MetricStrip />
+    <Aliados sponsors={sponsors} />
+  </Container>
 </BaseLayout>

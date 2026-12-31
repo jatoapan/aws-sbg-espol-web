@@ -1,0 +1,136 @@
+---
+/** El campus en cuadros: se arma al entrar en pantalla y enciende sus ventanas al paso del cursor. */
+interface Props { decorative?: boolean }
+const { decorative = false } = Astro.props;
+const label = decorative
+  ? ({ 'aria-hidden': 'true' } as const)
+  : ({ role: 'img', 'aria-label': 'Campus de ESPOL dibujado con cuadros: cerros, edificios, palmeras y el monumento de la entrada' } as const);
+---
+<sbg-campus data-requires-js class="block overflow-clip"><canvas {...label}></canvas></sbg-campus>
+
+<style>
+  canvas {
+    display: block;
+    width: 100%;
+    height: max(15rem, 16.7vw);
+  }
+</style>
+
+<script>
+  import filas from '@/lib/tablero/campus.json';
+
+  const COLUMNAS = 240;
+  const FILAS = 40;
+  /** Columna del monumento, que queda al centro cuando no cabe todo. */
+  const CENTRO = 0.48;
+  const ALCANCE = 60;
+  const ESTELA = 1100;
+  /** Cerros, edificios, suelo, luces, vegetación y monumento, con los colores del logo. */
+  const COLORES: Record<string, string> = { m: '#580e98', A: '#0578ff', a: '#013357', N: '#ff6200', V: '#ffffff', v: '#6ee750', R: '#ff4d8b' };
+  const LUCES = ['#ff6200', '#6ee750', '#ff4d8b', '#b052ff', '#ffffff'];
+
+  interface Cuadro { x: number; y: number; espera: number; color: string; luz: string; toque: number }
+
+  class SbgCampus extends HTMLElement {
+    #fin = new AbortController();
+    #cuadro = 0;
+
+    connectedCallback() {
+      const lienzo = this.querySelector('canvas');
+      const ctx = lienzo?.getContext('2d');
+      if (!lienzo || !ctx) return;
+      const { signal } = this.#fin;
+      const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+      let cuadros: Cuadro[] = [];
+      let [ancho, alto, celda] = [0, 0, 0];
+      let inicio = quieto.matches ? -1e6 : Infinity;
+
+      const medir = () => {
+        const escala = Math.min(2, devicePixelRatio);
+        ancho = lienzo.clientWidth;
+        alto = lienzo.clientHeight;
+        lienzo.width = ancho * escala;
+        lienzo.height = alto * escala;
+        ctx.setTransform(escala, 0, 0, escala, 0, 0);
+        celda = alto / FILAS;
+        const corre = Math.min(0, Math.max(ancho - COLUMNAS * celda, ancho / 2 - COLUMNAS * celda * CENTRO));
+        cuadros = [];
+        filas.forEach((fila, f) => {
+          for (let c = 0; c < COLUMNAS; c += 1) {
+            const color = COLORES[fila[c]!];
+            const x = corre + c * celda;
+            if (!color || x < -celda || x > ancho) continue;
+            // Se arma de abajo arriba y desde el monumento hacia los lados.
+            const espera = (FILAS - f) * 14 + Math.abs(x - ancho / 2) * 0.45 + Math.random() * 160;
+            cuadros.push({ x, y: f * celda, espera, color, luz: LUCES[(c * 7 + f * 3) % LUCES.length]!, toque: -1e6 });
+          }
+        });
+      };
+      const dibujar = (ahora: number) => {
+        this.#cuadro = 0;
+        let sigue = false;
+        ctx.clearRect(0, 0, ancho, alto);
+        for (const q of cuadros) {
+          const t = Math.min(1, Math.max(0, (ahora - inicio - q.espera) / 600));
+          if (t < 1 && inicio !== Infinity) sigue = true;
+          if (t === 0) continue;
+          const entrada = 1 - (1 - t) ** 3;
+          const brillo = 1 - (ahora - q.toque) / ESTELA;
+          const lado = celda * 0.84 * entrada;
+          const [x, y] = [q.x + (celda - lado) / 2, q.y + (celda - lado) / 2 + (1 - entrada) * 50];
+          ctx.fillStyle = q.color;
+          ctx.fillRect(x, y, lado, lado);
+          if (brillo > 0) {
+            sigue = true;
+            ctx.globalAlpha = Math.min(1, brillo * 1.4);
+            ctx.fillStyle = q.luz;
+            ctx.fillRect(x, y, lado, lado);
+            ctx.globalAlpha = 1;
+          }
+        }
+        if (sigue) pedir();
+      };
+      const pedir = () => {
+        if (!this.#cuadro) this.#cuadro = requestAnimationFrame(dibujar);
+      };
+
+      const tam = new ResizeObserver(() => {
+        if (lienzo.clientWidth === ancho && lienzo.clientHeight === alto) return;
+        // Al cambiar de tamaño no se repite la entrada.
+        if (ancho && inicio !== Infinity) inicio = -1e6;
+        medir();
+        pedir();
+      });
+      tam.observe(lienzo);
+      const entra = new IntersectionObserver((vistas) => {
+        if (!vistas.some((v) => v.isIntersecting)) return;
+        entra.disconnect();
+        if (inicio === Infinity) inicio = performance.now();
+        pedir();
+      }, { threshold: 0.2 });
+      entra.observe(lienzo);
+      signal.addEventListener('abort', () => {
+        tam.disconnect();
+        entra.disconnect();
+        cancelAnimationFrame(this.#cuadro);
+      });
+      this.addEventListener('pointermove', (evento) => {
+        if (evento.pointerType !== 'mouse' || quieto.matches) return;
+        const caja = lienzo.getBoundingClientRect();
+        const [px, py] = [evento.clientX - caja.left, evento.clientY - caja.top];
+        const ahora = performance.now();
+        for (const q of cuadros) {
+          const distancia = Math.hypot(q.x - px, q.y - py);
+          // Cerca del cursor se encienden todos; hacia el borde, solo algunos.
+          if (distancia < ALCANCE && Math.random() > distancia / ALCANCE) q.toque = ahora;
+        }
+        pedir();
+      }, { signal, passive: true });
+    }
+
+    disconnectedCallback() {
+      this.#fin.abort();
+    }
+  }
+  if (!customElements.get('sbg-campus')) customElements.define('sbg-campus', SbgCampus);
+</script>

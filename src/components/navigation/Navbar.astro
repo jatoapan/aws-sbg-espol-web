@@ -1,0 +1,106 @@
+---
+import Logo from '@/components/layout/Logo.astro';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { getSiteSettings } from '@/lib/content';
+import { currentState, getNav, hrefsOf, isGroup, joinLink } from '@/lib/navegacion';
+import MobileMenu from './MobileMenu.astro';
+import NavDropdown from './NavDropdown.astro';
+
+const [{ main }, settings] = await Promise.all([getNav(), getSiteSettings()]);
+const hrefs = hrefsOf(main);
+const pathname = Astro.locals.navPath ?? Astro.url.pathname;
+---
+
+{/* Con mucho zoom o en horizontal, una cabecera fija taparía el contenido. */}
+<header style="view-transition-name: cabecera" class="pointer-events-none relative z-20 pt-(--bar-gap) [@media(min-height:30rem)]:sticky [@media(min-height:30rem)]:top-0">
+  <Container>
+  <div class="bar pointer-events-auto mx-auto flex h-(--bar-height) items-center justify-between gap-4">
+    <a href="/" aria-label={`${settings.shortName}, ir al inicio`} class="shrink-0">
+      <Logo size={56} />
+    </a>
+
+      <nav aria-label="Principal" class="hidden lg:block">
+        <ul class="links flex items-center gap-1 p-1">
+          {
+            main.map((item) => (
+              <li>
+                {isGroup(item) ? (
+                  <NavDropdown group={item} hrefs={hrefs} />
+                ) : (
+                  <a
+                    href={item.href}
+                    aria-current={currentState(item.href, pathname, hrefs)}
+                    class:list={[
+                      'nav-item transition-control flex min-h-target items-center gap-2 px-4 font-medium max-xl:px-3 max-xl:text-sm hover:text-text-strong',
+                      currentState(item.href, pathname, hrefs) ? 'is-active text-text-strong' : 'text-text',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="join max-lg:hidden"><Button href={joinLink.href} arrow>Únete</Button></div>
+
+      <MobileMenu items={main} />
+    </div>
+  </Container>
+</header>
+
+<style>
+  .bar {
+    max-width: 100%;
+    border: 1px solid var(--color-border);
+    padding-inline: 0.5rem;
+    background: rgb(11 11 13 / 0.96);
+    transition:
+      max-width var(--duration-slow) var(--ease-out),
+      padding var(--duration-slow) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+  .links {
+    border: 1px solid transparent;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+  /* Arriba el menú se apoya en la escena; al bajar se recoge en una sola barra. */
+  :global(html.js:not([data-bajo])) .bar {
+    padding-inline: 0;
+    border-color: transparent;
+    background: transparent;
+  }
+  :global(html.js:not([data-bajo])) .links {
+    border-color: var(--color-border);
+    background: rgb(11 11 13 / 0.9);
+  }
+  @media (min-width: 64rem) {
+    :global(html.js[data-bajo]) .bar {
+      max-width: 70rem;
+    }
+  }
+</style>
+
+<style is:global>
+  /* La sección actual lleva fondo, además del texto más claro. */
+  .nav-item.is-active {
+    background: rgb(255 255 255 / 0.1);
+  }
+  @media (hover: hover) {
+    .nav-item:hover {
+      background: rgb(255 255 255 / 0.07);
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const mark = () => root.toggleAttribute('data-bajo', scrollY > 24);
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>

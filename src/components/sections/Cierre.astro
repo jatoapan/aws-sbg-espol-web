@@ -1,0 +1,63 @@
+---
+/** Cierre de una página: una invitación con su dibujo. Con `tono` va a todo color. */
+import Button from '@/components/ui/Button.astro';
+import Tablero from '@/components/ui/Tablero.astro';
+import type { Figura } from '@/lib/tablero/figuras';
+import type { Tono } from '@/lib/temas';
+
+interface Props {
+  title: string;
+  text: string;
+  /** Sin enlace (p. ej. si aún no hay correo) queda solo el texto. */
+  href?: string;
+  action?: string;
+  figura: Figura;
+  tono?: Tono;
+}
+const { title, text, href, action, figura, tono } = Astro.props;
+const box = `cierre-${figura}`;
+---
+<aside aria-label={title} data-tono={tono} data-reveal="rise" class:list={['close relative overflow-hidden', tono ? 'a-color' : 'surface-panel']}>
+  <Tablero class="board absolute inset-0" box={box} figura={figura} onColor={Boolean(tono)} />
+  <div class="copy relative z-1 p-6 sm:p-10">
+    <h2 class="type-h2 max-w-[20ch]">{title}</h2>
+    <p class="mt-3 max-w-[44ch] text-lead">{text}</p>
+    <slot />
+    {href && action && <Button href={href} variant={tono ? 'inverse' : 'secondary'} arrow class="mt-7">{action}</Button>}
+  </div>
+  <div id={box} class="figure"></div>
+</aside>
+
+<style>
+  .figure {
+    position: absolute;
+    inset: 1.5rem 2.5rem 1.5rem auto;
+    width: 34%;
+  }
+  .close :global(.board) {
+    mask-image: linear-gradient(90deg, transparent 42%, #000 68%);
+  }
+  /* El texto termina donde empieza el dibujo. */
+  @media (min-width: 48rem) {
+    .close {
+      min-height: 21rem;
+      display: grid;
+      align-items: center;
+    }
+    .copy {
+      width: calc(66% - 3.5rem);
+      padding-right: 0;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .figure {
+      position: static;
+      width: auto;
+      height: 12rem;
+      margin-bottom: 1.5rem;
+    }
+    .close :global(.board) {
+      mask-image: linear-gradient(transparent 45%, #000 65%);
+    }
+  }
+</style>

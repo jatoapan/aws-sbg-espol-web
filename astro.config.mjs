@@ -20,6 +20,8 @@ export default defineConfig({
   output: 'static',
   // Cada página sale como carpeta/index.html; Amplify sirve la URL con barra final.
   trailingSlash: 'always',
+  // Aliados pasó a ser parte de Contacto (D-27).
+  redirects: { '/aliados': '/contacto/#aliados' },
   integrations: [
     sitemap({
       // La guía de estilo es interna (noindex).

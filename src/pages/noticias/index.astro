@@ -1,40 +1,40 @@
 ---
-import { getHomeGallery } from '@/lib/content';
-import PageHeader from '@/components/layout/PageHeader.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import FiguraPanel from '@/components/ui/FiguraPanel.astro';
+import Foto from '@/components/ui/Foto.astro';
+import Icono from '@/components/ui/Icono.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getNews } from '@/lib/content';
 import { dateShort } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
-const fotoCabecera = (await getHomeGallery())[3]?.image;
 
 const t = ui.news;
 const news = await getNews();
 ---
-<BaseLayout title={t.eyebrow} description={t.lead}>
-  <main id="contenido">
-    <PageHeader foto={fotoCabecera} eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
-    <section aria-label={t.eyebrow}>
-      <div class="mx-auto max-w-sitio px-6 py-24">
-        {
-          news.length === 0 ? (
-            <p class="text-lg text-tenue">{t.none}</p>
-          ) : (
-            <ul class="border-t border-tinta" role="list">
-              {news.map((post) => (
-                <li class="border-b border-cuadricula">
-                  <a href={`/noticias/${post.slug}/`} class="enlace-fila grid gap-x-6 gap-y-1 py-6 md:grid-cols-[160px_1fr]">
-                    <time datetime={post.publishedAt} class="etiqueta pt-1.5 text-tenue">{dateShort(post.publishedAt)}</time>
-                    <span>
-                      <span class="block text-lg font-medium">{post.title}</span>
-                      <span class="mt-1 block max-w-texto text-tenue">{post.excerpt}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
-      </div>
-    </section>
-  </main>
+<BaseLayout title={t.page} description={t.lead} noindex={news.length === 0}>
+  <PageHeader figura="noticias" title={t.title} description={t.lead} />
+  <Container class="pb-section">
+    {news.length === 0 ? <EmptyState title={t.none} /> : (
+      <ul data-reveal-items="rise" class="grid gap-6 md:grid-cols-2" role="list">
+        {news.map((post, index) => {
+          const wide = index === 0;
+          return (
+            <li class:list={[wide && 'md:col-span-2']}>
+              <article class:list={['card surface-panel transition-control relative grid h-full overflow-hidden hover:border-border-control', wide ? 'lg:grid-cols-[1.35fr_1fr]' : 'grid-rows-[auto_1fr]']}>
+                {post.coverImage ? <Foto image={post.coverImage} alt="" loading={wide ? 'eager' : 'lazy'} sizes={wide ? '(min-width: 1024px) 710px, 100vw' : '(min-width: 768px) 50vw, 100vw'} class="aspect-[16/10] size-full object-cover" /> : <FiguraPanel figura="noticias" tono="naranja" class="aspect-[16/10] size-full" />}
+                <div class="flex flex-col p-6 sm:p-9">
+                  <time datetime={post.publishedAt} class="text-sm text-text-muted">{dateShort(post.publishedAt)}</time>
+                  <h2 class:list={['mt-2', wide ? 'type-h2' : 'type-h3']}><a href={`/noticias/${post.slug}/`} class="card-link">{post.title}</a></h2>
+                  <p class="mt-3">{post.excerpt}</p>
+                  <span aria-hidden="true" class="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-link">{t.read} <Icono name="arrowRight" size={18} class="arrow-nudge" /></span>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </Container>
 </BaseLayout>

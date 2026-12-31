@@ -1,0 +1,67 @@
+---
+/** Cartel de un evento: la fecha, escrita con cuadros, es la imagen. */
+import Digitos from '@/components/ui/Digitos.astro';
+import Icono from '@/components/ui/Icono.astro';
+import { eventEnd, type EventSummary } from '@/lib/content';
+import { datosEvento } from '@/lib/eventos';
+import { ui } from '@/lib/i18n/es';
+import { tipoDeEvento } from '@/lib/temas';
+
+interface Props {
+  event: EventSummary;
+  hidden?: boolean;
+  /** En la agenda, el primero ocupa todo el ancho. */
+  agenda?: boolean;
+  past?: boolean;
+}
+const { event, hidden = false, agenda = false, past = false } = Astro.props;
+const when = datosEvento(event);
+const kind = tipoDeEvento[event.kind];
+---
+<li data-poster data-ends={eventEnd(event).toISOString()} data-tipo={event.kind} data-tono={kind.tono} hidden={hidden} class:list={['poster a-color card relative grid overflow-hidden p-6 sm:p-9 [&[hidden]]:hidden', agenda ? 'in-agenda' : 'sm:grid-cols-[auto_1fr] sm:items-center sm:gap-x-10 lg:row-span-2']}>
+  <time datetime={event.startsAt}>
+    <span class="sr-only">{when.date}, {when.time}</span>
+    <Digitos value={when.day} class="day" />
+    <span aria-hidden="true" class="type-h2 mt-4 block capitalize">{when.month} {when.year}</span>
+  </time>
+  <div class:list={['mt-6', !agenda && 'sm:mt-0']}>
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-2 font-semibold">
+      {kind.label}, {when.time}
+      <span class="border border-current px-2.5 py-0.5 text-sm">{past ? ui.events.ended : ui.formats[event.format]}</span>
+      {event.sample && <span class="border border-current px-2.5 py-0.5 text-sm">{ui.sample}</span>}
+    </p>
+    <h3 class="type-h2 mt-2"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
+    <p class="mt-3">{event.summary}</p>
+    {event.venue && <p class="mt-3 text-sm font-medium">{when.place}</p>}
+    <span aria-hidden="true" class="mt-6 inline-flex items-center gap-2 font-semibold">{ui.events.see} <Icono name="arrowRight" class="arrow-nudge" /></span>
+  </div>
+</li>
+
+<style>
+  .poster :global(.day) {
+    height: clamp(7.5rem, 4rem + 9vw, 11rem);
+    width: auto;
+  }
+  .in-agenda {
+    align-content: space-between;
+  }
+  @media (min-width: 40rem) {
+    .in-agenda:first-child {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+  @media (min-width: 64rem) {
+    .in-agenda:first-child {
+      grid-column: 1 / -1;
+      padding: 3rem 4rem;
+    }
+    .in-agenda:first-child :global(.day) {
+      height: 18rem;
+    }
+    .in-agenda:first-child h3 {
+      font-size: var(--text-h1);
+    }
+  }
+</style>

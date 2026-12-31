@@ -1,0 +1,39 @@
+---
+import CintaAlbumes from '@/components/sections/CintaAlbumes.astro';
+import Cierre from '@/components/sections/Cierre.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Visor from '@/components/sections/Visor.astro';
+import Container from '@/components/ui/Container.astro';
+import Filter from '@/components/ui/Filter.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAlbums } from '@/lib/content';
+import { yearOf } from '@/lib/format';
+import { ui } from '@/lib/i18n/es';
+import { tiposUsados } from '@/lib/temas';
+import { paraVisor } from '@/lib/visor';
+
+const t = ui.gallery;
+const albums = await getAlbums();
+const kinds = tiposUsados(albums);
+const years = [...new Set(albums.map(({ date }) => yearOf(date)))];
+---
+<BaseLayout title={t.page} description={t.lead} noindex={albums.length === 0}>
+  <PageHeader figura="galeria" title={t.title} description={t.lead} />
+  {albums.length > 1 && (
+    <Container>
+      <div class="flex flex-wrap justify-between gap-x-10 gap-y-5">
+        {kinds.length > 1 && <Filter name="tipo" legend={t.kind} target="albumes" options={kinds} />}
+        {years.length > 1 && <Filter name="anio" legend={t.year} target="albumes" options={years.map((year) => ({ value: year, label: year }))} />}
+      </div>
+    </Container>
+  )}
+  <section aria-labelledby="titulo-albumes">
+    <h2 id="titulo-albumes" class="sr-only">{t.albums}</h2>
+    <CintaAlbumes id="albumes" albums={albums} />
+  </section>
+  <Container class="pb-section pt-12">
+    {albums.some(({ photos }) => photos.some((photo) => photo.placeholder)) && <p class="mb-10 text-sm text-text-muted">{ui.photos.placeholder}</p>}
+    <Cierre figura="eventos" title={t.closingTitle} text={t.closingText} href="/eventos/" action={t.closingAction} />
+    {albums.length > 0 && <Visor albums={albums.map((album) => paraVisor(album, { href: album.href, label: t.seeSource }))} />}
+  </Container>
+</BaseLayout>

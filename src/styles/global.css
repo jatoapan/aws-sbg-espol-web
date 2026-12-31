@@ -18,159 +18,239 @@
 }
 
 /* --- Base ------------------------------------------------------------------ */
+
 @layer base {
   html {
-    background: var(--color-papel);
-    color: var(--color-tinta);
-    font-family: var(--font-sans);
-    font-size: 100%;
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    scroll-padding-top: 5rem;
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    background: var(--color-bg);
+    accent-color: var(--color-verde);
+    scrollbar-color: var(--color-border-control) var(--color-bg);
   }
+
   body {
-    font-size: var(--text-base);
-    line-height: var(--text-base--line-height);
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
+
   h1,
   h2,
-  h3 {
-    font-family: var(--font-mono);
-    font-weight: 400;
-    letter-spacing: var(--tracking-display);
+  h3,
+  h4 {
+    color: var(--color-text-strong);
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
+
   p {
     text-wrap: pretty;
   }
+
   ::selection {
     background: var(--color-verde);
-    color: var(--color-tinta);
+    color: #000;
   }
+
   :focus-visible {
-    outline: 3px solid var(--color-tinta);
-    outline-offset: 3px;
+    outline: var(--focus-width) solid var(--color-link);
+    outline-offset: var(--focus-offset);
   }
-  .pizarra :focus-visible,
-  .pie :focus-visible {
-    outline-color: var(--color-tiza);
-  }
-}
 
-/* --- Patrones de marca ----------------------------------------------------- */
-@layer components {
-  /* Banda negra. Dentro, `text-tenue` y las líneas cambian a su versión para fondo oscuro. */
-  .pizarra {
-    background-color: var(--color-pizarra);
-    color: var(--color-tiza);
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
-  /* Dato corto en monoespaciada: fechas, lugares, cargos. */
-  .etiqueta {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-  }
-}
 
-/* --- Botones ----------------------------------------------------------------
-   Dos variantes. Alto mínimo de 48 px (el objetivo táctil mínimo es 44 px).
-   El hover solo existe donde hay puntero; la respuesta al toque es el press. */
-@layer components {
-  .boton {
-    display: inline-flex;
-    min-height: 3rem;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid transparent;
-    padding: 0.5rem 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    line-height: 1.25;
-    text-align: center;
-    transition:
-      background-color var(--duracion-rapida) var(--ease-salida),
-      border-color var(--duracion-rapida) var(--ease-salida),
-      color var(--duracion-rapida) var(--ease-salida),
-      transform 120ms var(--ease-salida);
+  a,
+  button,
+  summary,
+  label:has(input) {
+    touch-action: manipulation;
   }
-  .boton:active {
-    transform: scale(0.97);
+
+  button:not(:disabled),
+  summary,
+  label:has(input) {
+    cursor: pointer;
   }
-  .boton--primario {
-    background: var(--color-tinta);
-    color: var(--color-blanco);
-  }
-  .boton--secundario {
-    border-color: var(--color-tinta);
-    color: var(--color-tinta);
-  }
-  .boton--oscuro.boton--primario {
-    background: var(--color-tiza);
-    color: var(--color-tinta);
-  }
-  .boton--oscuro.boton--secundario {
-    border-color: var(--color-tiza);
-    color: var(--color-tiza);
-  }
-  @media (hover: hover) {
-    .boton--primario:hover {
-      background: var(--color-azul-hondo);
-    }
-    .boton--secundario:hover {
-      background: var(--color-tinta);
-      color: var(--color-papel);
-    }
-    .boton--oscuro.boton--primario:hover {
-      background: var(--color-verde);
-    }
-    .boton--oscuro.boton--secundario:hover {
-      background: var(--color-tiza);
-      color: var(--color-tinta);
-    }
-  }
+
   @media (prefers-reduced-motion: reduce) {
-    .boton {
-      transition: none;
-    }
-    .boton:active {
-      transform: none;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 }
 
-/* --- Enlaces de página interna ------------------------------------------------ */
-@layer components {
-  .enlace-volver {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    color: inherit;
+@utility type-display {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: 650;
+}
+@utility type-h1 {
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  letter-spacing: var(--text-h1--letter-spacing);
+  font-weight: 650;
+}
+@utility type-h2 {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: 650;
+}
+@utility type-h3 {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  font-weight: 600;
+}
+
+/* Panel sobre el fondo: menú, tarjetas y agenda. */
+@utility surface-panel {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-1);
+}
+
+/* Dato destacado sobre un título: periodo, estado o quiénes somos. */
+@utility pill {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--color-border-control);
+  background: var(--color-bg);
+  color: var(--color-text-strong);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+@utility transition-control {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-press) var(--ease-out),
+    scale var(--duration-press) var(--ease-out);
+}
+
+/* Contenido que aún no entra en pantalla (scripts/movimiento.ts). */
+@media screen {
+  .por-entrar {
+    opacity: 0;
+  }
+}
+
+/* Flecha de una pieza enlazada entera: avanza al pasar el cursor. */
+@utility arrow-nudge {
+  transition: transform var(--duration-fast) var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover & {
+      transform: translateX(3px);
+    }
+  }
+}
+
+/* El enlace del título cubre toda la pieza: una sola parada de teclado. */
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.card-link:focus-visible {
+  outline: none;
+}
+.card:has(.card-link:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color, var(--color-link));
+  outline-offset: var(--card-focus-offset, var(--focus-offset));
+}
+@media (hover: hover) {
+  .card:hover .card-link {
     text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-  .enlace-fila {
-    transition: background-color var(--duracion-rapida) var(--ease-salida);
-  }
-  @media (hover: hover) {
-    .enlace-fila:hover {
-      background: var(--color-superficie);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .enlace-fila {
-      transition: none;
-    }
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 }
 
-@layer utilities {
-  .pizarra .text-tenue {
-    color: var(--color-tiza-tenue);
+/* Cada color del logo como relleno (`--tono`, texto negro) y su pareja honda. */
+[data-tono='naranja'] {
+  --tono: var(--color-naranja);
+  --tono-hondo: var(--color-naranja-hondo);
+}
+[data-tono='verde'] {
+  --tono: var(--color-verde);
+  --tono-hondo: var(--color-verde-hondo);
+}
+[data-tono='azul'] {
+  --tono: var(--color-azul);
+  --tono-hondo: var(--color-azul-hondo);
+}
+[data-tono='violeta'] {
+  --tono: var(--color-violeta);
+  --tono-hondo: var(--color-violeta-hondo);
+}
+[data-tono='rosa'] {
+  --tono: var(--color-rosa);
+  --tono-hondo: var(--color-rosa-hondo);
+}
+[data-tono='blanco'] {
+  --tono: #ffffff;
+  --tono-hondo: #3a3a42;
+}
+/* Pieza a todo color: texto negro, también en títulos y enlaces. */
+.a-color {
+  --focus-color: #000;
+  --card-focus-offset: -8px;
+  background: var(--tono);
+  color: #000;
+}
+.a-color :is(h1, h2, h3) {
+  color: #000;
+}
+
+/* Los controles que dependen de JavaScript no se muestran si no se ejecuta. */
+html:not(.js) [data-requires-js] {
+  display: none;
+}
+
+/* Elementos que un filtro vuelve a mostrar (Filter.astro). */
+[data-filtered] > :not([hidden]) {
+  transition: opacity var(--duration-fast) var(--ease-out);
+  @starting-style {
+    opacity: 0;
   }
-  .pizarra .border-tinta {
-    border-color: var(--color-tiza);
+}
+
+/* Cambio de página: la cabecera queda quieta. Sin soporte, se navega con normalidad. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
-  .pizarra .border-cuadricula {
-    border-color: var(--color-linea);
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--duration-fast);
+  }
+  ::view-transition-group(cabecera) {
+    z-index: 1;
+    animation: none;
+  }
+  ::view-transition-old(cabecera) {
+    display: none;
+  }
+  ::view-transition-new(cabecera) {
+    animation: none;
   }
 }

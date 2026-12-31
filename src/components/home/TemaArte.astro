@@ -1,0 +1,183 @@
+---
+/** Dibujo de cada tema, a base de cuadros y líneas rectas. Se traza una vez al entrar en pantalla; al señalar la pieza circula una señal. */
+import type { TemaSlug } from '@/lib/content';
+import { cuadrosDe, trazado } from '@/lib/tablero/figuras';
+
+const { tema } = Astro.props as { tema: TemaSlug };
+
+// La nube, en cuadros grandes: los servicios cuelgan de ella.
+const nube = ['..........####......', '........########....', '....###.#########...', '...################.', '..#################.', '.###################', '.###################', '..#################.'];
+const servicios = [70, 210, 350, 490];
+const escalones = [0, 1, 2, 3, 4];
+---
+{tema === 'nube' && (
+  <svg viewBox="0 0 560 340" class="art sobre-color">
+    {nube.map((fila, y) => <g class="pop" style={`--i:${nube.length - y}`}>{[...fila].map((c, x) => c === '#' && <rect x={150 + x * 13} y={24 + y * 13} width="11.4" height="11.4" class="solid" />)}</g>)}
+    <path d="M280 130V176M70 216V176H490V216M210 176V216M350 176V216" pathLength="1" class="trace" style="--i:8" />
+    {servicios.map((x) => <path d={`M280 130V176H${x}V216`} pathLength="1" class="signal" />)}
+    {servicios.map((x, i) => <rect x={x - 46} y="216" width="92" height="92" class="pop solid" style={`--i:${11 + i}`} />)}
+    <g class="blanco">
+      <path d="M48 244h44v36H48zM58 292h24M70 280v12" class="pop line" style="--i:14" />
+      <path d="M188 244h44M188 262h44M188 280h44M188 238v48h44v-48z" class="pop line" style="--i:15" />
+      <path d="M334 240h32v14h-32zM326 276h16v14h-16zM358 276h16v14h-16zM350 254v11M334 276v-11h32v11" class="pop line" style="--i:16" />
+      <path d="M470 242h40v14h-40zM470 256h40v14h-40zM470 270h40v14h-40zM478 249h4M478 263h4M478 277h4" class="pop line" style="--i:17" />
+    </g>
+  </svg>
+)}
+{tema === 'arquitectura' && (
+  <svg viewBox="0 0 320 210" class="art">
+    {['M70 105H132', 'M188 105H222V37H250', 'M188 105H250', 'M188 105H222V173H250'].map((d, i) => (
+      <><path d={d} pathLength="1" class="trace" style={`--i:${i * 2 + 2}`} /><path d={d} pathLength="1" class="signal" /></>
+    ))}
+    <rect x="14" y="77" width="56" height="56" class="pop hollow" style="--i:0" />
+    <path d="M44 88L32 107H42L40 122L53 102H43Z" class="pop solid" style="--i:1" />
+    <rect x="132" y="77" width="56" height="56" class="pop solid" style="--i:3" />
+    <path d="M144 94h32M144 105h32M144 116h32" class="pop dark" style="--i:4" />
+    {[10, 78, 146].map((y, i) => (
+      <g class="pop" style={`--i:${6 + i * 2}`}>
+        <rect x="250" y={y} width="54" height="54" class="hollow" />
+        <path d={`M264 ${y + 15}h7l19 25h-7M273 ${y + 27}l-10 13`} class="line" />
+      </g>
+    ))}
+  </svg>
+)}
+{tema === 'seguridad' && (
+  <svg viewBox="0 0 260 170" class="art">
+    <rect x="118" y="8" width="24" height="44" class="solid" /><rect x="118" y="118" width="24" height="44" class="solid" />
+    {['M46 30H104', 'M46 85H206', 'M46 140H104'].map((d, i) => <path d={d} pathLength="1" class="trace" style={`--i:${i * 2 + 2}`} />)}
+    <path d="M46 85H206" pathLength="1" class="signal" />
+    {[14, 69, 124].map((y, i) => <rect x="14" y={y} width="32" height="32" class="pop hollow" style={`--i:${i}`} />)}
+    <path d="M97 23l14 14M111 23l-14 14M97 133l14 14M111 133l-14 14" class="pop line blanca" style="--i:8" />
+    <rect x="206" y="65" width="40" height="40" class="pop solid" style="--i:7" />
+    <path d="M216 85l8 8 14-16" class="pop dark" style="--i:9" />
+  </svg>
+)}
+{tema === 'codigo' && (
+  <svg viewBox="0 0 260 170" class="art">
+    <path d="M24 118H236" pathLength="1" class="trace" style="--i:0" />
+    <path d="M74 118V54H174V118" pathLength="1" class="trace" style="--i:4" />
+    <path d="M24 118H74V54H174V118H236" pathLength="1" class="signal" />
+    {[24, 74, 124, 174, 236].map((x, i) => <rect x={x - 12} y="106" width="24" height="24" class={`pop ${i === 3 ? 'solid' : 'hollow'}`} style={`--i:${i * 2}`} />)}
+    {[104, 144].map((x, i) => <rect x={x - 12} y="42" width="24" height="24" class="pop solid" style={`--i:${6 + i * 2}`} />)}
+    <path d="M12 150h24M62 150h24M112 150h24M162 150h24M92 24h24M132 24h24" class="pop line suave" style="--i:10" />
+  </svg>
+)}
+{tema === 'ia' && (
+  <svg viewBox="0 0 260 170" class="art">
+    <rect x="12" y="12" width="236" height="146" class="hollow" />
+    <path d="M12 38H248" class="axis" />
+    {[22, 34, 46].map((x) => <rect x={x} y="21" width="7" height="7" class="solid" />)}
+    <path d="M28 58h38M76 58h58M44 78h72" class="pop line suave gruesa" style="--i:1" />
+    {[[44, 98, 30], [82, 98, 52], [142, 98, 40], [44, 118, 64], [116, 118, 36], [28, 138, 22]].map(([x, y, w], i) => <rect x={x} y={y! - 5} width={w} height="10" class="pop solid" style={`--i:${4 + i * 2}`} />)}
+    <rect x="58" y="130" width="8" height="16" class="cursor" />
+  </svg>
+)}
+{tema === 'certificacion' && (
+  <svg viewBox="0 0 320 210" class="art">
+    {escalones.map((i) => <rect x={14 + i * 38} y={168 - i * 30} width="34" height={28 + i * 30} class={`pop ${i === 4 ? 'solid' : 'soft'}`} style={`--i:${i * 2}`} />)}
+    <path d="M31 150V138H69V108H107V78H145V48H183V28H222" pathLength="1" class="trace" style="--i:6" />
+    <path d="M31 150V138H69V108H107V78H145V48H183V28H222" pathLength="1" class="signal" />
+    <g class="pop" style="--i:12"><path transform="translate(206 -4) scale(2.7)" d={trazado(cuadrosDe('certificacion'))} class="solid" /></g>
+  </svg>
+)}
+
+<style>
+  .art {
+    --tinta: var(--tono);
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+  }
+  .sobre-color {
+    --tinta: #000;
+  }
+  .axis {
+    stroke: var(--tinta);
+    stroke-width: 2;
+  }
+  .trace {
+    stroke: var(--tinta);
+    stroke-width: 3;
+  }
+  .signal {
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-dasharray: 0.1 1.2;
+    stroke-dashoffset: 0.11;
+    opacity: 0;
+  }
+  .solid {
+    fill: var(--tinta);
+  }
+  .hollow {
+    fill: var(--color-surface-2);
+    stroke: var(--tinta);
+    stroke-width: 2;
+  }
+  .soft {
+    fill: color-mix(in srgb, var(--tinta) 32%, #000);
+  }
+  .line {
+    stroke: var(--tinta);
+    stroke-width: 3;
+  }
+  .suave {
+    stroke: color-mix(in srgb, var(--tinta) 50%, #000);
+  }
+  .gruesa {
+    stroke-width: 10;
+  }
+  .blanca {
+    stroke: #fff;
+  }
+  .blanco .line {
+    stroke: #fff;
+  }
+  .dark {
+    stroke: #000;
+    stroke-width: 4;
+  }
+  .cursor {
+    fill: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(li:not(.por-entrar)) .trace {
+      stroke-dasharray: 1;
+      animation: draw 800ms var(--ease-in-out) calc(250ms + var(--i) * 70ms) backwards;
+    }
+    :global(li:not(.por-entrar)) .pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pop 420ms var(--ease-out) calc(150ms + var(--i) * 70ms) backwards;
+    }
+    :global(li:hover) .signal {
+      opacity: 1;
+      animation: travel 1.1s var(--ease-in-out) 2 forwards;
+    }
+    :global(li:hover) .cursor {
+      animation: parpadeo 800ms steps(2, jump-none) 3;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(6px);
+    }
+  }
+  @keyframes travel {
+    to {
+      stroke-dashoffset: -1.01;
+    }
+  }
+  @keyframes parpadeo {
+    to {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,56 +1,124 @@
 ---
-import { getHomeGallery } from '@/lib/content';
-import PageHeader from '@/components/layout/PageHeader.astro';
+import Cierre from '@/components/sections/Cierre.astro';
+import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
+import IconCard from '@/components/sections/IconCard.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Visor from '@/components/sections/Visor.astro';
 import Button from '@/components/ui/Button.astro';
-import Faq from '@/components/sections/Faq.astro';
+import Container from '@/components/ui/Container.astro';
+import Foto from '@/components/ui/Foto.astro';
+import Icono from '@/components/ui/Icono.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getSiteSettings } from '@/lib/content';
+import { getAlbums, getSiteSettings } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
-const fotoCabecera = (await getHomeGallery())[1]?.image;
+import { redes } from '@/lib/redes';
+import { temas } from '@/lib/temas';
+import { paraVisor } from '@/lib/visor';
 
-const t = ui.joinPage;
-const settings = await getSiteSettings();
-const order = ['meetup', 'whatsapp', 'instagram', 'linkedin', 'github'] as const;
-const channels = order.filter((key) => settings.social[key]).map((key) => ({
-  key,
-  label: ui.social[key],
-  url: settings.social[key] as string,
-  text: t.about[key],
-}));
+const t = ui.join;
+const [{ join, social, pillars, faq }, albums] = await Promise.all([getSiteSettings(), getAlbums()]);
+const channels = redes(social);
+const photo = albums[0]?.photos.at(-1);
+/** Ícono y color de cada pilar, según el que se eligió en el Studio. */
+const looks: Record<string, readonly ['wrench' | 'presentation' | 'award' | 'users', 'verde' | 'azul' | 'naranja' | 'rosa']> = {
+  build: ['wrench', 'verde'], talk: ['presentation', 'azul'], certify: ['award', 'naranja'], community: ['users', 'rosa'],
+};
+const orden = Object.values(looks);
+const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedin: 'azul', github: 'blanco' } as const;
 ---
-<BaseLayout title={t.eyebrow} description={settings.join.text || t.lead}>
-  <main id="contenido">
-    <PageHeader foto={fotoCabecera} title={settings.join.title} lead={settings.join.text || t.lead}>
-    </PageHeader>
+<BaseLayout title={t.page} description={join.text}>
+  <PageHeader figura="unete" title={join.title || t.title} description={join.text}>
+    <p slot="badge" class="pill"><span class="size-2.5 bg-verde" aria-hidden="true"></span>{t.always}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {social.whatsapp && <Button href={social.whatsapp} arrow>{t.whatsapp}</Button>}
+      {social.meetup && <Button href={social.meetup} variant="secondary" arrow>{t.meetup}</Button>}
+    </div>
+  </PageHeader>
 
-    <section class="border-b border-cuadricula" aria-labelledby="canales-titulo">
-      <div class="mx-auto max-w-sitio px-6 py-24">
-        <h2 id="canales-titulo" class="text-xl">{t.channels}</h2>
-        {
-          channels.length === 0 ? (
-            <p class="mt-6 text-lg text-tenue">{t.none}</p>
-          ) : (
-            <ul class="mt-12 border-t border-tinta" role="list">
-              {channels.map((c, i) => (
-                <li class="grid items-center gap-x-12 gap-y-3 border-b border-cuadricula py-6 md:grid-cols-[1fr_auto]">
-                  <div>
-                    <p class="text-lg font-semibold">{c.label}</p>
-                    <p class="mt-1 max-w-texto text-tenue">{c.text}</p>
-                  </div>
-                  <Button href={c.url} variant={i === 0 ? 'primario' : 'secundario'}>Ir a {c.label}</Button>
-                </li>
-              ))}
-            </ul>
-          )
-        }
-        {settings.contactEmail && (
-          <p class="mt-12 text-lg">
-            {t.contact} <a href={`mailto:${settings.contactEmail}`} class="enlace-volver">{settings.contactEmail}</a>
-          </p>
-        )}
-      </div>
+  {channels.length > 0 && (
+    <section aria-labelledby="canales" class="border-y border-border bg-surface-1">
+      <Container class="py-section">
+        <h2 id="canales" class="type-h2">{t.channels}</h2>
+        <ul data-reveal-items="rise" class="channels mt-9 grid gap-4 sm:grid-cols-2 lg:flex" role="list">
+          {channels.map(({ name, label, href }) => (
+            <li data-tono={tonos[name]} class="channel card relative border border-border bg-bg p-6 lg:flex-1">
+              <span class="icon grid size-14 place-items-center"><SocialIcon name={name} /></span>
+              <h3 class="type-h3 mt-6 flex items-center justify-between gap-3"><a href={href} target="_blank" rel="noopener noreferrer" class="card-link">{label}<span class="sr-only">{ui.newTab}</span></a><Icono name="arrowUpRight" /></h3>
+              <p class="mt-1.5">{t.channelText[name]}</p>
+            </li>
+          ))}
+        </ul>
+      </Container>
     </section>
+  )}
 
-    <Faq items={settings.faq} />
-  </main>
+  <Container class="grid gap-y-section py-section">
+    {pillars.length > 0 && (
+      <section aria-labelledby="beneficios">
+        <h2 id="beneficios" class="type-h2">{t.benefits}</h2>
+        <div class:list={['mt-9 grid gap-4', photo && 'lg:grid-cols-[1fr_1.35fr]']}>
+          {photo && (
+            <div data-reveal="open" class="relative min-h-72 overflow-hidden">
+              <EnlaceFoto photo={photo} album="grupo" class="absolute inset-0"><Foto image={photo} sizes="(min-width: 1024px) 520px, 100vw" class="absolute inset-0 size-full object-cover" /></EnlaceFoto>
+            </div>
+          )}
+          <ul data-reveal-items="rise" class="grid gap-4 sm:grid-cols-2" role="list">
+            {pillars.map(({ title, text, icon }, i) => { const [name, tono] = looks[icon] ?? orden[i % 4]!; return <IconCard tile icon={name} tono={tono} title={title} text={text} />; })}
+          </ul>
+        </div>
+      </section>
+    )}
+    <section aria-labelledby="aprender">
+      <h2 id="aprender" class="type-h2">{t.topics}</h2>
+      <p class="mt-3 max-w-[52ch] text-lead">{t.topicsLead}</p>
+      <ul data-reveal-items="rise" class="mt-8 grid gap-x-10 md:grid-cols-2" role="list">
+        {temas.map(({ title, topics, tono }) => (
+          <li data-tono={tono} class="flex gap-4 border-t border-border-control py-5"><span aria-hidden="true" class="mt-2 size-3 shrink-0" style="background: var(--tono)"></span><div><h3 class="text-lead font-semibold">{title}</h3><p class="mt-1">{topics}</p></div></li>
+        ))}
+      </ul>
+    </section>
+    {faq.length > 0 && (
+      <section aria-labelledby="preguntas" class="grid gap-x-12 gap-y-6 lg:grid-cols-[1fr_1.6fr]">
+        <h2 id="preguntas" class="type-h2">{t.faq}</h2>
+        <div>
+          {faq.map(({ question, answer }) => (
+            <details class="border-t border-border-control last:border-b">
+              <summary class="flex min-h-16 items-center justify-between gap-4 py-4 text-lead font-semibold text-text-strong">{question}<Icono name="chevronDown" class="chevron" /></summary>
+              <p class="max-w-[62ch] whitespace-pre-line pb-6">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+    <Cierre figura="charla" title={t.closingTitle} text={t.closingText} href="/contacto/#colaborar" action={t.closingAction} />
+    {photo && <Visor albums={[paraVisor({ slug: 'grupo', title: ui.home.life, photos: [photo] })]} />}
+  </Container>
 </BaseLayout>
+
+<style>
+  .icon {
+    background: var(--tono);
+    color: #000;
+  }
+  .channel {
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .channel:hover {
+      border-color: var(--tono);
+    }
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(.chevron) {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  details[open] summary :global(.chevron) {
+    transform: rotate(180deg);
+  }
+</style>

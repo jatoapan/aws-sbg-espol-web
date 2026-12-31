@@ -1,40 +1,42 @@
 ---
-import { getHomeGallery } from '@/lib/content';
-import PageHeader from '@/components/layout/PageHeader.astro';
+import BackLink from '@/components/sections/BackLink.astro';
+import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
+import Visor from '@/components/sections/Visor.astro';
+import Container from '@/components/ui/Container.astro';
+import Foto from '@/components/ui/Foto.astro';
 import RichText from '@/components/ui/RichText.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getNews, getNewsPost } from '@/lib/content';
 import { dateLong } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
+import { paraVisor } from '@/lib/visor';
 
 export async function getStaticPaths() {
   return (await getNews()).map((post) => ({ params: { slug: post.slug } }));
 }
-
 const t = ui.news;
 const post = await getNewsPost(Astro.params.slug!);
 if (!post) return Astro.redirect('/404/');
-const image = post.coverImage ? new URL(post.coverImage.url, Astro.site).href : undefined;
-const fotoCabecera = (await getHomeGallery())[0]?.image;
+const { coverImage: cover } = post;
+const image = cover ? new URL(cover.url, Astro.site).href : undefined;
 ---
 <BaseLayout title={post.title} description={post.excerpt} image={image} type="article">
-  <main id="contenido">
-    <PageHeader foto={fotoCabecera} eyebrow={dateLong(post.publishedAt)} title={post.title} lead={post.excerpt}>
-      <p class="mt-6"><a href="/noticias/" class="enlace-volver">← {t.back}</a></p>
-    </PageHeader>
-    <article>
-      <div class="mx-auto max-w-sitio px-6 py-24">
-        {post.coverImage && (
-          <img src={post.coverImage.url} alt={post.coverImage.alt} width={post.coverImage.width} height={post.coverImage.height} class="mb-12 w-full max-w-[48rem]" />
-        )}
-        <RichText value={post.body} />
-        {post.relatedEvent && (
-          <p class="mt-12 border-t border-cuadricula pt-6">
-            <span class="etiqueta text-tenue">{t.related}: </span>
-            <a href={`/eventos/${post.relatedEvent.slug}/`} class="enlace-volver">{post.relatedEvent.title}</a>
-          </p>
-        )}
+  <article>
+    <Container class="pt-10">
+      <BackLink href="/noticias/">{t.back}</BackLink>
+      <div class:list={['mt-6 grid items-center gap-x-12 gap-y-9', cover && 'lg:grid-cols-[1fr_1.3fr]']}>
+        <div>
+          <time datetime={post.publishedAt} class="block text-text-muted first-letter:uppercase">{dateLong(post.publishedAt)}</time>
+          <h1 class="type-h1 mt-3">{post.title}</h1>
+          <p class="mt-5 max-w-[58ch] text-lead">{post.excerpt}</p>
+        </div>
+        {cover && <EnlaceFoto photo={cover} album={post.slug} class="relative"><Foto image={cover} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 680px, 100vw" class="w-full" /></EnlaceFoto>}
       </div>
-    </article>
-  </main>
+      {cover && <Visor albums={[paraVisor({ slug: post.slug, title: post.title, photos: [cover] })]} />}
+    </Container>
+    <Container class="py-section">
+      <RichText value={post.body} />
+      {post.relatedEvent && <p class="mt-12 border-t border-border pt-6">{t.related}: <a href={`/eventos/${post.relatedEvent.slug}/`} class="font-semibold text-link underline underline-offset-4">{post.relatedEvent.title}</a></p>}
+    </Container>
+  </article>
 </BaseLayout>

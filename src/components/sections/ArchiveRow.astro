@@ -1,0 +1,60 @@
+---
+/** Evento ya realizado: una línea del archivo con su imagen a un lado. */
+import Badge from '@/components/ui/Badge.astro';
+import Digitos from '@/components/ui/Digitos.astro';
+import FiguraPanel from '@/components/ui/FiguraPanel.astro';
+import Foto from '@/components/ui/Foto.astro';
+import Icono from '@/components/ui/Icono.astro';
+import type { Album, EventSummary } from '@/lib/content';
+import { datosEvento } from '@/lib/eventos';
+import { ui } from '@/lib/i18n/es';
+import { tipoDeEvento } from '@/lib/temas';
+import EnlaceFoto from './EnlaceFoto.astro';
+
+interface Props { event: EventSummary; album?: Album }
+const { event, album } = Astro.props;
+const when = datosEvento(event);
+const kind = tipoDeEvento[event.kind];
+const photo = album?.photos[0];
+const imageClass = 'aspect-[16/10] w-full sm:max-lg:col-start-2';
+---
+<article data-tono={kind.tono} class="row card relative grid items-center gap-x-8 gap-y-5 py-8 sm:grid-cols-[8rem_1fr] lg:grid-cols-[8rem_1fr_19rem]">
+  <time datetime={event.startsAt} class="max-sm:flex max-sm:items-end max-sm:gap-3">
+    <span class="sr-only">{when.date}</span>
+    <Digitos value={when.day} class="day" />
+    <span aria-hidden="true" class="block sm:mt-3"><span class="capitalize">{when.month}</span> {when.year}</span>
+  </time>
+  <div class="min-w-0">
+    <p class="flex flex-wrap gap-2"><Badge tono={kind.tono}>{kind.label}</Badge><Badge>{ui.formats[event.format]}</Badge>{event.sample && <Badge>{ui.sample}</Badge>}</p>
+    <h3 class="type-h3 mt-3 lg:text-h2 lg:leading-tight"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
+    <p class="mt-2 max-w-[60ch]">{event.summary}</p>
+    <div class="mt-3 flex flex-wrap items-center gap-x-6">
+      <span aria-hidden="true" class="inline-flex min-h-target items-center gap-2 font-semibold text-link">{ui.events.details} <Icono name="arrowRight" size={18} class="arrow-nudge" /></span>
+      {album && (
+        <a href={album.href} data-album={album.slug} class="relative z-1 inline-flex min-h-target items-center gap-2 font-semibold text-text-strong underline-offset-4 hover:underline">
+          <Icono name="camera" size={18} />{ui.events.seePhotos(album.photos.length)}
+        </a>
+      )}
+    </div>
+  </div>
+  {album && photo ? (
+    <EnlaceFoto photo={photo} album={album.slug} class="relative z-1 sm:max-lg:col-start-2">
+      <Foto image={photo} sizes="(min-width: 1024px) 304px, 100vw" class="aspect-[16/10] w-full object-cover" />
+    </EnlaceFoto>
+  ) : event.coverImage ? (
+    <Foto image={event.coverImage} alt="" sizes="(min-width: 1024px) 304px, 100vw" class={`${imageClass} object-cover`} />
+  ) : (
+    <FiguraPanel figura={kind.figura} tono={kind.tono} class={imageClass} />
+  )}
+</article>
+
+<style>
+  .row {
+    border-top: 1px solid var(--color-border-control);
+  }
+  .row :global(.day) {
+    height: 4rem;
+    width: auto;
+    color: var(--tono);
+  }
+</style>

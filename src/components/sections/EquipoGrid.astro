@@ -1,0 +1,10 @@
+---
+/** Integrantes de un periodo. */
+import type { TeamGeneration } from '@/lib/content';
+import Persona from './Persona.astro';
+
+const { members } = Astro.props as { members: TeamGeneration['members'] };
+---
+<ul class="flex flex-wrap justify-center gap-4" role="list">
+  {members.map((person) => <li class="w-[calc(50%-0.5rem)] max-[22rem]:w-full md:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)]"><Persona person={person} /></li>)}
+</ul>

@@ -1,0 +1,71 @@
+---
+/** Mosaico con las fotos más recientes de eventos y noticias. */
+import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
+import Visor from '@/components/sections/Visor.astro';
+import Button from '@/components/ui/Button.astro';
+import Foto from '@/components/ui/Foto.astro';
+import Section from '@/components/ui/Section.astro';
+import type { Album } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+import { paraVisor } from '@/lib/visor';
+
+const { albums } = Astro.props as { albums: Album[] };
+const photos = albums.filter(({ onHome }) => onHome).flatMap((album) => album.photos).slice(0, 5);
+const t = ui.home;
+---
+{photos.length > 0 && (
+  <Section id="vida" title={t.life}>
+    <Button slot="action" href="/galeria/" variant="secondary" arrow>{t.gallery}</Button>
+    <ul data-reveal-items="open" class:list={['mosaic grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12', `son-${photos.length}`]} role="list">
+      {photos.map((photo, index) => (
+        <li class="relative overflow-hidden bg-surface-2">
+          <EnlaceFoto photo={photo} album="vida" index={index} class="absolute inset-0">
+            <Foto image={photo} sizes={index === 0 ? '(min-width: 1024px) 1240px, 100vw' : '(min-width: 1024px) 410px, 50vw'} class="absolute inset-0 size-full object-cover" />
+          </EnlaceFoto>
+        </li>
+      ))}
+    </ul>
+    {photos.some((photo) => photo.placeholder) && <p class="mt-4 text-sm text-text-muted">{ui.photos.placeholder}</p>}
+    <Visor albums={[paraVisor({ slug: 'vida', title: t.life, photos })]} />
+  </Section>
+)}
+
+<style>
+  .mosaic li {
+    aspect-ratio: 1;
+  }
+  .mosaic li:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 5/3;
+  }
+  @media (min-width: 64rem) {
+    .mosaic {
+      grid-auto-rows: 19rem;
+    }
+    .mosaic li,
+    .mosaic li:first-child {
+      grid-column: span 4;
+      aspect-ratio: auto;
+    }
+    .mosaic li:first-child {
+      grid-column: span 8;
+    }
+    /* Con pocas fotos, ninguna fila queda a medias. */
+    .son-1 li:first-child {
+      grid-column: 1 / -1;
+      grid-row: span 2;
+    }
+    .son-3 li:nth-child(3) {
+      grid-column: 1 / -1;
+    }
+    .son-4 li:nth-child(n + 3) {
+      grid-column: span 6;
+    }
+    .son-5 li:nth-child(4) {
+      grid-column: span 5;
+    }
+    .son-5 li:nth-child(5) {
+      grid-column: span 3;
+    }
+  }
+</style>

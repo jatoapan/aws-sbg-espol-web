@@ -1,0 +1,42 @@
+---
+/** Cifras del grupo en una fila: las de Ajustes del sitio y los eventos realizados, que se cuentan solos. */
+import { getPastEvents, getSiteSettings } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+const [{ about }, past] = await Promise.all([getSiteSettings(), getPastEvents()]);
+const real = past.filter((event) => !event.sample).length;
+const metrics = [...(real ? [{ value: String(real), label: ui.home.eventsDone(real) }] : []), ...about.stats].slice(0, 4);
+---
+{metrics.length > 0 && (
+  <section aria-labelledby="cifras">
+    <h2 id="cifras" class="sr-only">{ui.home.metrics}</h2>
+    <dl class="metrics grid grid-cols-2 lg:flex">
+      {metrics.map(({ label, value }) => (
+        <div class="metric lg:flex-1">
+          <dt>{label}</dt>
+          <dd class="type-display">
+            <span class="sr-only">{value}</span>
+            <span class="tabular-nums" data-count={/^\d+$/.test(value) || undefined} aria-hidden="true">{value}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+
+<style>
+  .metric {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1.75rem 1rem 1.75rem 0;
+    border-top: 1px solid var(--color-border-control);
+  }
+  .metric dt {
+    font-weight: 600;
+  }
+  .metric dd {
+    color: var(--color-text-strong);
+  }
+</style>

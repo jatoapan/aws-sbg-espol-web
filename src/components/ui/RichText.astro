@@ -1,7 +1,7 @@
 ---
 /**
  * Renderiza el texto enriquecido (Portable Text acotado, ver studio/schemaTypes/objects/richText.ts):
- * párrafos, h2, h3, cita, negrita, cursiva, código, enlaces e imágenes. Sin dependencias.
+ * párrafos, listas, h2, h3, cita, negrita, cursiva, código, enlaces e imágenes. Sin dependencias.
  * Un bloque o marca desconocido se ignora en vez de romper el build.
  * El texto de Sanity se escapa solo: nada va con set:html.
  */
@@ -26,6 +26,7 @@ interface Block {
   _type: 'block';
   _key: string;
   style?: string;
+  listItem?: 'bullet' | 'number';
   markDefs?: MarkDef[];
   children?: Span[];
 }
@@ -42,38 +43,58 @@ interface ImageBlock {
 const safeHref = (href?: string) => (href && /^(https?:\/\/|mailto:|\/|#)/i.test(href) ? href : undefined);
 const external = (href: string) => /^https?:\/\//i.test(href);
 
-const blocks = value as unknown as Array<Block | ImageBlock>;
+interface List {
+  _type: 'list';
+  ordered: boolean;
+  items: Block[];
+}
+
+/** Portable Text guarda cada viñeta como un bloque suelto: aquí se juntan en una sola lista. */
+const blocks = (value as unknown as Array<Block | ImageBlock>).reduce<Array<Block | ImageBlock | List>>((out, block) => {
+  if (block._type !== 'block' || !block.listItem) return [...out, block];
+  const ordered = block.listItem === 'number';
+  const last = out.at(-1);
+  if (last?._type === 'list' && last.ordered === ordered) last.items.push(block);
+  else out.push({ _type: 'list', ordered, items: [block] });
+  return out;
+}, []);
 ---
 <div class="prose">
   {
     blocks.map((block) => {
+      const inline = (block: Block) => {
+        const content = (block.children ?? []).map((span) => {
+          const marks = span.marks ?? [];
+          const linkDef = (block.markDefs ?? []).find((d) => marks.includes(d._key) && d._type === 'link');
+          const href = safeHref(linkDef?.href);
+          return { text: span.text, strong: marks.includes('strong'), em: marks.includes('em'), code: marks.includes('code'), href };
+        });
+        return content.map((c) => {
+          let el: any = c.text;
+          if (c.code) el = <code>{el}</code>;
+          if (c.em) el = <em>{el}</em>;
+          if (c.strong) el = <strong>{el}</strong>;
+          if (c.href) {
+            el = (
+              <a href={c.href} {...(external(c.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                {el}
+              </a>
+            );
+          }
+          return el;
+        });
+      };
+      if (block._type === 'list') {
+        const items = block.items.map((item) => <li>{inline(item)}</li>);
+        return block.ordered ? <ol role="list">{items}</ol> : <ul role="list">{items}</ul>;
+      }
       if (block._type === 'imageWithAlt') {
         return block.url ? (
-          <img src={block.url} alt={block.alt ?? ''} width={block.width} height={block.height} loading="lazy" decoding="async" class="my-12 w-full" />
+          <img src={block.url} alt={block.alt ?? ''} width={block.width} height={block.height} loading="lazy" decoding="async" class="my-8 w-full" />
         ) : null;
       }
       if (block._type !== 'block') return null;
-      const content = (block.children ?? []).map((span) => {
-        const marks = span.marks ?? [];
-        let node: unknown = span.text;
-        const linkDef = (block.markDefs ?? []).find((d) => marks.includes(d._key) && d._type === 'link');
-        const href = safeHref(linkDef?.href);
-        return { text: span.text, strong: marks.includes('strong'), em: marks.includes('em'), code: marks.includes('code'), href };
-      });
-      const inner = content.map((c) => {
-        let el: any = c.text;
-        if (c.code) el = <code>{el}</code>;
-        if (c.em) el = <em>{el}</em>;
-        if (c.strong) el = <strong>{el}</strong>;
-        if (c.href) {
-          el = (
-            <a href={c.href} {...(external(c.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-              {el}
-            </a>
-          );
-        }
-        return el;
-      });
+      const inner = inline(block);
       switch (block.style) {
         case 'h2':
           return <h2>{inner}</h2>;
@@ -90,35 +111,65 @@ const blocks = value as unknown as Array<Block | ImageBlock>;
 
 <style is:global>
   .prose {
-    max-width: var(--container-texto);
-    font-size: var(--text-lg);
+    max-width: 62ch;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
   }
   .prose > * + * {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
+  }
+  .prose p,
+  .prose li {
+    white-space: pre-line;
+  }
+  .prose strong {
+    color: var(--color-text-strong);
+    font-weight: 650;
   }
   .prose h2 {
-    margin-top: 3rem;
-    font-size: var(--text-xl);
+    margin-top: 2.5rem;
+    font-size: var(--text-h2);
+    font-weight: 650;
+    line-height: var(--text-h2--line-height);
   }
   .prose h3 {
     margin-top: 2rem;
-    font-size: var(--text-lg);
+    font-size: var(--text-h3);
+    font-weight: 600;
+  }
+  .prose :is(ul, ol) {
+    display: grid;
+    gap: 0.625rem;
+  }
+  .prose li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .prose ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--color-verde);
+  }
+  .prose ol {
+    list-style: decimal inside;
   }
   .prose blockquote {
-    border-left: 3px solid var(--color-azul);
-    padding-left: 1.5rem;
-    color: var(--color-tenue);
+    background: var(--color-surface-2);
+    padding: 1.25rem 1.5rem;
   }
   .prose a {
-    color: var(--color-azul-hondo);
+    color: var(--color-link);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
   .prose code {
     font-family: var(--font-mono);
     font-size: 0.9em;
-    background: var(--color-superficie);
+    background: var(--color-surface-2);
     padding: 0.1em 0.35em;
-    border-radius: var(--radius-sm);
   }
 </style>

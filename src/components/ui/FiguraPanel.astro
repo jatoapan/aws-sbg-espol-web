@@ -1,0 +1,23 @@
+---
+/** Figura sobre un color plano: ocupa el sitio de una foto que aún no existe. Sin JavaScript. */
+import { cuadrosDe, trazado, type Figura } from '@/lib/tablero/figuras';
+import type { Tono } from '@/lib/temas';
+
+interface Props { figura: Figura; tono: Tono; class?: string }
+const { figura, tono, class: className } = Astro.props;
+const patron = `trama-${figura}-${tono}`;
+---
+<div data-tono={tono} aria-hidden="true" class:list={['panel overflow-hidden', className]}>
+  <svg viewBox="-24 -4 88 48" preserveAspectRatio="xMidYMid slice" class="size-full">
+    <defs><pattern id={patron} width="1" height="1" patternUnits="userSpaceOnUse"><rect x=".42" y=".42" width=".16" height=".16" fill="#000" fill-opacity=".35"></rect></pattern></defs>
+    <rect x="-24" y="-4" width="88" height="48" fill={`url(#${patron})`}></rect>
+    <path d={trazado(cuadrosDe(figura))}></path>
+  </svg>
+</div>
+
+<style>
+  .panel {
+    background: var(--tono);
+    color: #000;
+  }
+</style>

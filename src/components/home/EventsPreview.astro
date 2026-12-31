@@ -1,0 +1,87 @@
+---
+/**
+ * Los tres próximos eventos o, si no hay, los tres últimos. El sitio es estático: el script
+ * oculta los que terminaron después de compilar y cambia de bloque si ya no queda ninguno.
+ */
+import EventPoster from '@/components/sections/EventPoster.astro';
+import EventRow from '@/components/sections/EventRow.astro';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import type { EventSummary } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  /** Más de tres, para completar si alguno vence. */
+  upcoming: EventSummary[];
+  past: EventSummary[];
+  /** Dónde se anuncian las fechas. */
+  followUrl?: string;
+}
+const { upcoming, past, followUrl } = Astro.props;
+const VISIBLE = 3;
+const t = ui.home;
+const agenda = 'agenda mt-8 grid gap-4 lg:grid-cols-[1.6fr_1fr]';
+---
+{(upcoming.length > 0 || past.length > 0) && (
+  <sbg-eventos class="block overflow-x-clip border-y border-border bg-surface-1" data-visible={VISIBLE}>
+    <Container class="py-section">
+      {upcoming.length > 0 && (
+        <section data-upcoming aria-labelledby="proximos-eventos" class="[&[hidden]]:hidden">
+          <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+            <h2 id="proximos-eventos" class="type-h2">{t.upcoming}</h2>
+            <Button href="/eventos/" variant="secondary">{t.agenda}</Button>
+          </div>
+          {/* Cada evento va como cartel y como fila; se ve el cartel del más cercano y las filas del resto. */}
+          <ul data-reveal-items="side" class={agenda} role="list">
+            {upcoming.slice(0, VISIBLE * 2).map((event, index) => (
+              <>
+                <EventPoster event={event} hidden={index > 0} />
+                <EventRow event={event} compact hidden={index === 0 || index >= VISIBLE} />
+              </>
+            ))}
+          </ul>
+        </section>
+      )}
+      {past.length > 0 && (
+        <section data-past hidden={upcoming.length > 0} aria-labelledby="ultimos-eventos" class="[&[hidden]]:hidden">
+          <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+            <div>
+              <h2 id="ultimos-eventos" class="type-h2">{t.last}</h2>
+              <p class="mt-3 max-w-[52ch] text-lead">{t.lastLead}</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              {followUrl && <Button href={followUrl} arrow>{t.follow}</Button>}
+              <Button href="/eventos/pasados/" variant="secondary">{t.seePast}</Button>
+            </div>
+          </div>
+          <ul data-reveal-items="side" class={agenda} role="list">
+            {past.slice(0, VISIBLE).map((event, index) => (index === 0 ? <EventPoster event={event} past /> : <EventRow event={event} past compact />))}
+          </ul>
+        </section>
+      )}
+    </Container>
+  </sbg-eventos>
+)}
+
+<script>
+  class SbgEventos extends HTMLElement {
+    connectedCallback() {
+      const upcoming = this.querySelector<HTMLElement>('[data-upcoming]');
+      const past = this.querySelector<HTMLElement>('[data-past]');
+      if (!upcoming) return;
+      const limit = Number(this.dataset['visible']);
+      let shown = 0;
+      for (const poster of upcoming.querySelectorAll<HTMLElement>('[data-poster]')) {
+        const row = poster.nextElementSibling as HTMLElement;
+        const active = Date.parse(poster.dataset['ends'] ?? '') > Date.now();
+        poster.hidden = !active || shown > 0;
+        row.hidden = !active || shown === 0 || shown >= limit;
+        if (active) shown += 1;
+      }
+      upcoming.hidden = shown === 0;
+      if (past) past.hidden = shown > 0;
+      this.hidden = shown === 0 && !past;
+    }
+  }
+  customElements.define('sbg-eventos', SbgEventos);
+</script>

@@ -1,39 +1,54 @@
 ---
-import PageHeader from '@/components/layout/PageHeader.astro';
-import Button from '@/components/ui/Button.astro';
+import BackLink from '@/components/sections/BackLink.astro';
+import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
+import EventRow from '@/components/sections/EventRow.astro';
+import Visor from '@/components/sections/Visor.astro';
 import Avatar from '@/components/ui/Avatar.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import FiguraPanel from '@/components/ui/FiguraPanel.astro';
+import Foto from '@/components/ui/Foto.astro';
+import Icono from '@/components/ui/Icono.astro';
+import type { NombreIcono } from '@/components/ui/iconos';
 import RichText from '@/components/ui/RichText.astro';
+import Section from '@/components/ui/Section.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { eventEnd, getEvent, getEvents } from '@/lib/content';
-import { dateLong, timeOf } from '@/lib/format';
+import { eventEnd, getEvent, getEvents, getPastEvents, getUpcomingEvents, type Speaker } from '@/lib/content';
+import { datosEvento } from '@/lib/eventos';
 import { ui } from '@/lib/i18n/es';
+import { tipoDeEvento } from '@/lib/temas';
+import { paraVisor } from '@/lib/visor';
 
 export async function getStaticPaths() {
-  const events = await getEvents();
-  return events.map((e) => ({ params: { slug: e.slug } }));
+  return (await getEvents()).map((e) => ({ params: { slug: e.slug } }));
 }
-
 const t = ui.events;
 const event = await getEvent(Astro.params.slug!);
 if (!event) return Astro.redirect('/404/');
 
-const finished = eventEnd(event) <= new Date();
-const hora = event.endsAt ? ui.upcoming.timeRange(timeOf(event.startsAt), timeOf(event.endsAt)) : timeOf(event.startsAt);
-const rows = [
-  { label: ui.upcoming.date, value: dateLong(event.startsAt) },
-  { label: ui.upcoming.time, value: hora },
-  event.venue && { label: ui.upcoming.place, value: event.venue.name },
-  { label: ui.upcoming.format, value: ui.formats[event.format] },
-  event.organizer && { label: t.organizer, value: event.organizer },
-].filter(Boolean) as Array<{ label: string; value: string }>;
+const upcoming = eventEnd(event) > new Date();
+if (!upcoming) Astro.locals.navPath = `/eventos/pasados/${event.slug}/`;
+const when = datosEvento(event);
+const kind = tipoDeEvento[event.kind];
+const photos = event.gallery;
+const cover = event.coverImage ?? photos[0];
+const others = (await (upcoming ? getUpcomingEvents() : getPastEvents())).filter((item) => item.slug !== event.slug).slice(0, 3);
+const facts: { icon: NombreIcono; label: string; value: string }[] = [
+  { icon: 'calendar', label: t.date, value: when.date },
+  { icon: 'clock', label: t.time, value: when.time },
+  { icon: 'mapPin', label: t.place, value: when.place },
+  event.organizer ? { icon: 'users', label: t.organizer, value: event.organizer } : { icon: 'monitor', label: t.format, value: ui.formats[event.format] },
+];
+const role = (sp: Speaker) => [sp.role, sp.organization].filter(Boolean).join(', ');
 const image = event.coverImage ? new URL(event.coverImage.url, Astro.site).href : undefined;
-const jsonLd = {
+const jsonLd = event.sample ? undefined : {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: event.title,
   description: event.summary,
   startDate: event.startsAt,
-  ...(event.endsAt && { endDate: event.endsAt }),
+  ...(event.endsAt && Date.parse(event.endsAt) > Date.parse(event.startsAt) && { endDate: event.endsAt }),
   eventAttendanceMode: {
     presencial: 'https://schema.org/OfflineEventAttendanceMode',
     virtual: 'https://schema.org/OnlineEventAttendanceMode',
@@ -44,114 +59,123 @@ const jsonLd = {
   ...(event.organizer && { organizer: { '@type': 'Organization', name: event.organizer } }),
 };
 ---
-<BaseLayout title={event.title} description={event.summary} image={image} jsonLd={jsonLd}>
-  <main id="contenido">
-    <PageHeader foto={event.coverImage} eyebrow={ui.kinds[event.kind]} title={event.title} lead={event.summary}>
-      <p class="mt-6"><a href="/eventos/" class="enlace-volver">← {t.back}</a></p>
-    </PageHeader>
-
-    <section class="border-b border-cuadricula" aria-label={t.about}>
-      <div class="mx-auto grid max-w-sitio gap-12 px-6 py-24 lg:grid-cols-[1fr_480px] lg:gap-24">
-        <div>
-          {event.body && <RichText value={event.body} />}
-          {event.tags.length > 0 && (
-            <ul class="mt-12 flex flex-wrap gap-3" role="list" aria-label={t.tags}>
-              {event.tags.map((tag) => <li class="etiqueta border border-cuadricula px-3 py-1 text-tenue">{tag}</li>)}
-            </ul>
-          )}
+<BaseLayout title={event.title} description={event.summary} image={image} jsonLd={jsonLd} noindex={event.sample}>
+  <Container class="pt-10">
+    <BackLink href={upcoming ? '/eventos/' : '/eventos/pasados/'}>{upcoming ? t.page : ui.past.page}</BackLink>
+    <div class="mt-6 grid items-center gap-x-12 gap-y-9 lg:grid-cols-[1fr_1.15fr]" data-event-ends={eventEnd(event).toISOString()}>
+      <div>
+        <p class="flex flex-wrap gap-2">
+          <Badge tono={kind.tono}>{kind.label}</Badge>
+          <span data-when="past" hidden={upcoming}><Badge>{t.ended}</Badge></span>
+          {event.sample && <Badge>{ui.sample}</Badge>}
+        </p>
+        <h1 class="type-h1 mt-4">{event.title}</h1>
+        <p class="mt-5 max-w-[58ch] text-lead">{event.summary}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          {event.registrationUrl && <div data-when="upcoming" hidden={!upcoming}><Button href={event.registrationUrl} arrow>{event.kind === 'externo' ? t.seeOutside : t.register}</Button></div>}
+          {event.venue?.mapUrl && <Button href={event.venue.mapUrl} variant="secondary" arrow>{t.map}</Button>}
+          {photos.length > 0 && <Button href="#fotos" variant="secondary"><Icono name="camera" />{t.seePhotos(photos.length)}</Button>}
         </div>
-
-        <aside>
-          <dl class="grid grid-cols-[auto_1fr] border-t border-tinta">
-            {rows.map((r) => (
-              <div class="contents">
-                <dt class="etiqueta border-b border-cuadricula py-3 pr-6 text-tenue">{r.label}</dt>
-                <dd class="etiqueta border-b border-cuadricula py-3 text-right">{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-          {event.venue?.address && <p class="mt-3 text-sm text-tenue">{event.venue.address}</p>}
-          <div class="mt-12 flex flex-wrap gap-3">
-            {finished ? (
-              <p class="text-tenue">{event.kind === 'externo' ? t.externalEnded : t.ended}</p>
-            ) : (
-              event.registrationUrl && <Button href={event.registrationUrl}>{event.kind === 'externo' ? t.seeEvent : ui.upcoming.register}</Button>
-            )}
-            {event.venue?.mapUrl && <Button href={event.venue.mapUrl} variant="secundario">Ver mapa</Button>}
-          </div>
-        </aside>
       </div>
-    </section>
+      {cover ? (
+        <figure>
+          <EnlaceFoto photo={cover} album="portada" class="relative bg-surface-1"><Foto image={cover} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 640px, 100vw" class="max-h-[34rem] w-full object-contain" /></EnlaceFoto>
+          {cover.placeholder && <figcaption class="mt-2 text-sm text-text-muted">{ui.photos.placeholder}</figcaption>}
+        </figure>
+      ) : <FiguraPanel figura={kind.figura} tono={kind.tono} class="aspect-[16/10] w-full" />}
+    </div>
+    <dl aria-label={t.facts} class="facts surface-panel mt-10 grid overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
+      {facts.map(({ icon, label, value }) => <div><dt><Icono name={icon} size={22} />{label}</dt><dd class="first-letter:uppercase">{value}</dd></div>)}
+    </dl>
+    {event.venue?.address && <p class="mt-3 text-sm text-text-muted">{event.venue.address}</p>}
+    {cover && <Visor albums={[paraVisor({ slug: 'portada', title: event.title, photos: [cover] }), ...(photos.length ? [paraVisor({ slug: event.slug, title: event.title, photos })] : [])]} />}
+  </Container>
 
-    {event.speakers.length > 0 && (
-      <section class="border-b border-cuadricula" aria-labelledby="ev-ponentes">
-        <div class="mx-auto max-w-sitio px-6 py-24">
-          <h2 id="ev-ponentes" class="text-xl">{t.speakers}</h2>
-          <ul class="mt-12 max-w-texto border-t border-cuadricula" role="list">
-            {event.speakers.map((sp) => (
-              <li class="flex items-center gap-6 border-b border-cuadricula py-6">
-                <div class="w-20 shrink-0"><Avatar name={sp.name} photo={sp.photo} /></div>
-                <div>
-                  <span class="block text-lg font-medium">{sp.name}</span>
-                  {(sp.role || sp.organization) && <span class="etiqueta mt-1 block text-tenue">{[sp.role, sp.organization].filter(Boolean).join(' · ')}</span>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
+  {(event.body || event.speakers.length > 0 || event.program.length > 0 || event.partners.length > 0) && (
+    <Container class="grid gap-x-16 gap-y-12 py-section lg:grid-cols-[1.6fr_1fr]">
+      <div class="grid content-start gap-y-14">
+        {event.body && <section aria-labelledby="sobre"><h2 id="sobre" class="type-h2 mb-5">{t.about}</h2><RichText value={event.body} /></section>}
+        {event.program.length > 0 && (
+          <section aria-labelledby="programa">
+            <h2 id="programa" class="type-h2">{t.program}</h2>
+            <ol class="mt-5 max-w-[62ch]" role="list">
+              {event.program.map((item) => (
+                <li class="border-t border-border-control py-5">
+                  <h3 class="type-h3">{item.title}</h3>
+                  {item.speakers.length > 0 && <p class="mt-1 font-medium">{item.speakers.map(({ name }) => name).join(', ')}</p>}
+                  {item.summary && <p class="mt-1">{item.summary}</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+      </div>
+      <div class="grid content-start gap-y-10">
+        {event.speakers.length > 0 && (
+          <section aria-labelledby="ponentes">
+            <h2 id="ponentes" class="type-h3">{t.speakers}</h2>
+            <ul class="mt-4 grid gap-4" role="list">
+              {event.speakers.map((sp) => (
+                <li class="flex items-center gap-4">
+                  <div class="size-16 shrink-0 overflow-hidden"><Avatar name={sp.name} photo={sp.photo} sizes="64px" /></div>
+                  <div class="min-w-0"><p class="font-semibold text-text-strong">{sp.url ? <a href={sp.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{sp.name}<span class="sr-only">{ui.newTab}</span></a> : sp.name}</p>{role(sp) && <p class="text-sm text-text-muted">{role(sp)}</p>}</div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {event.partners.length > 0 && <section aria-labelledby="apoyo"><h2 id="apoyo" class="type-h3">{t.partners}</h2><ul class="mt-3" role="list">{event.partners.map(({ name }) => <li class="border-b border-border py-2.5 last:border-0">{name}</li>)}</ul></section>}
+      </div>
+    </Container>
+  )}
 
-    {event.program.length > 0 && (
-      <section class="border-b border-cuadricula" aria-labelledby="ev-programa">
-        <div class="mx-auto max-w-sitio px-6 py-24">
-          <h2 id="ev-programa" class="text-xl">{t.talks}</h2>
-          <ul class="mt-12 max-w-texto border-t border-cuadricula" role="list">
-            {event.program.map((item) => (
-              <li class="border-b border-cuadricula py-6">
-                <span class="block text-lg font-medium">{item.title}</span>
-                {item.speakers.length > 0 && (
-                  <span class="mt-3 flex flex-wrap gap-x-6 gap-y-3">
-                    {item.speakers.map((sp) => (
-                      <span class="flex items-center gap-3">
-                        <span class="block w-10"><Avatar name={sp.name} photo={sp.photo} /></span>
-                        <span class="etiqueta text-tenue">{sp.name}</span>
-                      </span>
-                    ))}
-                  </span>
-                )}
-                {item.summary && <span class="mt-2 block text-tenue">{item.summary}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
+  {photos.length > 0 && (
+    <Section id="fotos" title={t.photos}>
+      <ul data-reveal-items="open" class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" role="list">
+        {photos.map((photo, index) => <li><EnlaceFoto photo={photo} album={event.slug} index={index} class="relative"><Foto image={photo} sizes="(min-width: 1024px) 400px, 50vw" class="aspect-[4/3] w-full object-cover" /></EnlaceFoto></li>)}
+      </ul>
+    </Section>
+  )}
 
-    {event.gallery.length > 0 && (
-      <section class="border-b border-cuadricula" aria-labelledby="ev-fotos">
-        <div class="mx-auto max-w-sitio px-6 py-24">
-          <h2 id="ev-fotos" class="text-xl">{t.gallery}</h2>
-          <ul class="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4" role="list">
-            {event.gallery.map((img) => (
-              <li>
-                <img src={img.url} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
-
-    {event.partners.length > 0 && (
-      <section aria-labelledby="ev-aliados">
-        <div class="mx-auto max-w-sitio px-6 py-24">
-          <h2 id="ev-aliados" class="text-xl">{t.partners}</h2>
-          <ul class="mt-6 flex flex-wrap gap-x-12 gap-y-3" role="list">
-            {event.partners.map((p) => <li class="text-lg font-semibold">{p.name}</li>)}
-          </ul>
-        </div>
-      </section>
-    )}
-  </main>
+  {others.length > 0 && (
+    <Section id="otros-eventos" title={upcoming ? t.more : ui.past.more} tone="raised">
+      <ul class="grid gap-3" data-reveal-items="side" data-agenda={upcoming || undefined} role="list">{others.map((item) => <EventRow event={item} past={!upcoming} />)}</ul>
+    </Section>
+  )}
+  {/* El sitio es estático: ajusta el estado a la hora de quien lo visita. */}
+  <script is:inline>
+    for (const root of document.querySelectorAll('[data-event-ends]')) {
+      const upcoming = Date.parse(root.dataset.eventEnds) > Date.now();
+      for (const item of root.querySelectorAll('[data-when="upcoming"]')) item.hidden = !upcoming;
+      root.querySelector('[data-when="past"]').hidden = upcoming;
+    }
+    const agenda = document.querySelector('[data-agenda]');
+    if (agenda) {
+      for (const row of agenda.querySelectorAll('[data-ends]')) if (Date.parse(row.dataset.ends) <= Date.now()) row.remove();
+      if (!agenda.children.length) document.getElementById('otros-eventos').hidden = true;
+    }
+  </script>
 </BaseLayout>
+
+<style>
+  /* Cada celda dibuja su línea superior e izquierda; las del borde quedan recortadas. */
+  .facts > div {
+    margin: -1px 0 0 -1px;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
+  }
+  .facts dt {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .facts dd {
+    margin-top: 0.375rem;
+    color: var(--color-text-strong);
+    font-size: var(--text-lead);
+    font-weight: 600;
+  }
+</style>

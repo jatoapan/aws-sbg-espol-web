@@ -1,0 +1,34 @@
+---
+import ArchiveRow from '@/components/sections/ArchiveRow.astro';
+import Cierre from '@/components/sections/Cierre.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Visor from '@/components/sections/Visor.astro';
+import Container from '@/components/ui/Container.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import Filter from '@/components/ui/Filter.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAlbums, getPastEvents } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+import { joinLink } from '@/lib/navegacion';
+import { tiposUsados } from '@/lib/temas';
+import { paraVisor } from '@/lib/visor';
+
+const t = ui.past;
+const [past, albums] = await Promise.all([getPastEvents(), getAlbums()]);
+const kinds = tiposUsados(past);
+const bySlug = new Map(albums.filter(({ kind }) => kind !== 'noticia').map((album) => [album.slug, album]));
+const shown = past.flatMap(({ slug }) => bySlug.get(slug) ?? []);
+---
+<BaseLayout title={t.page} description={t.lead}>
+  <PageHeader figura="archivo" title={t.page} description={t.lead} />
+  <Container class="pb-section">
+    {kinds.length > 1 && <Filter name="tipo" legend={t.filter} hideLegend target="archivo" options={kinds} />}
+    <h2 class="sr-only">{t.list}</h2>
+    <ul id="archivo" data-reveal-items="rise" class="mt-9" role="list">
+      {past.map((event) => <li data-tipo={event.kind} class="[&[hidden]]:hidden"><ArchiveRow event={event} album={bySlug.get(event.slug)} /></li>)}
+      <li data-filter-empty hidden={past.length > 0} class="[&[hidden]]:hidden"><EmptyState title={t.none} /></li>
+    </ul>
+    <div class="mt-12"><Cierre figura="unete" title={t.closingTitle} text={t.closingText} href={joinLink.href} action={t.closingAction} /></div>
+    {shown.length > 0 && <Visor albums={shown.map((album) => paraVisor(album))} />}
+  </Container>
+</BaseLayout>

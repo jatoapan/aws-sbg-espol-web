@@ -1,53 +1,54 @@
 ---
-import { getHomeGallery } from '@/lib/content';
-import PageHeader from '@/components/layout/PageHeader.astro';
-import EnlacesPersona from '@/components/ui/EnlacesPersona.astro';
-import Avatar from '@/components/ui/Avatar.astro';
+import Cierre from '@/components/sections/Cierre.astro';
+import EquipoGrid from '@/components/sections/EquipoGrid.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import Icono from '@/components/ui/Icono.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getSiteSettings, getTeamGenerations } from '@/lib/content';
+import { getCurrentTeam, getTeamGenerations } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
-const fotoCabecera = (await getHomeGallery())[4]?.image;
 
-const t = ui.teamPage;
-const settings = await getSiteSettings();
-const generations = (await getTeamGenerations()).filter((g) => g.members.length > 0);
-const current = generations.find((g) => g.year === settings.currentTermYear);
-const previous = generations.filter((g) => g !== current);
-const sections = [
-  current && { id: 'actual', heading: `${t.current} ${current.year}`, generation: current, big: true },
-  ...previous.map((g) => ({ id: `d-${g.year}`, heading: `Core Team ${g.year}`, generation: g, big: false })),
-].filter(Boolean) as Array<{ id: string; heading: string; generation: (typeof generations)[number]; big: boolean }>;
+const t = ui.team;
+const [marked, generations] = await Promise.all([getCurrentTeam(), getTeamGenerations()]);
+const current = marked ?? generations[0];
+const previous = generations.filter(({ year }) => current && year < current.year);
 ---
-<BaseLayout title="Equipo" description={t.lead}>
-  <main id="contenido">
-    <PageHeader foto={fotoCabecera} title={t.title} lead={t.lead} />
-    {
-      sections.length === 0 ? (
-        <p class="mx-auto max-w-sitio px-6 py-24 text-lg text-tenue">{t.none}</p>
-      ) : (
-        sections.map((s) => (
-          <section class="border-b border-cuadricula" aria-labelledby={`${s.id}-titulo`}>
-            <div class="mx-auto max-w-sitio px-6 py-24">
-              <h2 id={`${s.id}-titulo`} class="text-xl">{s.heading}</h2>
-              <ul class="mt-12 grid gap-x-12 gap-y-6 sm:grid-cols-2 xl:grid-cols-3" role="list">
-                {s.generation.members.map((member) => (
-                  <li class="flex items-start gap-6 border-t border-cuadricula pt-6">
-                    <div class="w-24 shrink-0"><Avatar name={member.name} photo={member.photo} /></div>
-                    <div>
-                      <p class="font-semibold">{member.name}</p>
-                      <p class="etiqueta mt-1 text-tenue">{member.term.role}</p>
-                      {member.term.area && <p class="mt-1 text-sm text-tenue">{member.term.area}</p>}
-                      {s.big && member.career && <p class="mt-3 text-sm text-tenue">{member.career}</p>}
-                      {s.big && member.bio && <p class="mt-3 text-tenue">{member.bio}</p>}
-                      {s.big && <EnlacesPersona name={member.name} links={member.links} />}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        ))
-      )
-    }
-  </main>
+<BaseLayout title={t.page} description={t.lead}>
+  <PageHeader figura="equipo" title={t.title} description={t.lead}>
+    {current && <p slot="badge" class="pill">{t.period(current.year)}</p>}
+  </PageHeader>
+  <Container class="pb-section">
+    <h2 class="sr-only">{t.current}</h2>
+    {current ? <EquipoGrid members={current.members} /> : <EmptyState title={t.none} />}
+    {previous.length > 0 && (
+      <section aria-labelledby="anteriores" class="mt-14">
+        <h2 id="anteriores" class="type-h3">{t.previous}</h2>
+        <div class="mt-4 grid gap-3">
+          {previous.map(({ year, members }) => (
+            <details class="surface-panel" name="periodos">
+              <summary class="flex min-h-14 items-center gap-3 px-5 font-semibold text-text-strong"><Icono name="history" class="text-text-muted" />{t.period(year)}<Icono name="chevronDown" class="chevron ml-auto" /></summary>
+              <div class="border-t border-border p-4 sm:p-5"><EquipoGrid members={members} /></div>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+    <div class="mt-12"><Cierre figura="charla" title={t.closingTitle} text={t.closingText} href="/contacto/#colaborar" action={t.closingAction} /></div>
+  </Container>
 </BaseLayout>
+
+<style>
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(.chevron) {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  details[open] summary :global(.chevron) {
+    transform: rotate(180deg);
+  }
+</style>

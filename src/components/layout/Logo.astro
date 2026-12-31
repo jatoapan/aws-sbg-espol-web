@@ -1,0 +1,15 @@
+---
+/**
+ * Logo del grupo: 5 × 5 cuadros con el nombre en la banda negra. Es el archivo que entregó el
+ * grupo, redibujado en vectores con sus colores y proporciones; no se recolorea ni se recorta.
+ */
+interface Props { size: number; class?: string }
+const { size, class: className } = Astro.props;
+import { colorLogo } from '@/lib/tablero/figuras';
+const celdas = Array.from({ length: 25 }, (_, i) => ({ x: i % 5, y: Math.floor(i / 5) }));
+---
+<svg viewBox="0 0 500 500" width={size} height={size} class={className} aria-hidden="true" shape-rendering="crispEdges">
+  <rect width="500" height="500" fill="#000"></rect>
+  {celdas.map(({ x, y }) => { const color = colorLogo(x, y); return color && <rect x={x * 100} y={y * 100} width="100" height="100" fill={color}></rect>; })}
+  <text x="250" y="267" text-anchor="middle" textLength="262" lengthAdjust="spacingAndGlyphs" font-family="'Schibsted Grotesk', Arial, sans-serif" font-weight="600" font-size="49" fill="#fff" text-rendering="geometricPrecision">SBG ESPOL</text>
+</svg>
