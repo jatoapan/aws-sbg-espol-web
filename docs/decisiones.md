@@ -694,3 +694,11 @@ _Fecha: 2026-12-31 · Estado: vigente_
 - **Buscadores:** todo evento lleva ubicación, también en línea; el mapa del sitio omite las páginas con `noindex`.
 - **Letra al 200 %:** el equipo pasa a una columna y los rótulos del mapa se parten en líneas.
 - **Pie sin año:** en un sitio estático queda viejo cada enero.
+
+## D-42 · Respaldo semanal de Sanity en este repositorio
+_Fecha: 2026-12-31 · Estado: vigente_
+
+**Contexto.** En el plan gratuito de Sanity, todos los que publican son administradores y pueden borrar contenido.
+
+**Decisión.** El repositorio pasa a privado y GitHub Actions guarda cada domingo una copia en la rama `respaldos`, aparte del
+código y sin gastar builds de Cloudflare. Si el repositorio es público, no guarda nada (`docs/guia-lanzamiento.md`, C8).

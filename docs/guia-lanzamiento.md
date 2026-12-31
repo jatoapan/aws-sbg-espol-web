@@ -230,6 +230,25 @@ y [Sanity](https://www.sanity.io/pricing). Ninguna depende de cuánta gente visi
 
 En el plan gratuito, Sanity no cobra al pasarse: bloquea hasta el día 1 del mes siguiente y avisa antes por correo, al 80 %.
 
+### C8. Respaldo semanal de Sanity
+
+Todos los que publican son administradores (A6): cualquiera puede borrar algo por error. Cada domingo, GitHub guarda una copia
+de los textos y fotos en la rama `respaldos` de este repositorio (`.github/workflows/respaldo.yml`). Es gratis.
+
+1. **Repositorio privado**, porque la copia lleva borradores y datos de personas: GitHub → **Settings → General → Danger
+   Zone → Change visibility**. Si es público, el respaldo se niega a guardar.
+2. Sanity → **manage** → proyecto → **API → Tokens → Add API token**: nombre `respaldo`, permiso **Viewer** (solo lectura).
+3. GitHub → **Settings → Secrets and variables → Actions → New repository secret**: nombre `SANITY_AUTH_TOKEN`, valor el token.
+4. Cloudflare Pages → **Settings → Build → Branch control**: ramas de vista previa, **None**.
+5. **Probar:** GitHub → **Actions → Respaldo de Sanity → Run workflow**.
+
+✅ Terminaste cuando existe la rama `respaldos` con la carpeta `datos`. Si un domingo falla, GitHub avisa por correo.
+
+**Recuperar.** Trae la rama (`git fetch origin respaldos`), elige una fecha en su historial y extráela con
+`git archive <commit> datos | tar -x -C <carpeta>`. Luego, desde `sbg-cms/`:
+`npx sanity dataset import <carpeta>/datos -d production --replace`. Repone lo borrado, **pisa los cambios posteriores** a esa
+copia y conserva lo creado después. No se ha ensayado todavía.
+
 ---
 
 ## Traspaso anual

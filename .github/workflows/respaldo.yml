@@ -1,0 +1,55 @@
+# Copia semanal de Sanity en la rama `respaldos` (docs/guia-lanzamiento.md, C8).
+name: Respaldo de Sanity
+on:
+  schedule:
+    - cron: '0 7 * * 0' # domingos, 02:00 en Ecuador
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: respaldo
+jobs:
+  respaldo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Lleva borradores y datos de personas: en un repositorio público no se guarda.
+      - name: Comprobar que el repositorio es privado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" != "true" ]; then
+            echo "::error::El repositorio es público: el respaldo no se guarda."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Descargar Sanity
+        working-directory: sbg-cms
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+          SANITY_STUDIO_PROJECT_ID: eo7aeo2n
+          SANITY_STUDIO_DATASET: production
+        run: npx sanity dataset export production "$RUNNER_TEMP/copia.tar.gz" --overwrite
+      - name: Guardar en la rama respaldos
+        run: |
+          rama="$RUNNER_TEMP/rama"
+          if git ls-remote --exit-code origin refs/heads/respaldos > /dev/null; then
+            git fetch --depth 1 origin respaldos
+            git worktree add --detach "$rama" FETCH_HEAD
+          else
+            git worktree add --orphan -b respaldos "$rama"
+          fi
+          # Se reemplaza entera: lo borrado en Sanity sigue en los respaldos anteriores.
+          rm -rf "$rama/datos" && mkdir "$rama/datos"
+          tar -xzf "$RUNNER_TEMP/copia.tar.gz" -C "$rama/datos" --strip-components=1
+          test -s "$rama/datos/data.ndjson"
+          cd "$rama"
+          git add -A
+          if git diff --cached --quiet; then echo "Sin cambios desde el último respaldo."; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "[CF-Pages-Skip] Respaldo del $(date -u +%F)"
+          git push origin HEAD:refs/heads/respaldos
