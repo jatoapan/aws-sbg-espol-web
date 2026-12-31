@@ -1,53 +1,34 @@
 ---
-import Avatar from '@/components/ui/Avatar.astro';
-import Badge from '@/components/ui/Badge.astro';
-import FiguraPanel from '@/components/ui/FiguraPanel.astro';
+/** Proyecto: una pieza a todo color con su imagen o la silueta de su tema. */
 import Foto from '@/components/ui/Foto.astro';
 import Icono from '@/components/ui/Icono.astro';
-import SocialIcon from '@/components/ui/SocialIcon.astro';
+import Silueta from '@/components/ui/Silueta.astro';
 import type { Project } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 import { temaDe } from '@/lib/temas';
 
 interface Props {
   project: Project;
-  /** Imagen a un lado y más texto. */
+  /** Imagen a un lado. */
   wide?: boolean;
 }
 const { project, wide = false } = Astro.props;
-const [main, ...rest] = (project.temas.length ? project.temas : [undefined]).map(temaDe);
-const people = project.team.length;
+const main = temaDe(project.temas[0]);
 const t = ui.projects;
 ---
-<article data-tono={main!.tono} class:list={['card surface-panel transition-control relative grid h-full overflow-hidden hover:border-border-control', wide ? 'lg:grid-cols-[1.35fr_1fr]' : 'grid-rows-[auto_1fr]']}>
-  <div class="overflow-hidden" style={`view-transition-name: proyecto-${project.slug}`}>
+<article data-tono={main.tono} class:list={['project a-color card relative grid h-full overflow-hidden', wide ? 'lg:grid-cols-2' : 'grid-rows-[auto_1fr]']}>
+  <div class:list={['art overflow-hidden', wide ? 'aspect-[16/10] lg:order-1 lg:h-full lg:w-full' : 'aspect-[16/10]']} style={`view-transition-name: proyecto-${project.slug}`}>
     {project.images[0]
-      ? <Foto image={project.images[0]} alt="" sizes={wide ? '(min-width: 1024px) 710px, 100vw' : '(min-width: 768px) 50vw, 100vw'} class:list={['w-full object-cover', wide ? 'aspect-[16/10] h-full' : 'aspect-[16/9]']} />
-      : <FiguraPanel figura={main!.slug} tono={main!.tono} class={wide ? 'aspect-[16/10] h-full w-full' : 'aspect-[16/9] w-full'} />}
+      ? <Foto image={project.images[0]} alt="" sizes={wide ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 768px) 50vw, 100vw'} class="size-full object-cover" />
+      : <Silueta name={main.figura} class="size-full p-[4%]" />}
   </div>
-  <div class:list={['flex flex-col gap-3 p-5 sm:p-7', wide && 'lg:p-9']}>
-    <p class="flex flex-wrap gap-2"><Badge tono={main!.tono}>{main!.title}</Badge>{rest.map((tema) => <Badge tono={tema.tono}>{tema.short}</Badge>)}{project.sample && <Badge>{ui.sample}</Badge>}</p>
-    <h3 class={wide ? 'type-h2' : 'type-h3'}><a href={`/proyectos/${project.slug}/`} class="card-link">{project.title}</a></h3>
-    <p>{project.summary}</p>
-    {wide && project.about && <p class="line-clamp-3 text-text-muted max-lg:hidden">{project.about.split(/\n\s*\n/)[0]}</p>}
-    {project.technologies.length > 0 && (
-      <ul aria-label={t.technologies} class="flex flex-wrap gap-2" role="list">
-        {project.technologies.map((name) => <li class="border border-border px-2.5 py-0.5 text-sm">{name}</li>)}
-      </ul>
-    )}
-    <div class="mt-auto flex min-h-target flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4 text-sm">
-      {people > 0 && (
-        <p class="flex items-center gap-3 text-text-muted">
-          <span class="flex" aria-hidden="true">{project.team.slice(0, 4).map((author, i) => <span class="size-7"><Avatar name={`${author}${i}`} /></span>)}</span>
-          {t.by(people)}
-        </p>
-      )}
-      {project.repoUrl && (
-        <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="relative z-1 inline-flex min-h-target items-center gap-2 hover:text-text-strong hover:underline">
-          <SocialIcon name="github" />{t.repo}<span class="sr-only"> de {project.title}{ui.newTab}</span>
-        </a>
-      )}
-      <span aria-hidden="true" class="inline-flex items-center gap-2 font-semibold text-link">{t.see} <Icono name="arrowRight" size={18} class="arrow-nudge" /></span>
+  <div class:list={['flex flex-col p-6 sm:p-9', wide && 'lg:p-12']}>
+    <p class="font-mono text-sm">{main.title}{project.sample && ` (${ui.sample.toLowerCase()})`}</p>
+    <h3 class:list={['mt-4', wide ? 'type-h1' : 'type-h2']}><a href={`/proyectos/${project.slug}/`} class="card-link">{project.title}</a></h3>
+    <p class="mt-4 max-w-[48ch] font-medium">{project.summary}</p>
+    <div class="mt-auto flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pt-10 font-mono text-sm">
+      {project.technologies.length > 0 && <p class="max-w-[36ch]"><span class="sr-only">{t.technologies}: </span>{project.technologies.join(', ')}</p>}
+      <span aria-hidden="true" class="inline-flex items-center gap-2 text-body">{t.see} <Icono name="arrowRight" class="arrow-nudge" /></span>
     </div>
   </div>
 </article>

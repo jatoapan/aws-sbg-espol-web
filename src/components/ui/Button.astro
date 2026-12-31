@@ -22,7 +22,7 @@ const variants = {
 ---
 <a
   href={href}
-  class:list={['transition-control inline-flex min-h-12 items-center justify-center gap-2.5 px-6 font-semibold active:scale-[0.98] max-sm:text-center sm:whitespace-nowrap', variants[variant], className]}
+  class:list={['transition-control inline-flex min-h-12 items-center justify-center gap-2.5 px-6 font-mono active:scale-[0.98] max-sm:text-center sm:whitespace-nowrap', variants[variant], className]}
   {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
   {...rest}
 ><slot />{external && <span class="sr-only">{ui.newTab}</span>}{arrow && <Icono name={external ? 'arrowUpRight' : 'arrowRight'} />}</a>

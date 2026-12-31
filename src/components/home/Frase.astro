@@ -1,0 +1,56 @@
+---
+/** Qué hace el grupo, en una sola frase con las siluetas entre las palabras. */
+import Silueta from '@/components/ui/Silueta.astro';
+import { ui } from '@/lib/i18n/es';
+---
+<section aria-labelledby="que-hacemos" class="border-y border-border px-gutter py-[clamp(4rem,10vw,9rem)]">
+  <h2 id="que-hacemos" class="sr-only">{ui.home.what}</h2>
+  <p class="phrase">
+    {ui.home.phrase.map((parte) => typeof parte === 'string'
+      ? parte.split(' ').map((palabra) => <><span class="word">{palabra}</span>{' '}</>)
+      : <><span class="chip" data-tono={parte.tono}><Silueta name={parte.figura} class="size-full" /></span>{' '}</>)}
+  </p>
+</section>
+
+<style>
+  .phrase {
+    max-width: 24ch;
+    color: var(--color-text-strong);
+    font-family: var(--font-mono);
+    font-size: clamp(1.875rem, 5.6vw, 6.5rem);
+    letter-spacing: -0.06em;
+    line-height: 1.16;
+    text-wrap: wrap;
+  }
+  .chip {
+    display: inline-block;
+    width: 1.55em;
+    height: 0.95em;
+    background: var(--tono);
+    vertical-align: -0.12em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .word {
+        animation: leer linear both;
+        animation-timeline: view();
+        animation-range: entry 60% cover 42%;
+      }
+      .chip {
+        animation: abrir linear both;
+        animation-timeline: view();
+        animation-range: entry 60% cover 38%;
+      }
+    }
+  }
+  @keyframes leer {
+    from {
+      color: var(--color-border-control);
+    }
+  }
+  @keyframes abrir {
+    from {
+      width: 0.95em;
+    }
+  }
+</style>

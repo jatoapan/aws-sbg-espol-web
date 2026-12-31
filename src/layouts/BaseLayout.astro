@@ -19,12 +19,10 @@ interface Props {
   /** Páginas internas, como la guía de estilo. */
   noindex?: boolean;
   type?: 'website' | 'article';
-  /** `false` si la página ya lleva el campus arriba. */
-  scene?: boolean;
   /** Datos estructurados (schema.org) extra de la página, p. ej. un Event. */
   jsonLd?: Record<string, unknown>;
 }
-const { title, description, image, noindex = false, type = 'website', jsonLd, scene = true } = Astro.props;
+const { title, description, image, noindex = false, type = 'website', jsonLd } = Astro.props;
 
 const settings = await getSiteSettings();
 const fullTitle = title ? `${title} · ${settings.name}` : settings.name;
@@ -72,15 +70,16 @@ const datos = [organization, jsonLd].filter(Boolean);
     <meta name="twitter:image" content={ogImage} />
     {datos.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
 
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-30 focus:bg-text-strong focus:px-5 focus:py-3 focus:font-semibold focus:text-bg">{ui.skipToContent}</a>
     <Navbar />
-    <main id="contenido" tabindex="-1" class="grow outline-none"><slot /></main>
+    <main id="contenido" tabindex="-1" class="@container grow overflow-x-clip outline-none"><slot /></main>
     {isMockContent && <aside aria-label="Aviso" class="border-t border-border bg-surface-2 px-gutter py-3 text-center text-sm">{ui.mockNotice}</aside>}
-    <Footer scene={scene} />
+    <Footer />
   </body>
 </html>
 

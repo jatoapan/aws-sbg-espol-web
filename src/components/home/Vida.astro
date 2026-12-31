@@ -1,71 +1,81 @@
 ---
-/** Mosaico con las fotos más recientes de eventos y noticias. */
+/** La foto más reciente a todo lo ancho, con el título encajado en la escalera de fichas, y una tira con las demás. */
 import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
 import Visor from '@/components/sections/Visor.astro';
 import Button from '@/components/ui/Button.astro';
 import Foto from '@/components/ui/Foto.astro';
-import Section from '@/components/ui/Section.astro';
+import Glifo from '@/components/ui/Glifo.astro';
 import type { Album } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 import { paraVisor } from '@/lib/visor';
 
 const { albums } = Astro.props as { albums: Album[] };
 const photos = albums.filter(({ onHome }) => onHome).flatMap((album) => album.photos).slice(0, 5);
+const [main, ...rest] = photos;
 const t = ui.home;
 ---
-{photos.length > 0 && (
-  <Section id="vida" title={t.life}>
-    <Button slot="action" href="/galeria/" variant="secondary" arrow>{t.gallery}</Button>
-    <ul data-reveal-items="open" class:list={['mosaic grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12', `son-${photos.length}`]} role="list">
-      {photos.map((photo, index) => (
-        <li class="relative overflow-hidden bg-surface-2">
-          <EnlaceFoto photo={photo} album="vida" index={index} class="absolute inset-0">
-            <Foto image={photo} sizes={index === 0 ? '(min-width: 1024px) 1240px, 100vw' : '(min-width: 1024px) 410px, 50vw'} class="absolute inset-0 size-full object-cover" />
-          </EnlaceFoto>
-        </li>
-      ))}
-    </ul>
-    {photos.some((photo) => photo.placeholder) && <p class="mt-4 text-sm text-text-muted">{ui.photos.placeholder}</p>}
+{main && (
+  <section aria-labelledby="vida" class="mt-section">
+    <div class="scene">
+      <EnlaceFoto photo={main} album="vida" class="photo relative"><Foto image={main} sizes="100vw" class="size-full object-cover" /></EnlaceFoto>
+      <div class="copy">
+        <h2 id="vida" class="type-display">{t.life}</h2>
+        <Button href="/galeria/" variant="secondary" arrow class="mt-7">{t.gallery}</Button>
+      </div>
+      <Glifo name="nodo1" tono="violeta" class="f f1" /><Glifo name="arco2" tono="verde" class="f f2" /><Glifo name="luna1" tono="naranja" class="f f3" />
+    </div>
+    {rest.length > 0 && (
+      <ul class="grid grid-cols-2 md:grid-flow-col md:auto-cols-fr md:grid-cols-none" role="list">
+        {rest.map((photo, i) => <li class="relative aspect-[4/3]"><EnlaceFoto photo={photo} album="vida" index={i + 1} class="absolute inset-0"><Foto image={photo} sizes="(min-width: 768px) 25vw, 50vw" class="size-full object-cover" /></EnlaceFoto></li>)}
+      </ul>
+    )}
+    {photos.some((photo) => photo.placeholder) && <p class="px-gutter pt-4 text-sm text-text-muted">{ui.photos.placeholder}</p>}
     <Visor albums={[paraVisor({ slug: 'vida', title: t.life, photos })]} />
-  </Section>
+  </section>
 )}
 
 <style>
-  .mosaic li {
-    aspect-ratio: 1;
+  .scene :global(.photo) {
+    display: block;
+    aspect-ratio: 4/3;
   }
-  .mosaic li:first-child {
-    grid-column: 1 / -1;
-    aspect-ratio: 5/3;
+  .copy {
+    padding: 2rem var(--spacing-gutter) 2.5rem;
+  }
+  .scene :global(.f) {
+    display: none;
   }
   @media (min-width: 64rem) {
-    .mosaic {
-      grid-auto-rows: 19rem;
+    .scene {
+      --c: calc(100cqw / 12);
+      display: grid;
+      grid-template: repeat(6, var(--c)) / repeat(12, 1fr);
     }
-    .mosaic li,
-    .mosaic li:first-child {
-      grid-column: span 4;
+    .scene :global(.photo) {
+      grid-area: 1 / 1 / -1 / -1;
       aspect-ratio: auto;
     }
-    .mosaic li:first-child {
-      grid-column: span 8;
+    .copy {
+      z-index: 1;
+      grid-area: 4 / 1 / span 3 / span 6;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      background: var(--color-bg);
     }
-    /* Con pocas fotos, ninguna fila queda a medias. */
-    .son-1 li:first-child {
-      grid-column: 1 / -1;
-      grid-row: span 2;
+    .scene :global(.f) {
+      z-index: 1;
+      display: block;
     }
-    .son-3 li:nth-child(3) {
-      grid-column: 1 / -1;
+    .scene :global(.f1) {
+      grid-area: 3 / 1;
     }
-    .son-4 li:nth-child(n + 3) {
-      grid-column: span 6;
+    .scene :global(.f2) {
+      grid-area: 6 / 7;
     }
-    .son-5 li:nth-child(4) {
-      grid-column: span 5;
-    }
-    .son-5 li:nth-child(5) {
-      grid-column: span 3;
+    .scene :global(.f3) {
+      grid-area: 5 / 7;
     }
   }
 </style>

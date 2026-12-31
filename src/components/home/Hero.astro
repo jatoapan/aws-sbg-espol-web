@@ -1,144 +1,217 @@
 ---
-/** El logo del grupo armado con cuadros. Señalar un tema convierte el tablero en su figura. */
-import Logo from '@/components/layout/Logo.astro';
+/**
+ * Portada: el muro de fichas de la marca Builder, a pantalla completa. Baja en escalera desde el
+ * título y lleva dentro contenido del grupo: una foto y el evento más cercano (o el último).
+ */
 import Button from '@/components/ui/Button.astro';
-import Container from '@/components/ui/Container.astro';
-import Tablero from '@/components/ui/Tablero.astro';
-import { getSiteSettings } from '@/lib/content';
-import { COLUMNAS } from '@/lib/tablero/figuras';
-import { temas, type Tono } from '@/lib/temas';
+import Foto from '@/components/ui/Foto.astro';
+import Glifo from '@/components/ui/Glifo.astro';
+import Icono from '@/components/ui/Icono.astro';
+import { eventEnd, getSiteSettings, type EventSummary, type ImageRef } from '@/lib/content';
+import { datosEvento } from '@/lib/eventos';
+import { ui } from '@/lib/i18n/es';
+import type { Glifo as Nombre } from '@/lib/marca/figuras';
+import { tipoDeEvento, type Tono } from '@/lib/temas';
 
-const { hero, shortName } = await getSiteSettings();
-/** Los colores vivos del logo: el lienzo no lee variables de CSS. */
-const tintes: Record<Tono, string> = { naranja: COLUMNAS[0][0], verde: COLUMNAS[1][0], azul: COLUMNAS[2][0], violeta: COLUMNAS[3][0], rosa: COLUMNAS[4][0], blanco: '#ffffff' };
+interface Props { event?: EventSummary; photo?: ImageRef }
+const { event, photo } = Astro.props;
+const { hero } = await getSiteSettings();
+const when = event && datosEvento(event);
+const kind = event && tipoDeEvento[event.kind];
+
+/** Lugar de cada ficha (fila / columna) en 12, 8 y 4 columnas. Sin lugar, no se ve en ese ancho. */
+const muro: { g: Nombre; t: Tono; d: string; m?: string; s?: string }[] = [
+  { g: 'luna3', t: 'verde', d: '1/9', m: '1/4', s: '1/3' },
+  { g: 'nodo2', t: 'naranja', d: '1/11', m: '1/6', s: '1/4' },
+  { g: 'eslabon3', t: 'rosa', d: '1/12', m: '1/8' },
+  { g: 'eslabon1', t: 'violeta', d: '2/9', m: '2/5', s: '2/1' },
+  { g: 'arco3', t: 'azul', d: '3/8', m: '3/3', s: '3/1' },
+  { g: 'nodo3', t: 'naranja', d: '3/9', m: '3/5' },
+  { g: 'eslabon2', t: 'verde', d: '4/9', m: '3/2' },
+  { g: 'luna1', t: 'rosa', d: '4/11', m: '4/5' },
+  { g: 'arco1', t: 'violeta', d: '4/12', m: '4/8' },
+  { g: 'nodo1', t: 'verde', d: '5/7', m: '4/7' },
+  { g: 'arco2', t: 'naranja', d: '5/11', m: '5/6', s: '6/1' },
+  { g: 'eslabon3', t: 'azul', d: '5/12', m: '5/7', s: '6/2' },
+  { g: 'luna2', t: 'rosa', d: '6/6', m: '5/8', s: '6/4' },
+  { g: 'arco3', t: 'azul', d: '6/7' },
+  { g: 'nodo2', t: 'violeta', d: '6/11' },
+  { g: 'luna3', t: 'verde', d: '6/12' },
+];
+/** Si falta la foto o el evento, su hueco se llena con fichas. */
+const relleno = (filas: [string, string, string][]): typeof muro => filas.map(([d, m, s], i) => ({ g: (['nodo3', 'arco1', 'eslabon1', 'luna1'] as const)[i % 4]!, t: (['azul', 'rosa', 'verde', 'naranja'] as const)[i % 4]!, d, m, s }));
+const piezas = [
+  ...muro,
+  ...(photo ? [] : relleno([['2/11', '2/6', '2/3'], ['3/12', '3/7', '3/4'], ['3/10', '2/8', '2/2']])),
+  ...(event ? [] : relleno([['5/9', '4/2', '4/2'], ['6/8', '5/1', '5/1'], ['6/10', '5/4', '5/3']])),
+];
 ---
-<sbg-portada class="hero relative block overflow-clip">
-  <Tablero class="board absolute inset-0" box="logo-portada" portada={temas.map(({ slug, tono }) => ({ figura: slug, tinte: tintes[tono] }))} />
-  <Container class="content relative">
-    <div class="relative z-1 max-lg:text-center">
-      {hero.eyebrow && <p class="pill mb-6">{hero.eyebrow}</p>}
-      <h1 class="title text-text-strong">{hero.title}</h1>
-      <p class="mt-6 max-w-[44ch] text-lead max-lg:mx-auto">{hero.lead}</p>
-      <div class="mt-8 flex flex-wrap gap-3 max-lg:justify-center">
-        {hero.primaryCta && <Button href={hero.primaryCta.url} arrow>{hero.primaryCta.label}</Button>}
-        {hero.secondaryCta && <Button href={hero.secondaryCta.url} variant="secondary">{hero.secondaryCta.label}</Button>}
-      </div>
+<sbg-muro class="hero">
+  <div class="copy">
+    {hero.eyebrow && <p class="mb-5 font-mono text-sm">{hero.eyebrow}</p>}
+    <h1>{hero.title}</h1>
+    <p class="mt-6 max-w-[40ch] text-lead">{hero.lead}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {hero.primaryCta && <Button href={hero.primaryCta.url} arrow>{hero.primaryCta.label}</Button>}
+      {hero.secondaryCta && <Button href={hero.secondaryCta.url} variant="secondary">{hero.secondaryCta.label}</Button>}
     </div>
-    <div id="logo-portada" class="figure" role="img" aria-label={`Logo de ${shortName} armado con cuadros de colores`}>
-      <noscript><Logo size={560} class="size-full" /></noscript>
-    </div>
-    <nav aria-label="Temas del grupo" class="temas z-1">
-      <ul class="flex flex-wrap gap-2 max-lg:justify-center" role="list">
-        {temas.map(({ slug, short, tono }, index) => <li data-tono={tono}><a href={`#tema-${slug}`} data-figura={index + 1} class="tema transition-control">{short}</a></li>)}
-      </ul>
-    </nav>
-  </Container>
-</sbg-portada>
+  </div>
+  <div class="wall">
+  {piezas.map(({ g, t, d, m, s }, i) => <Glifo name={g} tono={t} class:list={['pieza', !m && 'sin-m', !s && 'sin-s']} style={`--d: ${d}; --m: ${m ?? 'auto'}; --s: ${s ?? 'auto'}; --i: ${i}`} />)}
+  {photo && <div class="photo pieza"><Foto image={photo} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 38vw, 75vw" class="size-full object-cover" /></div>}
+  {event && when && kind && (
+    <article class="event pieza a-color card" data-tono={kind.tono} data-ends={eventEnd(event).toISOString()}>
+      <p class="font-mono text-sm"><span data-next>{ui.home.next}</span><span data-last hidden>{ui.home.lastOne}</span>{event.sample && ` (${ui.sample.toLowerCase()})`}</p>
+      <h2><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h2>
+      <p class="mt-auto flex items-end justify-between gap-3 font-mono text-sm"><time datetime={event.startsAt}>{when.day} {when.month} {when.year}</time><Icono name="arrowRight" class="arrow-nudge" /></p>
+    </article>
+  )}
+  {/* El sitio es estático: el rótulo depende de la hora de quien lo visita. */}
+  {event && <script is:inline>
+    {
+      const pieza = document.querySelector('.hero [data-ends]');
+      if (Date.parse(pieza.dataset.ends) <= Date.now()) {
+        pieza.querySelector('[data-next]').hidden = true;
+        pieza.querySelector('[data-last]').hidden = false;
+      }
+    }
+  </script>}
+  </div>
+</sbg-muro>
 
 <style>
-  /* La escena empieza detrás del menú. */
   .hero {
-    margin-top: calc(var(--header-height) * -1);
-    padding-top: var(--header-height);
+    display: block;
+    overflow: clip;
   }
-  .hero :global(.content) {
+  .copy {
+    padding: 2.75rem var(--spacing-gutter) 1.5rem;
+  }
+  .wall {
     display: grid;
-    gap: 2rem 1.5rem;
-    padding-block: 2.5rem 1.5rem;
+    grid-template: repeat(6, 25cqw) / repeat(4, 1fr);
   }
-  .title {
-    font-size: clamp(2.5rem, 1.2rem + 4.3vw, 5rem);
-    font-weight: 650;
-    line-height: 1;
-    letter-spacing: -0.035em;
+  h1 {
+    font-family: var(--font-mono);
+    font-size: clamp(2.5rem, 12.2cqw, 5rem);
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
   }
-  .figure {
-    width: min(100%, 24rem);
-    aspect-ratio: 1;
-    margin-inline: auto;
+  .hero :global(.ficha) {
+    grid-area: var(--s);
   }
-  .tema {
-    display: inline-flex;
-    min-height: var(--spacing-target);
-    align-items: center;
-    gap: 0.625rem;
-    padding-inline: 1rem;
-    border: 1px solid var(--color-border-control);
-    background: var(--color-bg);
-    font-weight: 600;
+  .photo {
+    grid-area: 2 / 2 / span 2 / span 3;
   }
-  .tema::before {
-    content: '';
-    width: 0.625rem;
-    height: 0.625rem;
-    background: var(--tono);
+  .event {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    grid-area: 4 / 1 / span 2 / span 4;
+    padding: 1.25rem;
   }
-  .tema:focus-visible {
-    color: var(--color-text-strong);
+  .event h2 {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    padding-bottom: 0.1em;
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 1.85cqw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
   }
-  @media (hover: hover) {
-    .tema:hover {
-      border-color: var(--tono);
-      background: var(--tono);
-      color: #000;
+  .hero :global(.ficha svg) {
+    rotate: calc(var(--giro, 0) * 90deg);
+    transition: rotate var(--duration-slow) var(--ease-in-out);
+  }
+  @media (max-width: 39.99rem) {
+    .hero :global(.sin-s) {
+      display: none;
     }
-    .tema:hover::before {
-      background: #000;
-    }
   }
-  @media (max-width: 63.99rem) {
-    .hero :global(.board) {
-      mask-image: linear-gradient(transparent 30%, #000 46%);
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .wall {
+      grid-template: repeat(5, 12.5cqw) / repeat(8, 1fr);
+    }
+    .hero :global(.ficha) {
+      grid-area: var(--m);
+    }
+    .hero :global(.sin-m) {
+      display: none;
+    }
+    .photo {
+      grid-area: 2 / 6 / span 2 / span 3;
+    }
+    .event {
+      grid-area: 4 / 1 / span 2 / span 4;
     }
   }
   @media (min-width: 64rem) {
-    .hero :global(.content) {
-      min-height: clamp(38rem, 100dvh - var(--header-height), 58rem);
-      grid-template: 1fr auto / 1fr 1.05fr;
-      align-items: center;
-      padding-block: 1rem 2rem;
+    .hero {
+      display: grid;
+      grid-template: repeat(6, calc(100cqw / 12)) / repeat(12, 1fr);
     }
-    .figure {
-      width: 100%;
-      height: min(100%, 42rem);
-      aspect-ratio: auto;
+    .wall {
+      display: contents;
     }
-    .temas {
-      grid-column: 1 / -1;
+    .hero :global(.ficha) {
+      grid-area: var(--d);
     }
-    .hero :global(.board) {
-      mask-image: linear-gradient(90deg, transparent 22%, #000 48%);
+    .copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      grid-area: 1 / 1 / span 6 / span 8;
+      padding-block: 1rem;
+    }
+    h1 {
+      max-width: 13ch;
+      font-size: 6.5cqw;
+    }
+    .photo {
+      grid-area: 2 / 10 / span 2 / span 3;
+    }
+    .event {
+      grid-area: 5 / 8 / span 2 / span 3;
+      padding: 1.4cqw;
+    }
+  }
+  /* Las piezas caen en su sitio una sola vez, en diagonal. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pieza {
+      animation: cae 520ms var(--ease-out) calc(var(--i, 6) * 38ms) backwards;
+    }
+    .hero :global(.pieza) {
+      animation: cae 520ms var(--ease-out) calc(var(--i, 6) * 38ms) backwards;
+    }
+  }
+  @keyframes cae {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
     }
   }
 </style>
 
 <script>
-  import type { TableroElement } from '@/scripts/tablero';
-
-  class SbgPortada extends HTMLElement {
+  /** Cada ficha da un cuarto de vuelta cuando el cursor o el dedo pasa por encima. */
+  class SbgMuro extends HTMLElement {
     connectedCallback() {
-      const tablero = this.querySelector<TableroElement>('sbg-tablero');
-      const temas = this.querySelector('.temas');
-      if (!tablero || !temas) return;
-      let vuelta = 0;
-      const mostrar = ({ target }: Event) => {
-        const enlace = (target as Element).closest<HTMLElement>('[data-figura]');
-        if (!enlace) return;
-        clearTimeout(vuelta);
-        tablero.mostrar(Number(enlace.dataset['figura']));
-      };
-      // Vuelve al logo con un margen, para pasar de un tema a otro sin parpadeo.
-      const salir = () => {
-        clearTimeout(vuelta);
-        vuelta = window.setTimeout(() => tablero.mostrar(0), 500);
-      };
-      temas.addEventListener('pointerover', (e) => (e as PointerEvent).pointerType === 'mouse' && mostrar(e));
-      temas.addEventListener('focusin', mostrar);
-      temas.addEventListener('pointerleave', salir);
-      temas.addEventListener('focusout', salir);
-      // En pantallas táctiles, tocar la figura muestra la siguiente.
-      this.querySelector('.figure')?.addEventListener('click', () => tablero.siguiente());
+      this.addEventListener('pointerover', ({ target }) => {
+        const ficha = (target as Element).closest<HTMLElement>('[data-ficha]');
+        if (!ficha || ficha.matches('[data-dentro]')) return;
+        ficha.dataset['dentro'] = '';
+        ficha.style.setProperty('--giro', String(Number(ficha.style.getPropertyValue('--giro') || 0) + 1));
+        ficha.addEventListener('pointerleave', () => delete ficha.dataset['dentro'], { once: true });
+      });
     }
   }
-  customElements.define('sbg-portada', SbgPortada);
+  customElements.define('sbg-muro', SbgMuro);
 </script>

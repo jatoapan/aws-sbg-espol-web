@@ -9,18 +9,18 @@ import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import FiguraPanel from '@/components/ui/FiguraPanel.astro';
+import Glifo from '@/components/ui/Glifo.astro';
+import Rotulo from '@/components/ui/Rotulo.astro';
 import Section from '@/components/ui/Section.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import datos from '@/lib/tablero/figuras.json';
-import type { Figura } from '@/lib/tablero/figuras';
+import { GLIFOS, SILUETAS } from '@/lib/marca/figuras';
 import { temas, tipoDeEvento } from '@/lib/temas';
 
 const tonos = ['naranja', 'verde', 'azul', 'violeta', 'rosa'] as const;
 const neutros = ['bg', 'surface-1', 'surface-2', 'border', 'border-control', 'text-muted', 'text', 'text-strong'];
-const figuras = Object.keys(datos.normal) as Figura[];
 ---
 <BaseLayout title="Guía de estilo" noindex>
-  <PageHeader figura="idea" title="Guía de estilo" description="Todo sale del logo: negro, cinco colores y cuadros." />
+  <PageHeader figura="foco" tono="blanco" title="Guía de estilo" description="Negro, cinco colores y las figuras de la marca AWS Builder." />
   <Section id="logo" title="Logo" tone="raised"><div class="flex flex-wrap items-end gap-8"><Logo size={240} /><Logo size={112} /><Logo size={56} /></div></Section>
   <Section id="color" title="Color" description="El vivo lleva texto negro encima. El hondo lleva texto blanco y nunca se usa como texto.">
     <ul class="grid gap-4 sm:grid-cols-3 lg:grid-cols-5" role="list">{tonos.map((t) => <li><p class="p-4 font-semibold text-bg" style={`background: var(--color-${t})`}>{t}</p><p class="p-4 font-semibold text-text-strong" style={`background: var(--color-${t}-hondo)`}>{t}-hondo</p></li>)}</ul>
@@ -34,7 +34,9 @@ const figuras = Object.keys(datos.normal) as Figura[];
     <p class="mt-3 flex flex-wrap gap-2">{temas.map(({ title, tono }) => <Badge tono={tono}>{title}</Badge>)}</p>
     <div class="mt-6"><EmptyState title="Estado vacío" description="Dice qué falta y qué se puede hacer." /></div>
   </Section>
-  <Section id="figuras" title="Figuras" description="Las genera scripts/figuras.mjs." tone="raised">
-    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6" role="list">{figuras.map((f, i) => <li><FiguraPanel figura={f} tono={tonos[i % 5]!} class="aspect-square w-full" /><p class="mt-2 text-sm">{f}</p></li>)}</ul>
+  <Section id="figuras" title="Fichas y siluetas" description="Siempre negras sobre un color, sin deformarlas." tone="raised">
+    <Rotulo tono="verde" class="mb-8">Rótulo<span slot="dato">de dos partes</span></Rotulo>
+    <ul class="grid grid-cols-3 sm:grid-cols-6" role="list">{GLIFOS.map((g, i) => <li><Glifo name={g} tono={tonos[i % 5]!} /><p class="py-2 font-mono text-sm">{g}</p></li>)}</ul>
+    <ul class="mt-8 grid grid-cols-3 sm:grid-cols-6" role="list">{SILUETAS.map((f, i) => <li><FiguraPanel figura={f} tono={tonos[i % 5]!} class="aspect-square w-full" /><p class="py-2 font-mono text-sm">{f}</p></li>)}</ul>
   </Section>
 </BaseLayout>

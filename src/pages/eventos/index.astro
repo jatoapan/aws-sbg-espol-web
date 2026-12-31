@@ -1,6 +1,7 @@
 ---
 import Cierre from '@/components/sections/Cierre.astro';
 import EventPoster from '@/components/sections/EventPoster.astro';
+import EventRow from '@/components/sections/EventRow.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
@@ -16,12 +17,12 @@ const [upcoming, { social }] = await Promise.all([getUpcomingEvents(), getSiteSe
 const kinds = tiposUsados(upcoming);
 ---
 <BaseLayout title={t.page} description={t.lead}>
-  <PageHeader figura="eventos" title={t.page} description={t.lead} />
-  <Container class="pb-section">
+  <PageHeader figura="calendario" tono="azul" title={t.page} description={t.lead} />
+  <Container class="pt-12">
     {kinds.length > 1 && <Filter name="tipo" legend={t.filter} hideLegend target="agenda" options={kinds} />}
     <h2 class="sr-only">{t.list}</h2>
-    <ul id="agenda" data-reveal-items="rise" class="mt-7 grid gap-4 lg:grid-cols-2" role="list">
-      {upcoming.map((event) => <EventPoster event={event} agenda />)}
+    <ul id="agenda" class="mt-8 grid" role="list">
+      {upcoming.map((event, i) => (i === 0 ? <EventPoster event={event} /> : <EventRow event={event} />))}
       <li data-filter-empty hidden={upcoming.length > 0} class="col-span-full [&[hidden]]:hidden">
         <EmptyState title={t.none} description={t.noneText}>
           {social.meetup && <Button href={social.meetup} arrow>{ui.home.follow}</Button>}
@@ -34,6 +35,6 @@ const kinds = tiposUsados(upcoming);
       for (const row of document.querySelectorAll('#agenda > [data-ends]')) if (Date.parse(row.dataset.ends) <= Date.now()) row.remove();
       if (!document.querySelector('#agenda > [data-ends]')) document.querySelector('#agenda > [data-filter-empty]').hidden = false;
     </script>
-    <div class="mt-8"><Cierre figura="archivo" title={t.closingTitle} text={t.closingText} href="/eventos/pasados/" action={t.closingAction} /></div>
+    <div class="mt-section"><Cierre tono="naranja" figura="arco3" title={t.closingTitle} text={t.closingText} href="/eventos/pasados/" action={t.closingAction} /></div>
   </Container>
 </BaseLayout>

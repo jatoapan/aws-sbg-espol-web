@@ -2,24 +2,21 @@
 import Aliados from '@/components/home/Aliados.astro';
 import EventsPreview from '@/components/home/EventsPreview.astro';
 import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
+import Frase from '@/components/home/Frase.astro';
 import Hero from '@/components/home/Hero.astro';
-import MetricStrip from '@/components/home/MetricStrip.astro';
 import Temas from '@/components/home/Temas.astro';
 import Vida from '@/components/home/Vida.astro';
-import Container from '@/components/ui/Container.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getAlbums, getPastEvents, getProjects, getSiteSettings, getSponsors, getUpcomingEvents } from '@/lib/content';
 
 const [settings, upcoming, past, projects, albums, sponsors] = await Promise.all([getSiteSettings(), getUpcomingEvents(), getPastEvents(3), getProjects(), getAlbums(), getSponsors()]);
 ---
 <BaseLayout>
-  <Hero />
+  <Hero event={upcoming[0] ?? past[0]} photo={albums.find(({ onHome }) => onHome)?.photos[0]} />
+  <Frase />
   <EventsPreview upcoming={upcoming} past={past} followUrl={settings.social.meetup} />
   <Temas />
   <FeaturedProjects projects={projects.slice(0, 3)} />
   <Vida albums={albums} />
-  <Container class="grid gap-y-14 pb-section">
-    <MetricStrip />
-    <Aliados sponsors={sponsors} />
-  </Container>
+  <div class="mt-section"><Aliados sponsors={sponsors} /></div>
 </BaseLayout>

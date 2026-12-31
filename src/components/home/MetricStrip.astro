@@ -14,7 +14,7 @@ const metrics = [...(real ? [{ value: String(real), label: ui.home.eventsDone(re
       {metrics.map(({ label, value }) => (
         <div class="metric lg:flex-1">
           <dt>{label}</dt>
-          <dd class="type-display">
+          <dd class="type-h1">
             <span class="sr-only">{value}</span>
             <span class="tabular-nums" data-count={/^\d+$/.test(value) || undefined} aria-hidden="true">{value}</span>
           </dd>
@@ -30,11 +30,12 @@ const metrics = [...(real ? [{ value: String(real), label: ui.home.eventsDone(re
     flex-direction: column-reverse;
     justify-content: flex-end;
     gap: 0.5rem;
-    padding: 1.75rem 1rem 1.75rem 0;
+    padding: 1.75rem 1.5rem 1.75rem 0;
     border-top: 1px solid var(--color-border-control);
   }
   .metric dt {
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
   }
   .metric dd {
     color: var(--color-text-strong);

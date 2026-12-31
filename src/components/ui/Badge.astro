@@ -2,16 +2,15 @@
 /** Informa un tipo o un estado. No se usa como adorno sobre los títulos. */
 import type { Tono } from '@/lib/temas';
 
-interface Props { tono?: Tono; solid?: boolean }
+interface Props { tono?: Tono }
 const { tono } = Astro.props;
 ---
-<span data-tono={tono} class:list={['inline-flex w-fit max-w-full items-center gap-2 border px-2.5 py-0.5 text-sm font-medium', tono ? 'badge-tono' : 'border-border-control']}>
-  {tono && <span class="size-2 shrink-0" style="background: var(--tono)" aria-hidden="true"></span>}<slot />
-</span>
+<span data-tono={tono} class:list={['inline-flex w-fit max-w-full items-center border px-2.5 py-0.5 font-mono text-sm', tono ? 'badge-tono' : 'border-current']}><slot /></span>
 
 <style>
   .badge-tono {
-    border-color: color-mix(in srgb, var(--tono) 55%, #000);
-    color: var(--color-text-strong);
+    border-color: var(--tono);
+    background: var(--tono);
+    color: #000;
   }
 </style>

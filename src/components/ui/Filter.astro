@@ -27,7 +27,7 @@ const all = [{ value: '', label: allLabel }, ...options];
     <div class="options flex flex-wrap gap-2">
       {
         all.map(({ value, label }, index) => (
-          <label class="option transition-control relative inline-flex min-h-target items-center border border-border-control bg-bg px-4 text-sm font-medium text-text hover:bg-surface-2 hover:text-text-strong active:scale-[0.97]">
+          <label class="option transition-control relative inline-flex min-h-target items-center border border-border-control bg-bg px-4 font-mono text-sm text-text hover:bg-surface-2 hover:text-text-strong active:scale-[0.97]">
             <input
               type="radio"
               name={`${target}-${name}`}

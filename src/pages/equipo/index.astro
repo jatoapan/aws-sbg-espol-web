@@ -15,12 +15,12 @@ const current = marked ?? generations[0];
 const previous = generations.filter(({ year }) => current && year < current.year);
 ---
 <BaseLayout title={t.page} description={t.lead}>
-  <PageHeader figura="equipo" title={t.title} description={t.lead}>
-    {current && <p slot="badge" class="pill">{t.period(current.year)}</p>}
+  <PageHeader figura="heroe" tono="rosa" title={t.title} description={t.lead}>
+    {current && <p slot="badge" class="pill w-fit">{t.period(current.year)}</p>}
   </PageHeader>
-  <Container class="pb-section">
+  <Container class="pt-section">
     <h2 class="sr-only">{t.current}</h2>
-    {current ? <EquipoGrid members={current.members} /> : <EmptyState title={t.none} />}
+    {current ? <EquipoGrid members={current.members} invite /> : <EmptyState title={t.none} />}
     {previous.length > 0 && (
       <section aria-labelledby="anteriores" class="mt-14">
         <h2 id="anteriores" class="type-h3">{t.previous}</h2>
@@ -34,7 +34,7 @@ const previous = generations.filter(({ year }) => current && year < current.year
         </div>
       </section>
     )}
-    <div class="mt-12"><Cierre figura="charla" title={t.closingTitle} text={t.closingText} href="/contacto/#colaborar" action={t.closingAction} /></div>
+    <div class="mt-section"><Cierre tono="azul" figura="luna2" title={t.closingTitle} text={t.closingText} href="/contacto/#colaborar" action={t.closingAction} /></div>
   </Container>
 </BaseLayout>
 

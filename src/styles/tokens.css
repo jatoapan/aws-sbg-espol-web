@@ -1,5 +1,5 @@
 /*
- * Tokens de diseño de AWS SBG ESPOL (D-27). Fuente de verdad: docs/design-brief.md.
+ * Tokens de diseño de AWS SBG ESPOL (D-28). Fuente de verdad: docs/design-brief.md.
  *
  * Los nombres son los mismos que en la web de CIAP, que mantiene el mismo equipo: quien
  * conoce una entiende la otra. Los valores salen del logo: negro y cinco colores, cada
@@ -45,19 +45,19 @@
   --color-rosa: #ff4d8b;
   --color-rosa-hondo: #8f0a3e;
 
-  /* Tipografía: una grotesca, como la letra del logo */
+  /* Tipografía: titulares, botones y datos en monoespaciada, como la marca Builder; textos en grotesca */
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --text-display: clamp(2.125rem, 1.2rem + 4.2vw, 4.5rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.025em;
+  --text-display: clamp(2.25rem, 1.1rem + 5.2vw, 6rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.055em;
   --text-h1: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
   --text-h1--line-height: 1.1;
-  --text-h1--letter-spacing: -0.02em;
-  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.625rem);
+  --text-h1--letter-spacing: -0.045em;
+  --text-h2: clamp(1.75rem, 1.3rem + 2vw, 3rem);
   --text-h2--line-height: 1.14;
-  --text-h2--letter-spacing: -0.015em;
+  --text-h2--letter-spacing: -0.045em;
   --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
   --text-h3--line-height: 1.25;
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
@@ -71,7 +71,7 @@
   --spacing-gutter: clamp(1rem, 4vw, 2.5rem);
   --spacing-section: clamp(3.5rem, 2.5rem + 4vw, 6rem);
   --spacing-target: 2.75rem;
-  --container-content: 77.5rem;
+  --container-content: 84rem;
   --container-reading: 45rem;
 
   /* Forma: sin radios. Todo es recto, como los cuadros del logo. */
@@ -90,7 +90,5 @@
 
   --focus-width: 3px;
   --focus-offset: 3px;
-  --bar-height: 4.25rem;
-  --bar-gap: 0.75rem;
-  --header-height: calc(var(--bar-height) + var(--bar-gap));
+  --header-height: 4.5rem;
 }

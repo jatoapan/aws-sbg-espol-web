@@ -8,8 +8,8 @@ import { placeholderCredits } from '@/lib/placeholder-credits';
 const linkClass = 'inline-flex min-h-9 items-center underline underline-offset-4 hover:text-text-strong';
 ---
 <BaseLayout title="Créditos de las fotos" description="Autores y licencias de las fotos de relleno de este sitio." noindex>
-  <PageHeader figura="galeria" title="Créditos de las fotos" description="Estas fotos son de relleno y se reemplazarán por fotos del grupo. Vienen de Wikimedia Commons." />
-  <Container class="pb-section">
+  <PageHeader figura="camara" tono="blanco" title="Créditos de las fotos" description="Estas fotos son de relleno y se reemplazarán por fotos del grupo. Vienen de Wikimedia Commons." />
+  <Container class="py-section">
     <ul class="grid gap-x-10 md:grid-cols-2" role="list">
       {placeholderCredits.map((c) => (
         <li class="border-t border-border-control py-5">

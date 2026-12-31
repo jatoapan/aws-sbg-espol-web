@@ -48,7 +48,7 @@ const facts = [
       <div style={`view-transition-name: proyecto-${project.slug}`}>
         {cover
           ? <EnlaceFoto photo={cover} album={project.slug} class="relative"><Foto image={cover} loading="eager" sizes="(min-width: 1024px) 700px, 100vw" class="aspect-[16/10] w-full object-cover" /></EnlaceFoto>
-          : <FiguraPanel figura={temas[0]!.slug} tono={temas[0]!.tono} class="aspect-[16/10] w-full" />}
+          : <FiguraPanel figura={temas[0]!.figura} tono={temas[0]!.tono} class="aspect-[16/10] w-full" />}
       </div>
     </div>
     {cover && <Visor albums={[paraVisor({ slug: project.slug, title: project.title, photos: project.images })]} />}
@@ -79,7 +79,7 @@ const facts = [
   )}
   {others.length > 0 && (
     <Section id="otros-proyectos" title={t.others} tone="raised">
-      <ul class="grid gap-6 md:grid-cols-2" data-reveal-items="rise" role="list">{others.map((other) => <li><ProjectCard project={other} /></li>)}</ul>
+      <ul class="grid md:grid-cols-2" data-reveal-items="rise" role="list">{others.map((other) => <li><ProjectCard project={other} /></li>)}</ul>
     </Section>
   )}
 </BaseLayout>

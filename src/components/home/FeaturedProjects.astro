@@ -1,21 +1,23 @@
 ---
-/** Los tres proyectos más recientes: el primero en una tarjeta ancha y los demás en una fila. */
+/** Los tres proyectos más recientes, a sangre: el primero a lo ancho y los demás en pareja. */
 import ProjectCard from '@/components/sections/ProjectCard.astro';
 import Button from '@/components/ui/Button.astro';
-import Section from '@/components/ui/Section.astro';
 import type { Project } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
 const { projects } = Astro.props as { projects: Project[] };
 ---
 {projects.length > 0 && (
-  <Section id="proyectos" title={ui.home.projects} tone="raised">
-    <Button slot="action" href="/proyectos/" variant="secondary" arrow>{ui.home.allProjects}</Button>
-    <ul data-reveal-items="rise" class="grid gap-6 md:grid-cols-2" role="list">
+  <section aria-labelledby="proyectos" class="pt-section">
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 px-gutter pb-10">
+      <h2 id="proyectos" class="type-display max-w-[12ch]">{ui.home.projects}</h2>
+      <Button href="/proyectos/" variant="secondary" arrow>{ui.home.allProjects}</Button>
+    </div>
+    <ul class="grid md:grid-cols-2" role="list">
       {projects.map((project, index) => {
         const wide = index === 0 || projects.length === 2;
         return <li class:list={[wide && 'md:col-span-2']}><ProjectCard project={project} wide={wide} /></li>;
       })}
     </ul>
-  </Section>
+  </section>
 )}

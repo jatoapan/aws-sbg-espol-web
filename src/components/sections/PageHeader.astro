@@ -1,45 +1,93 @@
 ---
-/** Encabezado de las páginas interiores. En `badge` va solo un estado, nunca un adorno. */
-import Container from '@/components/ui/Container.astro';
-import Tablero from '@/components/ui/Tablero.astro';
-import type { Figura } from '@/lib/tablero/figuras';
+/** Encabezado de las páginas interiores: la página arranca inundada de su color, con una silueta gigante que se sale del borde. */
+import Glifo from '@/components/ui/Glifo.astro';
+import Silueta from '@/components/ui/Silueta.astro';
+import { fichas, type Silueta as Nombre } from '@/lib/marca/figuras';
+import type { Tono } from '@/lib/temas';
 
 interface Props {
   title: string;
   description?: string;
-  /** Dibujo de la página, a la derecha del título. */
-  figura?: Figura;
+  figura: Nombre;
+  tono: Tono;
 }
-const { title, description, figura } = Astro.props;
+const { title, description, figura, tono } = Astro.props;
+const escalera = fichas(`${figura}${tono}`, 12).filter((f) => f.tono !== tono).slice(0, 3);
 ---
-<div class="head relative overflow-clip">
-  {figura && <Tablero class="board absolute inset-0 max-md:hidden" box="figura" figura={figura} />}
-  <Container class:list={['relative grid items-center gap-x-10 pb-8 pt-10 md:pb-10 md:pt-12', figura && 'with-figure']}>
-    <div class="relative z-1">
-      <div class="mb-5 empty:hidden"><slot name="badge" /></div>
-      <h1 class="type-display">{title}</h1>
-      {description && <p class="mt-5 max-w-[46ch] text-lead">{description}</p>}
-      <slot />
-    </div>
-    {figura && <div id="figura" class="figure max-md:hidden"></div>}
-  </Container>
+<div class="head a-color relative isolate overflow-clip" data-tono={tono}>
+  <Silueta name={figura} class="figure" />
+  <div class="copy px-gutter">
+    <div class="mb-6 empty:hidden"><slot name="badge" /></div>
+    <h1>{title}</h1>
+    {description && <p class="mt-6 max-w-[42ch] text-lead font-medium">{description}</p>}
+    <slot />
+  </div>
+  <div class="steps" aria-hidden="true">{escalera.map((f) => <Glifo name={f.glifo} tono={f.tono} />)}</div>
 </div>
 
 <style>
   .head {
-    margin-top: calc(var(--header-height) * -1);
-    padding-top: var(--header-height);
+    display: grid;
+    min-height: clamp(26rem, 62vh, 40rem);
+    align-items: end;
   }
-  .figure {
-    aspect-ratio: 1;
+  .copy {
+    position: relative;
+    padding-block: 2.5rem 3rem;
   }
-  @media (min-width: 48rem) {
-    .head :global(.with-figure) {
-      grid-template-columns: 1fr clamp(14rem, 26vw, 21rem);
+  h1 {
+    max-width: 15ch;
+    font-family: var(--font-mono);
+    font-size: clamp(2.375rem, 1rem + 6cqw, 7rem);
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+  }
+  .head :global(.figure) {
+    position: absolute;
+    z-index: -1;
+    right: -4%;
+    top: 50%;
+    height: 118%;
+    translate: 0 -50%;
+  }
+  .steps {
+    display: none;
+  }
+  /* En teléfono y tableta la silueta va arriba y el texto debajo: nunca se enciman. */
+  @media (max-width: 63.99rem) {
+    .head {
+      min-height: 0;
+      padding-top: min(58cqw, 20rem);
     }
-    .head :global(.board) {
-      mask-image: linear-gradient(90deg, transparent 35%, #000 72%), linear-gradient(#000 82%, transparent);
-      mask-composite: intersect;
+    .head :global(.figure) {
+      right: -3cqw;
+      top: 0.5rem;
+      height: min(64cqw, 22rem);
+      translate: none;
+    }
+    .copy {
+      padding-top: 1.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .copy {
+      width: 62%;
+    }
+  }
+  @media (min-width: 80rem) {
+    .steps {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: flex;
+      width: calc(100cqw / 16 * 3);
+    }
+    .steps :global(.ficha) {
+      flex: 1;
+    }
+    .copy {
+      padding-top: calc(100cqw / 16 + 2rem);
     }
   }
 </style>

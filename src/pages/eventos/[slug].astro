@@ -139,7 +139,7 @@ const jsonLd = event.sample ? undefined : {
 
   {others.length > 0 && (
     <Section id="otros-eventos" title={upcoming ? t.more : ui.past.more} tone="raised">
-      <ul class="grid gap-3" data-reveal-items="side" data-agenda={upcoming || undefined} role="list">{others.map((item) => <EventRow event={item} past={!upcoming} />)}</ul>
+      <ul class="grid" data-agenda={upcoming || undefined} role="list">{others.map((item) => <EventRow event={item} past={!upcoming} />)}</ul>
     </Section>
   )}
   {/* El sitio es estático: ajusta el estado a la hora de quien lo visita. */}
@@ -175,7 +175,7 @@ const jsonLd = event.sample ? undefined : {
   .facts dd {
     margin-top: 0.375rem;
     color: var(--color-text-strong);
+    font-family: var(--font-mono);
     font-size: var(--text-lead);
-    font-weight: 600;
   }
 </style>

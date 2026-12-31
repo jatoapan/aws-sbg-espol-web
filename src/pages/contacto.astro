@@ -2,9 +2,9 @@
 import mapa from '@/assets/mapa-campus.svg?url';
 import Cierre from '@/components/sections/Cierre.astro';
 import IconCard from '@/components/sections/IconCard.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
-import Icono from '@/components/ui/Icono.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getSiteSettings, getSponsors } from '@/lib/content';
 import { conAncho } from '@/lib/imagen';
@@ -15,8 +15,8 @@ const t = ui.contact;
 const [settings, sponsors] = await Promise.all([getSiteSettings(), getSponsors()]);
 const write = escribir(settings);
 const social = redes(settings.social);
-/** Ícono y color de cada forma de colaborar, en el orden de sus textos. */
-const looks = [['mic', 'azul'], ['wrench', 'verde'], ['calendar', 'violeta'], ['handshake', 'naranja']] as const;
+/** Silueta y color de cada forma de colaborar, en el orden de sus textos. */
+const looks = [['microfono', 'naranja'], ['portatil', 'verde'], ['boleto', 'violeta'], ['servidor', 'rosa']] as const;
 /** Posición en % sobre el mapa. */
 const places = [
   { name: 'FIEC', left: 35.6, top: 34.2, tono: 'verde' },
@@ -25,35 +25,30 @@ const places = [
 ];
 ---
 <BaseLayout title={t.page} description={t.lead}>
-  <div class="scene relative overflow-clip border-b border-border">
-    <Container class="relative z-1 flex flex-col justify-center py-12 lg:min-h-[inherit]">
-      <div class="lg:max-w-[27rem]">
-        <h1 class="type-display">{t.title}</h1>
-        <p class="mt-4 text-lead">{t.lead}</p>
-        <dl class="mt-8 grid gap-5">
-          {settings.contactEmail && <div class="flex gap-4"><dt><Icono name="mail" size={24} /><span class="sr-only">{t.email}</span></dt><dd><a href={`mailto:${settings.contactEmail}`} class="text-lead font-semibold text-text-strong underline underline-offset-4 hover:decoration-2">{settings.contactEmail}</a></dd></div>}
-          <div class="flex gap-4"><dt><Icono name="mapPin" size={24} /><span class="sr-only">{t.place}</span></dt><dd>{t.address.map((line) => <span class="block">{line}</span>)}</dd></div>
-          {social.length > 0 && <div class="flex gap-4"><dt><Icono name="share" size={24} /><span class="sr-only">{t.social}</span></dt><dd class="flex flex-wrap gap-x-4 gap-y-2">{social.map(({ label, href }) => <a href={href} target="_blank" rel="noopener noreferrer" class="text-link underline underline-offset-4">{label}<span class="sr-only">{ui.newTab}</span></a>)}</dd></div>}
-        </dl>
-        <div class="mt-8 flex flex-wrap gap-3">
-          {write && <Button href={write.href} arrow>{write.label}</Button>}
-          <Button href="https://www.google.com/maps/search/?api=1&query=ESPOL+Campus+Gustavo+Galindo" variant="secondary" arrow>{t.maps}</Button>
-        </div>
+  <PageHeader figura="mensaje" tono="azul" title={t.title} description={t.lead}>
+    {write && <Button href={write.href} variant="inverse" arrow class="mt-8">{write.label}</Button>}
+  </PageHeader>
+  <section aria-label={t.place} class="grid border-b border-border lg:grid-cols-[1fr_2fr]">
+    <dl class="flex flex-col justify-between gap-10 px-gutter py-12">
+      {settings.contactEmail && <div><dt class="font-mono text-sm">{t.email}</dt><dd class="mt-2"><a href={`mailto:${settings.contactEmail}`} class="type-h3 text-text-strong underline underline-offset-4">{settings.contactEmail}</a></dd></div>}
+      <div><dt class="font-mono text-sm">{t.place}</dt><dd class="type-h3 mt-2 text-text-strong">{t.address.map((line) => <span class="block">{line}</span>)}</dd><dd class="mt-6"><Button href="https://www.google.com/maps/search/?api=1&query=ESPOL+Campus+Gustavo+Galindo" variant="secondary" arrow>{t.maps}</Button></dd></div>
+      {social.length > 0 && <div><dt class="font-mono text-sm">{t.social}</dt><dd class="mt-2 flex flex-wrap gap-x-5">{social.map(({ label, href }) => <a href={href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center font-mono text-text-strong underline underline-offset-4">{label}<span class="sr-only">{ui.newTab}</span></a>)}</dd></div>}
+    </dl>
+    <div class="relative lg:border-l lg:border-border">
+      <div class="map" role="img" aria-label={t.mapAlt}>
+        <img src={mapa} alt="" width="1200" height="926" class="h-auto w-full" />
+        {places.map(({ name, left, top, tono, edge }) => <span class:list={['place', edge && 'edge']} data-tono={tono} style={`left: ${left}%; top: ${top}%`}>{name}</span>)}
       </div>
-    </Container>
-    <div class="map" role="img" aria-label={t.mapAlt}>
-      <img src={mapa} alt="" width="1200" height="926" class="h-auto w-full" />
-      {places.map(({ name, left, top, tono, edge }) => <span class:list={['place', edge && 'edge']} data-tono={tono} style={`left: ${left}%; top: ${top}%`}>{name}</span>)}
+      <p class="credit text-sm">{t.mapCredit} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-text-strong">{t.mapAuthors}<span class="sr-only">{ui.newTab}</span></a></p>
     </div>
-    <p class="credit text-sm">{t.mapCredit} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-text-strong">{t.mapAuthors}<span class="sr-only">{ui.newTab}</span></a></p>
-  </div>
+  </section>
 
-  <Container class="grid gap-y-section py-section">
+  <Container class="grid gap-y-section pt-section">
     <section id="colaborar" aria-labelledby="titulo-colaborar">
       <h2 id="titulo-colaborar" class="type-h2">{t.ways}</h2>
       <p class="mt-3 max-w-[56ch] text-lead">{t.waysLead}</p>
-      <ul data-reveal-items="rise" class="mt-9 grid gap-4 sm:grid-cols-2" role="list">
-        {t.wayList.map(({ title, text }, i) => <IconCard tile icon={looks[i]![0]} tono={looks[i]![1]} title={title} text={text} />)}
+      <ul data-reveal-items="rise" class="mt-9 grid sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {t.wayList.map(({ title, text }, i) => <IconCard figura={looks[i]![0]} tono={looks[i]![1]} title={title} text={text} />)}
       </ul>
     </section>
     {sponsors.length > 0 && (
@@ -71,16 +66,11 @@ const places = [
         </ul>
       </section>
     )}
-    <Cierre tono="verde" figura="alianza" title={t.closingTitle} text={t.closingText} href={write?.href} action={write?.label} />
+    <Cierre tono="verde" figura="eslabon1" title={t.closingTitle} text={t.closingText} href={write?.href} action={write?.label} />
   </Container>
 </BaseLayout>
 
 <style>
-  .scene {
-    margin-top: calc(var(--header-height) * -1);
-    padding-top: var(--header-height);
-    background: var(--color-surface-1);
-  }
   .map {
     position: relative;
   }
@@ -94,7 +84,7 @@ const places = [
     background: var(--tono);
     color: #000;
     font-size: var(--text-sm);
-    font-weight: 650;
+    font-family: var(--font-mono);
     white-space: nowrap;
   }
   .place::after {
@@ -117,29 +107,6 @@ const places = [
   @media (max-width: 39.99rem) {
     .edge {
       display: none;
-    }
-  }
-  /* En pantallas anchas el mapa llena la franja, a la derecha del texto. */
-  @media (min-width: 64rem) {
-    .scene {
-      min-height: clamp(40rem, 52vw, 62rem);
-    }
-    .map {
-      position: absolute;
-      left: 35%;
-      top: 0;
-      width: 75%;
-    }
-    .map img {
-      mask-image: linear-gradient(90deg, transparent, #000 22%);
-    }
-    .credit {
-      position: absolute;
-      z-index: 1;
-      right: 0;
-      bottom: 0;
-      padding: 0.25rem 0.75rem;
-      background: var(--color-bg);
     }
   }
 </style>

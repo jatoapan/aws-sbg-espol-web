@@ -29,6 +29,14 @@ export const ui = {
   },
 
   home: {
+    next: 'Próximo evento',
+    lastOne: 'Último evento',
+    what: 'Qué hacemos',
+    /** Las figuras van entre las palabras; los colores siguen los del tipo de evento. */
+    phrase: [
+      'Nos juntamos en', { figura: 'portatil', tono: 'verde' }, 'talleres,', { figura: 'microfono', tono: 'azul' }, 'charlas y', { figura: 'mensaje', tono: 'rosa' },
+      'encuentros para construir en', { figura: 'nube', tono: 'naranja' }, 'la nube y enseñar', { figura: 'foco', tono: 'violeta' }, 'lo que aprendemos.',
+    ],
     upcoming: 'Próximos eventos',
     agenda: 'Ver la agenda',
     last: 'Últimos eventos',

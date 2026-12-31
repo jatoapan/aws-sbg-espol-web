@@ -1,28 +1,14 @@
 ---
-/** Ícono, título y una línea. `tile` la pone a todo color; sin él va sobre el fondo. */
-import Icono from '@/components/ui/Icono.astro';
-import type { NombreIcono } from '@/components/ui/iconos';
+/** Ficha grande: silueta, título y una línea, a todo color. */
+import Silueta from '@/components/ui/Silueta.astro';
+import type { Silueta as Nombre } from '@/lib/marca/figuras';
 import type { Tono } from '@/lib/temas';
 
-interface Props { title: string; text: string; icon: NombreIcono; tono: Tono; tile?: boolean }
-const { title, text, icon, tono, tile = false } = Astro.props;
+interface Props { title: string; text: string; figura: Nombre; tono: Tono }
+const { title, text, figura, tono } = Astro.props;
 ---
-<li data-tono={tono} class:list={[tile ? 'a-color flex flex-col p-6 sm:p-7' : 'flex gap-4 lg:block']}>
-  <span class:list={['icon grid size-14 shrink-0 place-items-center', tile && 'on-color']}><Icono name={icon} size={28} /></span>
-  <div class:list={['min-w-0', tile ? 'mt-8' : 'lg:mt-5']}>
-    <h3 class="type-h3">{title}</h3>
-    <p class="mt-1.5">{text}</p>
-    <slot />
-  </div>
+<li data-tono={tono} class="a-color flex min-w-0 flex-col p-6 sm:p-8">
+  <Silueta name={figura} class="-ml-3 size-36 sm:size-44" />
+  <h3 class="type-h3 mt-auto pt-10">{title}</h3>
+  <p class="mt-2 font-medium">{text}</p>
 </li>
-
-<style>
-  .icon {
-    background: var(--tono);
-    color: #000;
-  }
-  .on-color {
-    background: #000;
-    color: var(--tono);
-  }
-</style>

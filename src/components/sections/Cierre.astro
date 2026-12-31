@@ -1,8 +1,7 @@
 ---
-/** Cierre de una página: una invitación con su dibujo. Con `tono` va a todo color. */
+/** Cierre de una página: una invitación a todo lo ancho, con una figura de la marca que gira al pasar. */
 import Button from '@/components/ui/Button.astro';
-import Tablero from '@/components/ui/Tablero.astro';
-import type { Figura } from '@/lib/tablero/figuras';
+import { glifo, type Glifo } from '@/lib/marca/figuras';
 import type { Tono } from '@/lib/temas';
 
 interface Props {
@@ -11,53 +10,52 @@ interface Props {
   /** Sin enlace (p. ej. si aún no hay correo) queda solo el texto. */
   href?: string;
   action?: string;
-  figura: Figura;
+  figura?: Glifo;
   tono?: Tono;
 }
-const { title, text, href, action, figura, tono } = Astro.props;
-const box = `cierre-${figura}`;
+const { title, text, href, action, figura = 'nodo2', tono = 'verde' } = Astro.props;
+const { x, y, d } = glifo(figura);
 ---
-<aside aria-label={title} data-tono={tono} data-reveal="rise" class:list={['close relative overflow-hidden', tono ? 'a-color' : 'surface-panel']}>
-  <Tablero class="board absolute inset-0" box={box} figura={figura} onColor={Boolean(tono)} />
-  <div class="copy relative z-1 p-6 sm:p-10">
-    <h2 class="type-h2 max-w-[20ch]">{title}</h2>
-    <p class="mt-3 max-w-[44ch] text-lead">{text}</p>
+<aside aria-label={title} data-tono={tono} class="close a-color relative isolate overflow-clip">
+  <div class="copy px-gutter">
+    <h2 class="type-display max-w-[14ch]">{title}</h2>
+    <p class="mt-5 max-w-[40ch] text-lead font-medium">{text}</p>
     <slot />
-    {href && action && <Button href={href} variant={tono ? 'inverse' : 'secondary'} arrow class="mt-7">{action}</Button>}
+    {href && action && <Button href={href} variant="inverse" arrow class="mt-8">{action}</Button>}
   </div>
-  <div id={box} class="figure"></div>
+  <svg viewBox={`${x + 15} ${y + 15} 120 120`} class="shape gira" aria-hidden="true"><path d={d}></path></svg>
 </aside>
 
 <style>
-  .figure {
+  .close {
+    margin-inline: calc(50% - 50cqw);
+  }
+  .copy {
+    padding-block: clamp(3.5rem, 8cqw, 8rem);
+  }
+  .shape {
     position: absolute;
-    inset: 1.5rem 2.5rem 1.5rem auto;
-    width: 34%;
+    z-index: -1;
+    right: -6cqw;
+    top: 50%;
+    width: 46cqw;
+    translate: 0 -50%;
   }
-  .close :global(.board) {
-    mask-image: linear-gradient(90deg, transparent 42%, #000 68%);
-  }
-  /* El texto termina donde empieza el dibujo. */
   @media (min-width: 48rem) {
-    .close {
-      min-height: 21rem;
-      display: grid;
-      align-items: center;
-    }
     .copy {
-      width: calc(66% - 3.5rem);
-      padding-right: 0;
+      width: 62%;
     }
   }
   @media (max-width: 47.99rem) {
-    .figure {
-      position: static;
-      width: auto;
-      height: 12rem;
-      margin-bottom: 1.5rem;
+    .copy {
+      padding-bottom: 68cqw;
     }
-    .close :global(.board) {
-      mask-image: linear-gradient(transparent 45%, #000 65%);
+    .shape {
+      top: auto;
+      right: 4cqw;
+      bottom: -12cqw;
+      width: 76cqw;
+      translate: none;
     }
   }
 </style>

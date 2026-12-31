@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
-import { COLUMNAS } from '../../src/lib/tablero/figuras';
+import { COLUMNAS } from '../../src/lib/marca/logo';
 
 /** Lee los tokens de color reales de `tokens.css`: si alguien los cambia, esta prueba los vuelve a medir. */
 const css = readFileSync(new URL('../../src/styles/tokens.css', import.meta.url), 'utf8');
@@ -49,7 +49,7 @@ describe('contraste de los pares de texto', () => {
     assert.ok(contraste('border', 'bg') < 3);
   });
 
-  test('el lienzo del tablero usa los mismos colores que los tokens', () => {
+  test('el logo usa los mismos colores que los tokens', () => {
     assert.deepEqual(COLUMNAS.map((par) => [...par]), VIVOS.map((c) => [color(c), color(`${c}-hondo`)]));
   });
 });

@@ -95,27 +95,32 @@
 }
 
 @utility type-display {
+  font-family: var(--font-mono);
   font-size: var(--text-display);
   line-height: var(--text-display--line-height);
   letter-spacing: var(--text-display--letter-spacing);
-  font-weight: 650;
+  font-weight: 400;
 }
 @utility type-h1 {
+  font-family: var(--font-mono);
   font-size: var(--text-h1);
   line-height: var(--text-h1--line-height);
   letter-spacing: var(--text-h1--letter-spacing);
-  font-weight: 650;
+  font-weight: 400;
 }
 @utility type-h2 {
+  font-family: var(--font-mono);
   font-size: var(--text-h2);
   line-height: var(--text-h2--line-height);
   letter-spacing: var(--text-h2--letter-spacing);
-  font-weight: 650;
+  font-weight: 400;
 }
 @utility type-h3 {
+  font-family: var(--font-mono);
+  letter-spacing: -0.03em;
   font-size: var(--text-h3);
   line-height: var(--text-h3--line-height);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Panel sobre el fondo: menú, tarjetas y agenda. */
@@ -134,8 +139,8 @@
   border: 1px solid var(--color-border-control);
   background: var(--color-bg);
   color: var(--color-text-strong);
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
-  font-weight: 600;
 }
 
 @utility transition-control {
@@ -252,5 +257,23 @@ html:not(.js) [data-requires-js] {
   }
   ::view-transition-new(cabecera) {
     animation: none;
+  }
+}
+
+/* Las figuras giran con el desplazamiento de la página: solo se mueven si alguien se mueve. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gira {
+      animation: gira linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes gira {
+  from {
+    rotate: -50deg;
+  }
+  to {
+    rotate: 50deg;
   }
 }

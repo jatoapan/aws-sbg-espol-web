@@ -8,63 +8,64 @@ import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import Foto from '@/components/ui/Foto.astro';
 import Icono from '@/components/ui/Icono.astro';
+import Silueta from '@/components/ui/Silueta.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getAlbums, getSiteSettings } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 import { redes } from '@/lib/redes';
-import { temas } from '@/lib/temas';
+import type { Silueta as Nombre } from '@/lib/marca/figuras';
+import { temas, type Tono } from '@/lib/temas';
 import { paraVisor } from '@/lib/visor';
 
 const t = ui.join;
 const [{ join, social, pillars, faq }, albums] = await Promise.all([getSiteSettings(), getAlbums()]);
 const channels = redes(social);
 const photo = albums[0]?.photos.at(-1);
-/** Ícono y color de cada pilar, según el que se eligió en el Studio. */
-const looks: Record<string, readonly ['wrench' | 'presentation' | 'award' | 'users', 'verde' | 'azul' | 'naranja' | 'rosa']> = {
-  build: ['wrench', 'verde'], talk: ['presentation', 'azul'], certify: ['award', 'naranja'], community: ['users', 'rosa'],
+/** Silueta y color de cada pilar, según el que se eligió en el Studio. */
+const looks: Record<string, readonly [Nombre, Tono]> = {
+  build: ['portatil', 'verde'], talk: ['microfono', 'azul'], certify: ['medalla', 'naranja'], community: ['corazon', 'rosa'],
 };
 const orden = Object.values(looks);
 const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedin: 'azul', github: 'blanco' } as const;
 ---
 <BaseLayout title={t.page} description={join.text}>
-  <PageHeader figura="unete" title={join.title || t.title} description={join.text}>
-    <p slot="badge" class="pill"><span class="size-2.5 bg-verde" aria-hidden="true"></span>{t.always}</p>
+  <PageHeader figura="mochila" tono="verde" title={join.title || t.title} description={join.text}>
+    <p slot="badge" class="pill">{t.always}</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      {social.whatsapp && <Button href={social.whatsapp} arrow>{t.whatsapp}</Button>}
-      {social.meetup && <Button href={social.meetup} variant="secondary" arrow>{t.meetup}</Button>}
+      {social.whatsapp && <Button href={social.whatsapp} variant="inverse" arrow>{t.whatsapp}</Button>}
+      {social.meetup && <Button href={social.meetup} variant="inverse" arrow>{t.meetup}</Button>}
     </div>
   </PageHeader>
 
   {channels.length > 0 && (
-    <section aria-labelledby="canales" class="border-y border-border bg-surface-1">
-      <Container class="py-section">
-        <h2 id="canales" class="type-h2">{t.channels}</h2>
-        <ul data-reveal-items="rise" class="channels mt-9 grid gap-4 sm:grid-cols-2 lg:flex" role="list">
-          {channels.map(({ name, label, href }) => (
-            <li data-tono={tonos[name]} class="channel card relative border border-border bg-bg p-6 lg:flex-1">
-              <span class="icon grid size-14 place-items-center"><SocialIcon name={name} /></span>
-              <h3 class="type-h3 mt-6 flex items-center justify-between gap-3"><a href={href} target="_blank" rel="noopener noreferrer" class="card-link">{label}<span class="sr-only">{ui.newTab}</span></a><Icono name="arrowUpRight" /></h3>
-              <p class="mt-1.5">{t.channelText[name]}</p>
-            </li>
-          ))}
-        </ul>
-      </Container>
+    <section aria-labelledby="canales" class="pt-section">
+      <h2 id="canales" class="type-display px-gutter pb-10">{t.channels}</h2>
+      <ul role="list">
+        {channels.map(({ name, label, href }) => (
+          <li data-tono={tonos[name]} class="channel card relative grid items-center gap-x-8 gap-y-1 border-t border-border-control px-gutter py-6 last:border-b md:grid-cols-[4rem_1fr_1.2fr_auto] md:py-8">
+            <span class="icon grid size-14 place-items-center max-md:mb-3"><SocialIcon name={name} /></span>
+            <h3 class="type-h2"><a href={href} target="_blank" rel="noopener noreferrer" class="card-link">{label}<span class="sr-only">{ui.newTab}</span></a></h3>
+            <p>{t.channelText[name]}</p>
+            <Icono name="arrowUpRight" size={32} class="max-md:hidden" />
+          </li>
+        ))}
+      </ul>
     </section>
   )}
 
-  <Container class="grid gap-y-section py-section">
+  <Container class="grid gap-y-section pt-section">
     {pillars.length > 0 && (
       <section aria-labelledby="beneficios">
         <h2 id="beneficios" class="type-h2">{t.benefits}</h2>
-        <div class:list={['mt-9 grid gap-4', photo && 'lg:grid-cols-[1fr_1.35fr]']}>
+        <div class:list={['mt-9 grid', photo && 'lg:grid-cols-[1fr_1.35fr]']}>
           {photo && (
             <div data-reveal="open" class="relative min-h-72 overflow-hidden">
               <EnlaceFoto photo={photo} album="grupo" class="absolute inset-0"><Foto image={photo} sizes="(min-width: 1024px) 520px, 100vw" class="absolute inset-0 size-full object-cover" /></EnlaceFoto>
             </div>
           )}
-          <ul data-reveal-items="rise" class="grid gap-4 sm:grid-cols-2" role="list">
-            {pillars.map(({ title, text, icon }, i) => { const [name, tono] = looks[icon] ?? orden[i % 4]!; return <IconCard tile icon={name} tono={tono} title={title} text={text} />; })}
+          <ul data-reveal-items="rise" class="grid sm:grid-cols-2" role="list">
+            {pillars.map(({ title, text, icon }, i) => { const [name, tono] = looks[icon] ?? orden[i % 4]!; return <IconCard figura={name} tono={tono} title={title} text={text} />; })}
           </ul>
         </div>
       </section>
@@ -73,8 +74,8 @@ const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedi
       <h2 id="aprender" class="type-h2">{t.topics}</h2>
       <p class="mt-3 max-w-[52ch] text-lead">{t.topicsLead}</p>
       <ul data-reveal-items="rise" class="mt-8 grid gap-x-10 md:grid-cols-2" role="list">
-        {temas.map(({ title, topics, tono }) => (
-          <li data-tono={tono} class="flex gap-4 border-t border-border-control py-5"><span aria-hidden="true" class="mt-2 size-3 shrink-0" style="background: var(--tono)"></span><div><h3 class="text-lead font-semibold">{title}</h3><p class="mt-1">{topics}</p></div></li>
+        {temas.map(({ title, topics, tono, figura }) => (
+          <li data-tono={tono} class="flex items-center gap-5 border-t border-border-control py-5"><span aria-hidden="true" class="size-20 shrink-0" style="background: var(--tono)"><Silueta name={figura} class="size-full p-1" /></span><div><h3 class="type-h3">{title}</h3><p class="mt-1">{topics}</p></div></li>
         ))}
       </ul>
     </section>
@@ -91,9 +92,9 @@ const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedi
         </div>
       </section>
     )}
-    <Cierre figura="charla" title={t.closingTitle} text={t.closingText} href="/contacto/#colaborar" action={t.closingAction} />
-    {photo && <Visor albums={[paraVisor({ slug: 'grupo', title: ui.home.life, photos: [photo] })]} />}
+    <Cierre tono="violeta" figura="luna3" title={t.closingTitle} text={t.closingText} href="/contacto/#colaborar" action={t.closingAction} />
   </Container>
+  {photo && <Visor albums={[paraVisor({ slug: 'grupo', title: ui.home.life, photos: [photo] })]} />}
 </BaseLayout>
 
 <style>
@@ -102,11 +103,19 @@ const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedi
     color: #000;
   }
   .channel {
-    transition: border-color var(--duration-fast) var(--ease-out);
+    --card-focus-offset: -6px;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
   }
   @media (hover: hover) {
     .channel:hover {
-      border-color: var(--tono);
+      --focus-color: #000;
+      background: var(--tono);
+      color: #000;
+    }
+    .channel:hover h3 {
+      color: #000;
     }
   }
   summary {

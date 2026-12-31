@@ -1,9 +1,9 @@
 ---
-/** Evento en una fila. */
-import Badge from '@/components/ui/Badge.astro';
-import Digitos from '@/components/ui/Digitos.astro';
+/** Evento en una franja de la agenda o del archivo. Al señalarla se inunda del color de su tipo. */
+import Foto from '@/components/ui/Foto.astro';
 import Icono from '@/components/ui/Icono.astro';
-import { eventEnd, type EventSummary } from '@/lib/content';
+import Silueta from '@/components/ui/Silueta.astro';
+import { eventEnd, type Album, type EventSummary } from '@/lib/content';
 import { datosEvento } from '@/lib/eventos';
 import { ui } from '@/lib/i18n/es';
 import { tipoDeEvento } from '@/lib/temas';
@@ -11,49 +11,105 @@ import { tipoDeEvento } from '@/lib/temas';
 interface Props {
   event: EventSummary;
   past?: boolean;
-  /** Sin botón, para columnas estrechas. */
-  compact?: boolean;
   hidden?: boolean;
+  /** Fotos del evento, si la página lleva un `Visor`. */
+  album?: Album;
 }
-const { event, past = false, compact = false, hidden = false } = Astro.props;
+const { event, past = false, hidden = false, album } = Astro.props;
 const when = datosEvento(event);
 const kind = tipoDeEvento[event.kind];
+const photo = album?.photos[0] ?? event.coverImage;
 ---
-<li
-  data-ends={eventEnd(event).toISOString()}
-  data-tono={kind.tono}
-  hidden={hidden}
-  class="card surface-panel transition-control relative grid items-center gap-x-6 gap-y-3 p-4 hover:border-border-control hover:bg-surface-2 sm:grid-cols-[5.5rem_1fr_auto] sm:px-6 sm:py-5 [&[hidden]]:hidden"
->
-  <time datetime={event.startsAt} class="flex items-center gap-3 sm:block">
+<li data-ends={eventEnd(event).toISOString()} data-tipo={event.kind} data-tono={kind.tono} hidden={hidden} class="row card relative grid border-t border-border-control last:border-b [&[hidden]]:hidden">
+  <time datetime={event.startsAt} class="date font-mono text-text-strong">
     <span class="sr-only">{when.date}, {when.time}</span>
-    <Digitos value={when.day} class="day" />
-    <span aria-hidden="true" class="text-sm text-text-muted sm:mt-2.5 sm:block"><span class="capitalize">{when.month}</span> {when.year}</span>
+    <span aria-hidden="true" class="day">{when.day}</span>
+    <span aria-hidden="true" class="text-sm">{when.month}<br class="max-md:hidden" /> {when.year}</span>
   </time>
-  <div class="min-w-0 sm:border-l sm:border-border-control/50 sm:pl-6">
-    <h3 class="text-lead font-semibold leading-snug"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
-    <p class="mt-0.5 text-sm text-text-muted">{when.time}, {when.place}</p>
-    <p class="mt-2.5 flex flex-wrap gap-2">
-      <Badge tono={kind.tono}>{kind.label}</Badge>
-      {past && <Badge>{ui.events.ended}</Badge>}
-      {event.sample && <Badge>{ui.sample}</Badge>}
-    </p>
+  <div class="min-w-0 py-6 md:py-8">
+    <h3 class="type-h3 lg:text-h2 lg:leading-tight"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
+    <p class="mt-3 font-mono text-sm">{kind.label}{past ? '' : `, ${when.time}`}, {when.place}{event.sample && ` (${ui.sample.toLowerCase()})`}</p>
+    {album && (
+      <a href={album.href} data-album={album.slug} class="photos relative z-1 mt-2 inline-flex min-h-target items-center gap-2 font-mono text-sm underline underline-offset-4"><Icono name="camera" size={18} />{ui.events.seePhotos(album.photos.length)}</a>
+    )}
   </div>
-  {/* El enlace del título ya cubre la fila; esto solo lo hace visible. */}
-  {!compact && (
-    <span aria-hidden="true" class="hidden min-h-10 items-center gap-2 border border-border-control px-4 text-sm font-semibold text-text-strong sm:inline-flex">
-      {ui.events.details} <Icono name="arrowRight" size={18} class="arrow-nudge" />
-    </span>
-  )}
+  <div class:list={['picture', photo && 'con-foto']} aria-hidden="true">
+    {photo ? <Foto image={photo} alt="" sizes="(min-width: 768px) 24vw, 100vw" class="size-full object-cover" /> : <Silueta name={kind.figura} class="size-full p-[6%]" />}
+  </div>
 </li>
 
 <style>
-  li {
-    --card-focus-offset: -3px;
+  .row {
+    --card-focus-offset: -6px;
+    grid-template-columns: 1fr 6.5rem;
+    column-gap: 1rem;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
   }
-  li :global(.day) {
-    height: 2.5rem;
-    width: auto;
-    color: var(--tono);
+  .date {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+  }
+  .day {
+    font-size: 2.5rem;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+  .picture {
+    align-self: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--tono);
+  }
+  .con-foto {
+    grid-column: 1 / -1;
+    aspect-ratio: 16/9;
+  }
+  .row h3,
+  .date {
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  @media (min-width: 48rem) {
+    .row {
+      min-height: 11rem;
+      grid-template-columns: clamp(9rem, 20vw, 18rem) 1fr clamp(12rem, 23vw, 21rem);
+      column-gap: clamp(1rem, 2.5vw, 2rem);
+      align-items: center;
+    }
+    .date {
+      grid-column: auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 0 0 1.5rem;
+    }
+    .day {
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+    }
+    .picture {
+      height: 100%;
+      width: 100%;
+      min-height: 11rem;
+      aspect-ratio: auto;
+    }
+    .con-foto {
+      grid-column: auto;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 16/9;
+    }
+  }
+  @media (hover: hover) {
+    .row:hover {
+      --focus-color: #000;
+      background: var(--tono);
+      color: #000;
+    }
+    .row:hover :is(h3, .date) {
+      color: #000;
+    }
   }
 </style>

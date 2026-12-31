@@ -7,9 +7,9 @@ import { ui } from '@/lib/i18n/es';
 const { sponsors } = Astro.props as { sponsors: Sponsor[] };
 const t = ui.home;
 ---
-<Cierre tono="verde" figura="alianza" title={t.closingTitle} text={t.closingText} href="/contacto/#colaborar" action={t.closingAction}>
+<Cierre tono="rosa" figura="eslabon3" title={t.closingTitle} text={t.closingText} href="/contacto/#colaborar" action={t.closingAction}>
   {sponsors.length > 0 && (
-    <ul aria-label={t.partners} class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-lead font-semibold" role="list">
+    <ul aria-label={t.partners} class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-lead" role="list">
       {sponsors.map(({ name }) => <li class="border-l-4 border-current pl-3">{name}</li>)}
     </ul>
   )}

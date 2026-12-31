@@ -1,28 +1,12 @@
 ---
-/** Foto de una persona. Sin foto, un mosaico propio: el mismo nombre da siempre el mismo dibujo. */
+/** Foto de una persona. Sin foto, una ficha: el mismo nombre da siempre la misma. */
 import type { ImageRef } from '@/lib/content';
-import { COLUMNAS } from '@/lib/tablero/figuras';
+import { fichas } from '@/lib/marca/figuras';
 import Foto from './Foto.astro';
+import Glifo from './Glifo.astro';
 
 interface Props { name: string; photo?: ImageRef; sizes?: string; class?: string }
 const { name, photo, sizes = '300px', class: className } = Astro.props;
-let estado = [...name].reduce((hash, letra) => Math.imul(hash ^ letra.charCodeAt(0), 16777619), 2166136261);
-const azar = () => {
-  estado = Math.imul(estado ^ (estado >>> 15), 2246822519) + 0x9e3779b9;
-  return ((estado ^ (estado >>> 13)) >>> 0) / 2 ** 32;
-};
-const color = COLUMNAS[Math.floor(azar() * 5) as 0];
-const LADO = 7;
-// Media figura al azar y la otra media en espejo.
-const cuadros = photo ? [] : Array.from({ length: LADO * 4 }, (_, i) => ({ x: i % 4, y: Math.floor(i / 4), n: azar() }))
-  .filter(({ n }) => n > 0.45)
-  .flatMap(({ x, y, n }) => (x === 3 ? [{ x, y, n }] : [{ x, y, n }, { x: LADO - 1 - x, y, n }]));
+const [ficha] = fichas(name, 1);
 ---
-{photo ? (
-  <Foto image={photo} alt="" sizes={sizes} class:list={['size-full object-cover', className]} />
-) : (
-  <svg viewBox="-1 -1 9 9" class:list={['size-full', className]} aria-hidden="true">
-    <rect x="-1" y="-1" width="9" height="9" fill={color[1]}></rect>
-    {cuadros.map(({ x, y, n }) => <rect x={x} y={y} width="1.01" height="1.01" fill={n > 0.75 ? '#fff' : color[0]}></rect>)}
-  </svg>
-)}
+{photo ? <Foto image={photo} alt="" sizes={sizes} class:list={['size-full object-cover', className]} /> : <Glifo name={ficha!.glifo} tono={ficha!.tono} class={`size-full ${className ?? ''}`} />}

@@ -1,10 +1,15 @@
 ---
-/** Integrantes de un periodo. */
+/** Integrantes de un periodo. Con `invite`, la última pieza invita a sumarse. */
+import Silueta from '@/components/ui/Silueta.astro';
 import type { TeamGeneration } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+import { joinLink } from '@/lib/navegacion';
 import Persona from './Persona.astro';
 
-const { members } = Astro.props as { members: TeamGeneration['members'] };
+interface Props { members: TeamGeneration['members']; invite?: boolean }
+const { members, invite = false } = Astro.props;
 ---
-<ul class="flex flex-wrap justify-center gap-4" role="list">
-  {members.map((person) => <li class="w-[calc(50%-0.5rem)] max-[22rem]:w-full md:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)]"><Persona person={person} /></li>)}
+<ul class="grid grid-cols-2 gap-x-4 gap-y-8 max-[22rem]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4" role="list">
+  {members.map((person) => <li><Persona person={person} /></li>)}
+  {invite && <li><a href={joinLink.href} data-tono="verde" class="a-color flex aspect-square flex-col justify-between gap-2 p-4 hover:underline sm:p-6"><Silueta name="mochila" class="min-h-0 w-full flex-1" /><span class="type-h3">{ui.about.join}</span></a></li>}
 </ul>
