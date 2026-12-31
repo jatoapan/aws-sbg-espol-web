@@ -1,4 +1,5 @@
 # Cabeceras de Cloudflare Pages. Los archivos de /_astro llevan hash y las fuentes no cambian: caché larga.
+# La política de contenido solo admite lo propio, las fotos de Sanity y las estadísticas de Cloudflare: si se añade otro servicio, va aquí.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
@@ -9,3 +10,6 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.sanity.io; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

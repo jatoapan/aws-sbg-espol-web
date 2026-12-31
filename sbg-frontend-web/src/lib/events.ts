@@ -28,11 +28,21 @@ export function modalidad(place: string): 'Online' | 'Offline' | 'Mixed' {
   return / y | \+ |,/.test(place) ? 'Mixed' : 'Online';
 }
 
+/** Dónde es, para los buscadores: un lugar, la página donde se sigue en línea o las dos cosas. */
+export function ubicacion(place: string, url: string) {
+  const modo = modalidad(place);
+  const lugares = [
+    ...(modo !== 'Online' ? [{ '@type': 'Place', name: place, address: place }] : []),
+    ...(modo !== 'Offline' ? [{ '@type': 'VirtualLocation', url }] : []),
+  ];
+  return lugares.length > 1 ? lugares : lugares[0];
+}
+
 /** Parte un texto en trozos y direcciones web, para mostrar estas como enlaces. */
 export function conEnlaces(text: string): { text: string; href?: string }[] {
   return text.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:)])/).flatMap((part, i) => {
     if (!part) return [];
-    return i % 2 ? [{ text: new URL(part).hostname.replace(/^www\./, ''), href: part }] : [{ text: part }];
+    return i % 2 && URL.canParse(part) ? [{ text: new URL(part).hostname.replace(/^www\./, ''), href: part }] : [{ text: part }];
   });
 }
 /** Para tarjetas y buscadores, donde un enlace suelto estorba. */

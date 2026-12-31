@@ -13,6 +13,7 @@ import SocialIcon from '@/components/ui/SocialIcon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/data';
 import { monthShort, yearOf } from '@/lib/format';
+import { paraCompartir } from '@/lib/image';
 import { ui } from '@/lib/labels';
 import { temaDe } from '@/lib/topics';
 import { paraVisor } from '@/lib/viewer';
@@ -34,7 +35,7 @@ const facts = [
   { label: project.status === 'terminado' ? t.ended : t.started, value: `${monthShort(project.date)} ${yearOf(project.date)}` },
 ];
 ---
-<BaseLayout title={project.title} description={project.summary} noindex={project.sample}>
+<BaseLayout title={project.title} description={project.summary} image={cover && new URL(paraCompartir(cover.url), Astro.site).href} noindex={project.sample}>
   <Container class="pt-10">
     <BackLink href="/proyectos/">{t.page}</BackLink>
     <div class="mt-6 grid items-center gap-x-12 gap-y-9 lg:grid-cols-[1fr_1.4fr]">

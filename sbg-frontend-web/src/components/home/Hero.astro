@@ -14,11 +14,19 @@ import type { Glifo as Nombre } from '@/lib/brand/figures';
 import { joinLink } from '@/lib/navigation';
 import { tipoDeEvento, type Tono } from '@/lib/topics';
 
-interface Props { event?: Event; photo?: ImageRef }
-const { event, photo } = Astro.props;
+interface Props {
+  /** Los próximos, del más cercano al más lejano; si no hay, solo el último realizado. */
+  events: Event[];
+  photo?: ImageRef;
+}
+const { events, photo } = Astro.props;
+const [event, ...siguientes] = events;
 const { home } = await getTexts();
 const when = event && datosEvento(event);
 const kind = event && tipoDeEvento[event.kind];
+const fechaCorta = ({ day, month, year }: ReturnType<typeof datosEvento>) => `${day} ${month} ${year}`;
+/** Relevos para cuando el primero termine antes de volver a publicar la web. */
+const relevos = siguientes.map((e) => ({ href: `/eventos/${e.slug}/`, title: e.title, startsAt: e.startsAt, date: fechaCorta(datosEvento(e)), ends: eventEnd(e).toISOString(), tono: tipoDeEvento[e.kind].tono }));
 
 /** Lugar de cada ficha (fila / columna) en 12, 8 y 4 columnas. Sin lugar, no se ve en ese ancho. */
 const muro: { g: Nombre; t: Tono; d: string; m?: string; s?: string }[] = [
@@ -61,19 +69,32 @@ const piezas = [
   {piezas.map(({ g, t, d, m, s }, i) => <Glyph name={g} tono={t} class:list={['pieza', !m && 'sin-m', !s && 'sin-s']} style={`--d: ${d}; --m: ${m ?? 'auto'}; --s: ${s ?? 'auto'}; --i: ${i}`} />)}
   {photo && <div class="photo pieza"><PhotoImage image={photo} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 38vw, 75vw" class="size-full object-cover" /></div>}
   {event && when && kind && (
-    <article class="event pieza a-color card" data-tono={kind.tono} data-ends={eventEnd(event).toISOString()}>
+    <article class="event pieza a-color card" data-tono={kind.tono} data-ends={eventEnd(event).toISOString()} data-siguientes={JSON.stringify(relevos)}>
       <p class="font-mono text-sm"><span data-next>{ui.home.next}</span><span data-last hidden>{ui.home.lastOne}</span></p>
       <h2><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h2>
-      <p class="mt-auto flex items-end justify-between gap-3 font-mono text-sm"><time datetime={event.startsAt}>{when.day} {when.month} {when.year}</time><Icon name="arrowRight" class="arrow-nudge" /></p>
+      <p class="mt-auto flex items-end justify-between gap-3 font-mono text-sm"><time datetime={event.startsAt}>{fechaCorta(when)}</time><Icon name="arrowRight" class="arrow-nudge" /></p>
     </article>
   )}
-  {/* El sitio es estático: el rótulo depende de la hora de quien lo visita. */}
+  {/* El sitio es estático: con la hora de quien lo visita, pasa al siguiente evento o rotula el último. */}
   {event && <script is:inline>
     {
       const pieza = document.querySelector('.hero [data-ends]');
-      if (Date.parse(pieza.dataset.ends) <= Date.now()) {
-        pieza.querySelector('[data-next]').hidden = true;
-        pieza.querySelector('[data-last]').hidden = false;
+      const vigente = (fin) => Date.parse(fin) > Date.now();
+      if (!vigente(pieza.dataset.ends)) {
+        const siguientes = JSON.parse(pieza.dataset.siguientes);
+        const otro = siguientes.find(({ ends }) => vigente(ends)) ?? siguientes.at(-1);
+        if (otro) {
+          const enlace = pieza.querySelector('a');
+          const fecha = pieza.querySelector('time');
+          pieza.dataset.tono = otro.tono;
+          enlace.href = otro.href;
+          enlace.textContent = otro.title;
+          fecha.dateTime = otro.startsAt;
+          fecha.textContent = otro.date;
+        }
+        const queda = otro ? vigente(otro.ends) : false;
+        pieza.querySelector('[data-next]').hidden = !queda;
+        pieza.querySelector('[data-last]').hidden = queda;
       }
     }
   </script>}

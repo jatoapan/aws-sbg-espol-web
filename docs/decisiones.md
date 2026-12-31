@@ -680,3 +680,17 @@ _Fecha: 2026-12-31 · Estado: vigente. Ajusta D-39_
 **Decisión.** En la primera visita a la portada, el galápago arma su caparazón y el telón sube, en menos de un segundo
 (`Intro.astro`). No es una pantalla de carga: la página ya está debajo. No sale al llegar desde otra página del sitio, sin
 JavaScript ni con movimiento reducido, y se salta con cualquier tecla, toque o desplazamiento. `/?entrada` la repite.
+
+## D-41 · Revisión antes de producción
+_Fecha: 2026-12-31 · Estado: vigente_
+
+**Contexto.** Última revisión de datos, servidor, interfaz y uso, también con la fecha movida a cuando había eventos por venir.
+
+**Decisión.**
+- **Al compartir:** la tarjeta usa la imagen del evento a 1200 × 630 y en JPG. Antes iba el original, de hasta 350 KB.
+- **Cabeceras:** política de contenido, HTTPS obligatorio y permisos cerrados en `public/_headers`. Un servicio externo nuevo
+  (mapa, video, formulario) no carga hasta añadirlo ahí.
+- **Portada:** si el próximo evento termina antes del siguiente build, muestra el que sigue.
+- **Buscadores:** todo evento lleva ubicación, también en línea; el mapa del sitio omite las páginas con `noindex`.
+- **Letra al 200 %:** el equipo pasa a una columna y los rótulos del mapa se parten en líneas.
+- **Pie sin año:** en un sitio estático queda viejo cada enero.

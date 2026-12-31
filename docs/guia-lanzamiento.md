@@ -195,9 +195,10 @@ actualizan los enlaces canónicos, el sitemap y `robots.txt`.
 
 ### C6. Build diario (recomendado)
 
-El próximo evento se elige al construir la web. El navegador lo oculta cuando termina (D-12), pero el siguiente no aparece
-hasta otro build. Basta un POST diario al deploy hook, por ejemplo desde GitHub Actions con `schedule` y la dirección
-guardada como secreto del repositorio. No está implementado.
+Cuando un evento termina, el navegador lo quita de la agenda y pasa al siguiente (D-12), pero no aparece en la biblioteca
+ni suma en las cifras hasta otro build: basta con publicar algo en el panel, como sus fotos. Para que ocurra solo, haz
+un POST diario al deploy hook, por ejemplo desde GitHub Actions con `schedule` y la dirección guardada como secreto del
+repositorio. No está implementado.
 
 ---
 
@@ -217,6 +218,7 @@ guardada como secreto del repositorio. No está implementado.
 - [ ] Probé el menú, el botón de WhatsApp y los enlaces de redes **en un teléfono real**.
 - [ ] Un editor (no yo) pudo entrar al Studio y publicar un cambio, y la web se actualizó sola.
 - [ ] `SITE_URL` es el dominio definitivo; compartí un enlace por WhatsApp y se ve la tarjeta.
+- [ ] Abrí la web en un iPhone (Safari): se probó en Chrome y Firefox, no en Safari.
 - [ ] Verificación en dos pasos activada en Cloudflare y Sanity.
 - [ ] Alguien probó la web con un lector de pantalla (NVDA o VoiceOver): aún no se ha hecho.
 - [ ] El próximo evento se actualiza solo: opcional, un build diario (C6).

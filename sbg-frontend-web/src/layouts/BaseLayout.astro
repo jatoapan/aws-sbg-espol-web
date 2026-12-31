@@ -33,6 +33,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Sin imagen propia, la de marca del sitio.
 const ogImage = image ?? new URL('/og-default.png', Astro.site).href;
 const ogIsDefault = ogImage.endsWith('/og-default.png');
+/** La de marca y las de Sanity (`paraCompartir`) miden lo mismo. */
+const ogSized = ogIsDefault || ogImage.includes('w=1200&h=630');
 const organization = Astro.url.pathname === '/' && {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -64,8 +66,8 @@ const datos = [organization, jsonLd].filter(Boolean);
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    {ogIsDefault && <meta property="og:image:width" content="1200" />}
-    {ogIsDefault && <meta property="og:image:height" content="630" />}
+    {ogSized && <meta property="og:image:width" content="1200" />}
+    {ogSized && <meta property="og:image:height" content="630" />}
     <meta property="og:image:alt" content={ogIsDefault ? site.name : fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />

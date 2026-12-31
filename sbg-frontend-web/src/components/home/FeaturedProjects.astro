@@ -10,7 +10,7 @@ const { projects } = Astro.props as { projects: Project[] };
 {projects.length > 0 && (
   <section aria-labelledby="proyectos" class="border-t border-border bg-bg py-section">
     <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 px-gutter pb-10">
-      <h2 id="proyectos" class="type-display">{ui.home.projects}</h2>
+      <h2 id="proyectos" class="type-display wrap-anywhere">{ui.home.projects}</h2>
       <Button href="/proyectos/" variant="secondary" arrow>{ui.home.allProjects}</Button>
     </div>
     <ul class:list={['grid gap-5 px-gutter md:grid-cols-2', projects.length > 2 && 'lg:grid-cols-3']} role="list">

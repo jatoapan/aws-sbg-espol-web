@@ -9,7 +9,8 @@ import Profile from './Profile.astro';
 interface Props { members: Board['members']; invite?: boolean }
 const { members, invite = false } = Astro.props;
 ---
-<ul class="grid grid-cols-2 gap-x-4 gap-y-8 max-[22rem]:grid-cols-1 md:grid-cols-3 lg:grid-cols-4" role="list">
+{/* Dos columnas en el teléfono, o una si con la letra ampliada no caben. */}
+<ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(8.5rem,40%)),1fr))] gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4" role="list">
   {members.map((person) => <li><Profile person={person} /></li>)}
   {invite && <li><a href={joinLink.href} data-tono="verde" class="a-color flex h-full min-h-56 flex-col justify-between gap-2 p-4 hover:underline sm:p-6"><Silhouette name="mochila" class="min-h-0 w-full flex-1" /><span class="type-h3">{ui.about.join}</span></a></li>}
 </ul>

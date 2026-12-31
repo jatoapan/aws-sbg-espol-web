@@ -14,7 +14,7 @@ import { mockSource } from '../../src/mocks';
 import { adaptBoards, adaptEvents, adaptPartners, adaptProjects, QUERIES, withoutNulls } from '../../src/lib/data/sanity';
 import { slugify, uniqueSlugs } from '../../src/lib/data/slugs';
 import type { Board, Event, Partner, Project } from '../../src/types/domain';
-import { conEnlaces, modalidad, sinEnlaces } from '../../src/lib/events';
+import { conEnlaces, modalidad, sinEnlaces, ubicacion } from '../../src/lib/events';
 import { completarTextos, textosOriginales } from '../../src/config/texts';
 import { temas, tipoDeEvento } from '../../src/lib/topics';
 import { areas, audiences, eventCategories, projectStatuses } from '../../../sbg-cms/schemas/options';
@@ -119,11 +119,16 @@ describe('descripción y lugar de un evento', () => {
   test('las direcciones se vuelven enlaces, sin el punto final', () =>
     assert.deepEqual(conEnlaces(text), [{ text: 'Con Ana.\nGrabación: ' }, { text: 'youtu.be', href: 'https://youtu.be/abc' }, { text: '.' }]));
   test('no son enlaces otros protocolos', () => assert.deepEqual(conEnlaces('javascript:alert(1)'), [{ text: 'javascript:alert(1)' }]));
+  test('una dirección mal escrita queda como texto', () => assert.ok(conEnlaces('mira https://[ y ya').every(({ href }) => !href)));
   test('las tarjetas no muestran direcciones', () => assert.equal(sinEnlaces(text), 'Con Ana.'));
   test('la modalidad sale del lugar', () => {
     assert.equal(modalidad('En línea'), 'Online');
     assert.equal(modalidad('FIEC, aula 101'), 'Offline');
     assert.equal(modalidad('Aula 101 y Zoom'), 'Mixed');
+  });
+  test('todo evento tiene ubicación para los buscadores', () => {
+    assert.deepEqual(ubicacion('En línea', 'https://a.b/'), { '@type': 'VirtualLocation', url: 'https://a.b/' });
+    assert.equal([ubicacion('Aula 101 y Zoom', 'https://a.b/')].flat().length, 2);
   });
 });
 

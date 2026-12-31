@@ -12,6 +12,14 @@ export const conAncho = (url: string, ancho: number): string => {
   return pedido.href;
 };
 
+/** Versión para la tarjeta que se ve al compartir: 1200 × 630, entera sobre negro y liviana (WhatsApp descarta las pesadas). */
+export function paraCompartir(url: string): string {
+  if (!url.startsWith('https://cdn.sanity.io/') || url.endsWith('.svg')) return url;
+  const pedido = new URL(url);
+  for (const [clave, valor] of Object.entries({ w: '1200', h: '630', fit: 'fill', bg: '000000', fm: 'jpg', q: '80' })) pedido.searchParams.set(clave, valor);
+  return pedido.href;
+}
+
 /** `src` y `srcset` de una imagen: del CDN de Sanity, de `public/images/` o tal cual. */
 export function fuentes({ url, width = 1600 }: ImageRef): { src: string; srcset?: string } {
   if (url.startsWith('/images/')) {
