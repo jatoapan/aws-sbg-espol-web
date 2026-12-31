@@ -1,0 +1,13 @@
+---
+/** Ícono de una red social, decorativo: el enlace que lo contiene lleva el nombre accesible. */
+import { SOCIAL_ICONS } from './social-icons';
+
+interface Props { name: string; size?: number; class?: string }
+const { name, size = 20, class: className } = Astro.props;
+const icon = SOCIAL_ICONS[name];
+---
+{icon && (
+  <svg viewBox={icon.viewBox} width={size} height={size} class={className} fill="currentColor" aria-hidden="true" focusable="false">
+    <path d={icon.d} />
+  </svg>
+)}

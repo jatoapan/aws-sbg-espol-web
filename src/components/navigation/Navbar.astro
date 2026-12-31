@@ -1,0 +1,70 @@
+---
+import Logo from '@/components/layout/Logo.astro';
+import { currentState, getNav, hrefsOf, isGroup, joinLink } from '@/lib/navegacion';
+import MobileMenu from './MobileMenu.astro';
+import NavDropdown from './NavDropdown.astro';
+
+const { main } = await getNav();
+const hrefs = hrefsOf(main);
+const pathname = Astro.url.pathname;
+---
+{/* Celdas unidas por filetes, como las guías de las plantillas de la marca. Con mucho zoom, una cabecera fija taparía el contenido. */}
+<header style="view-transition-name: cabecera" class="relative z-20 border-b border-border bg-bg [@media(min-height:30rem)]:sticky [@media(min-height:30rem)]:top-0">
+  <div class="flex h-(--header-height) items-stretch">
+    <a href="/" class="brand flex items-center gap-4 pr-6">
+      <Logo size={72} />
+      <span class="font-mono text-sm leading-tight text-text-strong max-xl:sr-only">AWS Student <br />Builder Group<span class="sr-only"> at ESPOL, ir al inicio</span></span>
+    </a>
+    <nav aria-label="Principal" class="ml-auto hidden lg:block">
+      <ul class="flex h-full items-stretch">
+        {main.slice(1).map((item) => (
+          <li class="border-l border-border">
+            {isGroup(item) ? <NavDropdown group={item} hrefs={hrefs} /> : (
+              <a href={item.href} aria-current={currentState(item.href, pathname, hrefs)} class:list={['nav-item transition-control', currentState(item.href, pathname, hrefs) && 'is-active']}>{item.label}</a>
+            )}
+          </li>
+        ))}
+        <li><a href={joinLink.href} aria-current={currentState(joinLink.href, pathname)} class="join transition-control">Únete a la comunidad</a></li>
+      </ul>
+    </nav>
+    <MobileMenu items={main} />
+  </div>
+</header>
+
+<style is:global>
+  .nav-item,
+  .join {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: clamp(1rem, 1.8vw, 1.75rem);
+    color: var(--color-text-strong);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+  .nav-item.is-active {
+    box-shadow: inset 0 -4px var(--color-text-strong);
+  }
+  .join {
+    background: var(--color-verde);
+    color: #000;
+  }
+  .nav-item:focus-visible,
+  .join:focus-visible,
+  .brand:focus-visible {
+    outline-offset: -6px;
+  }
+  .join:focus-visible {
+    outline-color: #000;
+  }
+  @media (hover: hover) {
+    .nav-item:hover {
+      background: var(--color-text-strong);
+      color: #000;
+    }
+    .join:hover {
+      background: var(--color-text-strong);
+    }
+  }
+</style>

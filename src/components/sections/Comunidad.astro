@@ -1,0 +1,133 @@
+---
+/**
+ * Las demás comunidades AWS del país: un Ecuador hecho de placas de caparazón y la lista, plegada por
+ * ciudad. El mapa solo acompaña: todo lo que dice está en la lista, que funciona sin JavaScript.
+ */
+import Icono from '@/components/ui/Icono.astro';
+import { comunidad } from '@/lib/comunidad';
+import { ui } from '@/lib/i18n/es';
+import mapa from '@/lib/marca/ecuador.json';
+
+const hexagono = ([x, y]: number[], r: number) =>
+  `M${Array.from({ length: 6 }, (_, i) => { const a = (Math.PI / 3) * i + Math.PI / 6; return `${(x! + r * Math.cos(a)).toFixed(1)} ${(y! + r * Math.sin(a)).toFixed(1)}`; }).join('L')}Z`;
+const lugares = mapa.ciudades as Record<string, number[]>;
+const zonas = comunidad.map((zona) => ({ ...zona, en: [...new Set(zona.grupos.map(({ en }) => en ?? zona.ciudad))] }));
+---
+<sbg-pais class="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.15fr]">
+  <section aria-labelledby="comunidad">
+    <h2 id="comunidad" class="type-display">{ui.about.network}</h2>
+    <p class="mt-3 max-w-[48ch] text-lead">{ui.about.networkText}</p>
+    <div class="mt-8">
+      {zonas.map(({ ciudad, tono, grupos }, i) => (
+        <details data-tono={tono} data-zona={i} name="ciudades" open={i === 0} class="zona border-t border-border-control last:border-b">
+          <summary class="type-h3 flex min-h-14 items-center gap-4 text-text-strong"><span class="muestra size-4" aria-hidden="true"></span>{ciudad}<span class="ml-auto font-mono">{grupos.length}<span class="sr-only"> {ui.about.groups}</span></span><Icono name="chevronDown" class="chevron" /></summary>
+          <ul class="grid gap-x-6 pb-5 sm:grid-cols-2" role="list">
+            {grupos.map(({ name, id }) => <li><a href={`https://www.meetup.com/${id}/`} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-target items-center text-text-strong underline-offset-4 hover:underline">{name}<span class="sr-only">{ui.newTab}</span></a></li>)}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </section>
+  <svg viewBox="20 20 600 650" class="pais mx-auto w-full" aria-hidden="true">
+    {mapa.ondas.map((placas, i) => <path class="tierra" style={`--i: ${i}`} d={placas.map((p) => hexagono(p, 11.6)).join('')}></path>)}
+    {zonas.flatMap(({ en, tono }, i) => en.map((nombre) => (
+      <g class="ciudad" data-tono={tono} data-zona={i} data-activa={i === 0 || undefined}>
+        <path class="toque" d={hexagono(lugares[nombre]!, 26)}></path>
+        <path class="placa" d={hexagono(lugares[nombre]!, 19)}></path>
+        <text x={lugares[nombre]![0]! + (nombre === 'Urcuquí' ? -28 : 28)} y={lugares[nombre]![1]! + 7} text-anchor={nombre === 'Urcuquí' ? 'end' : 'start'}>{nombre}</text>
+      </g>
+    )))}
+  </svg>
+</sbg-pais>
+
+<style>
+  .muestra {
+    background: var(--tono);
+  }
+  .pais {
+    max-width: 34rem;
+  }
+  .tierra {
+    fill: var(--color-border);
+  }
+  .ciudad {
+    cursor: pointer;
+  }
+  .toque {
+    fill: transparent;
+  }
+  .placa {
+    fill: var(--tono);
+    stroke: var(--color-surface-1);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.72);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .ciudad[data-activa] .placa {
+    transform: scale(1.15);
+  }
+  .ciudad text {
+    fill: var(--color-text-strong);
+    stroke: var(--color-surface-1);
+    stroke-width: 6;
+    paint-order: stroke;
+    font-family: var(--font-mono);
+    font-size: 19px;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  .ciudad[data-activa] text {
+    opacity: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ciudad:not([data-activa]):hover .placa {
+      transform: scale(1);
+    }
+  }
+  /* El país se arma desde Guayaquil hacia afuera, una vez. */
+  @media (prefers-reduced-motion: no-preference) {
+    .espera .tierra,
+    .espera .ciudad {
+      opacity: 0;
+    }
+    .entra .tierra {
+      animation: brota 420ms var(--ease-out) calc(var(--i) * 70ms) backwards;
+    }
+    .entra .ciudad {
+      animation: brota 420ms var(--ease-out) 620ms backwards;
+    }
+  }
+  @keyframes brota {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  /** Une la lista y el mapa: abrir una zona enciende sus ciudades, y tocar una ciudad abre su zona. */
+  class SbgPais extends HTMLElement {
+    connectedCallback() {
+      const zonas = [...this.querySelectorAll<HTMLDetailsElement>('details')];
+      const ciudades = [...this.querySelectorAll<SVGGElement>('.ciudad')];
+      for (const zona of zonas)
+        zona.addEventListener('toggle', () => {
+          for (const ciudad of ciudades) if (ciudad.dataset['zona'] === zona.dataset['zona']) ciudad.toggleAttribute('data-activa', zona.open);
+        });
+      for (const ciudad of ciudades) ciudad.addEventListener('click', () => { zonas[Number(ciudad.dataset['zona'])]!.open = true; });
+
+      const pais = this.querySelector('.pais')!;
+      if (pais.getBoundingClientRect().top < innerHeight) return;
+      pais.classList.add('espera');
+      const mira = new IntersectionObserver(([entrada]) => {
+        if (!entrada!.isIntersecting) return;
+        pais.classList.replace('espera', 'entra');
+        mira.disconnect();
+      }, { threshold: 0.25 });
+      mira.observe(pais);
+    }
+  }
+  customElements.define('sbg-pais', SbgPais);
+</script>

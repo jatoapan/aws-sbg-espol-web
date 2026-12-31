@@ -156,3 +156,17 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 .claude/settings.local.json
+
+# Capturas de referencia de identidad visual: salen personas, no se versionan.
+imagenes/
+!.env.example
+
+# Sanity Studio
+studio/.sanity/
+studio/dist/
+
+# Estado local de taste-skill (historial de selecciones y gate)
+.taste-skill/
+
+# Capturas y registros del MCP de Playwright
+.playwright-mcp/

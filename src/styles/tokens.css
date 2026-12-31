@@ -1,0 +1,107 @@
+/*
+ * Tokens de diseño de AWS SBG ESPOL (D-28 a D-30). Fuente de verdad: docs/design-brief.md.
+ *
+ * Los nombres son los mismos que en la web de CIAP, que mantiene el mismo equipo: quien
+ * conoce una entiende la otra. Los valores salen del logo: negro y cinco colores, cada
+ * uno con su tono vivo y su tono hondo.
+ *
+ * - Vivo: relleno con texto negro encima (5,1:1 o más) y texto sobre fondo negro.
+ * - Hondo: relleno con texto blanco encima (6,6:1 o más). Nunca como texto sobre negro.
+ * Los contrastes los mide tests/unit/contraste.test.ts.
+ */
+
+/* `static`: conserva todos los tokens aunque solo se usen en estilos en línea o en el lienzo. */
+@theme static {
+  /* Solo existe la paleta de marca: se borran los valores de Tailwind. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --ease-*: initial;
+
+  /* Superficies */
+  --color-bg: #000000;
+  --color-surface-1: #0b0b0d;
+  --color-surface-2: #16161a;
+  --color-border: #2a2a30;         /* separa; nunca es el único indicio de un control */
+  --color-border-control: #76767f; /* bordes de botones y filtros: 3:1 o más */
+
+  /* Texto */
+  --color-text-strong: #ffffff;
+  --color-text: #d6d6dc;
+  --color-text-muted: #a3a3ad;
+  --color-link: #6ee750;
+
+  /* El interior de las páginas va en claro (clase `.claro` en global.css). */
+  --color-negro: #000000;
+  --color-blanco: #ffffff;
+  --color-claro-bg: #ffffff;
+  --color-claro-surface-1: #f4f4f7;
+  --color-claro-surface-2: #e9e9ef;
+  --color-claro-border: #dcdce3;
+  --color-claro-border-control: #7d7d88;
+  --color-claro-text-strong: #0b0b0d;
+  --color-claro-text: #3a3a42;
+  --color-claro-text-muted: #55555f;
+  --color-claro-link: #013357;
+
+  /* Colores del logo, de izquierda a derecha */
+  --color-naranja: #ff6200;
+  --color-naranja-hondo: #a6360d;
+  --color-verde: #6ee750;
+  --color-verde-hondo: #3b4400;
+  --color-azul: #0578ff;
+  --color-azul-hondo: #013357;
+  --color-violeta: #b052ff;
+  --color-violeta-hondo: #580e98;
+  --color-rosa: #ff4d8b;
+  --color-rosa-hondo: #8f0a3e;
+
+  /* Tipografía: titulares, botones y datos en monoespaciada, como la marca Builder; textos en grotesca */
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-display: clamp(1.875rem, 1.35rem + 2.1vw, 3.25rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.045em;
+  --text-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.045em;
+  --text-h2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.04em;
+  --text-h3: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-lead--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+
+  /* Espacio: la escala base de Tailwind ya es de 4 px */
+  --spacing-gutter: clamp(1rem, 4vw, 2.5rem);
+  --spacing-section: clamp(3rem, 2.2rem + 3vw, 5rem);
+  --spacing-target: 2.75rem;
+  --container-content: 84rem;
+  --container-reading: 45rem;
+
+  /* Forma: sin radios. Todo es recto, como los cuadros del logo. */
+  --shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.6);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  --duration-press: 120ms;
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --header-height: 4.5rem;
+}

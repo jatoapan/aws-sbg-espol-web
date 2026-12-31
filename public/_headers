@@ -1,0 +1,11 @@
+# Cabeceras de Cloudflare Pages. Los archivos de /_astro llevan hash y las fuentes no cambian: caché larga.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=604800
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY

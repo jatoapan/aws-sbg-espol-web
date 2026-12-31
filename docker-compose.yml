@@ -1,0 +1,13 @@
+# Solo desarrollo: docker compose up
+# Monta el código para recarga en caliente; node_modules vive dentro del contenedor.
+services:
+  web:
+    build: .
+    ports:
+      - "4321:4321"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - .:/app
+      - /app/node_modules

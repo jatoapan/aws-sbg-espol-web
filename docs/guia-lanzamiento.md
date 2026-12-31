@@ -1,0 +1,224 @@
+# Guía de lanzamiento paso a paso (Sanity + Cloudflare Pages + dominio)
+
+Para quien lo hace por primera vez. Haz los pasos **en orden**. Cada paso dice qué deberías
+ver al terminar; si no lo ves, detente y pregunta.
+
+Lo que no se pudo verificar desde el repositorio (las pantallas de Sanity y de Cloudflare cambian)
+está marcado con ⚠️: si un botón se llama distinto, busca el equivalente.
+
+## Qué vas a lograr
+
+```
+Studio (panel de Sanity)  →  guarda el contenido en Sanity
+                                   ↓ (al publicar, un webhook avisa)
+GitHub (el código)  →  Cloudflare Pages construye la web  →  la web publicada
+```
+
+La web es estática: nunca consulta Sanity cuando alguien la visita. Consulta Sanity **una
+vez, al construirse**. Por eso, cada cambio de contenido necesita un build nuevo (el webhook
+lo dispara solo).
+
+> **Estado al 31 de diciembre de 2026:** la parte A ya está hecha (el panel es <https://aws-sbg-espol-panel.sanity.studio>).
+> Queda la parte C.
+
+## Antes de empezar
+
+- [ ] Un correo del grupo (no personal) para crear las cuentas. Así el traspaso anual es
+      cambiar la contraseña, no migrar datos (D-02).
+- [ ] La web en local funciona: `npm install` y `npm run dev` (http://localhost:4321).
+- [ ] Decide quién será **administrador** (1 o 2 personas) y quién solo **editor**.
+
+---
+
+## Parte A · Sanity (el contenido)
+
+### A1. Crear la cuenta y el proyecto
+
+1. Entra a <https://www.sanity.io/manage> y crea la cuenta con el correo del grupo.
+2. **Create new project** (⚠️ puede llamarse «Create project»). Nombre: `sbg-espol-web`.
+3. Dataset: `production`. Visibilidad: **Public** (la API deja *leer* lo publicado; nadie
+   puede escribir sin permiso, y los borradores no se ven).
+4. Anota el **Project ID** (8 caracteres, aparece en la portada del proyecto). Lo vas a usar
+   tres veces.
+
+✅ Terminaste cuando ves el proyecto en la lista de <https://www.sanity.io/manage>.
+
+### A2. Abrir el Studio en tu computador
+
+```bash
+cd studio
+cp .env.example .env
+```
+
+Abre `studio/.env` y completa:
+
+```
+SANITY_STUDIO_PROJECT_ID=tu_project_id
+SANITY_STUDIO_DATASET=production
+```
+
+Luego:
+
+```bash
+npm install
+npm run dev
+```
+
+Abre <http://localhost:3333>, inicia sesión con la cuenta del grupo.
+
+✅ Terminaste cuando ves el panel con: **Eventos, Proyectos, Personas, Core Team, Aliados, La comunidad en cifras y Textos de la web**.
+
+### A3. Cargar el contenido
+
+Sigue la [guía para editores](guia-editores.md). Un orden cómodo:
+
+1. **Textos de la web**: ya vienen escritos; revisa las redes y, si hay, el correo.
+2. **Personas** y después **Core Team**, con el periodo y los cargos.
+3. **Aliados** y **La comunidad en cifras**.
+4. **Eventos**.
+
+✅ Terminaste cuando todo lo anterior está en estado **Published**.
+
+### A4. Probar la web en local contra Sanity
+
+En la raíz del repositorio (no en `studio/`):
+
+```bash
+cp .env.example .env
+```
+
+Completa `.env`:
+
+```
+PUBLIC_SANITY_PROJECT_ID=tu_project_id
+PUBLIC_SANITY_DATASET=production
+```
+
+```bash
+npm run build
+npm run preview
+```
+
+✅ Terminaste cuando la web muestra **tu** contenido y no el de ejemplo.
+
+Lo más común si algo sale mal: contenido sin **Publish**, un Project ID mal copiado, o un
+campo obligatorio vacío.
+
+### A5. Publicar el Studio para los editores
+
+```bash
+cd studio
+npm run deploy
+```
+
+Actualiza <https://aws-sbg-espol-panel.sanity.studio>. Repítelo después de cada cambio en `studio/schemas/`
+o en `src/lib/i18n/textos.ts`.
+
+### A6. Invitar editores
+
+<https://www.sanity.io/manage> → tu proyecto → **Members** → **Invite**. Rol **Editor** para
+quienes publican; **Administrator** solo para 1 o 2 personas. ⚠️ Los nombres de los roles
+dependen del plan. Revisa los límites del plan gratuito en <https://www.sanity.io/pricing>.
+
+---
+
+## Parte B · GitHub (el código)
+
+Cloudflare Pages lee el código de `github.com/jatoapan/aws-sbg-espol-web` y publica la rama `main`. **Recomendado:** que
+el repositorio pertenezca a una organización del grupo y no a una persona, para el traspaso anual. Mejor decidirlo antes
+de conectar Cloudflare.
+
+---
+
+## Parte C · Cloudflare Pages (la web publicada)
+
+Crea la cuenta con el correo del grupo y activa la verificación en dos pasos. El plan gratuito permite 500 builds al mes.
+
+### C1. Crear el proyecto
+
+1. <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → pestaña **Pages** → conectar con Git (⚠️ los nombres
+   pueden variar; asegúrate de crear un proyecto de **Pages**, no un Worker).
+2. Autoriza el acceso al repositorio y elígelo.
+3. Completa:
+
+| Campo | Valor |
+|---|---|
+| Production branch | `main` |
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | vacío |
+
+La versión de Node sale de `.nvmrc`. No hace falta configurar la página 404 (`404.html`) ni las cabeceras
+(`public/_headers`).
+
+### C2. Variables de entorno
+
+En la misma pantalla, o después en **Settings → Variables and Secrets**:
+
+| Variable | Valor |
+|---|---|
+| `PUBLIC_SANITY_PROJECT_ID` | el Project ID (está en tu `.env`) |
+| `PUBLIC_SANITY_DATASET` | `production` |
+| `SITE_URL` | la dirección pública, con `https://` y sin barra final |
+
+Sin dominio propio, `SITE_URL` es `https://<nombre-del-proyecto>.pages.dev`. **No** pongas `PUBLIC_CONTENT_MIX`. Si falta
+el Project ID, el build se detiene a propósito para no publicar datos de ejemplo.
+
+### C3. Primer build
+
+✅ Terminaste cuando abres la dirección `.pages.dev` y ves la web con el contenido de Sanity.
+
+### C4. Que publicar en Sanity actualice la web
+
+La web consulta Sanity solo al construirse, así que cada cambio necesita un build.
+
+1. Cloudflare → tu proyecto → **Settings → Build → Add deploy hook**. Nombre `sanity-publicar`, rama `main`. Copia la
+   dirección y **trátala como una contraseña**: no la pegues en el repositorio ni en chats.
+2. <https://www.sanity.io/manage> → proyecto → **API → Webhooks → Create webhook**:
+
+| Campo | Valor |
+|---|---|
+| Name | `Publicar la web` |
+| URL | la del paso 1 |
+| Dataset | `production` |
+| Trigger on | Create, Update, Delete |
+| Filter | `_type in ["event", "project", "person", "board", "partner", "metrics", "texts"]` |
+| Drafts | **desmarcado** |
+| HTTP method | POST |
+
+3. **Probar:** publica un cambio pequeño en el panel y mira que arranque un build. Conviene publicar varios cambios
+   seguidos: cada uno gasta un build.
+
+### C5. Dominio propio (opcional)
+
+Proyecto → **Custom domains** → **Set up a domain**. Cuando funcione, cambia `SITE_URL` y vuelve a desplegar: así se
+actualizan los enlaces canónicos, el sitemap y `robots.txt`.
+
+### C6. Build diario (recomendado)
+
+El próximo evento se elige al construir la web. El navegador lo oculta cuando termina (D-12), pero el siguiente no aparece
+hasta otro build. Basta un POST diario al deploy hook, por ejemplo desde GitHub Actions con `schedule` y la dirección
+guardada como secreto del repositorio. No está implementado.
+
+---
+
+## Traspaso anual
+
+- Agrega a la nueva directiva en Sanity, Cloudflare y GitHub, y quita a quienes se van.
+- Crea en **Personas** a quienes entran y, en **Core Team**, una ficha con el periodo nuevo. No borres las anteriores:
+  salen en Nosotros.
+- Si alguien que se va conocía el deploy hook, bórralo y crea otro (C4).
+
+---
+
+## Lista final antes de avisar «ya está»
+
+- [ ] La web publicada muestra el contenido real, no el de ejemplo.
+- [ ] Textos, Core Team (con LinkedIn), aliados y al menos el próximo evento están publicados.
+- [ ] Probé el menú, el botón de WhatsApp y los enlaces de redes **en un teléfono real**.
+- [ ] Un editor (no yo) pudo entrar al Studio y publicar un cambio, y la web se actualizó sola.
+- [ ] `SITE_URL` es el dominio definitivo; compartí un enlace por WhatsApp y se ve la tarjeta.
+- [ ] Verificación en dos pasos activada en Cloudflare y Sanity.
+- [ ] Alguien probó la web con un lector de pantalla (NVDA o VoiceOver): aún no se ha hecho.
+- [ ] El próximo evento se actualiza solo: opcional, un build diario (C6).

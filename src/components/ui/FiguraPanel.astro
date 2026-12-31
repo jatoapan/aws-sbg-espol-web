@@ -1,0 +1,16 @@
+---
+/** Silueta sobre su color aguado: ocupa el sitio de una foto que aún no existe. */
+import type { Silueta as Nombre } from '@/lib/marca/figuras';
+import type { Tono } from '@/lib/temas';
+import Silueta from './Silueta.astro';
+
+interface Props { figura: Nombre; tono: Tono; class?: string }
+const { figura, tono, class: className } = Astro.props;
+---
+<div data-tono={tono} aria-hidden="true" class:list={['panel grid place-items-center overflow-hidden', className]}><Silueta name={figura} class="h-full min-h-0 w-full p-[5%]" /></div>
+
+<style>
+  .panel {
+    background: var(--tinte);
+  }
+</style>

@@ -1,0 +1,170 @@
+---
+/**
+ * Menú para pantallas de menos de 1024px. `<dialog>` modal aporta el foco
+ * atrapado, el fondo inerte, Escape y la devolución del foco al botón.
+ */
+import Logo from '@/components/layout/Logo.astro';
+import Button from '@/components/ui/Button.astro';
+import Icono from '@/components/ui/Icono.astro';
+import { currentState, hrefsOf, isGroup, joinLink, type NavItem } from '@/lib/navegacion';
+
+interface Props {
+  items: NavItem[];
+}
+const { items } = Astro.props;
+const hrefs = hrefsOf(items);
+const pathname = Astro.url.pathname;
+const linkClass =
+  'flex min-h-11 items-center px-3 type-h3 text-bg underline-offset-4 hover:underline aria-[current]:underline';
+---
+
+<sbg-mobile-menu class="ml-auto flex border-l border-border lg:hidden">
+  <button
+    type="button"
+    data-open
+    data-requires-js
+    aria-haspopup="dialog"
+    class="transition-control flex items-center gap-3 px-5 font-mono text-text-strong hover:bg-surface-2"
+  >
+    Menú <Icono name="menu" size={24} />
+  </button>
+  <a href="#navegacion-pie" class="no-js-menu inline-flex items-center px-5 font-mono text-link">
+    Menú
+  </a>
+
+  <dialog aria-label="Menú" class="menu">
+    <div class="flex h-(--header-height) items-center justify-between pr-gutter">
+      <Logo size={72} />
+      <button
+        type="button"
+        data-close
+        aria-label="Cerrar menú"
+        class="transition-control -mr-2 grid size-target place-items-center text-bg active:scale-[0.97]"
+      >
+        <Icono name="x" size={24} />
+      </button>
+    </div>
+    <nav aria-label="Principal" class="px-gutter pb-8 pt-4">
+      <ul class="-mx-3">
+        {
+          items.map((item) =>
+            isGroup(item) ? (
+              <li class="group-block py-3">
+                <p class="px-3 pb-1 text-sm text-bg" id={`menu-${item.label}`}>
+                  {item.label}
+                </p>
+                <ul aria-labelledby={`menu-${item.label}`}>
+                  {item.links.map((link) => (
+                    <li>
+                      <a href={link.href} aria-current={currentState(link.href, pathname, hrefs)} class={linkClass}>
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li>
+                <a href={item.href} aria-current={currentState(item.href, pathname, hrefs)} class={linkClass}>
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )
+        }
+      </ul>
+      <Button href={joinLink.href} variant="inverse" arrow class="mt-6 w-full">Únete a la comunidad</Button>
+    </nav>
+  </dialog>
+</sbg-mobile-menu>
+
+<style>
+  .menu {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    max-width: none;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    --color-link: #000;
+    color: #000;
+    background: var(--color-verde);
+    border: 0;
+    transform: translateY(-100%);
+    /* La salida es más rápida que la entrada. */
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      display var(--duration-fast) allow-discrete,
+      overlay var(--duration-fast) allow-discrete;
+  }
+  /* Un solo filete entre bloques, también entre dos grupos seguidos. */
+  .group-block,
+  .group-block + li {
+    border-top: 1px solid #000;
+  }
+  .group-block + li:not(.group-block) {
+    padding-top: 0.75rem;
+  }
+  .menu::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      display var(--duration-fast) allow-discrete,
+      overlay var(--duration-fast) allow-discrete;
+  }
+  .menu[open] {
+    transform: none;
+    transition-duration: var(--duration-base);
+  }
+  .menu[open]::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  @starting-style {
+    .menu[open] {
+      transform: translateY(-100%);
+    }
+    .menu[open]::backdrop {
+      background: rgb(0 0 0 / 0);
+    }
+  }
+  :global(html.js) .no-js-menu {
+    display: none;
+  }
+</style>
+
+<script>
+  class SbgMobileMenu extends HTMLElement {
+    #events = new AbortController();
+
+    connectedCallback() {
+      const dialog = this.querySelector('dialog');
+      if (!dialog) return;
+      const { signal } = this.#events;
+      const close = () => dialog.close();
+
+      this.querySelector('[data-open]')?.addEventListener('click', () => dialog.showModal(), {
+        signal,
+      });
+      this.querySelector('[data-close]')?.addEventListener('click', close, { signal });
+      this.querySelector('dialog nav')?.addEventListener('click', ({ target }) => (target as Element).closest('a') && close(), { signal });
+      // El clic en el fondo llega al propio <dialog>, no a sus hijos.
+      dialog.addEventListener('click', (event) => event.target === dialog && close(), { signal });
+      // Al girar o ensanchar la pantalla aparece el menú de escritorio.
+      matchMedia('(min-width: 1024px)').addEventListener(
+        'change',
+        (event) => event.matches && close(),
+        { signal },
+      );
+    }
+
+    disconnectedCallback() {
+      this.#events.abort();
+    }
+  }
+
+  customElements.define('sbg-mobile-menu', SbgMobileMenu);
+</script>
