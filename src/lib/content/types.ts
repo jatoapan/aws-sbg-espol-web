@@ -19,8 +19,6 @@ export interface ImageRef {
   height?: number;
   /** Autor y licencia, si la licencia pide mostrarlos. */
   credit?: string;
-  /** Foto de banco para la vista previa. Nunca viene de Sanity. */
-  sample?: true;
 }
 
 export type EventKind =

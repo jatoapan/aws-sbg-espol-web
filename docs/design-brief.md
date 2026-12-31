@@ -1,7 +1,6 @@
 # Identidad visual · AWS Student Builder Group at ESPOL
 
-Los tokens viven en `src/styles/tokens.css`. Se ve en vivo en `/guia-de-estilo/` (página interna,
-`noindex`). El porqué está en D-28 a D-31 (`docs/decisiones.md`).
+Los tokens viven en `src/styles/tokens.css`. El porqué está en D-28 a D-31 (`docs/decisiones.md`).
 
 ## 1. La idea
 

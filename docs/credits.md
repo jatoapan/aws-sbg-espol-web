@@ -23,21 +23,16 @@ En `public/images/lugares/`, sin personas reconocibles. **Sí se publican** y co
 
 ## Fotos de relleno
 
-En `public/images/placeholder/`. Son de Unsplash (su licencia no obliga a citar al autor, que no se anotó) y salen
-personas ajenas a la comunidad. **Solo se ven en desarrollo**, con `PUBLIC_CONTENT_MIX=1`; el build las borra de `dist/`.
-Desaparecen de cada evento al subirle fotos propias en el panel.
+En `public/images/placeholder/`. Son de Unsplash: su licencia no obliga a citar al autor, que no se anotó. Salen personas
+ajenas a la comunidad, así que solo decoran los muros y nunca van dentro de un evento. **Se publican** mientras hay pocas
+fotos propias: cada una que se sube a un evento en Sanity desplaza a una de estas (`getMomentos`). Cuando sobren, se borran
+los archivos y la lista `relleno` de `src/lib/fotos.ts`.
 
 | Archivo | Origen |
 |---|---|
 | `equipo-*.jpg` | https://images.unsplash.com/photo-1522071820081-009f0129c71c |
-| `ayuda-*.jpg` | https://images.unsplash.com/photo-1531482615713-2afd69097998 |
-| `charla-*.jpg` | https://images.unsplash.com/photo-1524178232363-1fb2b075b655 |
 | `auditorio-*.jpg` | https://images.unsplash.com/photo-1540575467063-178a50c2df87 |
 | `taller-*.jpg` | https://images.unsplash.com/photo-1504384308090-c894fdcc538d |
-| `risas-*.jpg` | https://images.unsplash.com/photo-1523240795612-9a054b0db644 |
-| `ideas-*.jpg` | https://images.unsplash.com/photo-1552664730-d307ca884978 |
-| `servidores-*.jpg` | https://images.unsplash.com/photo-1573164713988-8665fc963095 |
-| `conversatorio-*.jpg` | https://images.unsplash.com/photo-1515187029135-18ee286d815b |
 | `amigos-*.jpg` | https://images.unsplash.com/photo-1529156069898-49953e39b3ac |
 | `presentacion-*.jpg` | https://images.unsplash.com/photo-1505373877841-8d25f7d46678 |
 | `manos-*.jpg` | https://images.unsplash.com/photo-1517245386807-bb43f82c33c4 |

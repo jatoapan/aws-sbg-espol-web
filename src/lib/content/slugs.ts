@@ -8,8 +8,8 @@ export const slugify = (text: string) =>
     .replace(/^-|-$/g, '');
 
 /** En orden de creación. Si dos coinciden, la segunda termina en `-2`; así la primera conserva la suya. */
-export function uniqueSlugs(titles: string[], reserved: string[] = []): string[] {
-  const used = new Set(reserved);
+export function uniqueSlugs(titles: string[]): string[] {
+  const used = new Set<string>();
   return titles.map((title) => {
     const base = slugify(title) || 'sin-titulo';
     let slug = base;

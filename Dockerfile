@@ -1,4 +1,4 @@
-# Solo para desarrollo. En producción no hay contenedores: Amplify sirve la web estática (D-04).
+# Solo para desarrollo. En producción no hay contenedores: Cloudflare Pages sirve la web estática (D-37).
 FROM node:24-slim
 WORKDIR /app
 COPY package.json package-lock.json ./

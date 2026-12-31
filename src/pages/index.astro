@@ -20,7 +20,7 @@ const t = ui.home;
 const [textos, upcoming, todos, projects, albums] = await Promise.all([getTexts(), getUpcomingEvents(), getPastEvents(), getProjects(), getAlbums()]);
 const past = hechos(todos);
 /** La mejor foto va grande en el muro; la portada usa la segunda o, si no hay, la mesa de trabajo. */
-const foto = albums.flatMap(({ photos }) => photos).filter(({ sample }) => !sample)[1] ?? lugares[1]!;
+const foto = albums.flatMap(({ photos }) => photos)[1] ?? lugares[1]!;
 ---
 <BaseLayout>
   <Hero event={upcoming.find(({ sample }) => !sample) ?? past[0]} photo={foto} />

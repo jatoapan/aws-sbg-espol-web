@@ -11,8 +11,7 @@ import type { Tono } from '@/lib/temas';
 
 const t = ui.learn;
 const [{ contact, learn: tx }, momentos] = await Promise.all([getTexts(), getMomentos(14)]);
-/** Con pocas fotos las tarjetas van solo con su figura. */
-const fotos = momentos.length >= 8 ? momentos.slice(2) : [];
+const fotos = momentos.slice(2);
 /** Silueta y color de cada tarjeta, en el orden de sus textos. */
 const looks: [Silueta, Tono][] = [['portatil', 'verde'], ['microfono', 'azul'], ['medalla', 'naranja'], ['corazon', 'rosa']];
 ---

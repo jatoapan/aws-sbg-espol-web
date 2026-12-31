@@ -27,11 +27,10 @@ describe('fuente mixta (solo desarrollo)', () => {
     assert.ok((await mixta.listPartners()).length > 0);
   });
 
-  test('los eventos reales no se mezclan con los de ejemplo, y al que no tiene fotos se le prestan de banco', async () => {
+  test('los eventos reales no se mezclan con los de ejemplo ni reciben fotos ajenas', async () => {
     const real = { ...(await mockSource.listEvents())[0]!, slug: 'real', gallery: [], sample: undefined };
     const events = await createMixedSource({ ...sanityVacia, listEvents: async () => [real] }, mockSource).listEvents();
-    assert.deepEqual(events.map(({ slug }) => slug), ['real']);
-    assert.ok(events[0]!.gallery.length > 0 && events[0]!.gallery.every(({ sample }) => sample));
+    assert.deepEqual(events, [real]);
   });
 
   test('el primer proyecto real reemplaza a los de ejemplo', async () => {

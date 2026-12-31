@@ -7,9 +7,7 @@
  */
 export const ui = {
   skipToContent: 'Saltar al contenido',
-  menu: 'Menú',
   newTab: ' (se abre en otra pestaña)',
-  goHome: 'ir al inicio',
 
 
   footer: {
@@ -145,7 +143,6 @@ export const ui = {
     noneText: '¿Quieres empezar uno? Escríbenos con tu idea.',
     noneInFilter: 'Aún no hay proyectos de este tema',
     technologies: 'Tecnologías',
-    by: (n: number) => (n === 1 ? 'Por 1 persona' : `Por ${n} personas`),
     see: 'Ver proyecto',
     repo: 'Repositorio',
     open: 'Abrir el proyecto',
@@ -167,7 +164,6 @@ export const ui = {
     none: 'El próximo evento todavía no tiene fecha',
     noneText: 'La anunciamos primero en Meetup y WhatsApp.',
     see: 'Ver el evento',
-    details: 'Ver detalles',
     ended: 'Finalizado',
     register: 'Inscribirme',
     seeOutside: 'Ver la página del evento',

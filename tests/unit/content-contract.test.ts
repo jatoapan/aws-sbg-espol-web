@@ -111,7 +111,7 @@ describe('listas del panel', () => {
 
 describe('direcciones', () => {
   test('salen del título', () => assert.equal(slugify('AWS para principiantes | 101: ¿qué es?'), 'aws-para-principiantes-101-que-es'));
-  test('no se repiten ni pisan una reservada', () => assert.deepEqual(uniqueSlugs(['A', 'a', 'Pasados'], ['pasados']), ['a', 'a-2', 'pasados-2']));
+  test('no se repiten', () => assert.deepEqual(uniqueSlugs(['A', 'a']), ['a', 'a-2']));
 });
 
 describe('descripción y lugar de un evento', () => {

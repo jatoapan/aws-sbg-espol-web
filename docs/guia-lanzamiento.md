@@ -1,9 +1,9 @@
-# Guía de lanzamiento paso a paso (Sanity + Amplify + dominio)
+# Guía de lanzamiento paso a paso (Sanity + Cloudflare Pages + dominio)
 
 Para quien lo hace por primera vez. Haz los pasos **en orden**. Cada paso dice qué deberías
 ver al terminar; si no lo ves, detente y pregunta.
 
-Lo que no pude verificar desde el repositorio (las pantallas de Sanity y de AWS cambian)
+Lo que no se pudo verificar desde el repositorio (las pantallas de Sanity y de Cloudflare cambian)
 está marcado con ⚠️: si un botón se llama distinto, busca el equivalente.
 
 ## Qué vas a lograr
@@ -11,12 +11,15 @@ está marcado con ⚠️: si un botón se llama distinto, busca el equivalente.
 ```
 Studio (panel de Sanity)  →  guarda el contenido en Sanity
                                    ↓ (al publicar, un webhook avisa)
-GitHub (el código)  →  AWS Amplify construye la web  →  la web publicada
+GitHub (el código)  →  Cloudflare Pages construye la web  →  la web publicada
 ```
 
 La web es estática: nunca consulta Sanity cuando alguien la visita. Consulta Sanity **una
 vez, al construirse**. Por eso, cada cambio de contenido necesita un build nuevo (el webhook
 lo dispara solo).
+
+> **Estado al 31 de diciembre de 2026:** la parte A ya está hecha (el panel es <https://aws-sbg-espol-panel.sanity.studio>).
+> Queda la parte C.
 
 ## Antes de empezar
 
@@ -108,8 +111,8 @@ cd studio
 npm run deploy
 ```
 
-Te pide un subdominio `algo.sanity.studio` (elígelo corto, p. ej. `sbg-espol`). Guárdalo
-descomentando `studioHost` en `studio/sanity.cli.ts`, para que el próximo deploy no lo pregunte.
+Actualiza <https://aws-sbg-espol-panel.sanity.studio>. Repítelo después de cada cambio en `studio/schemas/`
+o en `src/lib/i18n/textos.ts`.
 
 ### A6. Invitar editores
 
@@ -121,84 +124,91 @@ dependen del plan. Revisa los límites del plan gratuito en <https://www.sanity.
 
 ## Parte B · GitHub (el código)
 
-Amplify lee el código desde GitHub. El repositorio ya existe
-(`github.com/jatoapan/aws-sbg-espol-web`).
-
-- **Recomendado:** que el repositorio pertenezca a una **organización o cuenta del grupo**, no a
-  una persona (traspaso anual). ⚠️ Decídanlo antes de conectar Amplify.
-- Amplify construirá **una rama** (la de producción, normalmente `main`). Hoy el trabajo está en
-  `feat/sitio-inicial`: hay que revisarlo y unirlo a `main` con un Pull Request antes de
-  desplegar. Eso lo decides tú.
+Cloudflare Pages lee el código de `github.com/jatoapan/aws-sbg-espol-web` y publica la rama `main`. **Recomendado:** que
+el repositorio pertenezca a una organización del grupo y no a una persona, para el traspaso anual. Mejor decidirlo antes
+de conectar Cloudflare.
 
 ---
 
-## Parte C · AWS Amplify (la web publicada)
+## Parte C · Cloudflare Pages (la web publicada)
 
-La cuenta de AWS la creas tú, a nombre del grupo. Activa MFA en la cuenta raíz y no uses la
-raíz para el día a día. ⚠️ Revisa los precios vigentes de Amplify Hosting
-(<https://aws.amazon.com/amplify/pricing/>): se cobra por minutos de build, almacenamiento y
-tráfico; pon una **alerta de presupuesto** (AWS Budgets) desde el primer día.
+Crea la cuenta con el correo del grupo y activa la verificación en dos pasos. El plan gratuito permite 500 builds al mes.
 
-### C1. Crear la app
+### C1. Crear el proyecto
 
-1. Consola de AWS → **AWS Amplify** → **Create new app** → **GitHub**.
-2. Autoriza el acceso al repositorio, elige la rama de producción.
-3. Amplify detecta `amplify.yml` en la raíz del repositorio: ya dice cómo construir
-   (`npm ci` y `npm run build`, publica `dist/`). No cambies nada.
-
-### C2. Variables de entorno
-
-En la app → **Hosting → Environment variables** (⚠️ el menú puede variar):
-
-| Variable | Valor |
-|---|---|
-| `PUBLIC_SANITY_PROJECT_ID` | tu Project ID |
-| `PUBLIC_SANITY_DATASET` | `production` |
-| `SITE_URL` | la URL pública final con `https://` y sin barra final |
-
-Si aún no tienes dominio, usa primero la URL `https://<rama>.<id>.amplifyapp.com` que da
-Amplify, y cámbiala cuando tengas dominio (hay que reconstruir).
-
-### C3. Página 404
-
-En la app → **Hosting → Rewrites and redirects** (⚠️): agrega una regla
-`Source: /<*>` · `Target: /404.html` · `Type: 404 (Rewrite)`.
-
-### C4. Primer build
-
-Lanza el build. Tarda unos minutos.
-
-✅ Terminaste cuando abres la URL de Amplify y ves la web con tu contenido de Sanity.
-
-### C5. Webhook: que publicar en Sanity reconstruya la web
-
-1. En Amplify → **Hosting → Build settings → Incoming webhooks → Create webhook**
-   (⚠️ ubicación aproximada). Nombre `sanity-publicar`, rama de producción. Copia la URL.
-   **Trátala como una contraseña**: no la pegues en el repositorio ni en chats.
-2. En <https://www.sanity.io/manage> → proyecto → **API → Webhooks → Create webhook**:
+1. <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → pestaña **Pages** → conectar con Git (⚠️ los nombres
+   pueden variar; asegúrate de crear un proyecto de **Pages**, no un Worker).
+2. Autoriza el acceso al repositorio y elígelo.
+3. Completa:
 
 | Campo | Valor |
 |---|---|
-| Name | `Rebuild Amplify` |
+| Production branch | `main` |
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | vacío |
+
+La versión de Node sale de `.nvmrc`. No hace falta configurar la página 404 (`404.html`) ni las cabeceras
+(`public/_headers`).
+
+### C2. Variables de entorno
+
+En la misma pantalla, o después en **Settings → Variables and Secrets**:
+
+| Variable | Valor |
+|---|---|
+| `PUBLIC_SANITY_PROJECT_ID` | el Project ID (está en tu `.env`) |
+| `PUBLIC_SANITY_DATASET` | `production` |
+| `SITE_URL` | la dirección pública, con `https://` y sin barra final |
+
+Sin dominio propio, `SITE_URL` es `https://<nombre-del-proyecto>.pages.dev`. **No** pongas `PUBLIC_CONTENT_MIX`. Si falta
+el Project ID, el build se detiene a propósito para no publicar datos de ejemplo.
+
+### C3. Primer build
+
+✅ Terminaste cuando abres la dirección `.pages.dev` y ves la web con el contenido de Sanity.
+
+### C4. Que publicar en Sanity actualice la web
+
+La web consulta Sanity solo al construirse, así que cada cambio necesita un build.
+
+1. Cloudflare → tu proyecto → **Settings → Build → Add deploy hook**. Nombre `sanity-publicar`, rama `main`. Copia la
+   dirección y **trátala como una contraseña**: no la pegues en el repositorio ni en chats.
+2. <https://www.sanity.io/manage> → proyecto → **API → Webhooks → Create webhook**:
+
+| Campo | Valor |
+|---|---|
+| Name | `Publicar la web` |
 | URL | la del paso 1 |
 | Dataset | `production` |
 | Trigger on | Create, Update, Delete |
 | Filter | `_type in ["event", "project", "person", "board", "partner", "metrics", "texts"]` |
 | Drafts | **desmarcado** |
 | HTTP method | POST |
-| HTTP headers | `Content-Type: application/json` |
 
-3. **Probar:** cambia algo pequeño en el Studio, pulsa **Publish** y mira que en Amplify
-   arranque un build. Cuando termine, el cambio está en la web.
+3. **Probar:** publica un cambio pequeño en el panel y mira que arranque un build. Conviene publicar varios cambios
+   seguidos: cada uno gasta un build.
 
-Cada publicación consume minutos de build: conviene publicar en tanda.
+### C5. Dominio propio (opcional)
 
-### C6. Dominio
+Proyecto → **Custom domains** → **Set up a domain**. Cuando funcione, cambia `SITE_URL` y vuelve a desplegar: así se
+actualizan los enlaces canónicos, el sitemap y `robots.txt`.
 
-Amplify → **Hosting → Custom domains** → **Add domain**. Amplify te da registros DNS que hay
-que crear donde esté registrado el dominio. Cuando el dominio funcione:
-1. Cambia `SITE_URL` en Amplify al dominio definitivo.
-2. Reconstruye (así cambian los enlaces canónicos, el sitemap y `robots.txt`).
+### C6. Build diario (recomendado)
+
+El próximo evento se elige al construir la web. El navegador lo oculta cuando termina (D-12), pero el siguiente no aparece
+hasta otro build. Basta un POST diario al deploy hook, por ejemplo desde GitHub Actions con `schedule` y la dirección
+guardada como secreto del repositorio. No está implementado.
+
+---
+
+## Traspaso anual
+
+- Agrega a la nueva directiva en Sanity, Cloudflare y GitHub, y quita a quienes se van.
+- Crea en **Personas** a quienes entran y, en **Core Team**, una ficha con el periodo nuevo. No borres las anteriores:
+  salen en Nosotros.
+- Si alguien que se va conocía el deploy hook, bórralo y crea otro (C4).
 
 ---
 
@@ -209,6 +219,6 @@ que crear donde esté registrado el dominio. Cuando el dominio funcione:
 - [ ] Probé el menú, el botón de WhatsApp y los enlaces de redes **en un teléfono real**.
 - [ ] Un editor (no yo) pudo entrar al Studio y publicar un cambio, y la web se actualizó sola.
 - [ ] `SITE_URL` es el dominio definitivo; compartí un enlace por WhatsApp y se ve la tarjeta.
-- [ ] Alerta de presupuesto de AWS creada y MFA activado.
-- [ ] Alguien probó la web con un lector de pantalla (NVDA o VoiceOver): eso no lo pude hacer yo.
-- [ ] El próximo evento se actualiza solo: opcional, un build diario (`docs/sanity-setup.md`, sección 6).
+- [ ] Verificación en dos pasos activada en Cloudflare y Sanity.
+- [ ] Alguien probó la web con un lector de pantalla (NVDA o VoiceOver): aún no se ha hecho.
+- [ ] El próximo evento se actualiza solo: opcional, un build diario (C6).

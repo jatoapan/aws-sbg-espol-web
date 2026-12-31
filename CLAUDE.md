@@ -11,14 +11,14 @@ prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
   las secciones de la web de CIAP. Los datos de AWS de `src/lib/aprende.ts` se revisan cada semestre.
 - React solo en islands de `src/components/islands/`, y solo para animación.
 - Sanity (hospedado) como CMS. Studio en `studio/` (paquete aparte).
-- Despliegue: AWS Amplify Hosting (`amplify.yml`). Docker solo para desarrollo.
+- Despliegue: Cloudflare Pages desde `main` (D-37, `docs/guia-lanzamiento.md`); cabeceras en `public/_headers`. Docker solo para desarrollo.
 - Node 24 (`.nvmrc`), npm.
 
 ## Comandos
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo en http://localhost:4321 |
-| `npm run build` | Genera `dist/` (la verdad: si no compila aquí, no compila en Amplify) |
+| `npm run build` | Genera `dist/` (la verdad: si no compila aquí, no compila en Cloudflare) |
 | `npm run preview` | Sirve `dist/` |
 | `npm run typecheck` | `astro check`: tipos en `.ts` y `.astro` |
 | `npm run test:unit` | Tests unitarios (`node:test` + `tsx`), incluye el contrato Sanity ↔ mock |
@@ -40,7 +40,7 @@ prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
 - **Estilos:** solo tokens de `src/styles/tokens.css`; nada de colores sueltos.
 - **Enlaces internos** con barra final (`/eventos/`), por `trailingSlash: 'always'` (D-07).
 - **Imágenes:** nada de fotos de personas sin autorización ni rostros generados. Toda
-  foto de relleno va en `public/images/placeholder/` (no se publica, D-36) y se registra en `docs/credits.md`.
+  foto de relleno va en `public/images/placeholder/` y `src/lib/fotos.ts` (nunca dentro de un evento, D-37) y se registra en `docs/credits.md`.
 - **Marca AWS:** solo logos oficiales, sin modificar, según las guías del programa. Hoy
   la marca va solo como texto.
 - **`imagenes/`** son capturas de referencia con personas: está en `.gitignore`, no la

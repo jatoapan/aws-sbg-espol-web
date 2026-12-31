@@ -51,7 +51,7 @@ schemas de Sanity.
 en tres lugares a la vez: schema de Sanity, `types.ts` y la consulta GROQ (y el mock).
 
 ## D-04 · Despliegue en AWS Amplify Hosting, sin contenedores en producción
-_Fecha: 2026-12-02 · Estado: vigente_
+_Fecha: 2026-12-02 · Estado: reemplazada por D-37_
 
 **Contexto.** Se busca costo mínimo y nada que administrar.
 
@@ -62,10 +62,10 @@ _Fecha: 2026-12-02 · Estado: vigente_
 configura la directiva, a nombre del grupo.
 
 ## D-05 · Publicar en Sanity dispara un rebuild por webhook
-_Fecha: 2026-12-02 · Estado: vigente_
+_Fecha: 2026-12-02 · Estado: vigente, con Cloudflare en lugar de Amplify (D-37)_
 
 **Decisión.** Un webhook de Sanity llama al _incoming webhook_ de Amplify al publicar.
-Pasos en `docs/sanity-setup.md`.
+Pasos en `docs/guia-lanzamiento.md`.
 
 **Consecuencias.** Un cambio tarda lo que dure el build (minutos) en verse. Cada build
 consume minutos de build de Amplify.
@@ -150,7 +150,7 @@ _Fecha: 2026-12-02 · Estado: vigente_
 otro build, un evento ya terminado seguiría anunciado como "próximo".
 
 **Decisión.** La sección lleva la fecha de fin del evento y un script mínimo la oculta
-cuando pasa. Se recomienda además un rebuild diario (docs/sanity-setup.md, paso 6).
+cuando pasa. Se recomienda además un rebuild diario (docs/guia-lanzamiento.md, C6).
 
 **Consecuencias.** Sin rebuild diario, entre que termina un evento y el siguiente
 build, la sección simplemente no aparece (no muestra el siguiente evento).
@@ -192,7 +192,7 @@ colores propios del grupo (`start.mjs brand`), que la skill permite para este ca
 nuevo se agrega como token y se documenta con su contraste medido.
 
 ## D-16 · Guía de estilo viva en `/guia-de-estilo/`
-_Fecha: 2026-12-02 · Estado: vigente_
+_Fecha: 2026-12-02 · Estado: retirada en D-37_
 
 **Decisión.** Una página interna muestra paleta, tipografía, íconos y patrones con los
 tokens reales. Lleva `noindex` y está excluida del sitemap.
@@ -550,8 +550,8 @@ otro orden. Se pidió que fuera una copia del de CIAP, aunque hubiera que quitar
 - **Direcciones** calculadas desde el título (`slugs.ts`). **Textos** originales en `src/lib/i18n/textos.ts`, que usan la
   web y el panel. Nombre y fecha de inicio, en `src/lib/site.ts`.
 
-**Consecuencias.** Los datos se migraron ese día. Lo anterior está en `respaldo-sanity/` (fuera de git), incluidas las
-descripciones largas, que también siguen en Meetup. Se corrigieron horas y lugares con los de Meetup: Open Source 101
+**Consecuencias.** Los datos se migraron ese día. Los respaldos previos se borraron al
+cerrar el rediseño (D-37); las descripciones largas siguen en Meetup. Se corrigieron horas y lugares con los de Meetup: Open Source 101
 empezó a las 9:00, no a las 10:30. Dos eventos cambian de dirección. Las ramas anteriores a esta no compilan con los
 datos nuevos.
 
@@ -576,9 +576,9 @@ _Fecha: 2026-12-31 · Estado: vigente. Ajusta D-32 y D-33_
 **Decisión.**
 - **Club:** la web no dice si la comunidad es o no un club de ESPOL, porque puede cambiar.
 - **Sin avisos de borrador** ni etiquetas «Ejemplo». Los ejemplos solo existen en desarrollo: con el proyecto de Sanity
-  configurado el build no los usa, y en Amplify falla si falta. Tampoco va el descargo de marca del pie.
+  configurado el build no los usa. Tampoco va el descargo de marca del pie.
 - **Fotos:** muro en la portada, tiras en Nosotros y Únete, tarjetas en Aprende. Salen de los eventos
-  (`getMomentos`) y se completan con tres de lugares. Las de banco con personas no se publican (`docs/credits.md`).
+  (`getMomentos`) y se completan con tres de lugares. (Las de banco: ver D-37.)
 - **Portada:** sin próximo evento queda una franja, y «Empieza aquí» sube. Las otras comunidades van en un mapa de placas
   con la lista plegada por ciudad.
 - **Nosotros:** cuatro momentos en vez de repetir la biblioteca. **Contacto** ofrece WhatsApp además de LinkedIn.
@@ -586,3 +586,16 @@ _Fecha: 2026-12-31 · Estado: vigente. Ajusta D-32 y D-33_
   preguntas se abren con una transición. Nada se repite solo y todo respeta `prefers-reduced-motion`.
 
 **Pendiente.** Correo de la comunidad y fotos propias de los eventos.
+
+## D-37 · Cloudflare Pages, fotos híbridas y limpieza para producción
+_Fecha: 2026-12-31 · Estado: vigente. Reemplaza D-04 y ajusta D-05, D-16 y D-36_
+
+**Contexto.** El rediseño se aprobó y la web se publicará en Cloudflare Pages.
+
+**Decisión.**
+- **Despliegue:** Cloudflare Pages construye `main` con `npm run build` y sirve `dist/`. Las cabeceras están en
+  `public/_headers`. Si falta el proyecto de Sanity, el build se detiene.
+- **Fotos híbridas:** los muros usan primero las fotos de los eventos y completan con seis de banco, sin nadie en primer
+  plano. Cada foto propia desplaza a una de ellas. Nunca van dentro de un evento, para que no parezcan suyas.
+- **Fuera:** configuración de Amplify, redirecciones de direcciones que nunca se publicaron, la guía de estilo en vivo, la
+  guía técnica de Sanity (unida a la de lanzamiento), `@sanity/image-url` y los respaldos locales.

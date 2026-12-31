@@ -1,4 +1,4 @@
-/** robots.txt: permite todo salvo lo interno, y apunta al sitemap con la URL pública (SITE_URL). */
+/** robots.txt: permite todo y apunta al sitemap con la URL pública (SITE_URL). */
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
@@ -6,7 +6,6 @@ export const GET: APIRoute = ({ site }) => {
   const body = [
     'User-agent: *',
     'Allow: /',
-    'Disallow: /guia-de-estilo/',
     '',
     `Sitemap: ${new URL('/sitemap-index.xml', base).href}`,
     '',

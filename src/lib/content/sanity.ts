@@ -79,8 +79,7 @@ const toImages = (images: RawImage[], title: string) =>
   images.flatMap((image, i) => toImage(image, images.length > 1 ? `${title}, foto ${i + 1}` : `Foto de ${title}`) ?? []);
 
 export function adaptEvents(raw: RawEvent[]): Event[] {
-  // `/eventos/pasados` redirige a la biblioteca.
-  const slugs = uniqueSlugs(raw.map(({ title }) => title), ['pasados']);
+  const slugs = uniqueSlugs(raw.map(({ title }) => title));
   return raw.map(({ coverImage, gallery, ...event }, i) => {
     const cover = toImage(coverImage, `Afiche de ${event.title}`);
     return { ...event, slug: slugs[i]!, gallery: toImages(gallery, event.title), ...(cover && { coverImage: cover }) };
