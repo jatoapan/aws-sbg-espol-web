@@ -567,3 +567,22 @@ accesibilidad y movimiento disponibles.
 - **Áreas:** se quedan las nuestras, que son temas de nube y ordenan «Aprende». **«Dirigido a»** se queda.
 - **Correcciones:** los afiches de la biblioteca se ven enteros; una foto que ya es portada no se repite debajo; el menú
   del móvil cabe sin deslizar; la letra agrandada ya no ensancha la página.
+
+## D-36 · Más fotos, mapa de Ecuador y web lista para publicar
+_Fecha: 2026-12-31 · Estado: vigente. Ajusta D-32 y D-33_
+
+**Contexto.** Faltaban fotos y movimiento frente a las webs de otras comunidades del país, y quedaban avisos de borrador.
+
+**Decisión.**
+- **Club:** la web no dice si la comunidad es o no un club de ESPOL, porque puede cambiar.
+- **Sin avisos de borrador** ni etiquetas «Ejemplo». Los ejemplos solo existen en desarrollo: con el proyecto de Sanity
+  configurado el build no los usa, y en Amplify falla si falta. Tampoco va el descargo de marca del pie.
+- **Fotos:** muro en la portada, tiras en Nosotros y Únete, tarjetas en Aprende. Salen de los eventos
+  (`getMomentos`) y se completan con tres de lugares. Las de banco con personas no se publican (`docs/credits.md`).
+- **Portada:** sin próximo evento queda una franja, y «Empieza aquí» sube. Las otras comunidades van en un mapa de placas
+  con la lista plegada por ciudad.
+- **Nosotros:** cuatro momentos en vez de repetir la biblioteca. **Contacto** ofrece WhatsApp además de LinkedIn.
+- **Movimiento:** las fotos se acercan y las figuras giran con el desplazamiento; el mapa se arma desde Guayaquil; las
+  preguntas se abren con una transición. Nada se repite solo y todo respeta `prefers-reduced-motion`.
+
+**Pendiente.** Correo de la comunidad y fotos propias de los eventos.

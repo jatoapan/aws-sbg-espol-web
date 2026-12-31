@@ -1,7 +1,7 @@
 # AWS Student Builder Group at ESPOL — sitio web
 
 Sitio estático de una comunidad de estudiantes del programa AWS Student Builder Groups. No es un club
-de ESPOL: en los textos se dice «comunidad», y «Group» solo en el nombre oficial (D-33). Lo mantiene una directiva que cambia cada año:
+de ESPOL: en los textos se dice «comunidad», y «Group» solo en el nombre oficial (D-33). La web no aclara si es o no un club (D-36). Lo mantiene una directiva que cambia cada año:
 prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
 
 ## Stack
@@ -40,7 +40,7 @@ prioriza lo simple y documenta cada decisión en `docs/decisiones.md` (D-NN).
 - **Estilos:** solo tokens de `src/styles/tokens.css`; nada de colores sueltos.
 - **Enlaces internos** con barra final (`/eventos/`), por `trailingSlash: 'always'` (D-07).
 - **Imágenes:** nada de fotos de personas sin autorización ni rostros generados. Toda
-  foto de relleno va en `public/images/placeholder/` y se registra en `docs/credits.md`.
+  foto de relleno va en `public/images/placeholder/` (no se publica, D-36) y se registra en `docs/credits.md`.
 - **Marca AWS:** solo logos oficiales, sin modificar, según las guías del programa. Hoy
   la marca va solo como texto.
 - **`imagenes/`** son capturas de referencia con personas: está en `.gitignore`, no la
