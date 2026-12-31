@@ -1,0 +1,16 @@
+---
+/** Cifras del grupo en rótulos de dos partes: las de Ajustes del sitio y los eventos realizados, que se cuentan solos. */
+import Rotulo from '@/components/ui/Rotulo.astro';
+import { getPastEvents, getSiteSettings } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+
+const [{ about }, past] = await Promise.all([getSiteSettings(), getPastEvents()]);
+const real = past.filter((event) => !event.sample).length;
+const cifras = [...(real ? [{ value: String(real), label: ui.home.eventsDone(real) }] : []), ...about.stats].slice(0, 4);
+const tonos = ['verde', 'azul', 'naranja', 'rosa'] as const;
+---
+{cifras.length > 0 && (
+  <ul aria-label={ui.home.metrics} class="mt-7 flex flex-wrap gap-2" role="list">
+    {cifras.map(({ value, label }, i) => <li><Rotulo tono={tonos[i]!}>{value}<span slot="dato">{label}</span></Rotulo></li>)}
+  </ul>
+)}

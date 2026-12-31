@@ -1,26 +1,30 @@
 ---
-import Aliados from '@/components/home/Aliados.astro';
-import Beneficios from '@/components/sections/Beneficios.astro';
+import Empieza from '@/components/home/Empieza.astro';
 import EventsPreview from '@/components/home/EventsPreview.astro';
 import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
-import Frase from '@/components/home/Frase.astro';
 import Galapago from '@/components/home/Galapago.astro';
 import Hero from '@/components/home/Hero.astro';
-import Temas from '@/components/home/Temas.astro';
-import Vida from '@/components/home/Vida.astro';
+import Ultimo from '@/components/home/Ultimo.astro';
+import Cierre from '@/components/sections/Cierre.astro';
+import Comunidad from '@/components/sections/Comunidad.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getAlbums, getPastEvents, getProjects, getSiteSettings, getSponsors, getUpcomingEvents } from '@/lib/content';
+import { getAlbums, getPastEvents, getProjects, getSiteSettings, getUpcomingEvents } from '@/lib/content';
+import { hechos } from '@/lib/eventos';
+import { ui } from '@/lib/i18n/es';
+import { joinLink } from '@/lib/navegacion';
 
-const [settings, upcoming, past, projects, albums, sponsors] = await Promise.all([getSiteSettings(), getUpcomingEvents(), getPastEvents(), getProjects(), getAlbums(), getSponsors()]);
+const t = ui.home;
+const [settings, upcoming, todos, projects, albums] = await Promise.all([getSiteSettings(), getUpcomingEvents(), getPastEvents(), getProjects(), getAlbums()]);
+const past = hechos(todos);
+const album = albums.find(({ onHome }) => onHome);
 ---
 <BaseLayout>
-  <Hero event={upcoming[0] ?? past[0]} photo={albums.find(({ onHome }) => onHome)?.photos[0]} />
-  <Frase />
-  <EventsPreview upcoming={upcoming} past={past.slice(0, 3)} followUrl={settings.social.meetup} />
+  <Hero event={upcoming[0] ?? past[0]} photo={album?.photos[0]} />
+  <EventsPreview upcoming={upcoming} social={settings.social} />
+  <Empieza />
   <Galapago events={past} />
-  <Temas />
-  <Beneficios />
+  <Ultimo events={past.slice(0, 3)} album={album} />
   <FeaturedProjects projects={projects.slice(0, 3)} />
-  <Vida albums={albums} />
-  <Aliados sponsors={sponsors} />
+  <div class="border-t border-border px-gutter py-section"><Comunidad /></div>
+  <Cierre tono="verde" figura="nodo2" title={t.closingTitle} text={t.closingText} href={joinLink.href} action={t.closingAction} />
 </BaseLayout>

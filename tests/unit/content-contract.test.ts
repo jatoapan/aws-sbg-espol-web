@@ -71,6 +71,7 @@ const dataset = [
     coverImage: img('image-a', 'Portada'),
     isMilestone: true,
     milestoneLabel: 'Hito',
+    resources: [{ _key: 'm1', _type: 'recurso', kind: 'grabacion', url: 'https://v.example/' }],
     gallery: [{ ...img('image-a', '', 'Pie'), _key: 'g1' }],
     program: [{ _key: 'p1', _type: 'sesion', title: 'Sesión', speakers: [{ _key: 's2', _type: 'speaker', name: 'Beto' }] }],
     partners: [{ _key: 'r2', _type: 'reference', _ref: 'sp1' }],
@@ -152,6 +153,7 @@ const eventSummary = {
   milestoneLabel: 'Hito',
   showOnHome: true,
   tags: [],
+  resources: [{ kind: 'grabacion', url: 'https://v.example/' }],
 } satisfies EventSummary;
 
 describe('consultas GROQ', () => {

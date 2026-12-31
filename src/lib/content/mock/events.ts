@@ -13,7 +13,7 @@ const partner = (slug: string): SponsorSummary => {
  * que la sección "Próximo evento" tenga algo que mostrar en desarrollo.
  * Dos eventos llevan fotos de relleno (mock/images.ts, docs/credits.md).
  */
-const samples: Event[] = [
+const samples: (Omit<Event, 'resources'> & Partial<Pick<Event, 'resources'>>)[] = [
   {
     _id: 'event-upcoming', lang: 'es', title: 'Construye con IA generativa en AWS', slug: 'ia-generativa-en-aws',
     startsAt: daysFromNow(18, 17), endsAt: daysFromNow(18, 20),
@@ -47,6 +47,11 @@ const samples: Event[] = [
     format: 'presencial', kind: 'charla', speakers: [{ name: 'Persona invitada', role: 'Estudiante de Computación', organization: 'ESPOL' }], venue: { name: 'Laboratorio de ejemplo, FIEC' },
     coverImage: pasilloRacks,
     isMilestone: false, showOnHome: true, attendees: 64, tags: ['Lambda', 'Serverless'],
+    resources: [
+      { kind: 'grabacion', url: 'https://example.com/grabacion' },
+      { kind: 'diapositivas', url: 'https://example.com/diapositivas' },
+      { kind: 'codigo', url: 'https://example.com/codigo' },
+    ],
     body: paragraphs('Una tarde de manos al teclado con Lambda, API Gateway y DynamoDB.'),
     gallery: [pasilloRacks], program: [], partners: [partner('ciap')],
   },
@@ -106,4 +111,4 @@ const samples: Event[] = [
 ];
 
 /** Todos van marcados como ejemplo: la web los rotula. */
-export const events: Event[] = samples.map((event) => ({ ...event, sample: true }));
+export const events: Event[] = samples.map((event) => ({ resources: [], ...event, sample: true }));

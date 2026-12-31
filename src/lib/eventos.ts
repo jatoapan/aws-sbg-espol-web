@@ -1,4 +1,6 @@
-import type { EventSummary } from './content/types';
+import { eventEnd } from './content/dates';
+import type { EventResource, EventSummary, ResourceKind } from './content/types';
+import type { NombreIcono } from '@/components/ui/iconos';
 import { dateLong, dayOf, monthShort, timeOf, yearOf } from './format';
 import { ui } from './i18n/es';
 
@@ -12,6 +14,15 @@ export function datosEvento(event: EventSummary) {
     month: monthShort(event.startsAt),
     year: yearOf(event.startsAt),
     time: hasEnd ? `${start} a ${timeOf(event.endsAt!)}` : start,
-    place: event.venue?.name ?? (event.format === 'virtual' ? ui.online : ui.noPlace),
+    place: event.venue?.name ?? (event.format === 'virtual' ? ui.online : eventEnd(event) > new Date() ? ui.noPlace : ui.formats[event.format]),
   };
 }
+
+/** Sin los de ejemplo, salvo que no haya ninguno real: para lo que cuenta la historia del grupo. */
+export function hechos<T extends EventSummary>(events: T[]): T[] {
+  const real = events.filter((event) => !event.sample);
+  return real.length ? real : events;
+}
+
+const iconoDeMaterial: Record<ResourceKind, NombreIcono> = { grabacion: 'play', diapositivas: 'presentation', codigo: 'code', guia: 'fileText' };
+export const material = (resources: EventResource[]) => resources.map(({ kind, url, label }) => ({ url, label: label ?? ui.events.resources[kind], icon: iconoDeMaterial[kind] }));

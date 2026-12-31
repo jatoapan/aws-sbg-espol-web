@@ -129,7 +129,8 @@ const EVENT_SUMMARY_FIELDS = `
   milestoneLabel,
   "showOnHome": coalesce(showOnHome, true),
   attendees,
-  "tags": coalesce(tags, [])`;
+  "tags": coalesce(tags, []),
+  "resources": coalesce(resources[]{ kind, url, label }, [])`;
 const EVENT_SUMMARY = `{${EVENT_SUMMARY_FIELDS}}`;
 
 const EVENT = `{${EVENT_SUMMARY_FIELDS},

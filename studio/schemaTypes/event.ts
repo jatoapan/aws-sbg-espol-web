@@ -148,6 +148,46 @@ export const event = defineType({
     }),
 
     defineField({
+      name: 'resources',
+      title: 'Material',
+      type: 'array',
+      group: 'media',
+      description: 'Para después del evento: grabación, diapositivas, código o guía. Sale en la biblioteca de eventos.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'recurso',
+          title: 'Material',
+          fields: [
+            defineField({
+              name: 'kind',
+              title: 'Tipo',
+              type: 'string',
+              options: {
+                list: [
+                  {title: 'Grabación', value: 'grabacion'},
+                  {title: 'Diapositivas', value: 'diapositivas'},
+                  {title: 'Código', value: 'codigo'},
+                  {title: 'Guía', value: 'guia'},
+                ],
+              },
+              validation: (r) => r.required(),
+            }),
+            defineField({
+              name: 'url',
+              title: 'Enlace',
+              type: 'url',
+              description: 'Compruébalo sin tu sesión abierta: debe poder verlo cualquiera.',
+              validation: (r) => r.required().uri({scheme: ['https']}),
+            }),
+            defineField({name: 'label', title: 'Texto propio (opcional)', type: 'string', validation: (r) => r.max(40)}),
+          ],
+          preview: {select: {title: 'kind', subtitle: 'url'}},
+        }),
+      ],
+    }),
+
+    defineField({
       name: 'isMilestone',
       title: 'Es un evento clave',
       type: 'boolean',

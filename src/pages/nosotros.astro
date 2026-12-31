@@ -1,101 +1,150 @@
 ---
-import MetricStrip from '@/components/home/MetricStrip.astro';
-import Comunidad from '@/components/sections/Comunidad.astro';
-import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
+/** El grupo en una sola página: qué hace, su historia por eventos y quiénes lo organizan. */
+import Cierre from '@/components/sections/Cierre.astro';
+import Cifras from '@/components/sections/Cifras.astro';
+import EquipoGrid from '@/components/sections/EquipoGrid.astro';
+import Frase from '@/components/sections/Frase.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
-import Visor from '@/components/sections/Visor.astro';
-import Button from '@/components/ui/Button.astro';
-import Container from '@/components/ui/Container.astro';
 import Foto from '@/components/ui/Foto.astro';
 import Glifo from '@/components/ui/Glifo.astro';
-import Silueta from '@/components/ui/Silueta.astro';
+import Icono from '@/components/ui/Icono.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getAlbums, getMilestones, getNews, getPastEvents, getSiteSettings } from '@/lib/content';
-import { fichas } from '@/lib/marca/figuras';
+import { getCurrentTeam, getNews, getPastEvents, getSiteSettings, getTeamGenerations, getUpcomingEvents, type ImageRef } from '@/lib/content';
+import { hechos } from '@/lib/eventos';
 import { monthShort, yearOf } from '@/lib/format';
 import { ui } from '@/lib/i18n/es';
-import { joinLink } from '@/lib/navegacion';
-import { paraVisor } from '@/lib/visor';
+import { fichas } from '@/lib/marca/figuras';
 
 const t = ui.about;
-const [settings, milestones, past, news, albums] = await Promise.all([getSiteSettings(), getMilestones(), getPastEvents(), getNews(), getAlbums()]);
-const { about, foundedYear } = settings;
+const [{ about, foundedYear }, past, [next], news, marked, generations] = await Promise.all([
+  getSiteSettings(), getPastEvents(), getUpcomingEvents(), getNews(), getCurrentTeam(), getTeamGenerations(),
+]);
+const current = marked ?? generations[0];
+const previous = generations.filter(({ year }) => current && year < current.year);
 
-/** La historia sale del contenido: fundación, eventos clave (o el primer evento) y noticias. */
-const first = past.at(-1);
-const keyEvents = (milestones.length ? milestones : first ? [first] : []).map((e) => ({
-  date: e.startsAt, title: e.milestoneLabel ?? (e === first ? t.first : e.title), text: e.title, href: `/eventos/${e.slug}/`,
-}));
-const posts = news.map((n) => ({ date: n.publishedAt, title: n.title, text: n.excerpt, href: `/noticias/${n.slug}/` }));
-const steps = [...keyEvents, ...posts].sort((a, b) => a.date.localeCompare(b.date)).slice(-3);
-const history = [
-  ...(foundedYear ? [{ period: String(foundedYear), title: t.founded, text: t.foundedText, href: undefined }] : []),
-  ...steps.map(({ date, ...step }) => ({ period: `${monthShort(date)} ${yearOf(date)}`, ...step })),
+interface Entrada { period: string; title: string; text: string; href?: string; image?: ImageRef }
+const mes = (iso: string) => `${monthShort(iso)} ${yearOf(iso)}`;
+/** La historia sale del contenido: los eventos y noticias más recientes, en orden, y lo que sigue. */
+const MAXIMO = 8;
+const vivido = [
+  ...hechos(past).map((e) => ({ date: e.startsAt, title: e.title, text: e.milestoneLabel ?? e.summary, href: `/eventos/${e.slug}/`, image: e.coverImage })),
+  ...news.map((n) => ({ date: n.publishedAt, title: n.title, text: n.excerpt, href: `/noticias/${n.slug}/`, image: n.coverImage })),
+].sort((a, b) => a.date.localeCompare(b.date)).slice(-MAXIMO);
+const historia: Entrada[] = [
+  ...(foundedYear ? [{ period: String(foundedYear), title: t.founded, text: t.foundedText }] : []),
+  ...vivido.map(({ date, ...entrada }) => ({ period: mes(date), ...entrada })),
+  ...(next ? [{ period: t.next, title: next.title + (next.sample ? ` (${ui.sample.toLowerCase()})` : ''), text: next.summary, href: `/eventos/${next.slug}/` }] : []),
 ];
-const pasos = fichas('historia', history.length);
-const purposes = [
-  { title: t.mission, text: t.missionText, figura: 'portatil', tono: 'verde' },
-  { title: t.vision, text: t.visionText, figura: 'birrete', tono: 'azul' },
-] as const;
-const photo = albums[0]?.photos[0];
+const placas = fichas('historia', historia.length);
 ---
 <BaseLayout title={t.page} description={about.body}>
-  <PageHeader figura="galapago" tono="violeta" title={about.title} description={about.body} />
-  <Container class="py-8"><MetricStrip /></Container>
+  <PageHeader figura="galapago" tono="violeta" title={about.title} description={about.body}><Cifras /></PageHeader>
+  <Frase />
 
-  <Container class="grid gap-y-section py-section">
-    {history.length > 1 && (
-      <section aria-labelledby="historia">
-        <h2 id="historia" class="type-h2">{t.history}</h2>
-        <ol class="mt-9 grid md:grid-flow-col md:auto-cols-fr" role="list">
-          {history.map((item, i) => (
-            <li class="border-t border-border py-6 md:border-l md:border-t-0 md:py-0 md:pb-6 md:pr-6">
-              <Glifo name={pasos[i]!.glifo} tono={pasos[i]!.tono} class="w-16 md:w-20" />
-              <div class="pt-6 md:pl-5">
-                <p class="type-h2 text-text-strong first-letter:uppercase">{item.period}</p>
-                <h3 class="mt-3 font-mono">{item.title}</h3>
-                <p class="mt-2 max-w-[52ch]">{item.href ? <a href={item.href} class="underline underline-offset-4 hover:text-text-strong">{item.text}</a> : item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )}
-    <section aria-labelledby="mision-vision">
-      <h2 id="mision-vision" class="type-h2">{t.purpose}</h2>
-      <div class="mt-8 grid gap-5 lg:grid-cols-2">
-        {purposes.map(({ title, text, figura, tono }) => (
-          <div class="tarjeta grid gap-6 p-6 sm:grid-cols-[auto_1fr] sm:p-8" data-tono={tono}>
-            <span class="tile block size-24"><Silueta name={figura} class="size-full p-1" /></span>
-            <div><h3 class="type-h3">{title}</h3><p class="mt-2 max-w-[48ch] text-lead">{text}</p></div>
-          </div>
+  {historia.length > 1 && (
+    <section aria-labelledby="historia" class="px-gutter py-section">
+      <h2 id="historia" class="type-display">{t.history}</h2>
+      <ol class="log mt-10" role="list">
+        {historia.map(({ period, title, text, href, image }, i) => (
+          <li class="entry card relative">
+            <Glifo name={placas[i]!.glifo} tono={placas[i]!.tono} class="plate" />
+            <p class="period font-mono text-sm first-letter:uppercase">{period}</p>
+            <div class="min-w-0">
+              <h3 class="type-h3">{href ? <a href={href} class="card-link">{title}</a> : title}</h3>
+              <p class="mt-1 line-clamp-2 max-w-[62ch] first-letter:uppercase">{text}</p>
+            </div>
+            {image && <div class="thumb" aria-hidden="true"><Foto image={image} alt="" sizes="176px" class="size-full object-cover" /></div>}
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
+  )}
 
-    <Comunidad />
-
-    <section aria-labelledby="equipo" data-reveal="rise" data-tono="naranja" class:list={['tinte trama grid overflow-hidden border border-border', photo && 'lg:grid-cols-[1fr_1.5fr]']}>
-      <div class="p-6 sm:p-10 lg:py-16">
-        <h2 id="equipo" class="type-h2">{t.teamTitle}</h2>
-        <p class="mt-3 max-w-[36ch] text-lead">{t.teamText}</p>
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <Button href="/equipo/" arrow>{t.teamAction}</Button>
-          <a href={joinLink.href} class="inline-flex min-h-target items-center px-3 font-semibold underline underline-offset-4 hover:decoration-2">{t.join}</a>
-        </div>
-      </div>
-      {photo && (
-        <div class="relative min-h-60">
-          <EnlaceFoto photo={photo} album="equipo-foto" class="absolute inset-0"><Foto image={photo} sizes="(min-width: 1024px) 800px, 100vw" class="absolute inset-0 size-full object-cover" /></EnlaceFoto>
+  {current && (
+    <section id="equipo" aria-labelledby="equipo-titulo" class="border-t border-border bg-bg px-gutter py-section">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3"><h2 id="equipo-titulo" class="type-display">{t.team}</h2><p class="pill">{ui.team.period(current.year)}</p></div>
+      <p class="mb-8 mt-3 max-w-[56ch] text-lead">{ui.team.lead}</p>
+      <EquipoGrid members={current.members} invite />
+      {previous.length > 0 && (
+        <div class="mt-12">
+          <h3 class="type-h3">{ui.team.previous}</h3>
+          <div class="mt-4 grid gap-3">
+            {previous.map(({ year, members }) => (
+              <details class="tarjeta" name="periodos">
+                <summary class="flex min-h-14 items-center gap-3 px-5 font-semibold text-text-strong"><Icono name="history" class="text-text-muted" />{ui.team.period(year)}<Icono name="chevronDown" class="chevron ml-auto" /></summary>
+                <div class="border-t border-border p-4 sm:p-5"><EquipoGrid members={members} /></div>
+              </details>
+            ))}
+          </div>
         </div>
       )}
     </section>
-  </Container>
-  {photo && <Visor albums={[paraVisor({ slug: 'equipo-foto', title: t.teamTitle, photos: [photo] })]} />}
+  )}
+  <Cierre tono="azul" figura="luna2" title={ui.team.closingTitle} text={ui.team.closingText} href="/contacto/#colaborar" action={ui.team.closingAction} />
 </BaseLayout>
 
 <style>
-  .tile {
-    background: var(--tono);
+  /* Las placas se apilan sin hueco: una columna del caparazón que crece hacia abajo. */
+  .log {
+    --placa: 4.5rem;
+  }
+  .entry {
+    display: grid;
+    min-height: var(--placa);
+    grid-template-columns: var(--placa) 1fr;
+    column-gap: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 0 1.25rem;
+  }
+  .entry :global(.plate) {
+    grid-row: 1 / span 3;
+    width: var(--placa);
+  }
+  .period {
+    padding-top: 1rem;
+  }
+  .thumb {
+    width: 9rem;
+    margin-top: 0.75rem;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+  }
+  @media (min-width: 48rem) {
+    .log {
+      --placa: 7rem;
+    }
+    .entry {
+      grid-template-columns: var(--placa) 8rem 1fr 11rem;
+      column-gap: 2rem;
+      align-items: center;
+      padding: 0;
+    }
+    .entry :global(.plate) {
+      grid-row: auto;
+    }
+    .period {
+      padding: 0;
+    }
+    .thumb {
+      width: 11rem;
+      margin: 0;
+    }
+  }
+  @media (hover: hover) {
+    .entry:has(a):hover {
+      background: var(--color-bg);
+    }
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(.chevron) {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  details[open] summary :global(.chevron) {
+    transform: rotate(180deg);
   }
 </style>

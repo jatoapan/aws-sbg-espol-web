@@ -6,7 +6,7 @@ import NavDropdown from './NavDropdown.astro';
 
 const { main } = await getNav();
 const hrefs = hrefsOf(main);
-const pathname = Astro.locals.navPath ?? Astro.url.pathname;
+const pathname = Astro.url.pathname;
 ---
 {/* Celdas unidas por filetes, como las guías de las plantillas de la marca. Con mucho zoom, una cabecera fija taparía el contenido. */}
 <header style="view-transition-name: cabecera" class="relative z-20 border-b border-border bg-bg [@media(min-height:30rem)]:sticky [@media(min-height:30rem)]:top-0">

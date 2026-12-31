@@ -1,0 +1,32 @@
+---
+import Avance from '@/components/sections/Avance.astro';
+import IconCard from '@/components/sections/IconCard.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Temas from '@/components/sections/Temas.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSiteSettings } from '@/lib/content';
+import { ui } from '@/lib/i18n/es';
+import type { Silueta } from '@/lib/marca/figuras';
+import type { Tono } from '@/lib/temas';
+
+const t = ui.learn;
+const { social, pillars } = await getSiteSettings();
+/** Silueta y color de cada pilar, según el que se eligió en el Studio. */
+const looks: Record<string, readonly [Silueta, Tono]> = {
+  build: ['portatil', 'verde'], talk: ['microfono', 'azul'], certify: ['medalla', 'naranja'], community: ['corazon', 'rosa'],
+};
+const orden = Object.values(looks);
+---
+<BaseLayout title={t.page} description={t.lead}>
+  <PageHeader figura="libro" tono="verde" title={t.title} description={t.lead} />
+  <Avance entrada={social.whatsapp ?? social.meetup} />
+  <Temas />
+  {pillars.length > 0 && (
+    <section aria-labelledby="juntos" class="border-t border-border px-gutter py-section">
+      <h2 id="juntos" class="type-h2">{t.together}</h2>
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {pillars.map(({ title, text, icon }, i) => { const [figura, tono] = looks[icon] ?? orden[i % 4]!; return <IconCard figura={figura} tono={tono} title={title} text={text} />; })}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

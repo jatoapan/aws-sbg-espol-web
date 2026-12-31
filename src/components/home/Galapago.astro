@@ -3,7 +3,9 @@
  * El galápago de ESPOL con el caparazón hecho de fichas: una por cada evento realizado.
  * Cuando la última fila se llena, el caparazón crece y deja sitio para los siguientes.
  */
+import GalapagoDibujo from '@/components/sections/GalapagoDibujo.astro';
 import type { EventSummary } from '@/lib/content';
+import { caparazon, LADO as L } from '@/lib/marca/caparazon';
 import { glifo, fichas } from '@/lib/marca/figuras';
 import { ui } from '@/lib/i18n/es';
 import type { Tono } from '@/lib/temas';
@@ -19,10 +21,7 @@ let filas = 3;
 while (filas * (filas + 1) <= events.length) filas++;
 /** El color solo adorna: alterna para que dos placas seguidas no se junten. */
 const colores: Tono[] = ['verde', 'azul', 'naranja', 'violeta', 'rosa'];
-const L = 100;
-const ancho = filas * 2 * L;
-const alto = filas * L;
-const sitios = Array.from({ length: filas }, (_, f) => Array.from({ length: (filas - f) * 2 }, (_, c) => ({ x: (f + c) * L, y: alto - (f + 1) * L }))).flat();
+const { sitios } = caparazon(filas);
 const placas = sitios.map((sitio, i) => {
   const event = events[i];
   return { ...sitio, event, tono: colores[i % 5]!, forma: glifo(event ? fichas(event.slug, 1)[0]!.glifo : 'caparazon') };
@@ -37,15 +36,7 @@ const placas = sitios.map((sitio, i) => {
       <p class="hint mt-4 font-mono text-sm" data-hint aria-hidden="true">{t.shellHint}</p>
     </div>
     <div class="scene self-end">
-      <svg viewBox={`-70 -20 ${ancho + 350} ${alto + 130}`} class="walker block w-full" role="group" aria-label={t.shell}>
-        <g class="skin" aria-hidden="true">
-          <path d={`M0 ${alto - 30}Q-50 ${alto - 20} -62 ${alto + 34}Q-20 ${alto + 34} 30 ${alto}Z`}></path>
-          {[ancho * 0.12, ancho * 0.72].map((x, i) => <path class:list={['leg', i && 'leg-b']} d={`M${x} ${alto - 20}h92v104q0 26 -26 26h-62q-26 0 -24 -26z`}></path>)}
-          <path d={`M${ancho - 40} ${alto - 40}C${ancho + 60} ${alto - 40} ${ancho + 100} ${alto - 90} ${ancho + 100} ${alto - 190}V${alto - 226}`} class="neck"></path>
-          <path d={`M${ancho + 58} ${alto - 226}c0 -48 42 -66 86 -62c58 5 96 34 96 70c0 32 -34 50 -78 54l-64 8c-24 -4 -40 -28 -40 -70z`}></path>
-          <circle cx={ancho + 168} cy={alto - 238} r="11" fill="#000"></circle>
-          <path d={`M${ancho + 238} ${alto - 206}q-34 14 -66 12`} fill="none" stroke="#000" stroke-width="7"></path>
-        </g>
+      <GalapagoDibujo filas={filas} label={t.shell}>
         {placas.map(({ x, y, event, forma, tono }) => {
           const dibujo = <svg x={x} y={y} width={L} height={L} viewBox={`${forma.x} ${forma.y} 150 150`}><path d={forma.d}></path>{forma.hueco && <path d={forma.hueco} class="gap"></path>}</svg>;
           return event ? (
@@ -54,7 +45,7 @@ const placas = sitios.map((sitio, i) => {
             <g class="free" aria-hidden="true"><rect x={x} y={y} width={L} height={L}></rect>{dibujo}</g>
           );
         })}
-      </svg>
+      </GalapagoDibujo>
     </div>
   </sbg-galapago>
 )}
@@ -74,17 +65,6 @@ const placas = sitios.map((sitio, i) => {
   }
   .scene {
     padding: 2rem var(--spacing-gutter) 0;
-  }
-  .walker {
-    overflow: visible;
-  }
-  .skin {
-    fill: var(--color-text-strong);
-  }
-  .neck {
-    fill: none;
-    stroke: var(--color-text-strong);
-    stroke-width: 84;
   }
   .plate rect {
     fill: var(--tono);
@@ -119,44 +99,6 @@ const placas = sitios.map((sitio, i) => {
     }
     .scene {
       padding-left: 0;
-    }
-  }
-  /* Camina despacio con el desplazamiento de la página. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .walker {
-        animation: camina linear both;
-        animation-timeline: view();
-      }
-      .leg {
-        transform-box: fill-box;
-        transform-origin: 50% 0;
-        animation: paso linear both;
-        animation-timeline: view();
-      }
-      .leg-b {
-        animation-direction: reverse;
-      }
-    }
-  }
-  @keyframes camina {
-    from {
-      translate: -9% 0;
-    }
-    to {
-      translate: 5% 0;
-    }
-  }
-  @keyframes paso {
-    0%,
-    40%,
-    80% {
-      rotate: 9deg;
-    }
-    20%,
-    60%,
-    100% {
-      rotate: -9deg;
     }
   }
 </style>

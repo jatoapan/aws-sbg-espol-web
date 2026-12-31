@@ -16,24 +16,26 @@ export const isGroup = (item: NavItem): item is NavGroup => 'links' in item;
 /** El menú solo enlaza secciones con contenido: Proyectos, Galería y Noticias aparecen al publicar lo primero. */
 export async function getNav() {
   const [projects, albums, news] = await Promise.all([getProjects(), getAlbums(), getNews()]);
-  const team: NavLink = { label: 'Core Team', href: '/equipo/', hint: 'Quienes organizan el grupo' };
-  const about: NavLink = { label: 'Quiénes somos', href: '/nosotros/', hint: 'Historia, misión y visión' };
-  const next: NavLink = { label: 'Próximos eventos', href: '/eventos/', hint: 'Charlas y talleres con fecha' };
-  const past: NavLink = { label: 'Eventos pasados', href: '/eventos/pasados/', hint: 'Lo que ya hicimos' };
-  const gallery: NavLink[] = albums.length ? [{ label: 'Galería', href: '/galeria/', hint: 'Fotos por evento' }] : [];
-  const posts: NavLink[] = news.length ? [{ label: 'Noticias', href: '/noticias/', hint: 'Anuncios y encuentros' }] : [];
-  const work: NavLink[] = projects.length ? [{ label: 'Proyectos', href: '/proyectos/' }] : [];
-  const contact: NavLink = { label: 'Contacto', href: '/contacto/' };
-  const main: NavItem[] = [
-    { label: 'Inicio', href: '/' },
-    { label: 'Nosotros', links: [about, team] },
-    ...work,
-    { label: 'Eventos', links: [next, past, ...gallery, ...posts] },
-    contact,
+  const learn: NavLink[] = [
+    { label: 'Empieza aquí', href: '/aprende/', hint: 'Seis pasos para tu primer semestre' },
+    { label: 'Beneficios', href: '/aprende/beneficios/', hint: 'Lo que AWS te da por ser estudiante' },
+    { label: 'Certificaciones', href: '/aprende/certificaciones/', hint: 'Cuál elegir y cómo prepararla' },
   ];
+  const events: NavLink = { label: 'Eventos', href: '/eventos/' };
+  const work: NavLink[] = projects.length ? [{ label: 'Proyectos', href: '/proyectos/' }] : [];
+  const about: NavLink = { label: 'Nosotros', href: '/nosotros/' };
+  const main: NavItem[] = [{ label: 'Inicio', href: '/' }, { label: 'Aprende', links: learn }, events, ...work, about];
   const footer: NavGroup[] = [
-    { label: 'El grupo', links: [about, team, joinLink, contact] },
-    { label: 'Actividad', links: [next, past, ...work, ...gallery, ...posts] },
+    { label: 'Aprende', links: learn },
+    {
+      label: 'El grupo',
+      links: [
+        about, events, ...work,
+        ...(albums.length ? [{ label: 'Galería', href: '/galeria/' }] : []),
+        ...(news.length ? [{ label: 'Noticias', href: '/noticias/' }] : []),
+        joinLink,
+      ],
+    },
   ];
   return { main, footer };
 }

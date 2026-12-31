@@ -26,6 +26,30 @@ const samples: Omit<Project, '_id' | 'lang' | 'sample'>[] = [
     team: ['Nombre por confirmar', 'Nombre por confirmar'],
     technologies: ['Amazon Bedrock', 'TypeScript'], images: [],
   },
+  {
+    title: 'Aulas libres', slug: 'aulas-libres',
+    summary: 'Dice qué aula está desocupada ahora mismo y hasta qué hora.',
+    temas: ['nube'], status: 'desarrollo', date: '2026-08-01',
+    about: 'Entre clases cuesta encontrar dónde estudiar en grupo.\n\nEl sitio cruza los horarios publicados y muestra las aulas sin clase, ordenadas por cercanía.',
+    team: ['Nombre por confirmar', 'Nombre por confirmar'],
+    technologies: ['Amazon S3', 'Amazon DynamoDB'], images: [],
+  },
+  {
+    title: 'Simulacro en grupo', slug: 'simulacro-en-grupo',
+    summary: 'Arma un examen de práctica con las preguntas que escribe el propio grupo.',
+    temas: ['certificacion', 'codigo'], status: 'terminado', date: '2026-07-01',
+    about: 'Estudiar para un examen es más fácil si alguien más te pregunta.\n\nCada persona aporta preguntas de un tema y la herramienta mezcla un simulacro distinto cada semana.',
+    team: ['Nombre por confirmar', 'Nombre por confirmar', 'Nombre por confirmar'],
+    technologies: ['TypeScript', 'GitHub Actions'], images: [],
+  },
+  {
+    title: 'Taller en una caja', slug: 'taller-en-una-caja',
+    summary: 'Plantilla para que cualquiera repita un taller del grupo desde cero.',
+    temas: ['codigo'], status: 'terminado', date: '2026-06-01',
+    about: 'Después de un taller, el material suele quedar repartido.\n\nLa plantilla reúne la guía, el código inicial y los pasos para borrar todo al terminar.',
+    team: ['Nombre por confirmar'],
+    technologies: ['AWS CDK', 'Markdown'], images: [],
+  },
 ];
 
 export const projects: Project[] = samples.map((project, i) => ({ ...project, _id: `project-${i + 1}`, lang: 'es', sample: true }));

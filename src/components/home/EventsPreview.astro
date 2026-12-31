@@ -1,72 +1,54 @@
 ---
 /**
- * Los tres próximos eventos o, si no hay, los tres últimos. El sitio es estático: el script
- * oculta los que terminaron después de compilar y cambia de bloque si ya no queda ninguno.
+ * Los tres próximos eventos o, si no hay, dónde enterarse del siguiente. El sitio es estático: el
+ * script oculta los que terminaron después de compilar y muestra el aviso si ya no queda ninguno.
  */
 import EventPoster from '@/components/sections/EventPoster.astro';
 import EventRow from '@/components/sections/EventRow.astro';
 import Button from '@/components/ui/Button.astro';
-import type { EventSummary } from '@/lib/content';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import type { EventSummary, SocialLinks } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 
 interface Props {
   /** Más de tres, para completar si alguno vence. */
   upcoming: EventSummary[];
-  past: EventSummary[];
-  /** Dónde se anuncian las fechas. */
-  followUrl?: string;
+  social: SocialLinks;
 }
-const { upcoming, past, followUrl } = Astro.props;
+const { upcoming, social } = Astro.props;
 const VISIBLE = 3;
 const t = ui.home;
-const agenda = 'mt-10 grid';
 ---
-{(upcoming.length > 0 || past.length > 0) && (
-  <sbg-eventos class="block overflow-x-clip" data-visible={VISIBLE}>
-    <div class="px-gutter py-section">
-      {upcoming.length > 0 && (
-        <section data-upcoming aria-labelledby="proximos-eventos" class="[&[hidden]]:hidden">
-          <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-            <h2 id="proximos-eventos" class="type-display">{t.upcoming}</h2>
-            <Button href="/eventos/" variant="secondary">{t.agenda}</Button>
-          </div>
-          {/* Cada evento va como cartel y como fila; se ve el cartel del más cercano y las filas del resto. */}
-          <ul class={agenda} role="list">
-            {upcoming.slice(0, VISIBLE * 2).map((event, index) => (
-              <>
-                <EventPoster event={event} hidden={index > 0} />
-                <EventRow event={event} hidden={index === 0 || index >= VISIBLE} />
-              </>
-            ))}
-          </ul>
-        </section>
-      )}
-      {past.length > 0 && (
-        <section data-past hidden={upcoming.length > 0} aria-labelledby="ultimos-eventos" class="[&[hidden]]:hidden">
-          <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-            <div>
-              <h2 id="ultimos-eventos" class="type-display">{t.last}</h2>
-              <p class="mt-3 max-w-[52ch] text-lead">{t.lastLead}</p>
-            </div>
-            <div class="flex flex-wrap gap-3">
-              {followUrl && <Button href={followUrl} arrow>{t.follow}</Button>}
-              <Button href="/eventos/pasados/" variant="secondary">{t.seePast}</Button>
-            </div>
-          </div>
-          <ul class={agenda} role="list">
-            {past.slice(0, VISIBLE).map((event, index) => (index === 0 ? <EventPoster event={event} past /> : <EventRow event={event} past />))}
-          </ul>
-        </section>
-      )}
+<sbg-eventos class="block" data-visible={VISIBLE}>
+  <section aria-labelledby="lo-proximo" class="px-gutter py-section">
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+      <h2 id="lo-proximo" class="type-display">{t.upcoming}</h2>
+      <Button href="/eventos/" variant="secondary">{t.agenda}</Button>
     </div>
-  </sbg-eventos>
-)}
+    {/* Cada evento va como cartel y como fila; se ve el cartel del más cercano y las filas del resto. */}
+    {upcoming.length > 0 && (
+      <ul data-upcoming class="mt-8 grid [&[hidden]]:hidden" role="list">
+        {upcoming.slice(0, VISIBLE * 2).map((event, index) => (
+          <>
+            <EventPoster event={event} hidden={index > 0} />
+            <EventRow event={event} hidden={index === 0 || index >= VISIBLE} />
+          </>
+        ))}
+      </ul>
+    )}
+    <div data-none hidden={upcoming.length > 0} class="mt-8 bg-bg [&[hidden]]:hidden">
+      <EmptyState title={ui.events.none} description={ui.events.noneText}>
+        {social.meetup && <Button href={social.meetup} arrow>{t.follow}</Button>}
+        {social.whatsapp && <Button href={social.whatsapp} variant="secondary" arrow>{ui.join.whatsapp}</Button>}
+      </EmptyState>
+    </div>
+  </section>
+</sbg-eventos>
 
 <script>
   class SbgEventos extends HTMLElement {
     connectedCallback() {
       const upcoming = this.querySelector<HTMLElement>('[data-upcoming]');
-      const past = this.querySelector<HTMLElement>('[data-past]');
       if (!upcoming) return;
       const limit = Number(this.dataset['visible']);
       let shown = 0;
@@ -78,8 +60,7 @@ const agenda = 'mt-10 grid';
         if (active) shown += 1;
       }
       upcoming.hidden = shown === 0;
-      if (past) past.hidden = shown > 0;
-      this.hidden = shown === 0 && !past;
+      this.querySelector<HTMLElement>('[data-none]')!.hidden = shown > 0;
     }
   }
   customElements.define('sbg-eventos', SbgEventos);

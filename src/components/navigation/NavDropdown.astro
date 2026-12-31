@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { group, hrefs } = Astro.props;
-const pathname = Astro.locals.navPath ?? Astro.url.pathname;
+const pathname = Astro.url.pathname;
 const active = group.links.some((link) => currentState(link.href, pathname, hrefs));
 ---
 

@@ -1,40 +1,61 @@
 ---
+/** Todos los eventos: lo que viene y, debajo, la biblioteca con lo que quedó de los anteriores. */
 import Cierre from '@/components/sections/Cierre.astro';
+import EventoBiblioteca from '@/components/sections/EventoBiblioteca.astro';
 import EventPoster from '@/components/sections/EventPoster.astro';
 import EventRow from '@/components/sections/EventRow.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
+import Visor from '@/components/sections/Visor.astro';
 import Button from '@/components/ui/Button.astro';
-import Container from '@/components/ui/Container.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import Filter from '@/components/ui/Filter.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getSiteSettings, getUpcomingEvents } from '@/lib/content';
+import { getAlbums, getPastEvents, getSiteSettings, getUpcomingEvents } from '@/lib/content';
 import { ui } from '@/lib/i18n/es';
 import { tiposUsados } from '@/lib/temas';
+import { paraVisor } from '@/lib/visor';
 
 const t = ui.events;
-const [upcoming, { social }] = await Promise.all([getUpcomingEvents(), getSiteSettings()]);
-const kinds = tiposUsados(upcoming);
+const b = ui.past;
+const [upcoming, past, albums, { social }] = await Promise.all([getUpcomingEvents(), getPastEvents(), getAlbums(), getSiteSettings()]);
+const conMaterial = past.filter(({ resources }) => resources.length > 0).length;
+const filtros = [
+  ...tiposUsados(past),
+  // Solo ayuda si separa unos de otros.
+  ...(conMaterial && conMaterial < past.length ? [{ value: 'material', label: b.withMaterial }] : []),
+];
+const bySlug = new Map(albums.filter(({ kind }) => kind !== 'noticia').map((album) => [album.slug, album]));
+const shown = past.flatMap(({ slug }) => bySlug.get(slug) ?? []);
 ---
 <BaseLayout title={t.page} description={t.lead}>
   <PageHeader figura="calendario" tono="azul" title={t.page} description={t.lead} />
-  <Container class="pt-12">
-    {kinds.length > 1 && <Filter name="tipo" legend={t.filter} hideLegend target="agenda" options={kinds} />}
-    <h2 class="sr-only">{t.list}</h2>
+  <section aria-labelledby="agenda-titulo" class="px-gutter py-section">
+    <h2 id="agenda-titulo" class="type-display">{t.list}</h2>
     <ul id="agenda" class="mt-8 grid" role="list">
       {upcoming.map((event, i) => (i === 0 ? <EventPoster event={event} /> : <EventRow event={event} />))}
-      <li data-filter-empty hidden={upcoming.length > 0} class="col-span-full [&[hidden]]:hidden">
+      <li data-vacio hidden={upcoming.length > 0} class="bg-bg [&[hidden]]:hidden">
         <EmptyState title={t.none} description={t.noneText}>
           {social.meetup && <Button href={social.meetup} arrow>{ui.home.follow}</Button>}
           {social.whatsapp && <Button href={social.whatsapp} variant="secondary" arrow>{ui.join.whatsapp}</Button>}
         </EmptyState>
       </li>
     </ul>
-    {/* Quita lo que terminó después de compilar, antes de que actúe el filtro. */}
+    {/* Quita lo que terminó después de compilar. */}
     <script is:inline>
       for (const row of document.querySelectorAll('#agenda > [data-ends]')) if (Date.parse(row.dataset.ends) <= Date.now()) row.remove();
-      if (!document.querySelector('#agenda > [data-ends]')) document.querySelector('#agenda > [data-filter-empty]').hidden = false;
+      if (!document.querySelector('#agenda > [data-ends]')) document.querySelector('#agenda > [data-vacio]').hidden = false;
     </script>
-    <div class="mt-section"><Cierre tono="naranja" figura="arco3" title={t.closingTitle} text={t.closingText} href="/eventos/pasados/" action={t.closingAction} /></div>
-  </Container>
+  </section>
+
+  <section id="biblioteca" aria-labelledby="biblioteca-titulo" class="border-t border-border bg-bg px-gutter py-section">
+    <h2 id="biblioteca-titulo" class="type-display">{b.title}</h2>
+    <p class="mb-8 mt-3 max-w-[56ch] text-lead">{b.lead}</p>
+    {filtros.length > 1 && <Filter name="tipo" legend={b.filter} hideLegend target="archivo" options={filtros} />}
+    <ul id="archivo" class="mt-6 grid gap-4" role="list">
+      {past.map((event) => <EventoBiblioteca event={event} album={bySlug.get(event.slug)} />)}
+      {past.length === 0 && <li><EmptyState title={b.none} /></li>}
+    </ul>
+  </section>
+  <Cierre tono="naranja" figura="arco2" title={b.closingTitle} text={b.closingText} href="/contacto/#colaborar" action={b.closingAction} />
+  {shown.length > 0 && <Visor albums={shown.map((album) => paraVisor(album))} />}
 </BaseLayout>

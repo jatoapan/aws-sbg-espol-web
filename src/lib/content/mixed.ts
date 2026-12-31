@@ -22,7 +22,8 @@ export function createMixedSource(sanity: ContentSource, mock: ContentSource): C
         return mock.getSiteSettings(lang);
       }
     },
-    // Próximos y pasados se deciden por separado: un ejemplo nunca se mezcla con lo real en una lista.
+    // Próximos y pasados se deciden por separado. Entre los pasados reales entra solo el ejemplo con
+    // material (grabación, diapositivas), para ver cómo queda la biblioteca; va rotulado.
     listEvents: async (lang) => {
       const [real, examples] = await Promise.all([sanity.listEvents(lang), mock.listEvents(lang)]);
       const now = new Date();
@@ -30,7 +31,7 @@ export function createMixedSource(sanity: ContentSource, mock: ContentSource): C
       return [
         ...real,
         ...(real.some(isNext) ? [] : examples.filter(isNext)),
-        ...(real.some(isPast) ? [] : examples.filter(isPast)),
+        ...examples.filter((e) => isPast(e) && (!real.some(isPast) || e.resources.length > 0)),
       ];
     },
     getEvent: async (slug, lang) => (await sanity.getEvent(slug, lang)) ?? mock.getEvent(slug, lang),
@@ -40,6 +41,10 @@ export function createMixedSource(sanity: ContentSource, mock: ContentSource): C
     getNewsPost: async (slug, lang) => (await sanity.getNewsPost(slug, lang)) ?? mock.getNewsPost(slug, lang),
     listTeamMembers: (lang) => orMock(() => sanity.listTeamMembers(lang), () => mock.listTeamMembers(lang)),
     listSponsors: (lang) => orMock(() => sanity.listSponsors(lang), () => mock.listSponsors(lang)),
-    listProjects: (lang) => orMock(() => sanity.listProjects(lang), () => mock.listProjects(lang)),
+    // Los proyectos reales primero y después los de ejemplo, rotulados.
+    listProjects: async (lang) => {
+      const [real, examples] = await Promise.all([sanity.listProjects(lang), mock.listProjects(lang)]);
+      return [...real, ...examples.filter(({ slug }) => !real.some((project) => project.slug === slug))];
+    },
   };
 }

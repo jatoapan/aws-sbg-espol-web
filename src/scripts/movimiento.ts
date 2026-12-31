@@ -1,5 +1,5 @@
 /**
- * Movimiento de las páginas: entrada de las secciones y conteo de las cifras. Sin JavaScript
+ * Movimiento de las páginas: entrada de las secciones. Sin JavaScript
  * o con movimiento reducido todo queda visible. Es el mismo código que usa la web de CIAP.
  */
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
@@ -57,29 +57,6 @@ function revealOnScroll() {
   });
 }
 
-function countUp() {
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      const final = target.textContent ?? '';
-      const [, before = '', digits = '', after = ''] = /^(\D*)([\d.]+)(.*)$/.exec(final) ?? [];
-      const decimals = digits.split('.')[1]?.length ?? 0;
-      if (!digits) continue;
-      const start = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, Math.max(0, now - start) / 1100);
-        const value = Number(digits) * (1 - (1 - t) ** 4);
-        target.textContent = t < 1 ? `${before}${value.toFixed(decimals)}${after}` : final;
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-  });
-  document.querySelectorAll('[data-count]').forEach((element) => observer.observe(element));
-}
-
 if (!reduced.matches) {
   revealOnScroll();
-  countUp();
 }

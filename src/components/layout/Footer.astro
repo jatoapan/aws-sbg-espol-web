@@ -8,7 +8,7 @@ import { currentState, getNav } from '@/lib/navegacion';
 import { redes } from '@/lib/redes';
 
 const [settings, { footer }] = await Promise.all([getSiteSettings(), getNav()]);
-const pathname = Astro.locals.navPath ?? Astro.url.pathname;
+const pathname = Astro.url.pathname;
 const hrefs = footer.flatMap((group) => group.links.map((link) => link.href));
 const linkClass = 'transition-control inline-flex min-h-9 items-center underline-offset-4 hover:text-text-strong hover:underline aria-[current]:text-text-strong aria-[current]:underline';
 const t = ui.footer;

@@ -61,6 +61,15 @@ export interface Venue {
 
 export type EventKind = 'taller' | 'charla' | 'hackathon' | 'meetup' | 'externo' | 'otro';
 
+/** Material de un evento que ya pasó. */
+export type ResourceKind = 'grabacion' | 'diapositivas' | 'codigo' | 'guia';
+export interface EventResource {
+  kind: ResourceKind;
+  url: string;
+  /** Texto propio del enlace, si el del tipo no alcanza. */
+  label?: string;
+}
+
 /** Resumen de un evento para listados y tarjetas. */
 export interface EventSummary {
   _id: string;
@@ -90,6 +99,8 @@ export interface EventSummary {
   showOnHome: boolean;
   attendees?: number;
   tags: string[];
+  /** Grabación, diapositivas, código o guía. */
+  resources: EventResource[];
   /** Contenido de ejemplo: la web lo rotula. Nunca viene de Sanity. */
   sample?: true;
 }
