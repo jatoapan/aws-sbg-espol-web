@@ -434,7 +434,7 @@ una licencia. Si el programa no lo permite, se cambian los dibujos de `src/lib/m
 **Consecuencias.** Un tema o tipo de evento nuevo necesita también una silueta en `temas.ts`.
 
 ## D-29 · El galápago: lo propio de ESPOL dentro de la marca
-_Fecha: 2026-12-31 · Estado: pendiente de aprobación visual. Amplía D-28_
+_Fecha: 2026-12-31 · Estado: vigente; D-30 cambia la forma. Amplía D-28_
 
 **Contexto.** D-28 gustó, pero se apegaba tanto a la marca AWS Builder que podía ser de cualquier grupo.
 Se pidió más identidad de ESPOL y tomar ideas de contenido de la web del grupo de la UG.
@@ -455,3 +455,24 @@ grupo no exista, así que hay que abrir cada enlace.
 
 **Fuentes.** Emblema de 1974: https://flagspot.net/flags/ec_espol.html y El Telégrafo, «Las tortugas
 desplazaron al burro en el logotipo de la Espol».
+
+## D-30 · Interior claro y piezas más finas
+_Fecha: 2026-12-31 · Estado: pendiente de aprobación visual. Ajusta D-28 y D-29_
+
+**Contexto.** La web se sentía tosca junto a la del grupo de la UG: todo en negro, bloques enormes a todo
+color y titulares gigantes en cada sección. Se pidió un punto medio, sin copiarla.
+
+**Decisión.**
+- **Negro solo donde pesa:** cabecera, portada, galápago, visor y pie. El resto va en claro (`.claro` y
+  `.oscuro` en `global.css`; los tokens cambian solos y los componentes no saben en cuál están).
+- **Color en dos dosis:** vivo en fichas, rótulos, la franja abierta y el cierre; aguado (`--tinte`) en encabezados,
+  dibujos y estados al pasar el cursor.
+- **Trama del caparazón:** hexágonos en línea fina como fondo. Es nuestra versión de la cuadrícula.
+- **Letra más contenida,** tarjetas blancas con filete y filas de agenda más bajas: cabe más por pantalla.
+- **Beneficios de AWS para estudiantes** (`sections/Beneficios.astro`), en Inicio y Únete. Fuente:
+  https://builder.aws.com/learn/students y https://builder.aws.com/student-rewards. Corrige D-29, donde
+  decíamos no haberlos podido comprobar.
+- **No se toma de la UG:** barra lateral, líneas de código sobre los títulos, reglas, rayas diagonales ni mapa.
+
+**Consecuencias.** Una pieza oscura dentro de una página lleva la clase `oscuro`. Los beneficios son de AWS y
+cambian: hay que revisarlos cada semestre junto con su fecha en `es.ts`.

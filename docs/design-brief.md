@@ -1,17 +1,17 @@
 # Identidad visual · AWS Student Builder Group at ESPOL
 
 Los tokens viven en `src/styles/tokens.css`. Se ve en vivo en `/guia-de-estilo/` (página interna,
-`noindex`). El porqué está en D-28 y D-29 (`docs/decisiones.md`).
+`noindex`). El porqué está en D-28 a D-30 (`docs/decisiones.md`).
 
 ## 1. La idea
 
-La marca **AWS Builder** a tamaño cartel: figuras negras sobre campos de color, fondo negro y titulares
-monoespaciados. Hay dos familias de figuras, en `src/lib/marca/`:
+La marca **AWS Builder** con aire: figuras negras sobre fichas de color, páginas claras y titulares
+monoespaciados. El negro queda para la cabecera, la portada, el galápago y el pie (D-30). Hay dos familias de figuras, en `src/lib/marca/`:
 
 - **Fichas** (`Glifo`): doce formas geométricas. Van en muros, escaleras, el cierre de cada página y el pie.
 - **Siluetas** (`Silueta`): objetos que dicen de qué trata algo, como un micrófono para una charla.
 
-Cada página abre con su propio color y su silueta. No se usan puntos, tableros de cuadros ni el menú en
+Cada página abre con su color aguado, la trama del caparazón y su silueta en una escalera de fichas. No se usan puntos, tableros de cuadros ni el menú en
 cápsula: son de la web de CIAP o de versiones anteriores.
 
 El toque propio es el **galápago** de ESPOL (D-29): su caparazón suma una ficha por cada evento. Lo acompañan
@@ -29,8 +29,9 @@ cuatro fichas más del grupo: caparazón, olas, bosque y cerro.
 
 - El vivo es relleno con texto negro, nunca blanco. También sirve como texto sobre negro.
 - El hondo solo es relleno.
+- El aguado (`--tinte`) es fondo de encabezados y dibujos, con texto oscuro.
 - El color dice el tema o el tipo de evento, y el nombre siempre está escrito al lado.
-- Los enlaces de texto van en verde.
+- Los enlaces de texto van en verde sobre negro y en azul hondo sobre claro.
 
 ## 3. Tipografía y forma
 
@@ -38,7 +39,7 @@ cuatro fichas más del grupo: caparazón, olas, bosque y cerro.
 - Schibsted Grotesk en los textos.
 - Sin mayúsculas sostenidas ni etiquetas de adorno sobre los títulos.
 - Todo es recto: sin esquinas redondeadas ni degradados.
-- Botón principal blanco con texto negro; sobre una pieza de color, negro.
+- Botón principal: blanco sobre negro y negro sobre claro o sobre color.
 
 ## 4. Movimiento
 
