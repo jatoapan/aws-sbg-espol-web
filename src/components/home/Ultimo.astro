@@ -34,7 +34,7 @@ const t = ui.home;
             <li data-tono={kind.tono} class="event card relative p-5">
               <p class="font-mono text-sm">{kind.label}, <time datetime={event.startsAt}>{day} {month} {year}</time>{event.sample && ` (${ui.sample.toLowerCase()})`}</p>
               <h3 class="type-h3 mt-2"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
-              <p class="mt-1.5 line-clamp-2 first-letter:uppercase">{sinEnlaces(event.summary)}</p>
+              <p class="mt-1.5 line-clamp-3 first-letter:uppercase">{sinEnlaces(event.summary)}</p>
             </li>
           );
         })}

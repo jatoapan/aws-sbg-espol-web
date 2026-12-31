@@ -10,11 +10,18 @@ export const areas = [
 
 export const eventCategories = [
   { value: 'taller', title: 'Taller' },
-  { value: 'charla', title: 'Charla' },
-  { value: 'hackathon', title: 'Hackathon' },
-  { value: 'meetup', title: 'Meetup' },
-  { value: 'externo', title: 'Evento externo' },
-  { value: 'otro', title: 'Otra actividad' },
+  { value: 'curso', title: 'Curso o bootcamp' },
+  { value: 'charla', title: 'Charla o panel' },
+  { value: 'competencia', title: 'Hackathon o concurso' },
+  { value: 'jornada', title: 'Conferencia o jornada' },
+  { value: 'feria', title: 'Feria o exposición' },
+  { value: 'visita', title: 'Visita técnica' },
+  { value: 'presentacion', title: 'Presentación de proyectos' },
+  { value: 'induccion', title: 'Inducción' },
+  { value: 'reconocimiento', title: 'Reconocimiento' },
+  { value: 'integracion', title: 'Integración' },
+  { value: 'social', title: 'Labor social' },
+  { value: 'otra', title: 'Otra actividad' },
 ];
 
 export const audiences = [

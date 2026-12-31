@@ -13,7 +13,7 @@ export const event = defineType({
     defineField({
       name: 'category',
       title: 'Categoría',
-      description: 'Si lo organizó otra comunidad y ustedes participaron, elige «Evento externo».',
+      description: 'Si reúne charlas, talleres y concursos a la vez, elige «Conferencia o jornada».',
       type: 'string',
       options: { list: eventCategories },
       validation: (rule) => rule.required(),
@@ -38,7 +38,7 @@ export const event = defineType({
     defineField({
       name: 'summary',
       title: 'Descripción',
-      description: 'Dos o tres frases: de qué trata y quién la da. Al terminar, puedes pegar aquí el enlace a la grabación o las diapositivas.',
+      description: 'Dos o tres frases: de qué trata y quién la da. Si lo organizó otra comunidad, dilo aquí. Al terminar, puedes pegar aquí el enlace a la grabación o las diapositivas.',
       type: 'text',
       rows: 5,
       validation: (rule) => rule.required().max(600),

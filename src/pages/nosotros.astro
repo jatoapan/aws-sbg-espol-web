@@ -83,12 +83,12 @@ const placas = fichas('historia', historia.length);
 <style>
   /* Las placas se apilan sin hueco: una columna del caparazón que crece hacia abajo. */
   .log {
-    --placa: 4.5rem;
+    --placa: min(4.5rem, 22cqw);
   }
   .entry {
     display: grid;
     min-height: var(--placa);
-    grid-template-columns: var(--placa) 1fr;
+    grid-template-columns: var(--placa) minmax(0, 1fr);
     column-gap: 1.25rem;
     border-bottom: 1px solid var(--color-border);
     padding-block: 0 1.25rem;

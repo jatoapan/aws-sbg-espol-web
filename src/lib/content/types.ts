@@ -19,8 +19,20 @@ export interface ImageRef {
   height?: number;
 }
 
-/** `externo`: lo organizó otra comunidad y participamos. */
-export type EventKind = 'taller' | 'charla' | 'hackathon' | 'meetup' | 'externo' | 'otro';
+export type EventKind =
+  | 'taller'
+  | 'curso'
+  | 'charla'
+  | 'competencia'
+  | 'jornada'
+  | 'feria'
+  | 'visita'
+  | 'presentacion'
+  | 'induccion'
+  | 'reconocimiento'
+  | 'integracion'
+  | 'social'
+  | 'otra';
 export type Audience = 'publico' | 'espol' | 'comunidad';
 
 export interface Event {

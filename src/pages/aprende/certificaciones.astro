@@ -64,10 +64,11 @@ const grupos = [
 <style>
   .exam {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   @media (min-width: 40rem) {
     .exam {
-      grid-template-columns: 10rem 1fr;
+      grid-template-columns: 10rem minmax(0, 1fr);
     }
   }
   @media (min-width: 64rem) {

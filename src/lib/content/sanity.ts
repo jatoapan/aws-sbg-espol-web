@@ -44,7 +44,7 @@ const IMAGE = `{ "url": asset->url, alt, "width": asset->metadata.dimensions.wid
 /** Todas las consultas, exportadas para poder validarlas en tests sin una cuenta de Sanity. */
 export const QUERIES = {
   events: `*[_type == "event"] | order(_createdAt asc) {
-    _id, title, "kind": coalesce(category, "otro"), "audience": coalesce(audience, "publico"), startsAt, endsAt,
+    _id, title, "kind": coalesce(category, "otra"), "audience": coalesce(audience, "publico"), startsAt, endsAt,
     "place": coalesce(place, ""), "summary": coalesce(summary, ""), "coverImage": image${IMAGE}, registrationUrl,
     "gallery": coalesce(photos[]${IMAGE}, [])
   }`,

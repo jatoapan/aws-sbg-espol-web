@@ -19,7 +19,7 @@ Lo que dice «(opcional)» se puede dejar vacío. Si falta algo obligatorio, el 
 | Decir quién da la charla | La **Descripción** del evento: «Con Ana Pérez, AWS Community Builder.» |
 | Compartir la grabación o las diapositivas | La **Descripción** del evento: pega el enlace y la web lo hace pulsable |
 | Subir las fotos de un evento que ya pasó | **Eventos** → **Pasados**, abrirlo y arrastrarlas a «Galería de fotos» |
-| Contar un evento de otra comunidad al que fuimos | **Eventos** → +, con la categoría «Evento externo» |
+| Contar un evento de otra comunidad al que fuimos | **Eventos** → +, y di en la descripción quién lo organizó |
 | Mostrar un proyecto | **Proyectos** → + |
 | Cambiar el Core Team | Primero cada integrante en **Personas**; luego **Core Team** → +, con el periodo y los cargos |
 | Añadir el logo de un aliado | **Aliados** → + |

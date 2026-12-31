@@ -29,9 +29,10 @@ const escalera = fichas(`${figura}${tono}`, 12).filter((f) => f.tono !== tono).s
 
 <style>
   .head {
-    --c: 4.5rem;
+    --c: min(4.5rem, 22cqw);
     --trama: 0.4;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   .copy {
     padding-block: 1.75rem 2.5rem;

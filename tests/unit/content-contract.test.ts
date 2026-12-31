@@ -29,7 +29,7 @@ const dataset = [
   asset('image-a', 1600, 900),
   asset('image-b', 800, 800),
   {
-    _id: 'ev1', _type: 'event', _createdAt: '2026-01-01T00:00:00Z', title: 'Evento', category: 'externo', audience: 'espol', startsAt: '2026-05-01T22:00:00Z',
+    _id: 'ev1', _type: 'event', _createdAt: '2026-01-01T00:00:00Z', title: 'Evento', category: 'jornada', audience: 'espol', startsAt: '2026-05-01T22:00:00Z',
     endsAt: '2026-05-01T23:00:00Z', place: 'En línea', summary: 'Resumen', image: img('image-a'), photos: [{ _key: 'g1', ...img('image-b', 'Grupo') }],
   },
   { _id: 'ev2', _type: 'event', _createdAt: '2026-01-02T00:00:00Z', title: 'Evento', startsAt: '2026-06-01T22:00:00Z' },
@@ -60,10 +60,10 @@ describe('consultas GROQ', () => {
   test('eventos: completo y con valores por defecto', async () => {
     const expected = [
       {
-        _id: 'ev1', title: 'Evento', slug: 'evento', kind: 'externo', audience: 'espol', startsAt: '2026-05-01T22:00:00Z', endsAt: '2026-05-01T23:00:00Z',
+        _id: 'ev1', title: 'Evento', slug: 'evento', kind: 'jornada', audience: 'espol', startsAt: '2026-05-01T22:00:00Z', endsAt: '2026-05-01T23:00:00Z',
         place: 'En línea', summary: 'Resumen', coverImage: { ...imageA, alt: 'Afiche de Evento' }, gallery: [{ ...imageB, alt: 'Grupo' }],
       },
-      { _id: 'ev2', title: 'Evento', slug: 'evento-2', kind: 'otro', audience: 'publico', startsAt: '2026-06-01T22:00:00Z', place: '', summary: '', gallery: [] },
+      { _id: 'ev2', title: 'Evento', slug: 'evento-2', kind: 'otra', audience: 'publico', startsAt: '2026-06-01T22:00:00Z', place: '', summary: '', gallery: [] },
     ] satisfies Event[];
     assert.deepEqual(adaptEvents(await run<Raw<typeof adaptEvents>>(QUERIES.events)), expected);
   });

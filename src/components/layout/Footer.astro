@@ -18,20 +18,20 @@ const t = ui.footer;
   <div class="friso grid grid-cols-6 overflow-hidden md:grid-cols-12" aria-hidden="true">
     {fichas('sbg-espol', 12).map(({ glifo, tono }, i) => <Glifo name={glifo} tono={tono} class={i > 5 ? 'max-md:hidden' : undefined} />)}
   </div>
-  <div class="grid lg:grid-cols-[1.5fr_2fr]">
+  <div class="grid grid-cols-1 lg:grid-cols-[1.5fr_2fr]">
     <div class="flex flex-col justify-between gap-10 px-gutter py-12 lg:border-r lg:border-border">
       <p class="type-h2 max-w-[16ch] text-text-strong">{site.name}</p>
       <div>
         <p class="max-w-[40ch]">{pie.phrase}</p>
-        <ul class="-ml-3 mt-4 flex gap-1" role="list">
+        <ul class="-ml-3 mt-4 flex flex-wrap gap-1" role="list">
           {redes(contact).map(({ name, label, href }) => (
             <li><a href={href} aria-label={`${site.shortName} en ${label}${ui.newTab}`} target="_blank" rel="noopener noreferrer" class="transition-control grid size-target place-items-center hover:text-text-strong"><SocialIcon name={name} /></a></li>
           ))}
         </ul>
       </div>
     </div>
-    <div class="grid gap-x-8 gap-y-10 px-gutter py-12 max-lg:border-t max-lg:border-border sm:grid-cols-4">
-      <nav id="navegacion-pie" aria-label="Pie de página" class="grid grid-cols-2 gap-8 sm:col-span-3 sm:grid-cols-3">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 px-gutter py-12 max-lg:border-t max-lg:border-border sm:grid-cols-4">
+      <nav id="navegacion-pie" aria-label="Pie de página" class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-8 sm:col-span-3 sm:grid-cols-3">
         {footer.map((group) => (
           <div>
             <h2 class="font-mono">{group.label}</h2>

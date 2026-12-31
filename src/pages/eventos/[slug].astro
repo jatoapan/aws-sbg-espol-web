@@ -28,8 +28,10 @@ const { past: biblioteca } = await getTexts();
 const upcoming = eventEnd(event) > new Date();
 const when = datosEvento(event);
 const kind = tipoDeEvento[event.kind];
-const photos = event.gallery;
-const cover = event.coverImage ?? photos[0];
+const cover = event.coverImage ?? event.gallery[0];
+/** Si la única foto ya es la portada, no se repite debajo. */
+const archivo = (url?: string) => url?.split('?')[0];
+const photos = event.gallery.length === 1 && archivo(event.gallery[0]!.url) === archivo(cover?.url) ? [] : event.gallery;
 const others = (await (upcoming ? getUpcomingEvents() : getPastEvents())).filter((item) => item.slug !== event.slug).slice(0, 3);
 const facts: { icon: NombreIcono; label: string; value: string }[] = [
   { icon: 'calendar', label: t.date, value: when.date },
@@ -63,7 +65,7 @@ const jsonLd = event.sample ? undefined : {
         <h1 class="type-h1 mt-4">{event.title}</h1>
         <p class="mt-5 max-w-[58ch] whitespace-pre-line text-lead">{conEnlaces(event.summary).map(({ text, href }) => (href ? <a href={href} target="_blank" rel="noopener noreferrer" class="text-text-strong underline underline-offset-4">{text}<span class="sr-only">{ui.newTab}</span></a> : text))}</p>
         <div class="mt-7 flex flex-wrap gap-3">
-          {event.registrationUrl && <div data-when="upcoming" hidden={!upcoming}><Button href={event.registrationUrl} arrow>{event.kind === 'externo' ? t.seeOutside : t.register}</Button></div>}
+          {event.registrationUrl && <div data-when="upcoming" hidden={!upcoming}><Button href={event.registrationUrl} arrow>{t.register}</Button></div>}
           {event.registrationUrl && <div data-when="past" hidden={upcoming}><Button href={event.registrationUrl} variant="secondary" arrow>{event.registrationUrl.includes('meetup.com') ? t.meetup : t.seeOutside}</Button></div>}
           {photos.length > 0 && <Button href="#fotos" variant="secondary"><Icono name="camera" />{t.seePhotos(photos.length)}</Button>}
         </div>

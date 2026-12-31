@@ -20,6 +20,10 @@
 /* --- Base ------------------------------------------------------------------ */
 
 @layer base {
+  /* Con la letra agrandada, una columna no crece más que la pantalla. */
+  :where(.grid > *) {
+    min-width: 0;
+  }
   html {
     color-scheme: dark;
     scrollbar-gutter: stable;

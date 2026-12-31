@@ -554,3 +554,16 @@ otro orden. Se pidió que fuera una copia del de CIAP, aunque hubiera que quitar
 descripciones largas, que también siguen en Meetup. Se corrigieron horas y lugares con los de Meetup: Open Source 101
 empezó a las 9:00, no a las 10:30. Dos eventos cambian de dirección. Las ramas anteriores a esta no compilan con los
 datos nuevos.
+
+## D-35 · Categorías de CIAP y revisión de la interfaz
+_Fecha: 2026-12-31 · Estado: vigente. Ajusta D-34_
+
+**Contexto.** Se pidió usar en los eventos las mismas categorías que CIAP y revisar la web con todas las guías de diseño,
+accesibilidad y movimiento disponibles.
+
+**Decisión.**
+- **Categorías:** las trece de CIAP. Cada una tiene color y figura en `src/lib/temas.ts`. «Evento externo» desaparece: AWS
+  Community Day pasa a «Conferencia o jornada», y la descripción dice quién lo organizó.
+- **Áreas:** se quedan las nuestras, que son temas de nube y ordenan «Aprende». **«Dirigido a»** se queda.
+- **Correcciones:** los afiches de la biblioteca se ven enteros; una foto que ya es portada no se repite debajo; el menú
+  del móvil cabe sin deslizar; la letra agrandada ya no ensancha la página.

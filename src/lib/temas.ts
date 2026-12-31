@@ -34,14 +34,21 @@ const porSlug = new Map(temas.map((tema) => [tema.slug, tema]));
 /** Un tema desconocido (borrado del código) cuenta como «nube» en vez de romper el build. */
 export const temaDe = (slug: TemaSlug | undefined): Tema => (slug && porSlug.get(slug)) || temas[0]!;
 
-/** Color y figura de cada tipo de evento. */
+/** Color y figura de cada categoría de evento. Son las mismas categorías que usa CIAP (D-35). */
 export const tipoDeEvento: Record<EventKind, { label: string; tono: Tono; figura: Silueta }> = {
   taller: { label: 'Taller', tono: 'verde', figura: 'portatil' },
-  charla: { label: 'Charla', tono: 'azul', figura: 'microfono' },
-  hackathon: { label: 'Hackathon', tono: 'violeta', figura: 'cohete' },
-  meetup: { label: 'Meetup', tono: 'rosa', figura: 'mensaje' },
-  externo: { label: 'Evento externo', tono: 'naranja', figura: 'boleto' },
-  otro: { label: 'Evento', tono: 'azul', figura: 'calendario' },
+  curso: { label: 'Curso o bootcamp', tono: 'verde', figura: 'birrete' },
+  charla: { label: 'Charla o panel', tono: 'azul', figura: 'microfono' },
+  competencia: { label: 'Hackathon o concurso', tono: 'violeta', figura: 'cohete' },
+  jornada: { label: 'Conferencia o jornada', tono: 'naranja', figura: 'boleto' },
+  feria: { label: 'Feria o exposición', tono: 'naranja', figura: 'globo' },
+  visita: { label: 'Visita técnica', tono: 'azul', figura: 'pin' },
+  presentacion: { label: 'Presentación de proyectos', tono: 'violeta', figura: 'foco' },
+  induccion: { label: 'Inducción', tono: 'rosa', figura: 'mochila' },
+  reconocimiento: { label: 'Reconocimiento', tono: 'naranja', figura: 'trofeo' },
+  integracion: { label: 'Integración', tono: 'rosa', figura: 'mensaje' },
+  social: { label: 'Labor social', tono: 'rosa', figura: 'corazon' },
+  otra: { label: 'Otra actividad', tono: 'azul', figura: 'calendario' },
 };
 
 /** Solo los tipos que tienen algo que mostrar, en su orden habitual. */
