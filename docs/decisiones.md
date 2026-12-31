@@ -525,9 +525,10 @@ Los textos decían «el grupo» o «grupo estudiantil». Además, Noticias tení
 **Decisión.**
 - En los textos se dice «comunidad». «Group» queda solo en el nombre oficial. Se mantiene «Core Team».
 - Nosotros, el pie y las preguntas frecuentes aclaran que es un programa externo y no un club de ESPOL.
-- En Contacto, los aliados son «organizaciones cercanas»: no se afirma que ESPOL respalde a la comunidad.
+- CIAP figura como alianza. ESPOL se desactivó en Sanity: no hay un respaldo formal que mostrar.
 - Se quitan las páginas de Noticias. `/noticias/` redirige a la biblioteca.
 
-**Consecuencias.** La noticia que queda en Sanity (AWS Community Day 2026) sigue dando la foto de la portada y la
-galería, y un hito en Nosotros. Al pasarla a evento externo se puede borrar `getNews` y el tipo `news` del Studio.
-El botón principal de la portada se edita en Sanity y aún dice «Únete al grupo».
+**Consecuencias.** AWS Community Day pasó a evento externo (5 de septiembre de 2026, fecha de
+https://www.awsugecuador.com/aws-community-day/). La noticia original sigue guardada en Sanity, pero la web no la
+lee. También se cargaron en Sanity los ponentes de los seis eventos, con su permiso, y se corrigió la fecha de
+Kirologo (16 de diciembre).
