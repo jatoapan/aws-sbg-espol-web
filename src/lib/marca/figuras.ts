@@ -2,20 +2,26 @@
  * Figuras de la marca AWS Builder (D-28), tomadas de la herramienta de diseño del programa:
  * - glifos: las 12 formas abstractas de las fichas, en cuatro familias.
  * - siluetas: dibujos reconocibles (nube, candado, micrófono) sobre un lienzo de 400 × 400.
+ * Las del grupo (D-29) están aparte, en `propios.json`: galápago, caparazón, olas, bosque y cerro.
  * Siempre en negro sobre un color, nunca al revés ni deformadas.
  */
 import glifos from './glifos.json';
+import propios from './propios.json';
 import siluetas from './siluetas.json';
 import type { Tono } from '../temas';
 
-export type Glifo = keyof typeof glifos;
-export type Silueta = keyof typeof siluetas;
+export type Propio = keyof typeof propios.glifos;
+export type Glifo = keyof typeof glifos | Propio;
+export type Silueta = keyof typeof siluetas | keyof typeof propios.siluetas;
+/** `hueco` se dibuja encima, del color de la ficha. */
+interface Forma { x: number; y: number; d: string; hueco?: string }
 interface Trazo { d: string; tone?: string; stroke?: number; alpha?: number }
 
-export const GLIFOS = Object.keys(glifos) as Glifo[];
-export const SILUETAS = Object.keys(siluetas) as Silueta[];
-export const glifo = (name: Glifo) => glifos[name];
-export const silueta = (name: Silueta): Trazo[] => siluetas[name];
+export const GLIFOS = [...Object.keys(glifos), ...Object.keys(propios.glifos)] as Glifo[];
+export const SILUETAS = [...Object.keys(siluetas), ...Object.keys(propios.siluetas)] as Silueta[];
+const TODOS: Record<string, Forma> = { ...glifos, ...Object.fromEntries(Object.entries(propios.glifos).map(([name, [d, hueco]]) => [name, { x: 0, y: 0, d: d!, ...(hueco && { hueco }) }])) };
+export const glifo = (name: Glifo): Forma => TODOS[name]!;
+export const silueta = (name: Silueta): Trazo[] => ({ ...siluetas, ...propios.siluetas })[name];
 
 const TONOS: Tono[] = ['naranja', 'verde', 'azul', 'violeta', 'rosa'];
 

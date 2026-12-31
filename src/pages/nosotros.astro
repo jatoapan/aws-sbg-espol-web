@@ -1,5 +1,6 @@
 ---
 import MetricStrip from '@/components/home/MetricStrip.astro';
+import Comunidad from '@/components/sections/Comunidad.astro';
 import EnlaceFoto from '@/components/sections/EnlaceFoto.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
 import Visor from '@/components/sections/Visor.astro';
@@ -39,7 +40,7 @@ const purposes = [
 const photo = albums[0]?.photos[0];
 ---
 <BaseLayout title={t.page} description={about.body}>
-  <PageHeader figura="globo" tono="violeta" title={about.title} description={about.body} />
+  <PageHeader figura="galapago" tono="violeta" title={about.title} description={about.body} />
   <Container class="py-10"><MetricStrip /></Container>
 
   <Container class="grid gap-y-section py-section">
@@ -71,6 +72,8 @@ const photo = albums[0]?.photos[0];
         ))}
       </div>
     </section>
+
+    <Comunidad />
 
     <section aria-labelledby="equipo" data-reveal="rise" data-tono="naranja" class:list={['a-color relative grid overflow-hidden', photo && 'lg:grid-cols-[1fr_1.5fr]']}>
       <div class="p-6 sm:p-10 lg:py-16">

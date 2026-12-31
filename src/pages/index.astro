@@ -3,18 +3,20 @@ import Aliados from '@/components/home/Aliados.astro';
 import EventsPreview from '@/components/home/EventsPreview.astro';
 import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
 import Frase from '@/components/home/Frase.astro';
+import Galapago from '@/components/home/Galapago.astro';
 import Hero from '@/components/home/Hero.astro';
 import Temas from '@/components/home/Temas.astro';
 import Vida from '@/components/home/Vida.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getAlbums, getPastEvents, getProjects, getSiteSettings, getSponsors, getUpcomingEvents } from '@/lib/content';
 
-const [settings, upcoming, past, projects, albums, sponsors] = await Promise.all([getSiteSettings(), getUpcomingEvents(), getPastEvents(3), getProjects(), getAlbums(), getSponsors()]);
+const [settings, upcoming, past, projects, albums, sponsors] = await Promise.all([getSiteSettings(), getUpcomingEvents(), getPastEvents(), getProjects(), getAlbums(), getSponsors()]);
 ---
 <BaseLayout>
   <Hero event={upcoming[0] ?? past[0]} photo={albums.find(({ onHome }) => onHome)?.photos[0]} />
+  <Galapago events={past} />
   <Frase />
-  <EventsPreview upcoming={upcoming} past={past} followUrl={settings.social.meetup} />
+  <EventsPreview upcoming={upcoming} past={past.slice(0, 3)} followUrl={settings.social.meetup} />
   <Temas />
   <FeaturedProjects projects={projects.slice(0, 3)} />
   <Vida albums={albums} />

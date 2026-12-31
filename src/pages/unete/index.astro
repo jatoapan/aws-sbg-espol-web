@@ -9,6 +9,7 @@ import Container from '@/components/ui/Container.astro';
 import Foto from '@/components/ui/Foto.astro';
 import Icono from '@/components/ui/Icono.astro';
 import Silueta from '@/components/ui/Silueta.astro';
+import Ruta from '@/components/sections/Ruta.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getAlbums, getSiteSettings } from '@/lib/content';
@@ -53,6 +54,8 @@ const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedi
       </ul>
     </section>
   )}
+
+  <Ruta entrada={social.whatsapp ?? social.meetup} />
 
   <Container class="grid gap-y-section pt-section">
     {pillars.length > 0 && (

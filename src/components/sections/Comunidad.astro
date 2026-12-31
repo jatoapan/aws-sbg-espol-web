@@ -1,0 +1,26 @@
+---
+/** Los demás grupos AWS del país, agrupados por ciudad. */
+import { comunidad } from '@/lib/comunidad';
+import { ui } from '@/lib/i18n/es';
+---
+<section aria-labelledby="comunidad">
+  <h2 id="comunidad" class="type-h2">{ui.about.network}</h2>
+  <p class="mt-3 max-w-[56ch] text-lead">{ui.about.networkText}</p>
+  <div class="mt-9 border-b border-border-control">
+    {comunidad.map(({ ciudad, tono, grupos }) => (
+      <div data-tono={tono} class="grid border-t border-border-control lg:grid-cols-[20rem_1fr]">
+        <h3 class="city type-h3 flex items-start justify-between gap-4 p-5">{ciudad}<span class="font-mono" aria-hidden="true">{grupos.length}</span></h3>
+        <ul class="flex flex-wrap gap-x-7 gap-y-1 py-4 lg:px-8" role="list">
+          {grupos.map(({ name, id }) => <li><a href={`https://www.meetup.com/${id}/`} target="_blank" rel="noopener noreferrer" class="group-link inline-flex min-h-target items-center text-lead text-text-strong underline-offset-4 hover:underline">{name}<span class="sr-only">{ui.newTab}</span></a></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .city {
+    background: var(--tono);
+    color: #000;
+  }
+</style>

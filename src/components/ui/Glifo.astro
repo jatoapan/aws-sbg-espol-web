@@ -5,9 +5,9 @@ import type { Tono } from '@/lib/temas';
 
 interface Props { name: Glifo; tono?: Tono; class?: string; style?: string }
 const { name, tono, class: className, style } = Astro.props;
-const { x, y, d } = glifo(name);
+const { x, y, d, hueco } = glifo(name);
 ---
-<span data-tono={tono} data-ficha aria-hidden="true" class:list={['ficha block aspect-square overflow-hidden', className]} style={style}><svg viewBox={`${x} ${y} 150 150`} class="block size-full"><path d={d}></path></svg></span>
+<span data-tono={tono} data-ficha aria-hidden="true" class:list={['ficha block aspect-square overflow-hidden', className]} style={style}><svg viewBox={`${x} ${y} 150 150`} class="block size-full"><path d={d}></path>{hueco && <path d={hueco} style="fill: var(--tono)"></path>}</svg></span>
 
 <style>
   .ficha {

@@ -1,0 +1,52 @@
+---
+/** Cuatro pasos para empezar desde cero, en escalera. */
+import Icono from '@/components/ui/Icono.astro';
+import Silueta from '@/components/ui/Silueta.astro';
+import { ui } from '@/lib/i18n/es';
+
+interface Props {
+  /** Canal de entrada al grupo. */
+  entrada?: string;
+}
+const { entrada = '#canales' } = Astro.props;
+const t = ui.join;
+const s = t.routeSteps;
+const pasos = [
+  { ...s.group, href: entrada, figura: 'mensaje', tono: 'verde' },
+  { ...s.course, href: 'https://skillbuilder.aws/', figura: 'libro', tono: 'azul' },
+  { ...s.workshop, href: '/eventos/', figura: 'portatil', tono: 'naranja' },
+  { ...s.teach, href: '/contacto/#colaborar', figura: 'galapago', tono: 'rosa' },
+] as const;
+---
+<section aria-labelledby="ruta" class="pt-section">
+  <div class="px-gutter">
+    <h2 id="ruta" class="type-display max-w-[16ch]">{t.route}</h2>
+    <p class="mt-4 text-lead">{t.routeText}</p>
+  </div>
+  <ol class="route mt-10 grid sm:grid-cols-2 lg:grid-cols-4" role="list">
+    {pasos.map(({ title, text, action, href, figura, tono }, i) => {
+      const fuera = href.startsWith('http');
+      return (
+        <li data-tono={tono} style={`--i: ${i}`} class="step a-color card relative flex flex-col p-6">
+          <Silueta name={figura} class="-ml-2 w-32" />
+          <h3 class="type-h3 mt-8">{title}</h3>
+          <p class="mt-3 max-w-[34ch] font-medium">{text}</p>
+          <p class="mt-auto pt-8 font-mono"><a href={href} {...(fuera && { target: '_blank', rel: 'noopener noreferrer' })} class="card-link inline-flex items-center gap-2">{action}{fuera && <span class="sr-only">{ui.newTab}</span>}<Icono name={fuera ? 'arrowUpRight' : 'arrowRight'} size={20} /></a></p>
+        </li>
+      );
+    })}
+  </ol>
+</section>
+
+<style>
+  @media (min-width: 64rem) {
+    .route {
+      align-items: end;
+      margin-top: -4rem;
+    }
+    /* Cada paso sube un escalón. */
+    .step {
+      min-height: calc(23rem + var(--i) * 3.5rem);
+    }
+  }
+</style>

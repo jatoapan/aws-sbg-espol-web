@@ -31,6 +31,10 @@ export const ui = {
   home: {
     next: 'Próximo evento',
     lastOne: 'Último evento',
+    shell: 'Nuestro galápago crece con cada evento',
+    shellText: 'El galápago es símbolo de ESPOL desde 1974. El del grupo suma una ficha a su caparazón por cada evento que hacemos.',
+    shellCount: (n: number) => (n === 1 ? 'ficha hasta hoy' : 'fichas hasta hoy'),
+    shellHint: 'Cada ficha lleva a su evento.',
     what: 'Qué hacemos',
     /** Las figuras van entre las palabras; los colores siguen los del tipo de evento. */
     phrase: [
@@ -69,6 +73,8 @@ export const ui = {
     missionText: 'Que cualquier estudiante de ESPOL aprenda a construir en la nube con la práctica y el apoyo de otros estudiantes.',
     vision: 'Visión',
     visionText: 'Ser la comunidad donde los politécnicos dan sus primeros pasos en la nube y vuelven para enseñar lo que aprendieron.',
+    network: 'La comunidad AWS en Ecuador',
+    networkText: 'Otros grupos de estudiantes y profesionales del país. Cada nombre lleva a su página en Meetup.',
     teamTitle: 'Las personas del grupo',
     teamText: 'Conoce a quienes organizan cada charla y cada taller.',
     teamAction: 'Ver el Core Team',
@@ -189,6 +195,14 @@ export const ui = {
       instagram: 'Fotos y novedades del grupo.',
       linkedin: 'Novedades y contactos profesionales.',
       github: 'Repositorios y material de los talleres.',
+    },
+    route: 'Tu primer semestre en la nube',
+    routeText: 'Una forma de empezar desde cero. Ve a tu ritmo.',
+    routeSteps: {
+      group: { title: 'Entra al grupo', text: 'Preséntate y cuenta qué estudias. Ahí avisamos cada fecha.', action: 'Ir a la comunidad' },
+      course: { title: 'Toma un curso gratis', text: 'Cloud Practitioner Essentials, en AWS Skill Builder, explica la nube desde lo básico.', action: 'Abrir Skill Builder' },
+      workshop: { title: 'Ven a un taller', text: 'Trae tu laptop y construye algo con otros politécnicos.', action: 'Ver la agenda' },
+      teach: { title: 'Enseña lo que hiciste', text: 'Da una charla corta o propón un proyecto. Te ayudamos a prepararla.', action: 'Escribirnos' },
     },
     benefits: 'Qué encuentras en el grupo',
     topics: 'Qué puedes aprender',
