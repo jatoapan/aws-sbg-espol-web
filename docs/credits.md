@@ -30,8 +30,16 @@ mantener las dos listas iguales.
 
 ## Gráficos propios
 
-Las figuras de las fichas (`src/components/ui/fichas.ts`), la cuadrícula y las anotaciones a
-mano son SVG y CSS hechos para este proyecto.
+El logo del grupo está redibujado en `src/components/layout/Logo.astro`. Los dibujos de los temas
+(`src/components/home/TemaArte.astro`) son propios. El campus en cuadros (`src/lib/tablero/campus.json`)
+sale de la escena de la web de CIAP.
+
+## Íconos y mapa
+
+| Recurso | Dónde | Autor | Licencia |
+|---|---|---|---|
+| Íconos y figuras del tablero | `src/components/ui/iconos.ts`, `src/lib/tablero/figuras.json` | Lucide (npm `lucide-static`) | ISC |
+| Mapa del campus | `src/assets/mapa-campus.svg` | Colaboradores de OpenStreetMap; dibujo de la web de CIAP con otros colores | ODbL: la atribución se muestra junto al mapa |
 
 ## Marcas
 

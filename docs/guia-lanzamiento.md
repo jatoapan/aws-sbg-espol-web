@@ -63,7 +63,7 @@ npm run dev
 
 Abre <http://localhost:3333>, inicia sesión con la cuenta del grupo.
 
-✅ Terminaste cuando ves el panel con: **Ajustes del sitio, Eventos, Noticias, Equipo, Aliados y sponsors**.
+✅ Terminaste cuando ves el panel con: **Ajustes del sitio, Eventos, Proyectos, Noticias, Equipo, Aliados y sponsors**.
 
 ### A3. Cargar el contenido (en este orden)
 

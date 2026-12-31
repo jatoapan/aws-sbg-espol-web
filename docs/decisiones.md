@@ -353,7 +353,7 @@ _Estado: el orden de la portada lo reemplaza D-26; siguen vigentes los criterios
 - **Pendiente de datos reales:** la descripción para buscadores y la URL pública (`SITE_URL`) se definen al conectar Sanity y el dominio.
 
 ## D-26 · Rediseño por la marca nueva de AWS Builder: el mosaico
-_Fecha: 2026-12-30 · Estado: vigente, pendiente de aprobación visual. Reemplaza D-15, D-17, D-19 a D-22_
+_Fecha: 2026-12-30 · Estado: no aprobada, reemplazada por D-27. Reemplazó D-15, D-17, D-19 a D-22_
 
 **Contexto.** AWS renovó la imagen de sus comunidades: fondo negro, cuadros rectos de color con
 figuras negras y titulares monoespaciados. Otros grupos ya la usan y la web no debe parecer la misma.
@@ -378,3 +378,32 @@ figuras negras y titulares monoespaciados. Otros grupos ya la usan y la web no d
 
 **Consecuencias.** Un tipo de evento nuevo necesita un color en `fichas.ts`. Los tokens van en
 `@theme static`: sin eso, el build descarta los colores que solo se usan en estilos en línea.
+
+## D-27 · Las secciones de CIAP con el logo nuevo
+_Fecha: 2026-12-30 · Estado: pendiente de aprobación visual. Reemplaza D-26_
+
+**Contexto.** CIAP administra ahora el grupo y el logo cambió: 5 × 5 cuadros de cinco colores sobre
+negro. Se pidió usar las mismas secciones e interfaces que la web de CIAP en todas las páginas.
+
+**Decisión.**
+- **Misma estructura que CIAP:** inicio, nosotros, Core Team, proyectos, próximos eventos, eventos
+  pasados, galería, únete y contacto. Los tokens también se llaman igual. No hay página de miembros.
+- **Identidad propia:** los puntos de CIAP aquí son cuadros. El mismo recurso dibuja el logo de la
+  portada, la figura de cada página, las fechas de los eventos y el campus del pie.
+- **Motor del tablero:** `src/scripts/tablero.ts`, sin librerías. Dibuja solo cuando algo cambia. Las
+  figuras se generan con `scripts/figuras.mjs` a partir de íconos de Lucide.
+- **Tipografía:** Schibsted Grotesk en todo, como la letra del logo.
+- **Seis temas** fijos en `src/lib/temas.ts`, cada uno con un color. El tipo de evento también da color.
+- **Proyectos:** tipo nuevo (`project`) en el Studio, los tipos, la consulta y los ejemplos.
+- **Galería automática:** un álbum por evento con fotos y otro por noticia con imagen.
+- **Menú según el contenido:** Proyectos, Galería y Noticias aparecen al publicar lo primero.
+- **Aliados** pasa a Contacto (`/aliados/` redirige). **Noticias** se conserva.
+- **Un evento sin hora de fin** se da por terminado a las dos horas.
+- **Enlaces de Meetup** sin `member_id`: identificaba a quien los copió.
+- **Ejemplos rotulados:** los eventos y proyectos de ejemplo llevan la etiqueta «Ejemplo».
+
+**Pendiente de confirmar por la directiva:** los seis temas, la misión y la visión (son un borrador), y un
+correo de contacto. Mientras no haya correo, los botones de escribir llevan a LinkedIn.
+
+**Consecuencias.** Un tema o tipo nuevo se agrega en `temas.ts` (y el tema, también en
+`studio/schemaTypes/project.ts`). El tipo Proyecto no se ve en el panel hasta volver a publicar el Studio.
