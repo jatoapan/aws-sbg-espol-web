@@ -26,7 +26,7 @@ lo dispara solo).
 - [ ] Un correo del grupo (no personal) para crear las cuentas. Así el traspaso anual es
       cambiar la contraseña, no migrar datos (D-02).
 - [ ] La web en local funciona: `npm install` y `npm run dev` (http://localhost:4321).
-- [ ] Decide quién será **administrador** (1 o 2 personas) y quién solo **editor**.
+- [ ] Decide quiénes van a publicar: en el plan gratuito de Sanity todos ellos serán administradores (A6).
 
 ---
 
@@ -114,9 +114,9 @@ o en `src/config/texts.ts`.
 
 ### A6. Invitar editores
 
-<https://www.sanity.io/manage> → tu proyecto → **Members** → **Invite**. Rol **Editor** para
-quienes publican; **Administrator** solo para 1 o 2 personas. ⚠️ Los nombres de los roles
-dependen del plan. Revisa los límites del plan gratuito en <https://www.sanity.io/pricing>.
+<https://www.sanity.io/manage> → tu proyecto → **Members** → **Invite**. El plan gratuito admite 20 personas y solo dos roles:
+**Administrator** (publica y también puede cambiar el proyecto) y **Viewer** (solo mira). Quien publique debe ser
+administrador: invita solo a quien haga falta.
 
 ---
 
@@ -215,6 +215,20 @@ export default {
 
 ✅ Terminaste cuando, al día siguiente, hay un despliegue nuevo de las 00:00 en el proyecto de Pages. Abrir la dirección del
 Worker da error: es normal, solo trabaja con el horario. Si cambias el deploy hook, cambia también este secreto.
+
+### C7. Cuotas gratuitas
+
+Revisadas el 2026-12-31 en las páginas de límites de [Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/)
+y [Sanity](https://www.sanity.io/pricing). Ninguna depende de cuánta gente visita la web, salvo el tráfico de fotos.
+
+| Cuota | Límite al mes | Uso esperado |
+|---|---|---|
+| Builds de Cloudflare | 500 | 30 del build diario, más uno por cada cambio publicado o subido a GitHub |
+| Consultas de Sanity | 250 000 | Menos de 10 por build |
+| Tráfico de Sanity (fotos) | 100 GB | Hasta 1 MB por visita nueva: unas 100 000 visitas |
+| Espacio de Sanity | 100 GB en total | 6 MB en diciembre de 2026 |
+
+En el plan gratuito, Sanity no cobra al pasarse: bloquea hasta el día 1 del mes siguiente y avisa antes por correo, al 80 %.
 
 ---
 
