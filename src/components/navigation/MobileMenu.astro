@@ -150,6 +150,7 @@ const linkClass =
         signal,
       });
       this.querySelector('[data-close]')?.addEventListener('click', close, { signal });
+      this.querySelector('dialog nav')?.addEventListener('click', ({ target }) => (target as Element).closest('a') && close(), { signal });
       // El clic en el fondo llega al propio <dialog>, no a sus hijos.
       dialog.addEventListener('click', (event) => event.target === dialog && close(), { signal });
       // Al girar o ensanchar la pantalla aparece el menú de escritorio.

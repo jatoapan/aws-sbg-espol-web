@@ -13,7 +13,7 @@ const { projects } = Astro.props as { projects: Project[] };
       <h2 id="proyectos" class="type-display">{ui.home.projects}</h2>
       <Button href="/proyectos/" variant="secondary" arrow>{ui.home.allProjects}</Button>
     </div>
-    <ul class="grid gap-5 px-gutter md:grid-cols-2 lg:grid-cols-3" role="list">
+    <ul class:list={['grid gap-5 px-gutter md:grid-cols-2', projects.length > 2 && 'lg:grid-cols-3']} role="list">
       {projects.map((project) => <li><ProjectCard project={project} /></li>)}
     </ul>
   </section>

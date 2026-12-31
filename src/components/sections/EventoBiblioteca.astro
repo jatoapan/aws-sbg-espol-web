@@ -18,10 +18,14 @@ const { event, album } = Astro.props;
 const when = datosEvento(event);
 const kind = tipoDeEvento[event.kind];
 const cover = event.coverImage ?? album?.photos[0];
-const recursos = material(event.resources);
+const recursos = [
+  ...material(event.resources),
+  ...(event.registrationUrl?.includes('meetup.com') ? [{ url: event.registrationUrl, label: ui.events.meetup, icon: 'users' as const }] : []),
+];
+const ponentes = event.speakers.map(({ name }) => name).join(', ');
 const enlace = 'relative z-1 inline-flex min-h-target items-center gap-2 border border-border-control bg-bg px-3 font-mono text-sm text-text-strong hover:border-text-strong hover:bg-surface-2';
 ---
-<li data-tipo={[event.kind, recursos.length && 'material'].filter(Boolean).join(' ')} data-tono={kind.tono} class="item tarjeta card relative [&[hidden]]:hidden">
+<li data-tipo={[event.kind, event.resources.length && 'material'].filter(Boolean).join(' ')} data-tono={kind.tono} class="item tarjeta card relative [&[hidden]]:hidden">
   <div class="cover" aria-hidden="true">
     {cover ? <Foto image={cover} alt="" sizes="(min-width: 640px) 288px, 100vw" class="size-full object-cover" /> : <Silueta name={kind.figura} class="mx-auto h-full p-3" />}
   </div>
@@ -29,6 +33,7 @@ const enlace = 'relative z-1 inline-flex min-h-target items-center gap-2 border 
     <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"><Badge tono={kind.tono}>{kind.label}</Badge>{event.sample && <Badge>{ui.sample}</Badge>}<time datetime={event.startsAt} class="font-mono">{when.day} {when.month} {when.year}</time><span class="text-text-muted">{when.place}</span></p>
     <h3 class="type-h3 mt-3"><a href={`/eventos/${event.slug}/`} class="card-link">{event.title}</a></h3>
     <p class="mt-1.5 max-w-[68ch] first-letter:uppercase">{event.summary}</p>
+    {ponentes && <p class="mt-1.5 font-medium text-text-strong">{ui.events.with} {ponentes}</p>}
     {(recursos.length > 0 || album) && (
       <ul class="mt-4 flex flex-wrap gap-2" role="list">
         {recursos.map(({ url, label, icon }) => <li><a href={url} target="_blank" rel="noopener noreferrer" class={enlace}><Icono name={icon} size={18} />{label}<span class="sr-only"> de {event.title}{ui.newTab}</span></a></li>)}

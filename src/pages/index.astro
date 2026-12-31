@@ -19,7 +19,7 @@ const past = hechos(todos);
 const album = albums.find(({ onHome }) => onHome);
 ---
 <BaseLayout>
-  <Hero event={upcoming[0] ?? past[0]} photo={album?.photos[0]} />
+  <Hero event={upcoming.find(({ sample }) => !sample) ?? past[0]} photo={album?.photos[0]} />
   <EventsPreview upcoming={upcoming} social={settings.social} />
   <Empieza />
   <Galapago events={past} />

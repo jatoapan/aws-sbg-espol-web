@@ -39,19 +39,17 @@ describe('fuente mixta (solo desarrollo)', () => {
     assert.ok(await mixta.getEvent(first!.slug, 'es'));
   });
 
-  test('con eventos reales solo pasados, los próximos son de ejemplo y entre los pasados solo entra el que lleva material', async () => {
+  test('con eventos reales solo pasados, los próximos son de ejemplo y los pasados no se mezclan', async () => {
     const real = { ...(await mockSource.listEvents('es'))[0]!, slug: 'real', startsAt: '2020-01-01T20:00:00Z', endsAt: undefined, sample: undefined };
     const events = await createMixedSource({ ...sanityVacia, listEvents: async () => [real] }, mockSource).listEvents('es');
     const past = events.filter((e) => eventEnd(e) <= new Date());
-    assert.deepEqual(past.filter((e) => !e.sample).map(({ slug }) => slug), ['real']);
-    assert.ok(past.filter((e) => e.sample).every((e) => e.resources.length > 0));
+    assert.deepEqual(past.map(({ slug }) => slug), ['real']);
     assert.ok(events.length > 1);
   });
 
-  test('los proyectos reales van junto a los de ejemplo', async () => {
+  test('el primer proyecto real reemplaza a los de ejemplo', async () => {
     const real = { ...(await mockSource.listProjects('es'))[0]!, slug: 'real', sample: undefined };
     const projects = await createMixedSource({ ...sanityVacia, listProjects: async () => [real] }, mockSource).listProjects('es');
-    assert.equal(projects[0]!.slug, 'real');
-    assert.ok(projects.slice(1).length > 0 && projects.slice(1).every((project) => project.sample));
+    assert.deepEqual(projects.map(({ slug }) => slug), ['real']);
   });
 });

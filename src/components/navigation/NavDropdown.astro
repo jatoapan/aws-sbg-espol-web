@@ -107,6 +107,8 @@ const active = group.links.some((link) => currentState(link.href, pathname, href
         },
         { signal },
       );
+      // Un enlace a otra parte de la misma página no recarga: el panel se cierra a mano.
+      this.querySelector('.panel')?.addEventListener('click', () => { details.open = false; }, { signal });
       this.addEventListener(
         'focusout',
         (event) => {

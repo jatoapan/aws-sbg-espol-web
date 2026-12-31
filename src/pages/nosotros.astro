@@ -33,7 +33,7 @@ const vivido = [
 const historia: Entrada[] = [
   ...(foundedYear ? [{ period: String(foundedYear), title: t.founded, text: t.foundedText }] : []),
   ...vivido.map(({ date, ...entrada }) => ({ period: mes(date), ...entrada })),
-  ...(next ? [{ period: t.next, title: next.title + (next.sample ? ` (${ui.sample.toLowerCase()})` : ''), text: next.summary, href: `/eventos/${next.slug}/` }] : []),
+  ...(next && !next.sample ? [{ period: t.next, title: next.title, text: next.summary, href: `/eventos/${next.slug}/` }] : []),
 ];
 const placas = fichas('historia', historia.length);
 ---

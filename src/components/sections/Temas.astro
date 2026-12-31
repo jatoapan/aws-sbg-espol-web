@@ -1,5 +1,6 @@
 ---
 /** Los temas del grupo en franjas de color: una está abierta y las demás esperan. Sin JavaScript se ven todas abiertas. */
+import Button from '@/components/ui/Button.astro';
 import Silueta from '@/components/ui/Silueta.astro';
 import { ui } from '@/lib/i18n/es';
 import { temas } from '@/lib/temas';
@@ -10,7 +11,7 @@ import { temas } from '@/lib/temas';
     <p class="mt-4 max-w-[52ch] text-lead">{ui.learn.topicsLead}</p>
   </div>
   <sbg-franjas class="strips mx-gutter">
-    {temas.map(({ slug, title, short, text, topics, tono, figura }, i) => (
+    {temas.map(({ slug, title, short, text, topics, start, tono, figura }, i) => (
       <div id={`tema-${slug}`} data-tono={tono} data-franja data-abierta={i === 0 ? '' : undefined} class="strip a-color">
         <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`panel-${slug}`} class="name">{short}</button></h3>
         <div id={`panel-${slug}`} class="panel">
@@ -20,6 +21,7 @@ import { temas } from '@/lib/temas';
               <p class="type-h2">{title}</p>
               <p class="mt-4 max-w-[38ch] font-medium">{text}</p>
               <p class="mt-3 font-mono text-sm">{topics}</p>
+              <Button href={start.href} variant="inverse" arrow class="mt-6"><span class="sr-only">{ui.learn.topicStart}: </span>{start.label}</Button>
             </div>
           </div>
         </div>
@@ -137,6 +139,10 @@ import { temas } from '@/lib/temas';
       bottom: 2.5rem;
       width: 46%;
       padding: 0;
+    }
+    .copy :global(a) {
+      position: relative;
+      z-index: 2;
     }
     .inner :global(.art) {
       position: absolute;

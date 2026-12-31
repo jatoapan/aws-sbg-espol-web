@@ -7,7 +7,7 @@
  */
 export const ui = {
   skipToContent: 'Saltar al contenido',
-  mockNotice: 'Vista previa con contenido de ejemplo: parte de los eventos, proyectos y fechas no son reales.',
+  mockNotice: 'Vista previa: lo que dice «Ejemplo» todavía no es real.',
   sample: 'Ejemplo',
   menu: 'Menú',
   newTab: ' (se abre en otra pestaña)',
@@ -21,9 +21,7 @@ export const ui = {
     phrase: 'Estudiantes de ESPOL que aprenden la nube construyendo. Nos encuentras en Guayaquil y en línea.',
     group: 'El grupo',
     activity: 'Actividad',
-    contact: 'Contacto',
-    more: 'Más formas de contacto',
-    credits: 'Créditos de las fotos',
+    place: 'Dónde estamos',
     notOfficial:
       'Este sitio lo mantiene el grupo estudiantil y no es un sitio oficial de AWS. «AWS» y «Amazon Web Services» son marcas de Amazon.com, Inc. o sus filiales.',
   },
@@ -79,6 +77,7 @@ export const ui = {
     reset: 'Empezar de nuevo',
     more: 'Para seguir',
     topics: 'Qué puedes aprender',
+    topicStart: 'Por dónde empezar',
     topicsLead: 'Son los temas de nuestras charlas y talleres. Puedes empezar por cualquiera.',
     together: 'Lo que hacemos juntos',
     source: 'Son beneficios de AWS, no del grupo, y pueden cambiar.',
@@ -178,6 +177,8 @@ export const ui = {
     list: 'Lo que viene',
     resources: { grabacion: 'Grabación', diapositivas: 'Diapositivas', codigo: 'Código', guia: 'Guía' },
     material: 'Material del evento',
+    meetup: 'Página en Meetup',
+    with: 'Con',
     none: 'El próximo evento todavía no tiene fecha',
     noneText: 'La anunciamos primero en Meetup y WhatsApp.',
     see: 'Ver el evento',
@@ -248,6 +249,13 @@ export const ui = {
       github: 'Repositorios y material de los talleres.',
     },
     faq: 'Preguntas frecuentes',
+    /** Se suman a las de Ajustes del sitio (Sanity). Solo lo que se puede comprobar en la propia web. */
+    moreFaq: [
+      { question: '¿Los eventos son presenciales o en línea?', answer: 'Hay de los dos tipos. Cada evento dice su modalidad, y te inscribes desde su página en Meetup.' },
+      { question: 'Me perdí una charla, ¿dónde la busco?', answer: 'En la biblioteca de Eventos están todas las anteriores, con su resumen y su material cuando lo hay.' },
+      { question: '¿Necesito una cuenta de AWS o una tarjeta?', answer: 'Para empezar, no. Los cursos y talleres gratuitos de AWS se hacen con un Builder ID y sin tarjeta. En «Aprende» está el paso a paso.' },
+      { question: '¿Puedo dar una charla?', answer: 'Proponla. Escríbenos desde Contacto y cuéntanos el tema.' },
+    ],
     closingTitle: '¿Quieres sumar a tu organización?',
     closingText: 'Trabajamos con empresas, clubes y otras comunidades en charlas y eventos.',
     closingAction: 'Ver cómo colaboramos',

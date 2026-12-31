@@ -10,7 +10,8 @@ import { ui } from '@/lib/i18n/es';
 import { redes } from '@/lib/redes';
 
 const t = ui.join;
-const { join, social, faq } = await getSiteSettings();
+const { join, social, ...settings } = await getSiteSettings();
+const faq = [...settings.faq, ...t.moreFaq.filter(({ question }) => !settings.faq.some((item) => item.question === question))];
 const channels = redes(social);
 const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedin: 'azul', github: 'blanco' } as const;
 ---

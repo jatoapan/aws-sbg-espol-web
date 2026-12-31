@@ -21,21 +21,25 @@ export async function getNav() {
     { label: 'Beneficios', href: '/aprende/beneficios/', hint: 'Lo que AWS te da por ser estudiante' },
     { label: 'Certificaciones', href: '/aprende/certificaciones/', hint: 'Cuál elegir y cómo prepararla' },
   ];
-  const events: NavLink = { label: 'Eventos', href: '/eventos/' };
+  const gallery: NavLink[] = albums.length ? [{ label: 'Galería', href: '/galeria/', hint: 'Fotos por evento' }] : [];
+  const posts: NavLink[] = news.length ? [{ label: 'Noticias', href: '/noticias/', hint: 'Anuncios y encuentros' }] : [];
+  const events: NavLink[] = [
+    { label: 'Lo que viene', href: '/eventos/', hint: 'Charlas y talleres con fecha' },
+    { label: 'Biblioteca', href: '/eventos/#biblioteca', hint: 'Lo que ya hicimos y su material' },
+    ...gallery, ...posts,
+  ];
   const work: NavLink[] = projects.length ? [{ label: 'Proyectos', href: '/proyectos/' }] : [];
-  const about: NavLink = { label: 'Nosotros', href: '/nosotros/' };
-  const main: NavItem[] = [{ label: 'Inicio', href: '/' }, { label: 'Aprende', links: learn }, events, ...work, about];
+  const about: NavLink[] = [
+    { label: 'El grupo', href: '/nosotros/', hint: 'Qué hacemos y nuestra historia' },
+    { label: 'Core Team', href: '/nosotros/#equipo', hint: 'Quiénes lo organizan' },
+    { label: 'Contacto', href: '/contacto/', hint: 'Escríbenos o colabora con el grupo' },
+  ];
+  // Toda página publicada se alcanza desde el menú, no solo desde el pie.
+  const main: NavItem[] = [{ label: 'Inicio', href: '/' }, { label: 'Aprende', links: learn }, { label: 'Eventos', links: events }, ...work, { label: 'Nosotros', links: about }];
   const footer: NavGroup[] = [
-    { label: 'Aprende', links: learn },
-    {
-      label: 'El grupo',
-      links: [
-        about, events, ...work,
-        ...(albums.length ? [{ label: 'Galería', href: '/galeria/' }] : []),
-        ...(news.length ? [{ label: 'Noticias', href: '/noticias/' }] : []),
-        joinLink,
-      ],
-    },
+    { label: 'Aprende', links: [...learn, ...work] },
+    { label: 'Eventos', links: events },
+    { label: 'Nosotros', links: [...about, joinLink] },
   ];
   return { main, footer };
 }

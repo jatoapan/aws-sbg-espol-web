@@ -15,17 +15,19 @@ export interface Tema {
   short: string;
   text: string;
   topics: string;
+  /** Primera lectura, en español. */
+  start: { label: string; href: string };
   tono: Tono;
   figura: Silueta;
 }
 
 export const temas: Tema[] = [
-  { slug: 'nube', title: 'Fundamentos de la nube', short: 'Nube', text: 'Qué servicio usar, cuánto cuesta y cómo se conectan entre sí las piezas de una aplicación.', topics: 'Cómputo, almacenamiento, redes, bases de datos', tono: 'azul', figura: 'nube' },
-  { slug: 'arquitectura', title: 'Serverless y arquitectura', short: 'Serverless', text: 'Sistemas que reaccionan a eventos y crecen solo cuando hace falta.', topics: 'Funciones, eventos, contenedores', tono: 'naranja', figura: 'rayo' },
-  { slug: 'seguridad', title: 'Seguridad', short: 'Seguridad', text: 'Dar el acceso justo y responder a tiempo cuando algo falla.', topics: 'Accesos, monitoreo, respuesta automática', tono: 'rosa', figura: 'candado' },
-  { slug: 'codigo', title: 'Código abierto', short: 'Código abierto', text: 'Trabajar en equipo sobre un mismo código y contribuir a proyectos de otros.', topics: 'Git, licencias, contribuciones', tono: 'verde', figura: 'rama' },
-  { slug: 'ia', title: 'IA para construir', short: 'IA', text: 'Usar modelos y asistentes para programar mejor, entendiendo lo que hacen.', topics: 'IA generativa, agentes, herramientas de desarrollo', tono: 'violeta', figura: 'robot' },
-  { slug: 'certificacion', title: 'Certificaciones', short: 'Certificación', text: 'Nos acompañamos para preparar los exámenes de AWS.', topics: 'Cloud Practitioner, Solutions Architect', tono: 'blanco', figura: 'medalla' },
+  { slug: 'nube', title: 'Fundamentos de la nube', short: 'Nube', text: 'Qué servicio usar, cuánto cuesta y cómo se conectan entre sí las piezas de una aplicación.', topics: 'Cómputo, almacenamiento, redes, bases de datos', start: { label: 'Qué es la computación en la nube', href: 'https://aws.amazon.com/es/what-is-cloud-computing/' }, tono: 'azul', figura: 'nube' },
+  { slug: 'arquitectura', title: 'Serverless y arquitectura', short: 'Serverless', text: 'Sistemas que reaccionan a eventos y crecen solo cuando hace falta.', topics: 'Funciones, eventos, contenedores', start: { label: 'Serverless en AWS', href: 'https://aws.amazon.com/es/serverless/' }, tono: 'naranja', figura: 'rayo' },
+  { slug: 'seguridad', title: 'Seguridad', short: 'Seguridad', text: 'Dar el acceso justo y responder a tiempo cuando algo falla.', topics: 'Accesos, monitoreo, respuesta automática', start: { label: 'Buenas prácticas de accesos', href: 'https://docs.aws.amazon.com/es_es/IAM/latest/UserGuide/best-practices.html' }, tono: 'rosa', figura: 'candado' },
+  { slug: 'codigo', title: 'Código abierto', short: 'Código abierto', text: 'Trabajar en equipo sobre un mismo código y contribuir a proyectos de otros.', topics: 'Git, licencias, contribuciones', start: { label: 'Cómo contribuir a un proyecto', href: 'https://opensource.guide/es/how-to-contribute/' }, tono: 'verde', figura: 'rama' },
+  { slug: 'ia', title: 'IA para construir', short: 'IA', text: 'Usar modelos y asistentes para programar mejor, entendiendo lo que hacen.', topics: 'IA generativa, agentes, herramientas de desarrollo', start: { label: 'Qué es la IA generativa', href: 'https://aws.amazon.com/es/what-is/generative-ai/' }, tono: 'violeta', figura: 'robot' },
+  { slug: 'certificacion', title: 'Certificaciones', short: 'Certificación', text: 'Nos acompañamos para preparar los exámenes de AWS.', topics: 'Cloud Practitioner, Solutions Architect', start: { label: 'Cuál elegir primero', href: '/aprende/certificaciones/' }, tono: 'blanco', figura: 'medalla' },
 ];
 
 const porSlug = new Map(temas.map((tema) => [tema.slug, tema]));
