@@ -193,12 +193,28 @@ La web consulta Sanity solo al construirse, así que cada cambio necesita un bui
 Proyecto → **Custom domains** → **Set up a domain**. Cuando funcione, cambia `SITE_URL` y vuelve a desplegar: así se
 actualizan los enlaces canónicos, el sitemap y `robots.txt`.
 
-### C6. Build diario (recomendado)
+### C6. Build diario: los eventos pasan solos a la biblioteca
 
-Cuando un evento termina, el navegador lo quita de la agenda y pasa al siguiente (D-12), pero no aparece en la biblioteca
-ni suma en las cifras hasta otro build: basta con publicar algo en el panel, como sus fotos. Para que ocurra solo, haz
-un POST diario al deploy hook, por ejemplo desde GitHub Actions con `schedule` y la dirección guardada como secreto del
-repositorio. No está implementado.
+Cuando un evento termina, el navegador lo quita de la agenda y pasa al siguiente (D-12), pero solo entra en la biblioteca y
+suma en las cifras con otro build. Este Worker pide uno cada medianoche: unos 30 de los 500 gratuitos al mes.
+
+1. Cloudflare → **Workers & Pages → Create → Worker** (aquí sí es un Worker, aparte de la web). Nombre: `publicar-diario`.
+2. **Edit code**, reemplaza todo por esto y despliega:
+
+```js
+export default {
+  async scheduled(evento, env) {
+    const respuesta = await fetch(env.DEPLOY_HOOK, { method: 'POST' });
+    if (!respuesta.ok) throw new Error(`El despliegue no arrancó: ${respuesta.status}`);
+  },
+};
+```
+
+3. **Settings → Variables and Secrets → Add**: tipo **Secret**, nombre `DEPLOY_HOOK`, valor la dirección del deploy hook (C4).
+4. **Settings → Triggers → Add → Cron Triggers**: `0 5 * * *`. Va en hora UTC: son las 00:00 en Ecuador.
+
+✅ Terminaste cuando, al día siguiente, hay un despliegue nuevo de las 00:00 en el proyecto de Pages. Abrir la dirección del
+Worker da error: es normal, solo trabaja con el horario. Si cambias el deploy hook, cambia también este secreto.
 
 ---
 
@@ -221,4 +237,4 @@ repositorio. No está implementado.
 - [ ] Abrí la web en un iPhone (Safari): se probó en Chrome y Firefox, no en Safari.
 - [ ] Verificación en dos pasos activada en Cloudflare y Sanity.
 - [ ] Alguien probó la web con un lector de pantalla (NVDA o VoiceOver): aún no se ha hecho.
-- [ ] El próximo evento se actualiza solo: opcional, un build diario (C6).
+- [ ] El build diario funciona: los eventos terminados pasan solos a la biblioteca (C6).
