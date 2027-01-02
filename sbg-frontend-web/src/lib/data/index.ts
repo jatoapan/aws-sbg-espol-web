@@ -7,10 +7,9 @@
  */
 import { cleanUrl, eventEnd } from './dates';
 import { mockSource } from '../../mocks';
-import { createMixedSource } from './sanity/mix';
 import { createSanitySource } from './sanity';
 import type { ContentSource } from './source';
-import { lugares, relleno } from '../photos';
+import { fiec } from '../photos';
 import { completarTextos } from '../../config/texts';
 import type { Board, Event, EventKind, ImageRef, Partner, Portada, Project, Textos } from '../../types/domain';
 
@@ -20,14 +19,7 @@ export { eventEnd };
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
 
-// PUBLIC_CONTENT_MIX=1: Sanity donde hay contenido y ejemplo donde no. Solo en desarrollo.
-const mix = import.meta.env.PUBLIC_CONTENT_MIX === '1';
-if (mix && import.meta.env.PROD) {
-  throw new Error('PUBLIC_CONTENT_MIX=1 es solo para desarrollo: quítala del build de producción.');
-}
-const sanitySource = projectId ? createSanitySource(projectId, dataset) : undefined;
-const source: ContentSource =
-  sanitySource && mix ? createMixedSource(sanitySource, mockSource) : (sanitySource ?? mockSource);
+const source: ContentSource = projectId ? createSanitySource(projectId, dataset) : mockSource;
 
 // En Cloudflare Pages, sin Sanity, se publicarían los eventos de ejemplo como si fueran reales.
 if (import.meta.env.PROD && source.name === 'mock' && process.env['CF_PAGES']) {
@@ -111,9 +103,9 @@ export async function getFotosPropias(): Promise<ImageRef[]> {
   return todas.filter(({ url }, i) => todas.findIndex((otra) => otra.url === url) === i);
 }
 
-/** Fotos para los muros: las propias y, si no alcanzan, las de relleno. Cada foto propia desplaza a una de relleno. */
+/** Fotos para los muros: las propias y, al final, la de la FIEC. Donde falten, cada sección pone fichas de la marca. */
 export async function getMomentos(cuantas: number): Promise<ImageRef[]> {
-  return [...(await getFotosPropias()), ...lugares.slice(0, 1), ...relleno, ...lugares.slice(1)].slice(0, cuantas);
+  return [...(await getFotosPropias()), fiec].slice(0, cuantas);
 }
 
 // ---------------------------------------------------------------------------

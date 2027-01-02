@@ -730,3 +730,12 @@ _Fecha: 2027-01-02 · Estado: vigente_
 - **El galápago** crece hasta 20 placas; después muestra los 20 eventos más recientes y sigue contando todos. Con más, cada placa
   mediría menos de 24 px en un teléfono.
 - **Cifras largas** («+12.500») bajan de tamaño para no pisarse.
+
+## D-45 · Solo contenido real
+_Fecha: 2027-01-02 · Estado: vigente. Reemplaza las fotos de relleno de D-37_
+
+**Contexto.** Ya hay fotos propias, once eventos y tres proyectos en Sanity.
+
+**Decisión.** Se borran las fotos de banco y el modo que mezclaba datos de ejemplo con los de Sanity (`PUBLIC_CONTENT_MIX`).
+Donde falte una foto van las figuras de la marca. `src/mocks/` queda para las pruebas y para quien desarrolle sin cuenta de
+Sanity; Cloudflare rechaza un build sin Sanity.

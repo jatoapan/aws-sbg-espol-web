@@ -23,7 +23,7 @@ Lo que dice «(opcional)» se puede dejar vacío. Si falta algo obligatorio, el 
 | Mostrar un proyecto | **Proyectos** → + |
 | Cambiar el Core Team | Primero cada integrante en **Personas**; luego **Core Team** → +, con el periodo y los cargos |
 | Añadir el logo de un aliado | **Aliados** → + |
-| Elegir las fotos de los muros, o quitar las de relleno | **Páginas de la web** → Portada → «Fotos de la comunidad» |
+| Elegir las fotos de los muros | **Páginas de la web** → Portada → «Fotos de la comunidad» |
 | Elegir los proyectos de la portada | **Páginas de la web** → Portada → «Proyectos destacados» |
 | Actualizar las personas en Meetup o los seguidores | **Páginas de la web** → Portada |
 | Cambiar una frase, las preguntas frecuentes, el correo o las redes | **Páginas de la web**, en la página que corresponda |
@@ -34,7 +34,7 @@ Lo que dice «(opcional)» se puede dejar vacío. Si falta algo obligatorio, el 
 - Pasa un evento a la biblioteca cuando termina. No lo borres.
 - Cuenta los eventos realizados y las personas del Core Team.
 - Arma la galería con los eventos que tienen dos fotos o más. Con una sola, la usa de portada y no la lleva a la galería.
-- Llena los muros con las fotos que elijas, luego con las de los eventos (menos la principal) y, si faltan, con fotos de relleno.
+- Llena los muros con las fotos que elijas, luego con las de los eventos (menos la principal) y, donde falten, con figuras de la marca.
 - Muestra las listas largas por partes, con «Ver más».
 - Muestra en el galápago los 20 eventos más recientes y cuenta todos.
 - Muestra primero el Core Team más reciente. No borres los anteriores.

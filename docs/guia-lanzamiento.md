@@ -160,7 +160,7 @@ En la misma pantalla, o después en **Settings → Variables and Secrets**:
 | `PUBLIC_SANITY_DATASET` | `production` |
 | `SITE_URL` | la dirección pública, con `https://` y sin barra final |
 
-Sin dominio propio, `SITE_URL` es `https://<nombre-del-proyecto>.pages.dev`. **No** pongas `PUBLIC_CONTENT_MIX`. Si falta
+Sin dominio propio, `SITE_URL` es `https://<nombre-del-proyecto>.pages.dev`. Si falta
 el Project ID, el build se detiene a propósito para no publicar datos de ejemplo.
 
 ### C3. Primer build

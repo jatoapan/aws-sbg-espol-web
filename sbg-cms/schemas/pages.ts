@@ -71,7 +71,7 @@ export const pages = defineType({
     page('home', 'Portada', [
       line('eyebrow', 'Frase sobre el título'),
       ...heading,
-      photosField('photos', 'Fotos de la comunidad (opcional)', 'Salen primero en los muros de Portada, Nosotros, Aprende y Únete. Después entran las de los eventos y, si aún faltan, fotos de relleno.', 14),
+      photosField('photos', 'Fotos de la comunidad (opcional)', 'Salen primero en los muros de Portada, Nosotros, Aprende y Únete. Después entran las de los eventos y, donde falten, figuras de la marca.', 14),
       defineField({
         name: 'featuredProjects',
         title: 'Proyectos destacados (opcional)',

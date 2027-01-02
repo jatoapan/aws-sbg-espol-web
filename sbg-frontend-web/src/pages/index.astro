@@ -13,7 +13,6 @@ import CommunityMap from '@/components/sections/CommunityMap.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCatalog, getFotosPropias, getPastEvents, getTexts, getUpcomingEvents } from '@/lib/data';
 import { hechos } from '@/lib/events';
-import { lugares } from '@/lib/photos';
 import { ui } from '@/lib/labels';
 import { joinLink } from '@/lib/navigation';
 
@@ -21,15 +20,15 @@ const t = ui.home;
 const [textos, upcoming, todos, projects, propias] = await Promise.all([getTexts(), getUpcomingEvents(), getPastEvents(), getCatalog(), getFotosPropias()]);
 const past = hechos(todos);
 const proximos = upcoming.filter(({ sample }) => !sample).slice(0, 6);
-/** La mejor foto va grande en el muro; la portada usa la segunda o, si no hay, la mesa de trabajo. */
-const foto = propias[1] ?? lugares[1]!;
+/** La mejor foto va grande en el muro; la portada usa la segunda o, si no hay, la única. */
+const foto = propias[1] ?? propias[0];
 ---
 <BaseLayout>
   <Intro slot="entrada" />
   <Hero events={proximos.length ? proximos : past.slice(0, 1)} photo={foto} />
   {upcoming.length > 0 ? <EventsPreview upcoming={upcoming} contact={textos.contact} /> : <NoUpcoming contact={textos.contact} />}
   <StartHere />
-  <PhotoWall sin={foto.url} />
+  <PhotoWall sin={foto?.url} />
   <Tortoise events={past} />
   <LatestEvents events={past.slice(0, 3)} />
   <FeaturedProjects projects={projects.slice(0, 3)} />

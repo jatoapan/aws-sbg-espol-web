@@ -55,8 +55,8 @@ Se ejecutan en la raíz.
 - **Textos de interfaz** en español, fuera de los componentes cuando se repitan (D-10).
 - **Estilos:** solo tokens de `src/styles/tokens.css`; nada de colores sueltos.
 - **Enlaces internos** con barra final (`/eventos/`), por `trailingSlash: 'always'` (D-07).
-- **Imágenes:** nada de fotos de personas sin autorización ni rostros generados. Toda
-  foto de relleno va en `public/images/placeholder/` y `src/lib/photos.ts` (nunca dentro de un evento, D-37) y se registra en `docs/credits.md`.
+- **Imágenes:** nada de fotos de personas sin autorización ni rostros generados, ni
+  fotos de banco: donde falte una van las figuras de la marca (D-45). Lo que no esté en Sanity se registra en `docs/credits.md`.
 - **Marca AWS:** solo logos oficiales, sin modificar, según las guías del programa. Hoy
   la marca va solo como texto.
 - **`imagenes/`** son capturas de referencia con personas: está en `.gitignore`, no la
