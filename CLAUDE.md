@@ -50,6 +50,7 @@ Se ejecutan en la raíz.
   (ni el título) si no tiene contenido.
 - **Panel:** es el mismo que el de CIAP, con diferencias mínimas (D-34). Antes de añadir un campo, prueba si cabe en la
   descripción. Tras cambiar `sbg-cms/schemas/`, `npm run deploy:cms`.
+- **Listas largas:** por partes, con `ui/ShowMore.astro` y los topes de `src/lib/pages.ts` (D-44).
 - **Textos editables** en `src/config/texts.ts` (los usan la web y el panel); los fijos, en `labels.ts`.
 - **Textos de interfaz** en español, fuera de los componentes cuando se repitan (D-10).
 - **Estilos:** solo tokens de `src/styles/tokens.css`; nada de colores sueltos.

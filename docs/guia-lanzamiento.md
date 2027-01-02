@@ -65,15 +65,15 @@ npm run dev:cms
 
 Abre <http://localhost:3333>, inicia sesión con la cuenta del grupo.
 
-✅ Terminaste cuando ves el panel con: **Eventos, Proyectos, Personas, Core Team, Aliados, La comunidad en cifras y Textos de la web**.
+✅ Terminaste cuando ves el panel con: **Eventos, Proyectos, Personas, Core Team, Aliados y Páginas de la web**.
 
 ### A3. Cargar el contenido
 
 Sigue la [guía para editores](../sbg-cms/GUIA.md). Un orden cómodo:
 
-1. **Textos de la web**: ya vienen escritos; revisa las redes y, si hay, el correo.
+1. **Páginas de la web**: ya vienen escritos; revisa las redes y, si hay, el correo.
 2. **Personas** y después **Core Team**, con el periodo y los cargos.
-3. **Aliados** y **La comunidad en cifras**.
+3. **Aliados**.
 4. **Eventos**.
 
 ✅ Terminaste cuando todo lo anterior está en estado **Published**.

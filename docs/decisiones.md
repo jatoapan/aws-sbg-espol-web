@@ -702,3 +702,31 @@ _Fecha: 2026-12-31 · Estado: vigente_
 
 **Decisión.** El repositorio pasa a privado y GitHub Actions guarda cada domingo una copia en la rama `respaldos`, aparte del
 código y sin gastar builds de Cloudflare. Si el repositorio es público, no guarda nada (`docs/guia-lanzamiento.md`, C8).
+
+## D-43 · El panel sigue al de CIAP, segunda parte
+_Fecha: 2027-01-02 · Estado: vigente. Amplía D-34 y ajusta D-27_
+
+**Contexto.** CIAP rehízo su panel. Mantener los dos iguales ahorra explicaciones a quien edita ambos.
+
+**Decisión.**
+- **Eventos:** un solo campo de imágenes, seis como máximo; la primera es la principal. Con dos o más, el evento entra en la
+  galería. La principal no entra sola a los muros, porque suele ser un afiche.
+- **Proyectos:** el equipo se elige de Personas y los demás nombres van aparte. Hay hasta tres destacados y los relacionados
+  salen por área.
+- **«Páginas de la web»** reúne textos, cifras, fotos de los muros, proyectos destacados y descripciones para Google. Reemplaza
+  a «Textos de la web» y «La comunidad en cifras».
+- **Punto de enfoque** en las fotos, para decidir qué no se recorta.
+- **No se copia** lo que aquí no existe: convocatoria, página de miembros ni vínculo de cada persona.
+- Un evento con inicio y fin iguales es uno del que solo se sabe el día: la web no muestra la hora.
+
+## D-44 · Qué pasa cuando hay mucho contenido
+_Fecha: 2027-01-02 · Estado: vigente_
+
+**Contexto.** Se probó la web con 73 eventos, 33 proyectos, 19 personas en el Core Team y ocho periodos.
+
+**Decisión.**
+- **«Ver más»** en agenda, biblioteca, proyectos y galería, igual que en CIAP. Los filtros buscan en toda la lista, al volver
+  atrás se conserva lo abierto y sin JavaScript se ve todo.
+- **El galápago** crece hasta 20 placas; después muestra los 20 eventos más recientes y sigue contando todos. Con más, cada placa
+  mediría menos de 24 px en un teléfono.
+- **Cifras largas** («+12.500») bajan de tamaño para no pisarse.
