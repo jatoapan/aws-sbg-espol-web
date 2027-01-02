@@ -10,15 +10,17 @@ interface Props {
   event: Event;
   past?: boolean;
   hidden?: boolean;
+  /** Queda detrás de «Ver más». */
+  over?: string | undefined;
 }
-const { event, past = false, hidden = false } = Astro.props;
+const { event, past = false, hidden = false, over } = Astro.props;
 const when = datosEvento(event);
 const kind = tipoDeEvento[event.kind];
-const photo = event.coverImage;
+const photo = event.photos[0];
 ---
-<li data-ends={eventEnd(event).toISOString()} data-tipo={event.kind} data-tono={kind.tono} hidden={hidden} class="row card relative grid border border-border bg-bg [&[hidden]]:hidden">
+<li data-over={over} data-ends={eventEnd(event).toISOString()} data-tipo={event.kind} data-tono={kind.tono} hidden={hidden} class="row card relative grid border border-border bg-bg [&[hidden]]:hidden">
   <time datetime={event.startsAt} class="date font-mono text-text-strong">
-    <span class="sr-only">{when.date}, {when.time}</span>
+    <span class="sr-only">{when.date}{past ? '' : `, ${when.time}`}</span>
     <span aria-hidden="true" class="day">{when.day}</span>
     <span aria-hidden="true" class="text-sm">{when.month}<br class="max-md:hidden" /> {when.year}</span>
   </time>

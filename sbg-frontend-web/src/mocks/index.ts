@@ -14,6 +14,6 @@ export const mockSource: ContentSource = {
   listProjects: async () => projects,
   listBoards: async () => boards,
   listPartners: async () => partners,
-  getMetrics: async () => ({}),
+  getPortada: async () => ({ destacados: [], fotos: [] }),
   getTexts: async () => ({}),
 };

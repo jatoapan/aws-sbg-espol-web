@@ -48,7 +48,6 @@ export const structure: StructureResolver = (S) => {
       list('board', 'Core Team', 'period', 'desc'),
       list('partner', 'Aliados', 'name', 'asc'),
       S.divider(),
-      S.listItem().singleton('metrics'),
-      S.listItem().singleton('texts'),
+      S.listItem().singleton('pages'),
     ]);
 };

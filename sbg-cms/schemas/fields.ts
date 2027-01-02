@@ -9,12 +9,23 @@ const altField = defineField({
 });
 const image = { type: 'image' as const, options: { accept: 'image/*' }, fields: [altField] };
 
-export const imageField = (name: string, title: string, description?: string) =>
-  defineField({ name, title, ...(description && { description }), ...image });
+/** Foto que la web recorta: se puede marcar qué parte debe verse siempre. */
+const focusedImage = { ...image, options: { ...image.options, hotspot: true } };
+
+/** Máximo de fotos por evento y por proyecto: llenan dos filas de tres. */
+const MAX_PHOTOS = 6;
 
 /** Varias fotos en cuadrícula; se pueden arrastrar todas a la vez. */
-export const photosField = (name: string, title: string, description: string) =>
-  defineField({ name, title, description, type: 'array', of: [defineArrayMember(image)], options: { layout: 'grid' } });
+export const photosField = (name: string, title: string, description: string, max = MAX_PHOTOS) =>
+  defineField({
+    name,
+    title,
+    description: `Hasta ${max}. ${description}`,
+    type: 'array',
+    of: [defineArrayMember(focusedImage)],
+    options: { layout: 'grid' },
+    validation: (rule) => rule.max(max).error(`Deja ${max} fotos como máximo.`),
+  });
 
 export const linkField = (name: string, title: string, description?: string) =>
   defineField({
@@ -26,7 +37,7 @@ export const linkField = (name: string, title: string, description?: string) =>
   });
 
 /** Lista de nombres: se escribe uno y se pulsa Enter. */
-export const tagsField = (name: string, title: string, example: string) =>
+export const tagsField = (name: string, title: string, example: string, required = true) =>
   defineField({
     name,
     title,
@@ -34,7 +45,7 @@ export const tagsField = (name: string, title: string, example: string) =>
     type: 'array',
     of: [defineArrayMember({ type: 'string' })],
     options: { layout: 'tags' },
-    validation: (rule) => rule.required().min(1).unique(),
+    validation: (rule) => (required ? rule.required().min(1).unique() : rule.unique()),
   });
 
 /** Hora de Guayaquil, sea cual sea la del equipo de quien edita. */

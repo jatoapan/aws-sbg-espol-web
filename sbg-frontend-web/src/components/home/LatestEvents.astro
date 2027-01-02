@@ -21,7 +21,7 @@ const t = ui.home;
       {events.map((event) => {
         const { day, month, year } = datosEvento(event);
         const kind = tipoDeEvento[event.kind];
-        const cover = event.coverImage ?? event.gallery[0];
+        const cover = event.photos[0];
         return (
           <li data-tono={kind.tono} class="event card tarjeta relative flex flex-col">
             <div class="cover aspect-video overflow-hidden">{cover ? <PhotoImage image={cover} alt="" sizes="(min-width: 768px) 33vw, 100vw" class="size-full object-cover" /> : <Silhouette name={kind.figura} class="mx-auto h-full p-4" />}</div>

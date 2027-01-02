@@ -48,3 +48,14 @@ export function conEnlaces(text: string): { text: string; href?: string }[] {
 /** Para tarjetas y buscadores, donde un enlace suelto estorba. */
 export const sinEnlaces = (text: string) =>
   text.replace(/[^.!?\n]*https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim() || text;
+
+/** Los `cuantos` eventos que rodean a uno en la lista; en las puntas, los del único lado que hay. */
+export function vecinos(events: Event[], event: Event, cuantos: number): Event[] {
+  const i = events.findIndex(({ slug }) => slug === event.slug);
+  const resto = events.filter((_, j) => j !== i);
+  const desde = Math.max(0, Math.min(i - 1, resto.length - cuantos));
+  return resto.slice(desde, desde + cuantos);
+}
+
+/** Un encuentro del que solo se sabe el día se carga con inicio y fin iguales: la web no muestra la hora. */
+export const sinHora = ({ startsAt, endsAt }: Event): boolean => endsAt !== undefined && Date.parse(endsAt) === Date.parse(startsAt);

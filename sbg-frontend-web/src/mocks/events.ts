@@ -5,7 +5,7 @@ import { daysFromNow } from './helpers';
  * Un evento por venir (con fecha relativa al build) y uno pasado: lo justo para ver las dos
  * vistas en desarrollo. Todo lo demás de la web es contenido real.
  */
-const samples: Omit<Event, 'sample' | 'gallery'>[] = [
+const samples: Omit<Event, 'sample' | 'photos'>[] = [
   {
     _id: 'event-upcoming', title: 'Construye con IA generativa en AWS', slug: 'construye-con-ia-generativa-en-aws',
     kind: 'taller', audience: 'publico', startsAt: daysFromNow(18, 17), endsAt: daysFromNow(18, 20), place: 'Laboratorio de ejemplo, FIEC',
@@ -20,4 +20,4 @@ const samples: Omit<Event, 'sample' | 'gallery'>[] = [
 ];
 
 /** Todos van marcados como ejemplo (`sample`): no cuentan en las cifras ni salen en buscadores. */
-export const events: Event[] = samples.map((event) => ({ gallery: [], ...event, sample: true }));
+export const events: Event[] = samples.map((event) => ({ photos: [], ...event, sample: true }));

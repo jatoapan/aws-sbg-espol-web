@@ -139,6 +139,8 @@ const all = [{ value: '', label: allLabel }, ...options];
         if (show) visible += 1;
       }
 
+      list.dispatchEvent(new CustomEvent('sbg:filter', { detail: fromUser }));
+
       const empty = list.querySelector<HTMLElement>('[data-filter-empty]');
       if (empty) empty.hidden = visible > 0;
 

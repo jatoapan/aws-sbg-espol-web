@@ -17,6 +17,8 @@ export interface ImageRef {
   alt: string;
   width?: number;
   height?: number;
+  /** Punto que nunca debe recortarse, para `object-position`: «40% 20%». */
+  focus?: string;
   /** Autor y licencia, si la licencia pide mostrarlos. */
   credit?: string;
 }
@@ -49,10 +51,10 @@ export interface Event {
   place: string;
   /** Qué es y quién la da. Puede llevar enlaces a la grabación o las diapositivas. */
   summary: string;
-  coverImage?: ImageRef;
   /** Enlace externo de inscripción (Meetup, etc.). No hay registro propio (D-06). */
   registrationUrl?: string;
-  gallery: ImageRef[];
+  /** La primera es la principal: el afiche o la mejor foto. */
+  photos: ImageRef[];
   /** Contenido de ejemplo, solo en desarrollo. Nunca viene de Sanity. */
   sample?: true;
 }
@@ -60,6 +62,12 @@ export interface Event {
 /** Los temas de la comunidad. Título, texto y color de cada uno: `src/lib/topics.ts`. */
 export type TemaSlug = 'nube' | 'arquitectura' | 'seguridad' | 'codigo' | 'ia' | 'certificacion';
 export type ProjectStatus = 'desarrollo' | 'terminado';
+
+/** Quien firma un proyecto. La foto sale de su ficha en Personas. */
+export interface Autor {
+  name: string;
+  photo?: ImageRef;
+}
 
 export interface Project {
   _id: string;
@@ -74,7 +82,7 @@ export interface Project {
   date: IsoDate;
   /** Texto plano; una línea en blanco separa párrafos. */
   about: string;
-  team: string[];
+  team: Autor[];
   technologies: string[];
   /** La primera es la principal. Sin ninguna se dibuja la figura de su tema. */
   images: ImageRef[];
@@ -108,11 +116,16 @@ export interface Partner {
   url?: string;
 }
 
-export interface Metrics {
+/** Lo que la portada toma del editor, aparte de sus textos. */
+export interface Portada {
   /** Personas en Meetup. */
   members?: string;
   /** Seguidores en Instagram. */
   followers?: string;
+  /** `_id` de los proyectos destacados, en su orden. */
+  destacados: string[];
+  /** Las fotos elegidas para los muros. */
+  fotos: ImageRef[];
 }
 
 export type { Textos, TextosParciales } from '../config/texts';

@@ -5,7 +5,7 @@ import { fichas } from '@/lib/brand/figures';
 import PhotoImage from './PhotoImage.astro';
 import Glyph from './Glyph.astro';
 
-interface Props { name: string; photo?: ImageRef; sizes?: string; class?: string }
+interface Props { name: string; photo?: ImageRef | undefined; sizes?: string; class?: string }
 const { name, photo, sizes = '300px', class: className } = Astro.props;
 const [ficha] = fichas(name, 1);
 ---

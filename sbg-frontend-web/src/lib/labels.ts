@@ -10,6 +10,8 @@ export const ui = {
   newTab: ' (se abre en otra pestaña)',
 
 
+  more: { action: 'Ver más', count: 'Mostrando {n} de {total}' },
+
   footer: {
     place: 'Dónde estamos',
   },
@@ -21,6 +23,7 @@ export const ui = {
     shellText: 'El galápago es símbolo de ESPOL desde 1974. El nuestro suma una ficha a su caparazón por cada evento que hacemos.',
     shellCount: (n: number) => (n === 1 ? 'ficha hasta hoy' : 'fichas hasta hoy'),
     shellHint: 'Cada ficha lleva a su evento.',
+    shellRecent: (n: number) => `Aquí ves las ${n} más recientes. Cada una lleva a su evento.`,
     what: 'Qué hacemos',
     /** Las figuras van entre las palabras; los colores siguen los del tipo de evento. */
     phrase: [

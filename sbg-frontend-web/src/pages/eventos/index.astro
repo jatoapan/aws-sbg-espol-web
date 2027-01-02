@@ -9,9 +9,11 @@ import Lightbox from '@/components/interactive/Lightbox.astro';
 import Button from '@/components/ui/Button.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import Filter from '@/components/ui/Filter.astro';
+import ShowMore from '@/components/ui/ShowMore.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getAlbums, getPastEvents, getTexts, getUpcomingEvents } from '@/lib/data';
 import { ui } from '@/lib/labels';
+import { POR_PARTE, sobra } from '@/lib/pages';
 import { tiposUsados } from '@/lib/topics';
 import { paraVisor } from '@/lib/viewer';
 
@@ -22,12 +24,12 @@ const filtros = tiposUsados(past);
 const bySlug = new Map(albums.map((album) => [album.slug, album]));
 const shown = past.flatMap(({ slug }) => bySlug.get(slug) ?? []);
 ---
-<BaseLayout title={t.page} description={tx.intro}>
+<BaseLayout title={t.page} description={tx.seo || tx.intro}>
   <PageHeader figura="calendario" tono="azul" title={tx.title} description={tx.intro} />
   <section aria-labelledby="agenda-titulo" class="px-gutter py-section">
     <h2 id="agenda-titulo" class="type-display">{t.list}</h2>
     <ul id="agenda" class="mt-8 grid" role="list">
-      {upcoming.map((event, i) => (i === 0 ? <EventPoster event={event} /> : <EventRow event={event} />))}
+      {upcoming.map((event, i) => (i === 0 ? <EventPoster event={event} /> : <EventRow event={event} over={sobra(i, POR_PARTE.agenda)} />))}
       <li data-vacio hidden={upcoming.length > 0} class="bg-bg [&[hidden]]:hidden">
         <EmptyState title={t.none} description={t.noneText}>
           {contact.meetup && <Button href={contact.meetup} arrow>{ui.home.follow}</Button>}
@@ -35,11 +37,12 @@ const shown = past.flatMap(({ slug }) => bySlug.get(slug) ?? []);
         </EmptyState>
       </li>
     </ul>
-    {/* Quita lo que terminó después de compilar. */}
+    {/* Va antes que «Ver más»: quita lo que terminó después de compilar. */}
     <script is:inline>
       for (const row of document.querySelectorAll('#agenda > [data-ends]')) if (Date.parse(row.dataset.ends) <= Date.now()) row.remove();
       if (!document.querySelector('#agenda > [data-ends]')) document.querySelector('#agenda > [data-vacio]').hidden = false;
     </script>
+    <ShowMore target="agenda" first={POR_PARTE.agenda} total={upcoming.length} />
   </section>
 
   <section id="biblioteca" aria-labelledby="biblioteca-titulo" class="border-t border-border bg-bg px-gutter py-section">
@@ -47,9 +50,10 @@ const shown = past.flatMap(({ slug }) => bySlug.get(slug) ?? []);
     <p class="mb-8 mt-3 max-w-[56ch] text-lead">{bx.intro}</p>
     {filtros.length > 1 && <Filter name="tipo" legend={b.filter} hideLegend target="archivo" options={filtros} />}
     <ul id="archivo" class="mt-6 grid gap-4" role="list">
-      {past.map((event) => <ArchiveRow event={event} album={bySlug.get(event.slug)} />)}
+      {past.map((event, i) => <ArchiveRow event={event} album={bySlug.get(event.slug)} over={sobra(i, POR_PARTE.biblioteca)} />)}
       {past.length === 0 && <li><EmptyState title={b.none} /></li>}
     </ul>
+    <ShowMore target="archivo" first={POR_PARTE.biblioteca} total={past.length} />
   </section>
   <CallToAction tono="naranja" figura="arco2" title={bx.closingTitle} text={bx.closingText} href="/contacto/#colaborar" action={b.closingAction} />
   {shown.length > 0 && <Lightbox albums={shown.map((album) => paraVisor(album))} />}

@@ -16,7 +16,7 @@ const { faq } = tx;
 const channels = redes(contact);
 const tonos = { whatsapp: 'verde', meetup: 'rosa', instagram: 'violeta', linkedin: 'azul', github: 'blanco' } as const;
 ---
-<BaseLayout title={t.page} description={tx.intro}>
+<BaseLayout title={t.page} description={tx.seo || tx.intro}>
   <PageHeader figura="mochila" tono="rosa" title={tx.title} description={tx.intro}>
     <p slot="badge" class="pill">{t.always}</p>
     <div class="mt-8 flex flex-wrap gap-3">

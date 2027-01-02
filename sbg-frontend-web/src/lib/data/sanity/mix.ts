@@ -17,7 +17,7 @@ export function createMixedSource(sanity: ContentSource, mock: ContentSource): C
     listProjects: () => orMock(sanity.listProjects, mock.listProjects),
     listBoards: () => orMock(sanity.listBoards, mock.listBoards),
     listPartners: () => orMock(sanity.listPartners, mock.listPartners),
-    getMetrics: sanity.getMetrics,
+    getPortada: sanity.getPortada,
     getTexts: sanity.getTexts,
   };
 }

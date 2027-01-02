@@ -44,7 +44,7 @@ export const person = defineType({
     defineField({
       name: 'photo',
       title: 'Foto (opcional)',
-      description: 'Retrato, con permiso de la persona. Si falta, la web pone una figura.',
+      description: 'Retrato, con permiso de la persona. Si falta, la web pone una figura. También sale en los proyectos que firma.',
       type: 'image',
       options: { accept: 'image/*', hotspot: true },
     }),

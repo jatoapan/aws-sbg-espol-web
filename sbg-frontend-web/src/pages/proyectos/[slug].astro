@@ -3,6 +3,7 @@ import BackLink from '@/components/sections/BackLink.astro';
 import PhotoLink from '@/components/sections/PhotoLink.astro';
 import ProjectCard from '@/components/sections/ProjectCard.astro';
 import Lightbox from '@/components/interactive/Lightbox.astro';
+import Avatar from '@/components/ui/Avatar.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
@@ -15,16 +16,13 @@ import { getProjects } from '@/lib/data';
 import { monthShort, yearOf } from '@/lib/format';
 import { paraCompartir } from '@/lib/image';
 import { ui } from '@/lib/labels';
+import { relacionados } from '@/lib/projects';
 import { temaDe } from '@/lib/topics';
 import { paraVisor } from '@/lib/viewer';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((project, index) => ({
-    params: { slug: project.slug },
-    // Los dos siguientes del catálogo, dando la vuelta al final.
-    props: { project, others: [1, 2].flatMap((step) => projects[(index + step) % projects.length] ?? []).filter((other, i, list) => other !== project && list.indexOf(other) === i) },
-  }));
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project, others: relacionados(projects, project) } }));
 }
 const { project, others } = Astro.props;
 const [cover] = project.images;
@@ -65,7 +63,7 @@ const facts = [
       {project.team.length > 0 && (
         <section aria-labelledby="equipo" class="mt-6">
           <h2 id="equipo" class="type-h3">{t.team}</h2>
-          <ul class="mt-3" role="list">{project.team.map((name) => <li class="border-b border-border py-2.5 last:border-0">{name}</li>)}</ul>
+          <ul class="mt-3" role="list">{project.team.map(({ name, photo }) => <li class="flex items-center gap-3 border-b border-border py-2.5 last:border-0"><span class="size-11 shrink-0" aria-hidden="true"><Avatar name={name} photo={photo} sizes="44px" /></span>{name}</li>)}</ul>
         </section>
       )}
     </div>
@@ -74,7 +72,7 @@ const facts = [
   {project.images.length > 1 && (
     <Section id="imagenes" title={t.images} class="pt-0">
       <ul data-reveal-items="open" class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" role="list">
-        {project.images.map((photo, index) => <li><PhotoLink photo={photo} album={project.slug} index={index} class="relative"><PhotoImage image={photo} sizes="(min-width: 1024px) 400px, 50vw" class="aspect-[4/3] w-full object-cover" /></PhotoLink></li>)}
+        {project.images.slice(1).map((photo, index) => <li><PhotoLink photo={photo} album={project.slug} index={index + 1} class="relative"><PhotoImage image={photo} sizes="(min-width: 1024px) 400px, 50vw" class="aspect-[4/3] w-full object-cover" /></PhotoLink></li>)}
       </ul>
     </Section>
   )}

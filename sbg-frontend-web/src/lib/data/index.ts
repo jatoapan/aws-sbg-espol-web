@@ -12,7 +12,7 @@ import { createSanitySource } from './sanity';
 import type { ContentSource } from './source';
 import { lugares, relleno } from '../photos';
 import { completarTextos } from '../../config/texts';
-import type { Board, Event, EventKind, ImageRef, Metrics, Partner, Project, Textos } from '../../types/domain';
+import type { Board, Event, EventKind, ImageRef, Partner, Portada, Project, Textos } from '../../types/domain';
 
 export type * from '../../types/domain';
 export { eventEnd };
@@ -54,7 +54,8 @@ function once<T>(key: string, load: () => Promise<T>): Promise<T> {
 /** Los textos de cada página: los del editor y, donde falten, los originales. */
 export const getTexts = (): Promise<Textos> => once('texts', async () => completarTextos(await source.getTexts()));
 
-export const getMetrics = (): Promise<Metrics> => once('metrics', () => source.getMetrics());
+/** Cifras, proyectos destacados y fotos que se eligen en el editor. */
+export const getPortada = (): Promise<Portada> => once('portada', () => source.getPortada());
 
 // ---------------------------------------------------------------------------
 // Eventos
@@ -90,23 +91,29 @@ export interface Album {
   href: string;
 }
 
-/** La galería se arma sola (D-27): un álbum por evento con fotos. Las portadas no cuentan: suelen ser afiches. */
+/** La galería se arma sola (D-27): un álbum por evento con dos fotos o más. Una sola suele ser el afiche. */
 export async function getAlbums(): Promise<Album[]> {
   return (await getEvents())
-    .filter(({ gallery, sample }) => gallery.length > 0 && !sample)
-    .map((e) => ({ slug: e.slug, title: e.title, kind: e.kind, date: e.startsAt, photos: e.gallery, href: `/eventos/${e.slug}/` }));
+    .filter(({ photos, sample }) => photos.length > 1 && !sample)
+    .map((e) => ({ slug: e.slug, title: e.title, kind: e.kind, date: e.startsAt, photos: e.photos, href: `/eventos/${e.slug}/` }));
 }
 
 /**
- * Fotos para los muros: primero las de los eventos en Sanity, una de cada uno por turnos, y después
- * las de relleno. Cada foto que se sube al panel desplaza a una de relleno.
+ * Las fotos propias: las elegidas en el editor y después las de los eventos, una de cada uno por turnos.
+ * La principal de un evento no entra sola porque suele ser un afiche.
  */
-export async function getMomentos(cuantas: number): Promise<ImageRef[]> {
-  const albumes = (await getAlbums()).map(({ photos }) => photos);
+export async function getFotosPropias(): Promise<ImageRef[]> {
+  const [{ fotos }, albums] = await Promise.all([getPortada(), getAlbums()]);
+  const albumes = albums.map(({ photos }) => photos.slice(1));
   const largo = Math.max(0, ...albumes.map((fotos) => fotos.length));
   const turnos = Array.from({ length: largo }, (_, i) => albumes.flatMap((fotos) => fotos[i] ?? [])).flat();
-  const todas = [...turnos, ...lugares.slice(0, 1), ...relleno, ...lugares.slice(1)];
-  return todas.filter(({ url }, i) => todas.findIndex((otra) => otra.url === url) === i).slice(0, cuantas);
+  const todas = [...fotos, ...turnos];
+  return todas.filter(({ url }, i) => todas.findIndex((otra) => otra.url === url) === i);
+}
+
+/** Fotos para los muros: las propias y, si no alcanzan, las de relleno. Cada foto propia desplaza a una de relleno. */
+export async function getMomentos(cuantas: number): Promise<ImageRef[]> {
+  return [...(await getFotosPropias()), ...lugares.slice(0, 1), ...relleno, ...lugares.slice(1)].slice(0, cuantas);
 }
 
 // ---------------------------------------------------------------------------
@@ -116,6 +123,12 @@ export async function getMomentos(cuantas: number): Promise<ImageRef[]> {
 /** Todos los proyectos, del más reciente al más antiguo. */
 export const getProjects = (): Promise<Project[]> =>
   once('projects', async () => [...(await source.listProjects())].sort((a, b) => b.date.localeCompare(a.date)));
+
+/** El catálogo: primero los destacados, en el orden del editor, y después los más recientes. */
+export async function getCatalog(): Promise<Project[]> {
+  const [projects, { destacados }] = await Promise.all([getProjects(), getPortada()]);
+  return [...new Set([...destacados.flatMap((id) => projects.find(({ _id }) => _id === id) ?? []), ...projects])];
+}
 
 /** Todos los periodos con personas, del más reciente al más antiguo. El primero es el actual. */
 export const getBoards = (): Promise<Board[]> =>

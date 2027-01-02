@@ -28,7 +28,7 @@ const { title, description, image, noindex = false, type = 'website', jsonLd } =
 
 const textos = await getTexts();
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
-const metaDescription = description ?? textos.home.description;
+const metaDescription = description || textos.home.seo;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Sin imagen propia, la de marca del sitio.
 const ogImage = image ?? new URL('/og-default.png', Astro.site).href;
@@ -40,7 +40,7 @@ const organization = Astro.url.pathname === '/' && {
   '@type': 'Organization',
   name: site.name,
   url: new URL('/', Astro.site).href,
-  description: textos.home.description,
+  description: textos.home.seo,
   foundingDate: site.founded,
   sameAs: redes(textos.contact).map(({ href }) => href),
 };

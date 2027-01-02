@@ -11,14 +11,15 @@ import { describe, test } from 'node:test';
 import { evaluate, parse } from 'groq-js';
 import { eventEnd } from '../../src/lib/data/dates';
 import { mockSource } from '../../src/mocks';
-import { adaptBoards, adaptEvents, adaptPartners, adaptProjects, QUERIES, withoutNulls } from '../../src/lib/data/sanity';
+import { adaptBoards, adaptEvents, adaptPartners, adaptPortada, adaptProjects, QUERIES, withoutNulls } from '../../src/lib/data/sanity';
 import { slugify, uniqueSlugs } from '../../src/lib/data/slugs';
 import type { Board, Event, Partner, Project } from '../../src/types/domain';
-import { conEnlaces, modalidad, sinEnlaces, ubicacion } from '../../src/lib/events';
+import { conEnlaces, modalidad, sinEnlaces, sinHora, ubicacion, vecinos } from '../../src/lib/events';
 import { completarTextos, textosOriginales } from '../../src/config/texts';
 import { temas, tipoDeEvento } from '../../src/lib/topics';
 import { areas, audiences, eventCategories, projectStatuses } from '../../../sbg-cms/schemas/options';
 import { ui } from '../../src/lib/labels';
+import { relacionados } from '../../src/lib/projects';
 
 const asset = (id: string, width: number, height: number) => ({
   _id: id, _type: 'sanity.imageAsset', url: `https://cdn.sanity.io/images/p/d/${id}.jpg`, metadata: { dimensions: { width, height } },
@@ -30,18 +31,18 @@ const dataset = [
   asset('image-b', 800, 800),
   {
     _id: 'ev1', _type: 'event', _createdAt: '2026-01-01T00:00:00Z', title: 'Evento', category: 'jornada', audience: 'espol', startsAt: '2026-05-01T22:00:00Z',
-    endsAt: '2026-05-01T23:00:00Z', place: 'En línea', summary: 'Resumen', image: img('image-a'), photos: [{ _key: 'g1', ...img('image-b', 'Grupo') }],
+    endsAt: '2026-05-01T23:00:00Z', place: 'En línea', summary: 'Resumen', photos: [{ _key: 'g0', ...img('image-a'), hotspot: { x: 0.4, y: 0.256 } }, { _key: 'g1', ...img('image-b', 'Grupo') }],
   },
   { _id: 'ev2', _type: 'event', _createdAt: '2026-01-02T00:00:00Z', title: 'Evento', startsAt: '2026-06-01T22:00:00Z' },
-  { _id: 'pr1', _type: 'project', title: 'Proyecto', summary: 'Resumen', areas: ['nube'], date: '2026-05-01', about: 'Texto', images: [{ _key: 'i1', ...img('image-a', 'Captura') }] },
+  { _id: 'pr1', _type: 'project', title: 'Proyecto', summary: 'Resumen', areas: ['nube'], date: '2026-05-01', about: 'Texto', images: [{ _key: 'i1', ...img('image-a', 'Captura') }],
+    members: [{ _key: 'a', _type: 'reference', _ref: 'pe1' }, { _key: 'b', _type: 'reference', _ref: 'borrada' }], guests: ['Luis Vera'] },
   { _id: 'pe1', _type: 'person', firstNames: 'Ana', lastNames: 'Pérez', career: 'otra', otherCareer: 'Física', linkedin: 'https://l.example/', photo: img('image-b') },
   {
     _id: 'bo1', _type: 'board', period: '2026',
     members: [{ _key: 'm1', role: 'Líder', person: { _type: 'reference', _ref: 'pe1' } }, { _key: 'm2', role: 'Vocal', person: { _type: 'reference', _ref: 'borrada' } }],
   },
   { _id: 'pa1', _type: 'partner', name: 'Aliado', logo: img('image-b'), href: 'https://a.example/' },
-  { _id: 'metrics', _type: 'metrics', members: '248' },
-  { _id: 'texts', _type: 'texts', home: { title: 'Otro título', intro: '  ' } },
+  { _id: 'pages', _type: 'pages', home: { title: 'Otro título', intro: '  ', members: '248', featuredProjects: [{ _key: 'f', _ref: 'pr1' }], photos: [{ _key: 'p', ...img('image-b', 'Equipo') }] } },
 ];
 
 async function run<T>(query: string): Promise<T> {
@@ -61,9 +62,9 @@ describe('consultas GROQ', () => {
     const expected = [
       {
         _id: 'ev1', title: 'Evento', slug: 'evento', kind: 'jornada', audience: 'espol', startsAt: '2026-05-01T22:00:00Z', endsAt: '2026-05-01T23:00:00Z',
-        place: 'En línea', summary: 'Resumen', coverImage: { ...imageA, alt: 'Afiche de Evento' }, gallery: [{ ...imageB, alt: 'Grupo' }],
+        place: 'En línea', summary: 'Resumen', photos: [{ ...imageA, alt: 'Evento, foto 1', focus: '40% 26%' }, { ...imageB, alt: 'Grupo' }],
       },
-      { _id: 'ev2', title: 'Evento', slug: 'evento-2', kind: 'otra', audience: 'publico', startsAt: '2026-06-01T22:00:00Z', place: '', summary: '', gallery: [] },
+      { _id: 'ev2', title: 'Evento', slug: 'evento-2', kind: 'otra', audience: 'publico', startsAt: '2026-06-01T22:00:00Z', place: '', summary: '', photos: [] },
     ] satisfies Event[];
     assert.deepEqual(adaptEvents(await run<Raw<typeof adaptEvents>>(QUERIES.events)), expected);
   });
@@ -72,7 +73,7 @@ describe('consultas GROQ', () => {
     const expected = [
       {
         _id: 'pr1', title: 'Proyecto', slug: 'proyecto', summary: 'Resumen', temas: ['nube'], status: 'desarrollo', date: '2026-05-01', about: 'Texto',
-        team: [], technologies: [], images: [{ ...imageA, alt: 'Captura' }],
+        team: [{ name: 'Ana Pérez', photo: { ...imageB, alt: 'Foto de Ana Pérez' } }, { name: 'Luis Vera' }], technologies: [], images: [{ ...imageA, alt: 'Captura' }],
       },
     ] satisfies Project[];
     assert.deepEqual(adaptProjects(await run<Raw<typeof adaptProjects>>(QUERIES.projects)), expected);
@@ -91,7 +92,9 @@ describe('consultas GROQ', () => {
   });
 
   test('cifras y textos', async () => {
-    assert.deepEqual(await run(QUERIES.metrics), { members: '248' });
+    const portada = adaptPortada(await run<Raw<typeof adaptPortada>>(QUERIES.portada));
+    assert.deepEqual(portada, { members: '248', destacados: ['pr1'], fotos: [{ ...imageB, alt: 'Equipo' }] });
+    assert.deepEqual(adaptPortada(undefined), { destacados: [], fotos: [] }, 'sin ficha publicada');
     const { home, join } = completarTextos(await run(QUERIES.texts));
     assert.equal(home.title, 'Otro título');
     assert.equal(home.intro, textosOriginales.home.intro, 'un texto en blanco deja el original');
@@ -126,9 +129,27 @@ describe('descripción y lugar de un evento', () => {
     assert.equal(modalidad('FIEC, aula 101'), 'Offline');
     assert.equal(modalidad('Aula 101 y Zoom'), 'Mixed');
   });
+  test('con inicio y fin iguales no se conoce la hora', () => {
+    const e = { startsAt: '2026-07-18T14:00:00Z' } as Event;
+    assert.ok(sinHora({ ...e, endsAt: '2026-07-18T14:00:00.000Z' }));
+    assert.ok(!sinHora(e) && !sinHora({ ...e, endsAt: '2026-07-18T15:00:00Z' }));
+  });
   test('todo evento tiene ubicación para los buscadores', () => {
     assert.deepEqual(ubicacion('En línea', 'https://a.b/'), { '@type': 'VirtualLocation', url: 'https://a.b/' });
     assert.equal([ubicacion('Aula 101 y Zoom', 'https://a.b/')].flat().length, 2);
+  });
+});
+
+describe('qué se ofrece después', () => {
+  const evento = (slug: string) => ({ slug }) as Event;
+  const lista = ['a', 'b', 'c', 'd', 'e'].map(evento);
+  const de = (slug: string, cuantos = 3) => vecinos(lista, evento(slug), cuantos).map((e) => e.slug).join('');
+  test('los eventos de al lado, también en las puntas', () => assert.deepEqual(['a', 'c', 'e'].map((s) => de(s)), ['bcd', 'bde', 'bcd']));
+  test('con pocos eventos no se repite ni falla', () => assert.equal(vecinos([evento('a')], evento('a'), 3).length, 0));
+  test('los proyectos que comparten el área principal van primero', () => {
+    const p = (slug: string, ...areas: string[]) => ({ slug, temas: areas }) as unknown as Project;
+    const todos = [p('uno', 'ia'), p('dos', 'nube'), p('tres', 'nube', 'ia'), p('cuatro', 'ia', 'nube')];
+    assert.deepEqual(relacionados(todos, todos[0]!).map(({ slug }) => slug), ['cuatro', 'tres']);
   });
 });
 

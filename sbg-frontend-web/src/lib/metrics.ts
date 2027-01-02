@@ -1,9 +1,9 @@
 /** Las cifras de la comunidad. Los eventos y el Core Team se cuentan solos; el resto se escribe en Sanity. */
-import { getBoards, getMetrics, getPastEvents } from './data';
+import { getBoards, getPastEvents, getPortada } from './data';
 import { ui } from './labels';
 
 export async function getCifras(): Promise<{ value: string; label: string }[]> {
-  const [{ members, followers }, past, [board]] = await Promise.all([getMetrics(), getPastEvents(), getBoards()]);
+  const [{ members, followers }, past, [board]] = await Promise.all([getPortada(), getPastEvents(), getBoards()]);
   const t = ui.home;
   const real = past.filter((event) => !event.sample).length;
   return [

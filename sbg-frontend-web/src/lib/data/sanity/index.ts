@@ -8,7 +8,7 @@
 import { createClient, type SanityClient } from '@sanity/client';
 import { uniqueSlugs } from '../slugs';
 import type { ContentSource } from '../source';
-import type { Board, Event, ImageRef, Metrics, Partner, Project, TextosParciales } from '../../../types/domain';
+import type { Autor, Board, Event, ImageRef, Partner, Portada, Project, TextosParciales } from '../../../types/domain';
 
 /** Fija a propósito: una fecha dinámica puede romper el sitio cuando Sanity cambie la API. */
 const API_VERSION = '2025-02-06';
@@ -30,7 +30,7 @@ export function createSanitySource(projectId: string, dataset: string): ContentS
     listProjects: async () => adaptProjects(await fetch<RawProject[]>(QUERIES.projects)),
     listBoards: async () => adaptBoards(await fetch<RawBoard[]>(QUERIES.boards)),
     listPartners: async () => adaptPartners(await fetch<RawPartner[]>(QUERIES.partners)),
-    getMetrics: async () => (await fetch<Metrics | undefined>(QUERIES.metrics)) ?? {},
+    getPortada: async () => adaptPortada(await fetch<RawPortada | undefined>(QUERIES.portada)),
     getTexts: async () => (await fetch<TextosParciales | undefined>(QUERIES.texts)) ?? {},
   };
 }
@@ -39,56 +39,68 @@ export function createSanitySource(projectId: string, dataset: string): ContentS
 // Consultas. Por orden de creación, para que dos títulos iguales no intercambien su dirección.
 // ---------------------------------------------------------------------------
 
-const IMAGE = `{ "url": asset->url, alt, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height }`;
+const IMAGE = `{ "url": asset->url, alt, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height, hotspot }`;
 
 /** Todas las consultas, exportadas para poder validarlas en tests sin una cuenta de Sanity. */
 export const QUERIES = {
   events: `*[_type == "event"] | order(_createdAt asc) {
     _id, title, "kind": coalesce(category, "otra"), "audience": coalesce(audience, "publico"), startsAt, endsAt,
-    "place": coalesce(place, ""), "summary": coalesce(summary, ""), "coverImage": image${IMAGE}, registrationUrl,
-    "gallery": coalesce(photos[]${IMAGE}, [])
+    "place": coalesce(place, ""), "summary": coalesce(summary, ""), registrationUrl,
+    "photos": coalesce(photos[]${IMAGE}, [])
   }`,
   projects: `*[_type == "project"] | order(_createdAt asc) {
     _id, title, summary, "temas": coalesce(areas, []), "status": coalesce(status, "desarrollo"), date, "about": coalesce(about, ""),
-    "team": coalesce(team, []), "technologies": coalesce(technologies, []), "images": coalesce(images[]${IMAGE}, []), repoUrl, demoUrl
+    "members": coalesce(members[]->{ firstNames, lastNames, "photo": photo${IMAGE} }, []), "guests": coalesce(guests, []), "technologies": coalesce(technologies, []), "images": coalesce(images[]${IMAGE}, []), repoUrl, demoUrl
   }`,
   boards: `*[_type == "board"] {
     period,
     "members": coalesce(members[]{ role, "person": person->{ firstNames, lastNames, career, otherCareer, "photo": photo${IMAGE}, linkedin, github } }, [])
   }`,
   partners: `*[_type == "partner"] | order(_createdAt asc) { _id, name, "logo": logo${IMAGE}, "url": href }`,
-  metrics: `*[_id == "metrics"][0]{ members, followers }`,
-  texts: `*[_id == "texts"][0]`,
+  portada: `*[_id == "pages"][0].home{ members, followers, "destacados": coalesce(featuredProjects[]._ref, []), "fotos": coalesce(photos[]${IMAGE}, []) }`,
+  texts: `*[_id == "pages"][0]`,
 } as const;
 
 // ---------------------------------------------------------------------------
 // Adaptadores
 // ---------------------------------------------------------------------------
 
-type RawImage = Partial<ImageRef>;
-type RawEvent = Omit<Event, 'slug' | 'coverImage' | 'gallery'> & { coverImage?: RawImage; gallery: RawImage[] };
-type RawProject = Omit<Project, 'slug' | 'images'> & { images: RawImage[] };
+type RawImage = Omit<Partial<ImageRef>, 'focus'> & { hotspot?: { x: number; y: number } };
+type RawEvent = Omit<Event, 'slug' | 'photos'> & { photos: RawImage[] };
+type RawProject = Omit<Project, 'slug' | 'images' | 'team'> & { images: RawImage[]; members: RawPerson[]; guests: string[] };
+type RawPortada = Omit<Portada, 'fotos'> & { fotos: RawImage[] };
 interface RawPerson { firstNames: string; lastNames: string; career?: string; otherCareer?: string; photo?: RawImage; linkedin?: string; github?: string }
 interface RawBoard { period: string; members: { role: string; person?: RawPerson }[] }
 type RawPartner = Omit<Partner, 'logo'> & { logo?: RawImage };
 
+function toAuthor(person: RawPerson): Autor {
+  const name = `${person.firstNames} ${person.lastNames}`.trim();
+  const photo = toImage(person.photo, `Foto de ${name}`);
+  return { name, ...(photo && { photo }) };
+}
+
 /** Una foto sin archivo se ignora; una sin descripción toma la de su página. */
-const toImage = (image: RawImage | undefined, alt: string): ImageRef | undefined =>
-  image?.url ? { ...image, url: image.url, alt: image.alt?.trim() || alt } : undefined;
+function toImage(image: RawImage | undefined, alt: string): ImageRef | undefined {
+  if (!image?.url) return undefined;
+  const { hotspot, ...rest } = image;
+  return { ...rest, url: image.url, alt: image.alt?.trim() || alt, ...(hotspot && { focus: `${Math.round(hotspot.x * 100)}% ${Math.round(hotspot.y * 100)}%` }) };
+}
 const toImages = (images: RawImage[], title: string) =>
   images.flatMap((image, i) => toImage(image, images.length > 1 ? `${title}, foto ${i + 1}` : `Foto de ${title}`) ?? []);
 
 export function adaptEvents(raw: RawEvent[]): Event[] {
   const slugs = uniqueSlugs(raw.map(({ title }) => title));
-  return raw.map(({ coverImage, gallery, ...event }, i) => {
-    const cover = toImage(coverImage, `Afiche de ${event.title}`);
-    return { ...event, slug: slugs[i]!, gallery: toImages(gallery, event.title), ...(cover && { coverImage: cover }) };
-  });
+  return raw.map(({ photos, ...event }, i) => ({ ...event, slug: slugs[i]!, photos: toImages(photos, event.title) }));
 }
 
 export function adaptProjects(raw: RawProject[]): Project[] {
   const slugs = uniqueSlugs(raw.map(({ title }) => title));
-  return raw.map(({ images, ...project }, i) => ({ ...project, slug: slugs[i]!, images: toImages(images, project.title) }));
+  return raw.map(({ images, members, guests, ...project }, i) => ({
+    ...project,
+    slug: slugs[i]!,
+    images: toImages(images, project.title),
+    team: [...members.map(toAuthor), ...guests.map((name) => ({ name }))],
+  }));
 }
 
 export const adaptBoards = (raw: RawBoard[]): Board[] =>
@@ -96,10 +108,8 @@ export const adaptBoards = (raw: RawBoard[]): Board[] =>
     period,
     members: members.flatMap(({ role, person }) => {
       if (!person) return [];
-      const name = `${person.firstNames} ${person.lastNames}`.trim();
       const career = person.career === 'otra' ? person.otherCareer : person.career;
-      const photo = toImage(person.photo, `Foto de ${name}`);
-      return [{ name, role, ...(career && { career }), ...(photo && { photo }), ...(person.linkedin && { linkedin: person.linkedin }), ...(person.github && { github: person.github }) }];
+      return [{ ...toAuthor(person), role, ...(career && { career }), ...(person.linkedin && { linkedin: person.linkedin }), ...(person.github && { github: person.github }) }];
     }),
   }));
 
@@ -108,6 +118,8 @@ export const adaptPartners = (raw: RawPartner[]): Partner[] =>
     const image = toImage(logo, `Logo de ${partner.name}`);
     return { ...partner, ...(image && { logo: image }) };
   });
+
+export const adaptPortada = (raw?: RawPortada): Portada => ({ destacados: [], ...raw, fotos: toImages(raw?.fotos ?? [], 'la comunidad') });
 
 /** GROQ devuelve `null` en los campos vacíos; los tipos usan campos opcionales. */
 export function withoutNulls(value: unknown): unknown {

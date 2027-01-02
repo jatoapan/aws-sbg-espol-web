@@ -10,7 +10,7 @@ const sanityVacia: ContentSource = {
   listEvents: async () => [],
   listProjects: async () => [],
   listPartners: async () => [],
-  getMetrics: async () => ({}),
+  getPortada: async () => ({ destacados: [], fotos: [] }),
   getTexts: async () => ({}),
   listBoards: async () => [{ period: '2026', members: [{ name: 'Persona real', role: 'Líder' }] }],
 };
@@ -28,7 +28,7 @@ describe('fuente mixta (solo desarrollo)', () => {
   });
 
   test('los eventos reales no se mezclan con los de ejemplo ni reciben fotos ajenas', async () => {
-    const real = { ...(await mockSource.listEvents())[0]!, slug: 'real', gallery: [], sample: undefined };
+    const real = { ...(await mockSource.listEvents())[0]!, slug: 'real', photos: [], sample: undefined };
     const events = await createMixedSource({ ...sanityVacia, listEvents: async () => [real] }, mockSource).listEvents();
     assert.deepEqual(events, [real]);
   });

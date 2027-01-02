@@ -26,7 +26,7 @@ const places = [
   { name: 'Rectorado', left: 82.1, top: 89.4, tono: 'rosa', edge: true },
 ];
 ---
-<BaseLayout title={t.page} description={contact.intro}>
+<BaseLayout title={t.page} description={contact.seo || contact.intro}>
   <PageHeader figura="mensaje" tono="azul" title={contact.title} description={contact.intro}>
     <div class="mt-8 flex flex-wrap gap-3 empty:hidden">{contact.whatsapp && <Button href={contact.whatsapp} arrow>{t.writeWhatsapp}</Button>}{write && <Button href={write.href} variant="secondary" arrow>{write.label}</Button>}</div>
   </PageHeader>

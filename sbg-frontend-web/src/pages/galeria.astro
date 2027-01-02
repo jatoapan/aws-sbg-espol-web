@@ -8,10 +8,12 @@ import EmptyState from '@/components/ui/EmptyState.astro';
 import Filter from '@/components/ui/Filter.astro';
 import PhotoImage from '@/components/ui/PhotoImage.astro';
 import Label from '@/components/ui/Label.astro';
+import ShowMore from '@/components/ui/ShowMore.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getAlbums, getTexts } from '@/lib/data';
 import { yearOf } from '@/lib/format';
 import { ui } from '@/lib/labels';
+import { POR_PARTE, sobra } from '@/lib/pages';
 import { tipoDeEvento, tiposUsados } from '@/lib/topics';
 import { paraVisor } from '@/lib/viewer';
 
@@ -20,7 +22,7 @@ const [albums, { gallery: tx }] = await Promise.all([getAlbums(), getTexts()]);
 const kinds = tiposUsados(albums);
 const years = [...new Set(albums.map(({ date }) => yearOf(date)))];
 ---
-<BaseLayout title={t.page} description={tx.intro} noindex={albums.length === 0}>
+<BaseLayout title={t.page} description={tx.seo || tx.intro} noindex={albums.length === 0}>
   <PageHeader figura="camara" tono="rosa" title={tx.title} description={tx.intro} />
   {albums.length > 1 && (
     <Container class="pt-12">
@@ -34,13 +36,14 @@ const years = [...new Set(albums.map(({ date }) => yearOf(date)))];
     <h2 id="titulo-albumes" class="sr-only">{t.albums}</h2>
     <ul id="albumes" class="albums mt-12 grid md:grid-cols-2" role="list">
       {albums.map((album, i) => (
-        <li id={album.slug} data-tipo={album.kind} data-anio={yearOf(album.date)} class="relative overflow-hidden [&[hidden]]:hidden">
+        <li id={album.slug} data-over={sobra(i, POR_PARTE.albumes.first)} data-tipo={album.kind} data-anio={yearOf(album.date)} class="relative overflow-hidden [&[hidden]]:hidden">
           <PhotoLink photo={album.photos[0]!} album={album.slug} class="absolute inset-0"><PhotoImage image={album.photos[0]!} alt="" loading={i === 0 ? 'eager' : 'lazy'} sizes={i === 0 ? '100vw' : '(min-width: 768px) 50vw, 100vw'} class="size-full object-cover" /></PhotoLink>
           <div class="caption"><h3 class="type-h3 w-fit bg-bg px-4 py-3">{album.title}</h3><Label tono={tipoDeEvento[album.kind].tono}>{tipoDeEvento[album.kind].label}, {yearOf(album.date)}<span slot="dato">{t.count(album.photos.length)}</span></Label></div>
         </li>
       ))}
       <li data-filter-empty hidden={albums.length > 0} class="col-span-full px-gutter [&[hidden]]:hidden"><EmptyState title={albums.length > 0 ? t.noneInFilter : t.none} /></li>
     </ul>
+    <ShowMore target="albumes" {...POR_PARTE.albumes} total={albums.length} />
   </section>
   <Container class="pt-12">
     <CallToAction tono="azul" figura="nodo3" title={tx.closingTitle} text={tx.closingText} href="/eventos/" action={t.closingAction} />

@@ -13,7 +13,8 @@ import type { NombreIcono } from '@/components/ui/icons';
 import Section from '@/components/ui/Section.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { eventEnd, getEvents, getPastEvents, getTexts, getUpcomingEvents } from '@/lib/data';
-import { conEnlaces, datosEvento, modalidad, sinEnlaces, ubicacion } from '@/lib/events';
+import { conEnlaces, datosEvento, modalidad, sinEnlaces, sinHora, ubicacion, vecinos } from '@/lib/events';
+import { diaLocal } from '@/lib/format';
 import { paraCompartir } from '@/lib/image';
 import { ui } from '@/lib/labels';
 import { tipoDeEvento } from '@/lib/topics';
@@ -29,14 +30,13 @@ const { past: biblioteca } = await getTexts();
 const upcoming = eventEnd(event) > new Date();
 const when = datosEvento(event);
 const kind = tipoDeEvento[event.kind];
-const cover = event.coverImage ?? event.gallery[0];
-/** Si la única foto ya es la portada, no se repite debajo. */
-const archivo = (url?: string) => url?.split('?')[0];
-const photos = event.gallery.length === 1 && archivo(event.gallery[0]!.url) === archivo(cover?.url) ? [] : event.gallery;
-const others = (await (upcoming ? getUpcomingEvents() : getPastEvents())).filter((item) => item.slug !== event.slug).slice(0, 3);
+/** La principal va arriba; debajo, el resto. El visor las recorre todas. */
+const [cover, ...photos] = event.photos;
+/** Los más cercanos en el tiempo: así se puede recorrer toda la biblioteca. */
+const others = vecinos(await (upcoming ? getUpcomingEvents() : getPastEvents()), event, 3);
 const facts: { icon: NombreIcono; label: string; value: string }[] = [
   { icon: 'calendar', label: t.date, value: when.date },
-  { icon: 'clock', label: t.time, value: when.time },
+  ...(sinHora(event) ? [] : [{ icon: 'clock' as const, label: t.time, value: when.time }]),
   { icon: 'mapPin', label: t.place, value: when.place },
   { icon: 'users', label: t.audience, value: t.audiences[event.audience] },
 ];
@@ -46,7 +46,7 @@ const jsonLd = event.sample ? undefined : {
   '@type': 'Event',
   name: event.title,
   description: sinEnlaces(event.summary),
-  startDate: event.startsAt,
+  startDate: sinHora(event) ? diaLocal(event.startsAt) : event.startsAt,
   ...(event.endsAt && Date.parse(event.endsAt) > Date.parse(event.startsAt) && { endDate: event.endsAt }),
   eventAttendanceMode: `https://schema.org/${modalidad(event.place)}EventAttendanceMode`,
   eventStatus: 'https://schema.org/EventScheduled',
@@ -73,20 +73,20 @@ const jsonLd = event.sample ? undefined : {
       </div>
       {cover ? (
         <figure>
-          <PhotoLink photo={cover} album="portada" class="relative bg-surface-1"><PhotoImage image={cover} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 640px, 100vw" class="max-h-[34rem] w-full object-contain" /></PhotoLink>
+          <PhotoLink photo={cover} album={event.slug} class="relative bg-surface-1"><PhotoImage image={cover} loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 640px, 100vw" class="max-h-[34rem] w-full object-contain" /></PhotoLink>
         </figure>
       ) : <FigurePanel figura={kind.figura} tono={kind.tono} class="aspect-[16/10] w-full" />}
     </div>
     <dl aria-label={t.facts} class="facts surface-panel mt-10 grid overflow-hidden sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr">
       {facts.map(({ icon, label, value }) => <div><dt><Icon name={icon} size={22} />{label}</dt><dd class="first-letter:uppercase">{value}</dd></div>)}
     </dl>
-    {cover && <Lightbox albums={[paraVisor({ slug: 'portada', title: event.title, photos: [cover] }), ...(photos.length ? [paraVisor({ slug: event.slug, title: event.title, photos })] : [])]} />}
+    {cover && <Lightbox albums={[paraVisor(event)]} />}
   </Container>
 
   {photos.length > 0 && (
     <Section id="fotos" title={t.photos}>
       <ul data-reveal-items="open" class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" role="list">
-        {photos.map((photo, index) => <li><PhotoLink photo={photo} album={event.slug} index={index} class="relative"><PhotoImage image={photo} sizes="(min-width: 1024px) 400px, 50vw" class="aspect-[4/3] w-full object-cover" /></PhotoLink></li>)}
+        {photos.map((photo, index) => <li><PhotoLink photo={photo} album={event.slug} index={index + 1} class="relative"><PhotoImage image={photo} sizes="(min-width: 1024px) 400px, 50vw" class="aspect-[4/3] w-full object-cover" /></PhotoLink></li>)}
       </ul>
     </Section>
   )}

@@ -1,5 +1,5 @@
 /**
- * Textos de la web que se pueden cambiar desde Sanity («Textos de la web»).
+ * Textos de la web que se pueden cambiar desde Sanity («Páginas de la web»).
  * Son también el valor inicial del editor: si allí se borra uno, vuelve el de aquí (D-34).
  */
 export interface Tarjeta {
@@ -13,7 +13,7 @@ export interface Pregunta {
 
 export const textosOriginales = {
   home: {
-    description: 'Comunidad de estudiantes politécnicos apasionados por el Cloud Computing. Colaboramos, aprendemos y nos apoyamos.',
+    seo: 'Comunidad de estudiantes politécnicos apasionados por el Cloud Computing. Colaboramos, aprendemos y nos apoyamos.',
     eyebrow: 'Comunidad de estudiantes politécnicos',
     title: 'Aprendemos la nube construyendo',
     intro: 'Estudiantes politécnicos apasionados por el Cloud Computing. Colaboramos, aprendemos y nos apoyamos para llegar más lejos en equipo.',
@@ -21,6 +21,7 @@ export const textosOriginales = {
     closingText: 'Está abierta todo el año, para cualquier carrera y semestre.',
   },
   learn: {
+    seo: '',
     title: '¿Cómo empiezo en la nube?',
     intro: 'Una ruta de seis pasos para estudiantes de ESPOL. Puedes hacerla en un semestre o a tu ritmo.',
     together: [
@@ -31,6 +32,7 @@ export const textosOriginales = {
     ] as Tarjeta[],
   },
   about: {
+    seo: '',
     title: 'Politécnicos construyendo en la nube, juntos',
     intro:
       'Formamos parte del programa AWS Student Builder Groups. Somos una comunidad de estudiantes politécnicos apasionados por el Cloud Computing: colaboramos, aprendemos y nos apoyamos.',
@@ -42,6 +44,7 @@ export const textosOriginales = {
     closingText: 'Buscamos estudiantes y profesionales que quieran contar algo que hayan construido.',
   },
   join: {
+    seo: '',
     title: 'Súmate al próximo encuentro',
     intro: 'Inscríbete en Meetup para recibir cada convocatoria, entra a la comunidad de WhatsApp y síguenos en Instagram.',
     faq: [
@@ -56,6 +59,7 @@ export const textosOriginales = {
     closingText: 'Trabajamos con empresas, organizaciones y otras comunidades en charlas y eventos.',
   },
   contact: {
+    seo: '',
     title: 'Hablemos',
     intro: 'Cuéntanos tu idea, tu duda o tu propuesta.',
     email: '',
@@ -74,12 +78,14 @@ export const textosOriginales = {
     closingText: 'Cuéntanos la idea. Lo que aporta cada parte se acuerda en conjunto.',
   },
   projects: {
+    seo: '',
     title: 'Proyectos de la comunidad',
     intro: 'Cada uno parte de un problema concreto. Aquí ves cómo se resolvió y quiénes lo hicieron.',
     closingTitle: '¿Tienes una idea para un proyecto?',
     closingText: 'Cuéntanos qué quieres construir y vemos juntos por dónde empezar.',
   },
   events: {
+    seo: '',
     title: 'Eventos',
     intro: 'Charlas y talleres para aprender algo nuevo en una tarde. No necesitas experiencia previa.',
   },
@@ -90,6 +96,7 @@ export const textosOriginales = {
     closingText: 'Propón una charla o un taller, aunque sea tu primera vez.',
   },
   gallery: {
+    seo: '',
     title: 'Galería de la comunidad',
     intro: 'Fotos de los eventos que organizamos y de los que visitamos.',
     closingTitle: '¿Quieres salir en la próxima foto?',

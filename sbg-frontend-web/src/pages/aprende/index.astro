@@ -15,7 +15,7 @@ const fotos = momentos.slice(2);
 /** Silueta y color de cada tarjeta, en el orden de sus textos. */
 const looks: [Silueta, Tono][] = [['portatil', 'verde'], ['microfono', 'azul'], ['medalla', 'naranja'], ['corazon', 'rosa']];
 ---
-<BaseLayout title={t.page} description={tx.intro}>
+<BaseLayout title={t.page} description={tx.seo || tx.intro}>
   <PageHeader figura="libro" tono="verde" title={tx.title} description={tx.intro} />
   <Progress entrada={contact.whatsapp || contact.meetup} />
   <TopicPanels />

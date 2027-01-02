@@ -1,7 +1,8 @@
 ---
 /**
  * El galápago de ESPOL con el caparazón hecho de fichas: una por cada evento realizado.
- * Cuando la última fila se llena, el caparazón crece y deja sitio para los siguientes.
+ * Cuando la última fila se llena, el caparazón crece y deja sitio para los siguientes. Al llegar a veinte se queda
+ * de ese tamaño y muestra los más recientes: con más filas, cada ficha sería muy pequeña para tocarla en el teléfono.
  */
 import TortoiseArt from '@/components/sections/TortoiseArt.astro';
 import type { Event } from '@/lib/data';
@@ -15,10 +16,13 @@ interface Props {
   events: Event[];
 }
 const t = ui.home;
-const events = [...Astro.props.events].reverse();
+const total = Astro.props.events.length;
+const MAX_FILAS = 4;
+const events = Astro.props.events.slice(0, MAX_FILAS * (MAX_FILAS + 1)).reverse();
+const hint = total > events.length ? t.shellRecent(events.length) : t.shellHint;
 /** Filas de 2, 4, 6… fichas: siempre queda al menos un sitio libre. */
 let filas = 3;
-while (filas * (filas + 1) <= events.length) filas++;
+while (filas < MAX_FILAS && filas * (filas + 1) <= total) filas++;
 /** El color solo adorna: alterna para que dos placas seguidas no se junten. */
 const colores: Tono[] = ['verde', 'azul', 'naranja', 'violeta', 'rosa'];
 const { sitios } = caparazon(filas);
@@ -32,8 +36,8 @@ const placas = sitios.map((sitio, i) => {
     <div class="px-gutter pt-section lg:pb-12">
       <h2 class="type-h1 max-w-[14ch]">{t.shell}</h2>
       <p class="mt-6 max-w-[40ch] text-lead">{t.shellText}</p>
-      <p class="mt-8 flex items-baseline gap-4 font-mono text-text-strong"><span class="total">{events.length}</span> {t.shellCount(events.length)}</p>
-      <p class="hint mt-4 font-mono text-sm" data-hint aria-hidden="true">{t.shellHint}</p>
+      <p class="mt-8 flex items-baseline gap-4 font-mono text-text-strong"><span class="total">{total}</span> {t.shellCount(total)}</p>
+      <p class="hint mt-4 font-mono text-sm" data-hint aria-hidden="true">{hint}</p>
     </div>
     <div class="scene self-end">
       <TortoiseArt filas={filas} label={t.shell}>
@@ -65,6 +69,12 @@ const placas = sitios.map((sitio, i) => {
   }
   .scene {
     padding: 2rem var(--spacing-gutter) 0;
+  }
+  /* Un poco más de ancho en el teléfono: cada ficha mide al menos 24 px. */
+  @media (max-width: 39.99rem) {
+    .scene {
+      padding-inline: 0.5rem;
+    }
   }
   .plate rect {
     fill: var(--tono);

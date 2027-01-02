@@ -49,7 +49,19 @@ export const project = defineType({
       rows: 8,
       validation: (rule) => rule.required().max(2000),
     }),
-    tagsField('team', 'Equipo', 'Ana Pérez'),
+    defineField({
+      name: 'members',
+      title: 'Personas de la comunidad',
+      description: 'Elige a cada quien de Personas: pulsa «Añadir elemento» y busca su nombre. La foto sale sola. Arrástralos para cambiar el orden.',
+      type: 'array',
+      of: [defineArrayMember({ type: 'reference', to: [{ type: 'person' }], options: { disableNew: true } })],
+      validation: (rule) =>
+        rule.unique().custom((members: unknown[] | undefined, { document }) => {
+          const guests = document?.['guests'];
+          return Boolean(members?.length) || (Array.isArray(guests) && guests.length > 0) || 'Agrega al menos a una persona, aquí o en «Otras personas».';
+        }),
+    }),
+    tagsField('guests', 'Otras personas (opcional)', 'Ana Pérez', false),
     tagsField('technologies', 'Tecnologías', 'AWS Lambda'),
     photosField('images', 'Imágenes (opcional)', 'Fotos o capturas. La primera es la principal. Si faltan, la web dibuja la figura del área.'),
     linkField('repoUrl', 'Repositorio (opcional)', 'Enlace a GitHub.'),

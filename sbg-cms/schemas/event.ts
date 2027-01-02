@@ -1,6 +1,6 @@
 import { CalendarIcon } from '@sanity/icons/Calendar';
 import { defineField, defineType } from 'sanity';
-import { endField, imageField, linkField, photosField, startField } from './fields';
+import { endField, linkField, photosField, startField } from './fields';
 import { audiences, eventCategories } from './options';
 
 export const event = defineType({
@@ -27,7 +27,7 @@ export const event = defineType({
       validation: (rule) => rule.required(),
     }),
     startField('startsAt', 'Inicio'),
-    endField('endsAt', 'Fin', 'startsAt', 'Después de esta hora, pasa solo a la biblioteca.'),
+    endField('endsAt', 'Fin', 'startsAt', 'Después de esta hora, pasa solo a la biblioteca. Si de un evento pasado solo sabes el día, repite aquí el inicio y la web no mostrará la hora.'),
     defineField({
       name: 'place',
       title: 'Lugar',
@@ -43,19 +43,18 @@ export const event = defineType({
       rows: 5,
       validation: (rule) => rule.required().max(600),
     }),
-    imageField('image', 'Imagen principal (opcional)', 'Afiche o foto. Si falta, la web pone una figura.'),
     linkField('registrationUrl', 'Enlace de registro (opcional)', 'La página del evento en Meetup. Sin enlace no hay botón.'),
     photosField(
       'photos',
-      'Galería de fotos (opcional)',
-      'Súbelas cuando termine; puedes arrastrarlas todas a la vez. Salen en el evento, en la galería y en la portada.',
+      'Imágenes (opcional)',
+      'La primera es la principal: el afiche o la mejor foto. Agrega las demás cuando termine; puedes arrastrarlas todas a la vez. Sin ninguna, la web pone una figura.',
     ),
   ],
   preview: {
-    select: { title: 'title', date: 'startsAt', media: 'image', photo: 'photos.0' },
-    prepare: ({ title, date, media, photo }) => ({
+    select: { title: 'title', date: 'startsAt', media: 'photos.0' },
+    prepare: ({ title, date, media }) => ({
       title,
-      media: media ?? photo,
+      media,
       subtitle: date && new Intl.DateTimeFormat('es-EC', { dateStyle: 'long', timeZone: 'America/Guayaquil' }).format(new Date(date)),
     }),
   },

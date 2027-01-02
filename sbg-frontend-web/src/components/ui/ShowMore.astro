@@ -1,0 +1,78 @@
+---
+/**
+ * Muestra una lista larga por partes (el mismo «Ver más» de CIAP).
+ *
+ * Los elementos de `#<target>` que sobran llevan `data-over` desde el servidor (`sobra` en `lib/pages.ts`), así no
+ * aparecen y desaparecen al cargar. Sin JavaScript se ve la lista completa.
+ * Cuenta después de `Filter`: los filtros siempre buscan en toda la lista. Al volver atrás conserva lo ya abierto.
+ */
+import { ui } from '@/lib/labels';
+
+interface Props {
+  target: string;
+  /** Cuántos salen al principio y cuántos suma cada pulsación. */
+  first: number;
+  step?: number;
+  total: number;
+}
+const { target, first, step = first, total } = Astro.props;
+---
+{total > first && (
+  <sbg-mas data-target={target} data-first={first} data-step={step} data-texto={ui.more.count} data-requires-js class="mt-8 grid justify-items-center gap-3 px-gutter [&[hidden]]:hidden">
+    <p role="status" class="font-mono text-sm text-text-muted">{ui.more.count.replace('{n}', String(first)).replace('{total}', String(total))}</p>
+    <button type="button" class="transition-control inline-flex min-h-11 items-center justify-center border border-border-control bg-bg px-5 font-mono text-sm text-text-strong hover:border-text-strong hover:bg-surface-2 active:scale-[0.98] [&[hidden]]:hidden">{ui.more.action}</button>
+  </sbg-mas>
+)}
+
+<style is:global>
+  html.js [data-over] {
+    display: none;
+  }
+</style>
+
+<script>
+  class SbgMas extends HTMLElement {
+    connectedCallback() {
+      const { target = '', texto = '' } = this.dataset;
+      const list = document.getElementById(target);
+      const button = this.querySelector('button')!;
+      const status = this.querySelector('[role="status"]')!;
+      if (!list) return;
+      const first = Number(this.dataset['first']);
+      const step = Number(this.dataset['step']);
+      const clave = `mas-${target}`;
+      const items = () => [...list.children].filter((item) => !(item as HTMLElement).hidden && !item.hasAttribute('data-filter-empty'));
+      let limit = Number(history.state?.[clave]) || first;
+      // Un enlace directo a un elemento de la lista lo deja a la vista.
+      const directo = location.hash ? items().findIndex(({ id }) => id === decodeURIComponent(location.hash.slice(1))) : -1;
+      limit = Math.max(limit, directo + 1);
+
+      const update = () => {
+        const all = items();
+        all.forEach((item, i) => item.toggleAttribute('data-over', i >= limit));
+        button.hidden = all.length <= limit;
+        status.textContent = texto.replace('{n}', String(Math.min(limit, all.length))).replace('{total}', String(all.length));
+        this.hidden = all.length <= first;
+      };
+      const guarda = () => history.replaceState({ ...history.state, [clave]: limit }, '');
+      button.addEventListener('click', () => {
+        const next = items()[limit];
+        limit += step;
+        update();
+        guarda();
+        // El foco pasa al primero que aparece, para seguir con el teclado desde ahí.
+        next?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+      });
+      list.addEventListener('sbg:filter', (event) => {
+        // Al cargar con un filtro en la dirección se conserva lo ya abierto; al elegir otro se empieza de nuevo.
+        if (!(event as CustomEvent<boolean>).detail) return update();
+        limit = first;
+        update();
+        guarda();
+      });
+      update();
+      if (directo >= first) list.children[directo]?.scrollIntoView();
+    }
+  }
+  customElements.define('sbg-mas', SbgMas);
+</script>

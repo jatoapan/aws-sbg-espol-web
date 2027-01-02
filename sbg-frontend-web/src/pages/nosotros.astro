@@ -10,19 +10,21 @@ import Button from '@/components/ui/Button.astro';
 import PhotoImage from '@/components/ui/PhotoImage.astro';
 import Glyph from '@/components/ui/Glyph.astro';
 import Icon from '@/components/ui/Icon.astro';
+import Silhouette from '@/components/ui/Silhouette.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getBoards, getPastEvents, getTexts, type Event, type ImageRef } from '@/lib/data';
 import { hechos, sinEnlaces } from '@/lib/events';
 import { fiec } from '@/lib/photos';
 import { monthShort, yearOf } from '@/lib/format';
 import { ui } from '@/lib/labels';
-import { fichas } from '@/lib/brand/figures';
+import { fichas, type Silueta } from '@/lib/brand/figures';
+import { tipoDeEvento } from '@/lib/topics';
 import { site } from '@/config/site';
 
 const t = ui.about;
 const [{ about, board: tx }, past, [current, ...previous]] = await Promise.all([getTexts(), getPastEvents(), getBoards()]);
 
-interface Momento { period: string; title: string; text: string; href?: string; image: ImageRef | undefined }
+interface Momento { period: string; title: string; text: string; href?: string; image: ImageRef | undefined; figura: Silueta }
 const mes = (iso: string) => `${monthShort(iso)} ${yearOf(iso)}`;
 const enOrden = hechos(past).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
 /** Los momentos salen del contenido: el primer evento, el último encuentro grande y lo más reciente. */
@@ -32,14 +34,14 @@ const claves: [string, Event | undefined][] = [
   [t.latest, enOrden.at(-1)],
 ];
 const historia: Momento[] = [
-  { period: mes(site.founded), title: t.founded, text: t.foundedText, image: fiec },
+  { period: mes(site.founded), title: t.founded, text: t.foundedText, image: fiec, figura: 'galapago' },
   ...claves.flatMap(([rotulo, e], i) => (e && claves.findIndex(([, otro]) => otro === e) === i
-    ? [{ period: [mes(e.startsAt), rotulo].filter(Boolean).join(' · '), title: e.title, text: sinEnlaces(e.summary), href: `/eventos/${e.slug}/`, image: e.coverImage ?? e.gallery[0] }]
+    ? [{ period: [mes(e.startsAt), rotulo].filter(Boolean).join(' · '), title: e.title, text: sinEnlaces(e.summary), href: `/eventos/${e.slug}/`, image: e.photos[0], figura: tipoDeEvento[e.kind].figura }]
     : [])),
 ];
 const placas = fichas('historia', historia.length);
 ---
-<BaseLayout title={t.page} description={about.intro}>
+<BaseLayout title={t.page} description={about.seo || about.intro}>
   <PageHeader figura="galapago" tono="violeta" title={about.title} description={about.intro}><MetricStrip /></PageHeader>
   <Statement />
   <PhotoStrip desde={2} semilla="nosotros" />
@@ -51,9 +53,9 @@ const placas = fichas('historia', historia.length);
         <Button href="/eventos/#biblioteca" variant="secondary" arrow>{t.all}</Button>
       </div>
       <ol class="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal-items="rise" role="list">
-        {historia.map(({ period, title, text, href, image }, i) => (
+        {historia.map(({ period, title, text, href, image, figura }, i) => (
           <li class="card relative">
-            <div class="aspect-video overflow-hidden bg-surface-2">{image && <PhotoImage image={image} alt="" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" class="size-full object-cover" />}</div>
+            <div class="aspect-video overflow-hidden bg-surface-2">{image ? <PhotoImage image={image} alt="" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" class="size-full object-cover" /> : <Silhouette name={figura} class="mx-auto h-full p-4" />}</div>
             <p class="flex items-center gap-3 font-mono text-sm"><Glyph name={placas[i]!.glifo} tono={placas[i]!.tono} class="size-12 shrink-0" /><span class="first-letter:uppercase">{period}</span></p>
             <h3 class="type-h3 mt-4">{href ? <a href={href} class="card-link">{title}</a> : title}</h3>
             <p class="mt-1.5 line-clamp-3 first-letter:uppercase">{text}</p>

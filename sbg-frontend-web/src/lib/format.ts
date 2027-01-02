@@ -30,3 +30,5 @@ export const dayOf = (iso: string) => fmt(iso, { day: 'numeric' });
 export const monthShort = (iso: string) => fmt(iso, { month: 'short' });
 /** "2026" */
 export const yearOf = (iso: string) => fmt(iso, { year: 'numeric' });
+/** "2026-12-20", el día en Guayaquil: para datos que lee una máquina. */
+export const diaLocal = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(iso));

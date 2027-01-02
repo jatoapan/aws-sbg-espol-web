@@ -23,13 +23,15 @@ const sueltas = [...LIBRES, ...vacios];
 const serie = fichas('muro-comunidad', sueltas.length);
 const tonos: Tono[] = ['verde', 'rosa', 'azul', 'naranja'];
 const creditos = fotos.flatMap(({ credit }) => credit ?? []);
+/** Con una cifra larga («+12.500») todas bajan de tamaño, para no pisarse. */
+const largas = cifras.some(({ value }) => value.length > 4);
 const t = ui.home;
 ---
 <section aria-labelledby="en-persona" class="oscuro">
   <div class="grid items-end gap-x-12 gap-y-10 px-gutter py-section lg:grid-cols-[1fr_1.4fr]">
     <h2 id="en-persona" class="type-h1 max-w-[14ch]">{t.wall}</h2>
     {cifras.length > 0 && (
-      <dl class="cifras grid gap-x-8 gap-y-8" aria-label={t.metrics}>
+      <dl class:list={['cifras grid gap-x-8 gap-y-8', largas && 'largas']} aria-label={t.metrics}>
         {cifras.map(({ value, label }, i) => <div data-tono={tonos[i % 4]} class="flex flex-col-reverse justify-end border-t-4 pt-4"><dt class="mt-2">{label}</dt><dd class="cifra">{value}</dd></div>)}
       </dl>
     )}
@@ -54,6 +56,12 @@ const t = ui.home;
     font-size: clamp(3rem, 6cqw, 5.5rem);
     letter-spacing: -0.07em;
     line-height: 0.95;
+  }
+  .largas {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+  .largas .cifra {
+    font-size: clamp(2.5rem, 4cqw, 3.25rem);
   }
   .muro {
     display: grid;

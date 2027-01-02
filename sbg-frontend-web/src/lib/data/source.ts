@@ -1,4 +1,4 @@
-import type { Board, Event, Metrics, Partner, Project, TextosParciales } from '../../types/domain';
+import type { Board, Event, Partner, Portada, Project, TextosParciales } from '../../types/domain';
 
 /**
  * Lo que debe saber hacer una fuente de contenido. La implementan `sanity/index.ts` y
@@ -11,7 +11,7 @@ export interface ContentSource {
   listProjects(): Promise<Project[]>;
   listBoards(): Promise<Board[]>;
   listPartners(): Promise<Partner[]>;
-  getMetrics(): Promise<Metrics>;
+  getPortada(): Promise<Portada>;
   /** Solo lo que se haya cambiado en el editor; el resto lo completa `index.ts`. */
   getTexts(): Promise<TextosParciales>;
 }

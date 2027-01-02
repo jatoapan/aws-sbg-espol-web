@@ -13,15 +13,17 @@ interface Props {
   event: Event;
   /** Fotos del evento, si la página lleva un `Lightbox`. */
   album?: Album;
+  /** Queda detrás de «Ver más». */
+  over?: string | undefined;
 }
-const { event, album } = Astro.props;
+const { event, album, over } = Astro.props;
 const when = datosEvento(event);
 const kind = tipoDeEvento[event.kind];
-const cover = event.coverImage ?? album?.photos[0];
+const cover = event.photos[0];
 const meetup = event.registrationUrl?.includes('meetup.com') ? event.registrationUrl : undefined;
 const enlace = 'relative z-1 inline-flex min-h-target items-center gap-2 border border-border-control bg-bg px-3 font-mono text-sm text-text-strong hover:border-text-strong hover:bg-surface-2';
 ---
-<li data-tipo={event.kind} data-tono={kind.tono} class="item tarjeta card relative [&[hidden]]:hidden">
+<li data-over={over} data-tipo={event.kind} data-tono={kind.tono} class="item tarjeta card relative [&[hidden]]:hidden">
   <div class="cover" aria-hidden="true">
     {cover ? <PhotoImage image={cover} alt="" sizes="(min-width: 640px) 288px, 100vw" class="size-full object-cover" /> : <Silhouette name={kind.figura} class="mx-auto h-full p-3" />}
   </div>
